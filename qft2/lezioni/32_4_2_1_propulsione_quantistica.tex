@@ -130,9 +130,10 @@ Per comodità chiamiamo $t_1 = t$ la durata del primo tratto e $t_2 = T - t$ la 
 
 Siccome sappiamo già che $\psi = f(\Delta t) e^{iSq_{\text{cl}}}$, sostituiamo la forma che abbiamo appena trovato al Passo 1 dentro entrambi i lati dell'equazione:
 
-$$
-f(T) e^{iSq_{\text{cl}}(0\to T)} = f(t_2) f(t_1) \int_{-\infty}^\infty dq \, \exp\left\{ \frac{im\omega}{2\sin(\omega t_2)}\Big[(q^2+q_f^2)\cos(\omega t_2) - 2qq_f\Big] + \frac{im\omega}{2\sin(\omega t_1)}\Big[(q_i^2+q^2)\cos(\omega t_1) - 2q_i q\Big] \right\}
-$$
+\begin{multline*}
+f(T) e^{iSq_{\text{cl}}(0\to T)} = f(t_2) f(t_1) \int_{-\infty}^\infty dq \, \exp\Big\{ \frac{im\omega}{2\sin(\omega t_2)}\Big[(q^2+q_f^2)\cos(\omega t_2) - 2qq_f\Big] \\
++ \frac{im\omega}{2\sin(\omega t_1)}\Big[(q_i^2+q^2)\cos(\omega t_1) - 2q_i q\Big] \Big\}
+\end{multline*}
 
 Guarda l'integrale su $dq$: è una semplice \textbf{gaussiana in una variabile} della forma $\int_{-\infty}^\infty dq \, e^{-\frac{a}{2}q^2 + bq + c}$.
 

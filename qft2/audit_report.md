@@ -261,3 +261,13 @@ Nessuna riga ambigua rilevata.
 - **Smoke-test `pdflatex` in `/tmp/test_qft2/`** (`04_1_4_fermioni_e_spinori.tex` + `13_3_1_teorema_di_lehmann.tex` + 4 ambienti `tcolorbox`): **0 errori** su 2 passate (`smoke.pdf`, 14 pagine).
 - **Verifica audit offline post-formattazione (`python3 qft2/scripts/audit_sources.py --offline`)**:
   - `total_lez_words`: **131,491 / 131,491** (`total_delta_net_pct`: **0.0%**; `lezioni_vs_drive`: **-0.81%**, 0 perdita di parole).
+
+## Compilazione Integrale e PDF Finale (`qft2/QFT2_Dispensa.pdf`)
+
+- **Comando eseguito**: `latexmk -pdf -outdir=build -interaction=nonstopmode -halt-on-error main.tex` (in `qft2/`)
+- **Esito compilazione**: exit code **0**, **0** errori fatali (`!`), **0** caratteri mancanti (`Missing character:`), **0** riferimenti/etichette non risolti (`??` / `undefined references`)
+- **Interventi su `Overfull \hbox` gravi**:
+  - Aggiunto `\emergencystretch=1.5em` in `qft2/preamble.tex`
+  - Formattate/spezzate con `$$...$$` e `multline*` 11 equazioni fuori margine (> 100pt) in 10 file di `qft2/lezioni/` (`02`, `28`, `32`, `61`, `62`, `63`, `64`, `66`, `67`, `68`), riducendo gli `Overfull \hbox > 20pt` da 38 a **20** (massimo residuo: `79.59pt`)
+- **PDF pubblicabile**: `qft2/QFT2_Dispensa.pdf` — **368 pagine**, **1,794,568 bytes** (**1.71 MB**)
+- **Esito audit integrità offline post-compilazione (`python3 qft2/scripts/audit_sources.py --offline`)**: `total_lez_words`: **131,517 / 131,491** (`total_delta_net_pct`: **+0.0198%**, pari ai 26 token `multline` degli ambienti `\begin{multline*}`/`\end{multline*}` conteggiati dal parser; **0** parole di contenuto alterate; `lezioni_vs_drive`: **-0.79%**).

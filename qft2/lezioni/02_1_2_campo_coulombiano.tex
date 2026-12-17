@@ -43,11 +43,36 @@ Se consideriamo lo spazio tridimensionale, una terna ortonormale completa è for
 
 \subsubsection{Passo 1: Scrittura esplicita dei campi e dei momenti}
 
-Scriviamo le componenti spaziali del campo $A_i(\vec{x},t)$ e del momento coniugato $\Pi_j(\vec{y},t) = \dot{A}_j(\vec{y},t)$ a tempi uguali $t$ 1, 8: $A_i(\vec{x},t) = \int \frac{d^3k}{(2\pi)^3 \sqrt{2E_k}} \sum_{\lambda=1,2} \varepsilon_i^\lambda(\vec{k}) \left[ a_\lambda(\vec{k}) e^{-i(E_k t - \vec{k}\cdot\vec{x})} + a_\lambda^\dagger(\vec{k}) e^{i(E_k t - \vec{k}\cdot\vec{x})} \right]$ Derivando rispetto al tempo per ottenere $\Pi_j(\vec{y},t) = \dot{A}_j(\vec{y},t)$ 1, 8: $\Pi_j(\vec{y},t) = \int \frac{d^3p}{(2\pi)^3 \sqrt{2E_p}} \sum_{\lambda'=1,2} \varepsilon_j^{\lambda'}(\vec{p}) (-iE_p) \left[ a_{\lambda'}(\vec{p}) e^{-i(E_p t - \vec{p}\cdot\vec{y})} - a_{\lambda'}^\dagger(\vec{p}) e^{i(E_p t - \vec{p}\cdot\vec{y})} \right]$
+Scriviamo le componenti spaziali del campo $A_i(\vec{x},t)$ e del momento coniugato $\Pi_j(\vec{y},t) = \dot{A}_j(\vec{y},t)$ a tempi uguali $t$ 1, 8:
+$$
+A_i(\vec{x},t) = \int \frac{d^3k}{(2\pi)^3 \sqrt{2E_k}} \sum_{\lambda=1,2} \varepsilon_i^\lambda(\vec{k}) \left[ a_\lambda(\vec{k}) e^{-i(E_k t - \vec{k}\cdot\vec{x})} + a_\lambda^\dagger(\vec{k}) e^{i(E_k t - \vec{k}\cdot\vec{x})} \right]
+$$
+Derivando rispetto al tempo per ottenere $\Pi_j(\vec{y},t) = \dot{A}_j(\vec{y},t)$ 1, 8:
+$$
+\Pi_j(\vec{y},t) = \int \frac{d^3p}{(2\pi)^3 \sqrt{2E_p}} \sum_{\lambda'=1,2} \varepsilon_j^{\lambda'}(\vec{p}) (-iE_p) \left[ a_{\lambda'}(\vec{p}) e^{-i(E_p t - \vec{p}\cdot\vec{y})} - a_{\lambda'}^\dagger(\vec{p}) e^{i(E_p t - \vec{p}\cdot\vec{y})} \right]
+$$
 
 \subsubsection{Passo 2: Calcolo del commutatore $[A_i(\vec{x},t), \Pi_j(\vec{y},t)]$}
 
-Calcoliamo il commutatore a tempi uguali: $[A_i(\vec{x},t), \Pi_j(\vec{y},t)] = \int \frac{d^3k}{(2\pi)^3 \sqrt{2E_k}} \int \frac{d^3p}{(2\pi)^3 \sqrt{2E_p}} \sum_{\lambda,\lambda'} \varepsilon_i^\lambda(\vec{k})\varepsilon_j^{\lambda'}(\vec{p}) (-iE_p) \cdot \mathcal{C}$ dove $\mathcal{C}$ raccoglie i commutatori tra gli operatori di scala: $\mathcal{C} = \left[ a_\lambda(\vec{k}) e^{-i(E_k t - \vec{k}\cdot\vec{x})} + a_\lambda^\dagger(\vec{k}) e^{i(E_k t - \vec{k}\cdot\vec{x})}, \ a_{\lambda'}(\vec{p}) e^{-i(E_p t - \vec{p}\cdot\vec{y})} - a_{\lambda'}^\dagger(\vec{p}) e^{i(E_p t - \vec{p}\cdot\vec{y})} \right]$ Poiché $a, a = 0$ e $a^\dagger, a^\dagger = 0$, sopravvivono solo i commutatori incrociati: $\mathcal{C} = -[a_\lambda(\vec{k}), a_{\lambda'}^\dagger(\vec{p})] e^{-i E_k t + i\vec{k}\cdot\vec{x}} e^{i E_p t - i\vec{p}\cdot\vec{y}} + [a_\lambda^\dagger(\vec{k}), a_{\lambda'}(\vec{p})] e^{i E_k t - i\vec{k}\cdot\vec{x}} e^{-i E_p t + i\vec{p}\cdot\vec{y}}$ Usando la relazione data $[a_\lambda(\vec{k}), a_{\lambda'}^\dagger(\vec{p})] = (2\pi)^3 \delta_{\lambda\lambda'}\delta^{(3)}(\vec{k}-\vec{p})$ e $a^\dagger, a = -a, a^\dagger = -(2\pi)^3 \delta_{\lambda\lambda'}\delta^{(3)}(\vec{k}-\vec{p})$ 9: $\mathcal{C} = -(2\pi)^3 \delta_{\lambda\lambda'}\delta^{(3)}(\vec{k}-\vec{p}) e^{-i(E_k - E_p)t} e^{i\vec{k}\cdot\vec{x} - i\vec{p}\cdot\vec{y}} - (2\pi)^3 \delta_{\lambda\lambda'}\delta^{(3)}(\vec{k}-\vec{p}) e^{i(E_k - E_p)t} e^{-i\vec{k}\cdot\vec{x} + i\vec{p}\cdot\vec{y}}$
+Calcoliamo il commutatore a tempi uguali:
+$$
+[A_i(\vec{x},t), \Pi_j(\vec{y},t)] = \int \frac{d^3k}{(2\pi)^3 \sqrt{2E_k}} \int \frac{d^3p}{(2\pi)^3 \sqrt{2E_p}} \sum_{\lambda,\lambda'} \varepsilon_i^\lambda(\vec{k})\varepsilon_j^{\lambda'}(\vec{p}) (-iE_p) \cdot \mathcal{C}
+$$
+dove $\mathcal{C}$ raccoglie i commutatori tra gli operatori di scala:
+\begin{multline*}
+\mathcal{C} = \Big[ a_\lambda(\vec{k}) e^{-i(E_k t - \vec{k}\cdot\vec{x})} + a_\lambda^\dagger(\vec{k}) e^{i(E_k t - \vec{k}\cdot\vec{x})}, \\
+a_{\lambda'}(\vec{p}) e^{-i(E_p t - \vec{p}\cdot\vec{y})} - a_{\lambda'}^\dagger(\vec{p}) e^{i(E_p t - \vec{p}\cdot\vec{y})} \Big]
+\end{multline*}
+Poiché $a, a = 0$ e $a^\dagger, a^\dagger = 0$, sopravvivono solo i commutatori incrociati:
+\begin{multline*}
+\mathcal{C} = -[a_\lambda(\vec{k}), a_{\lambda'}^\dagger(\vec{p})] e^{-i E_k t + i\vec{k}\cdot\vec{x}} e^{i E_p t - i\vec{p}\cdot\vec{y}} \\
++ [a_\lambda^\dagger(\vec{k}), a_{\lambda'}(\vec{p})] e^{i E_k t - i\vec{k}\cdot\vec{x}} e^{-i E_p t + i\vec{p}\cdot\vec{y}}
+\end{multline*}
+Usando la relazione data $[a_\lambda(\vec{k}), a_{\lambda'}^\dagger(\vec{p})] = (2\pi)^3 \delta_{\lambda\lambda'}\delta^{(3)}(\vec{k}-\vec{p})$ e $a^\dagger, a = -a, a^\dagger = -(2\pi)^3 \delta_{\lambda\lambda'}\delta^{(3)}(\vec{k}-\vec{p})$ 9:
+\begin{multline*}
+\mathcal{C} = -(2\pi)^3 \delta_{\lambda\lambda'}\delta^{(3)}(\vec{k}-\vec{p}) e^{-i(E_k - E_p)t} e^{i\vec{k}\cdot\vec{x} - i\vec{p}\cdot\vec{y}} \\
+- (2\pi)^3 \delta_{\lambda\lambda'}\delta^{(3)}(\vec{k}-\vec{p}) e^{i(E_k - E_p)t} e^{-i\vec{k}\cdot\vec{x} + i\vec{p}\cdot\vec{y}}
+\end{multline*}
 
 \subsubsection{Passo 3: Integrazione su $\vec{p}$}
 
