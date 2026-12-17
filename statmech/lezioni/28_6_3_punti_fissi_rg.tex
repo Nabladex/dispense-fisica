@@ -1,0 +1,295 @@
+\section{Unità 6.3 — Punti Fissi e Classificazione degli Operatori}
+\textit{(Fonti: Pathria Cap. 14, pag. 552–558 / 523–529, Tuckerman Cap. 16, pag. 639–642, compito d'esame del 22.01.2020: Esercizio 15 in 20200122_113005.jpg e 20200122_113019.jpg)}
+
+\subsection{Intuizione Fisica: Che Cos'è la Linearizzazione attorno a un Punto Fisso?}
+Nell'Unità 6.2 abbiamo visto che applicare il coarse-graining di Kadanoff e Wilson trasforma i parametri di accoppiamento dell'Hamiltoniana microscopica secondo un'equazione di flusso non lineare:
+
+\[
+\mathbf{K' = \mathcal{R}_\ell(K)}
+\]
+Un \textbf{punto fisso} $\mathbf{K^*}$, è una configurazione di parametri che non cambia sotto zoom-out:
+
+\[
+\mathbf{K^* = \mathcal{R}_\ell(K^*)}
+\]
+Cosa succede se ci mettiamo \textbf{molto vicini} a questo punto fisso, perturbando i parametri di una quantità infinitesima $\mathbf{k}$?
+
+\[
+\mathbf{K = K^* + k} \qquad (\text{con } |\mathbf{k}| \ll 1)
+\]
+Poiché la deviazione $\mathbf{k}$ è piccola, non serve trattare l'intera equazione non lineare: possiamo fare quello che si fa sempre in fisica teorica, ovvero sviluppare in serie di Taylor al primo ordine (\textbf{linearizzazione})!
+
+L'evoluzione della perturbazione sotto RG sarà governata da una semplice \textbf{matrice Jacobiana $T$}:
+
+\begin{itemize}
+  \item Le direzioni nello spazio dei parametri lungo le quali la perturbazione \textbf{si ingigantisce} allontanando il sistema dal punto fisso si dicono \textbf{rilevanti}.
+  \item Le direzioni lungo le quali la perturbazione \textbf{si smorza e muore a zero} riportando il sistema verso il punto fisso si dicono \textbf{irrilevanti}.
+  \item Le direzioni che al primo ordine \textbf{restano costanti} si dicono \textbf{marginali}.
+\end{itemize}
+\subsection{La Matematica della Linearizzazione e la Matrice Jacobiana}
+Sviluppiamo la trasformazione $\mathbf{K' = \mathcal{R}_\ell(K^* + k)}$ in serie di Taylor attorno a $\mathbf{K^*}$:
+
+\[
+K'_a = \mathcal{R}_a(K^* + k) \approx \underbrace{\mathcal{R}_a(K^*)}_{= K^*_a} + \sum_b \left. \frac{\partial \mathcal{R}_a}{\partial K_b} \right|_{\mathbf{K^*}} k_b + \mathcal{O}(k^2)
+\]
+Definendo la nuova deviazione $k'_a \equiv K'_a - K^*_a$, otteniamo il sistema lineare:
+
+\[
+k'_a = \sum_b T_{ab} \, k_b \iff \mathbf{k' = T \, k}
+\]
+dove $\mathbf{T}$ è la \textbf{matrice Jacobiana di linearizzazione} (o matrice di trasferimento locale) di elementi:
+
+\[
+T_{ab} \equiv \left. \frac{\partial \mathcal{R}_a}{\partial K_b} \right|_{\mathbf{K^*}}
+\]
+\subsubsection*{Autovalori e Campi di Scala (Scaling Fields)}
+La matrice $T$ in generale non è simmetrica. Cerchiamo i suoi autovalori $\lambda_i$ risolvendo l'equazione caratteristica secolare:
+
+\[
+\det(\mathbf{T} - \lambda \mathbb{I}) = 0
+\]
+Se indichiamo con $\mathbf{\phi}_i$ i vettori propri (detti \textbf{operatori}) e proiettiamo la perturbazione $\mathbf{k}$ lungo queste direzioni normali, otteniamo delle coordinate generalizzate $u_i$, dette \textbf{campi di scala} (\textit{scaling fields}):
+
+\[
+\mathbf{k} = \sum_i u_i \mathbf{\phi}_i
+\]
+Applicando la matrice $T$, poiché $T \mathbf{\phi}_i = \lambda_i \mathbf{\phi}_i$, l'equazione lineare si disaccoppia completamente in equazioni scalari indipendenti:
+
+\[
+u'_i = \lambda_i \, u_i
+\]
+Dopo $n$ iterazioni consecutive della rinormalizzazione con fattore di scala $\ell$:
+
+\[
+u_i^{(n)} = (\lambda_i)^n \, u_i^{(0)}
+\]
+Poiché la trasformazione dipende dal fattore di scala geometrico $\ell$, si definiscono gli \textbf{esponenti di scaling del Gruppo di Rinormalizzazione $y_i$} tramite la relazione esponenziale:
+
+\[
+\lambda_i = \ell^{y_i} \implies \mathbf{y_i = \frac{\ln |\lambda_i|}{\ln \ell}}
+\]
+\subsection{Classificazione Rigorosa degli Operatori}
+Il destino di una perturbazione microscopica $u_i$ quando zoomiamo all'indietro sul sistema (cioè iterando il coarse-graining $n \to \infty$) dipende unicamente dal modulo dell'autovalore $|\lambda_i|$ o, equivalentemente, dal segno di $y_i$:
+
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{0.30\textwidth}|p{0.30\textwidth}|p{0.30\textwidth}|}
+\hline
+\multicolumn{3}{|c|}{\textbf{CLASSIFICAZIONE DEGLI OPERATORI SOTTO RG}} \\
+\hline
+\textbf{OPERATORI RILEVANTI} & \textbf{OPERATORI IRRILEVANTI} & \textbf{OPERATORI MARGINALI} \\
+\hline
+\begin{itemize}[leftmargin=*,nosep]
+  \item $|\lambda_i| > 1$ ($y_i > 0$)
+  \item Crescono ad ogni passo: $u_i^{(n)} = (\lambda_i)^n u_i \to \infty$
+  \item Allontanano dal punto fisso
+  \item Direzioni INSTABILI
+  \item Esempi: temperatura $t$, campo magnetico $h$
+\end{itemize}
+&
+\begin{itemize}[leftmargin=*,nosep]
+  \item $|\lambda_i| < 1$ ($y_i < 0$)
+  \item Decadono ad ogni passo: $u_i^{(n)} = (\lambda_i)^n u_i \to 0$
+  \item Fluiscono nel punto fisso
+  \item Direzioni STABILI
+  \item Esempi: interazioni a prossimi-prossimi vicini
+\end{itemize}
+&
+\begin{itemize}[leftmargin=*,nosep]
+  \item $|\lambda_i| = 1$ ($y_i = 0$)
+  \item Non variano al 1° ordine: $u_i^{(n)} = \text{const.}$
+  \item Servono termini non lineari
+  \item Possono generare logaritmi e modificare la teoria in modo sottile
+\end{itemize}
+\\
+\hline
+\end{tabular}
+\end{center}
+\subsubsection*{1. Operatori Rilevanti ($|\lambda_i| > 1 \iff y_i > 0$)}
+\begin{itemize}
+  \item \textbf{Cosa fanno:} A ogni iterazione del RG la variabile viene moltiplicata per un numero maggiore di 1, quindi cresce: $u_i^{(n)} \to \infty$.
+  \item \textbf{Significato fisico:} Allontanano il sistema dal punto fisso. Sono le grandezze fisiche a cui il sistema è ipersensibile e che noi sperimentatori dobbiamo "sintonizzare a mano" in laboratorio per raggiungere il punto critico (es. impostare la temperatura esattamente a $T = T_c$ e spegnere il campo magnetico $h = 0$). I due operatori rilevanti fondamentali sono:
+  \item \textbf{L'operatore termico $u_t \propto t = \frac{T - T_c}{T_c}$:} con autovalore $\lambda_t = \ell^{y_t}$ che governa la divergenza di $\xi$ con $\nu = 1/y_t$.
+  \item \textbf{L'operatore magnetico $u_h \propto h$:} con autovalore $\lambda_h = \ell^{y_h}$ che governa la magnetizzazione.
+\end{itemize}
+\subsubsection*{2. Operatori Irrilevanti ($|\lambda_i| < 1 \iff y_i < 0$)}
+\begin{itemize}
+  \item \textbf{Cosa fanno:} A ogni iterazione la variabile viene moltiplicata per una frazione minore di 1, quindi decade esponenzialmente a zero: $u_i^{(n)} \to 0$.
+  \item \textbf{Significato fisico:} Il flusso RG "dimentica" queste perturbazioni. Questa è la spiegazione microscopica dell'\textbf{Universalità}: se due materiali diversi differiscono solo per accoppiamenti irrilevanti (es. interazioni tra terzi vicini o dettagli reticolari microscopici), quando zoomiamo all'indietro entrambi fluiranno verso lo stesso identico punto fisso e avranno gli stessi identici esponenti critici!
+\end{itemize}
+\subsubsection*{3. Operatori Marginali ($|\lambda_i| = 1 \iff y_i = 0$)}
+\begin{itemize}
+  \item \textbf{Cosa fanno:} Al primo ordine lineare restano invariati ($u_i' = \pm u_i$).
+  \item \textbf{Significato fisico:} La linearizzazione non è sufficiente per decidere il loro destino: occorre andare ai termini quadratici o cubici dello sviluppo per capire se cresceranno (marginali rilevanti) o decadranno (marginali irrilevanti). Spesso introducono correzioni logaritmiche alle leggi di potenza.
+\end{itemize}
+\subsection{Significato Fisico: Punto Fisso Banale vs Punto Fisso Critico}
+I punti fissi governano l'intera topologia dello spazio delle fasi termodinamico:
+
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{0.22\textwidth}|p{0.35\textwidth}|p{0.35\textwidth}|}
+\hline
+\textbf{Proprietà} & \textbf{Punto Fisso Banale (Trivial)} & \textbf{Punto Fisso Critico (Critical)} \\
+\hline
+Lunghezza di correlazione & $\xi = 0$ (nulla) & $\xi = \infty$ (divergente) \\
+\hline
+Stabilità globale & Attrattore stabile (tutti o quasi gli autovalori hanno $|\lambda_i| < 1$) & Punto di sella instabile (ha almeno un autovalore rilevante $|\lambda_i| > 1$) \\
+\hline
+Fisica microscopica & Il sistema è privo di correlazioni a lungo raggio. & Il sistema possiede invarianza di scala e fluttuazioni a tutte le distanze. \\
+\hline
+Esempi fisici & $T \to \infty$ ($K = 0$): caos termico totale; $T = 0$ ($K = \infty$): ordine congelato. & $T = T_c$ ($0 < K^* < \infty$): la reale transizione di fase continua del secondo ordine. \\
+\hline
+\end{tabular}
+\end{center}
+\subsection{Risoluzione Completa dell'Esercizio d'Esame 15 (Compito 22.01.2020)}
+Nel compito del professor Potestio (foto 20200122_113005.jpg e 20200122_113019.jpg, Esercizio 15), compare il seguente problema:
+
+\textit{"A system is characterised by the following renormalisation group equation:}
+
+\[
+K'_1 = K_1^2 + 3 K_2^4
+\]
+\[
+K'_2 = 4 K_1^2 + K_2^2
+\]
+\textit{For this system two fixed points exist, namely $(0,0)$ and $(1/4, 1/2)$.}
+
+\begin{enumerate}
+  \item \textit{Linearise the RG equations to determine which of the two is trivial and which one is critical.}
+  \item \textit{For the critical point, determine how many relevant, irrelevant and marginal operators are present. Hint: recall that this classification depends on the absolute value of the eigenvalues."}
+\end{enumerate}
+Risolviamolo con tutti i passaggi analitici espliciti.
+
+\subsubsection*{Passo 1: Calcolo della Matrice Jacobiana Generale}
+Le equazioni di flusso del sistema sono:
+
+\[
+\mathcal{R}_1(K_1, K_2) = K_1^2 + 3 K_2^4
+\]
+\[
+\mathcal{R}_2(K_1, K_2) = 4 K_1^2 + K_2^2
+\]
+Calcoliamo le 4 derivate parziali che compongono la matrice Jacobiana $T$:
+
+\begin{itemize}
+  \item $\frac{\partial \mathcal{R}_1}{\partial K_1} = 2 K_1$
+  \item $\frac{\partial \mathcal{R}_1}{\partial K_2} = 12 K_2^3$
+  \item $\frac{\partial \mathcal{R}_2}{\partial K_1} = 8 K_1$
+  \item $\frac{\partial \mathcal{R}_2}{\partial K_2} = 2 K_2$
+\end{itemize}
+La matrice Jacobiana generica in funzione di $(K_1, K_2)$ è:
+
+\[
+\mathbf{T}(K_1, K_2) = \begin{pmatrix} \frac{\partial \mathcal{R}_1}{\partial K_1} & \frac{\partial \mathcal{R}_1}{\partial K_2} \\ \frac{\partial \mathcal{R}_2}{\partial K_1} & \frac{\partial \mathcal{R}_2}{\partial K_2} \end{pmatrix} = \begin{pmatrix} 2 K_1 & 12 K_2^3 \\ 8 K_1 & 2 K_2 \end{pmatrix}
+\]
+\subsubsection*{Passo 2: Analisi del Primo Punto Fisso $(0, 0)$}
+Valutiamo la matrice Jacobiana nel punto $K_1^* = 0, K_2^* = 0$:
+
+\[
+\mathbf{T}(0, 0) = \begin{pmatrix} 2(0) & 12(0)^3 \\ 8(0) & 2(0) \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}
+\]
+Gli autovalori sono banalmente:
+
+\[
+\lambda_1 = 0, \qquad \lambda_2 = 0
+\]
+Poiché per entrambi gli autovalori si ha:
+
+\[
+|\lambda_1| = 0 < 1, \qquad |\lambda_2| = 0 < 1
+\]
+tutte le perturbazioni decadono a zero sotto iterazione. Il punto $(0,0)$ è un \textbf{attrattore stabile} con lunghezza di correlazione nulla ($\xi = 0$). Dunque:
+
+\[
+\mathbf{(0, 0) \quad \text{è il PUNTO FISSO BANALE (TRIVIAL)}}
+\]
+\subsubsection*{Passo 3: Analisi del Secondo Punto Fisso $(1/4, 1/2)$}
+Valutiamo la matrice Jacobiana in $K_1^* = 1/4, K_2^* = 1/2$:
+
+\begin{itemize}
+  \item $T_{11} = 2 K_1 = 2 \left( \frac{1}{4} \right) = \frac{1}{2}$
+  \item $T_{12} = 12 K_2^3 = 12 \left( \frac{1}{2} \right)^3 = 12 \cdot \frac{1}{8} = \frac{12}{8} = \frac{3}{2}$
+  \item $T_{21} = 8 K_1 = 8 \left( \frac{1}{4} \right) = 2$
+  \item $T_{22} = 2 K_2 = 2 \left( \frac{1}{2} \right) = 1$
+\end{itemize}
+La matrice Jacobiana linearizzata attorno a $(1/4, 1/2)$ è:
+
+\[
+\mathbf{T}\left( \frac{1}{4}, \frac{1}{2} \right) = \begin{pmatrix} 1/2 & 3/2 \\ 2 & 1 \end{pmatrix}
+\]
+Calcoliamo gli autovalori imponendo $\det(\mathbf{T} - \lambda \mathbb{I}) = 0$:
+
+\[
+\det \begin{pmatrix} \frac{1}{2} - \lambda & \frac{3}{2} \\ 2 & 1 - \lambda \end{pmatrix} = 0
+\]
+Sviluppiamo il determinante:
+
+\[
+\left( \frac{1}{2} - \lambda \right)(1 - \lambda) - \left( \frac{3}{2} \right)(2) = 0
+\]
+\[
+\frac{1}{2} - \frac{1}{2}\lambda - \lambda + \lambda^2 - 3 = 0
+\]
+\[
+\lambda^2 - \frac{3}{2}\lambda - \frac{5}{2} = 0
+\]
+Moltiplichiamo tutta l'equazione per 2 per renderla a coefficienti interi:
+
+\[
+2\lambda^2 - 3\lambda - 5 = 0
+\]
+Risolviamo tramite la formula quadratica:
+
+\[
+\lambda = \frac{-(-3) \pm \sqrt{(-3)^2 - 4(2)(-5)}}{2(2)} = \frac{3 \pm \sqrt{9 + 40}}{4} = \frac{3 \pm \sqrt{49}}{4} = \frac{3 \pm 7}{4}
+\]
+Troviamo i due autovalori espliciti:
+
+\[
+\lambda_1 = \frac{3 + 7}{4} = \frac{10}{4} = \mathbf{\frac{5}{2} = 2.5}
+\]
+\[
+\lambda_2 = \frac{3 - 7}{4} = \frac{-4}{4} = \mathbf{-1}
+\]
+Poiché il sistema ammette un autovalore con modulo strettamente maggiore di 1 ($|\lambda_1| = 2.5 > 1$), la perturbazione lungo quella direzione cresce esponenzialmente rendendo il punto instabile (punto di sella con $\xi = \infty$). Dunque:
+
+\[
+\mathbf{\left(\frac{1}{4}, \frac{1}{2}\right) \quad \text{è il PUNTO FISSO CRITICO (CRITICAL)}}
+\]
+\subsubsection*{Passo 4: Conteggio degli Operatori per il Punto Critico}
+Esaminiamo i moduli dei due autovalori trovati:
+
+\begin{enumerate}
+  \item Per $\lambda_1 = \frac{5}{2} = 2.5$:
+  \[
+  |\lambda_1| = 2.5 > 1 \implies \mathbf{1 \text{ OPERATORE RILEVANTE (RELEVANT)}}
+  \]
+  \item \textit{(Cresce a ogni iterazione e allontana il sistema dal punto fisso)}.
+  \item Per $\lambda_2 = -1$:
+  \[
+  |\lambda_2| = |-1| = 1 \implies \mathbf{1 \text{ OPERATORE MARGINALE (MARGINAL)}}
+  \]
+  \item \textit{(Il modulo è esattamente 1, quindi al primo ordine lineare non cresce né decade)}.
+  \item Per gli operatori con $|\lambda| < 1$:
+  \[
+  \mathbf{0 \text{ OPERATORI IRRILEVANTI (IRRELEVANT)}}
+  \]
+\end{enumerate}
+\textbf{Risposta finale sintetica da compito:}
+
+\begin{itemize}
+  \item \textbf{Punto $(0,0)$:} Banale (autovalori $\lambda_1 = 0, \lambda_2 = 0$, entrambi con $|\lambda| < 1$).
+  \item \textbf{Punto $(1/4, 1/2)$:} Critico (autovalori $\lambda_1 = 5/2$ e $\lambda_2 = -1$).
+  \item \textbf{Conteggio operatori al punto critico:} \textbf{1 Rilevante}, \textbf{1 Marginale}, \textbf{0 Irrilevanti}.
+\end{itemize}
+\subsection{Sintesi per l'esame: le 3 formule da avere in mente}
+\begin{itemize}
+  \item \textbf{Matrice Jacobiana:} $T_{ab} = \left. \frac{\partial \mathcal{R}_a}{\partial K_b} \right|_{\mathbf{K^*}}$.
+  \item \textbf{Criterio operativo autovalori:}
+  \item $|\lambda| > 1 \iff y > 0 \implies$ \textbf{Rilevante}
+  \item $|\lambda| < 1 \iff y < 0 \implies$ \textbf{Irrilevante}
+  \item $|\lambda| = 1 \iff y = 0 \implies$ \textbf{Marginale}
+  \item \textbf{Punto banale vs critico:} se tutti gli autovalori sono contrattivi ($|\lambda| < 1$), è banale/stabile ($\xi=0$); se ha direzioni espansive con $|\lambda| > 1$, è un punto di sella critico associato a $\xi=\infty$.
+\end{itemize}

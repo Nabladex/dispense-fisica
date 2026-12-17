@@ -1,0 +1,220 @@
+\section{Unità 1.6 — Trasformata di Legendre-Fenchel e Funzioni Non Convesse}
+\subsection{Intuizione Fisica: Perché la Termodinamica Richiede la Convessità?}
+In termodinamica classica, la stabilità di una fase omogenea impone che i potenziali termodinamici abbiano una curvatura ben definita:
+
+\begin{itemize}
+  \item L'energia interna $U(S, V, N)$ e l'energia libera di Helmholtz $F(T, V, N)$ rispetto al volume $V$ devono soddisfare la condizione di \textbf{compressibilità isoterma positiva}:
+  \[
+  \kappa_T = -\frac{1}{V} \left( \frac{\partial V}{\partial P} \right)_T = \frac{1}{V} \left( \frac{\partial^2 F}{\partial V^2} \right)^{-1} \ge 0 \implies \frac{\partial^2 F}{\partial V^2} \ge 0
+  \]
+  \item Se così non fosse ($\partial P / \partial V > 0$), comprimendo un gas la sua pressione diminuirebbe anziché aumentare, innescando un collasso meccanico spontaneo.
+  \item L'energia libera deve quindi essere una \textbf{funzione convessa} del volume (curvatura verso l'alto, derivata seconda non negativa).
+\end{itemize}
+Tuttavia, quando calcoliamo l'equazione di stato tramite modelli teorici o approssimazioni di campo medio (come l'equazione di van der Waals o la teoria di Landau sotto la temperatura critica, $T < T_c$), la funzione energia libera teorica calcolata per un sistema uniforme presenta una \textbf{concavità non fisica} (un "avvallamento" o "bump" a curvatura negativa $\partial^2 F / \partial V^2 < 0$). Questa instabilità genera il ben noto "loop" o anello non monotonico nella pressione isoterma $P(V)$.
+
+Per sanare questa incongruenza fisica, la termodinamica fenomenologica introduce la \textbf{costruzione di Maxwell}. La teoria matematica della \textbf{trasformata di Legendre-Fenchel} fornisce la giustificazione rigorosa e variazionale di questa procedura geometrica.
+
+\subsection{Dalla Trasformata di Legendre alla Trasformata di Legendre-Fenchel}
+\subsubsection*{Il limite della trasformata di Legendre ordinaria}
+Data una funzione differenziabile $f(x)$, la trasformata di Legendre classica introduce la variabile coniugata $k \equiv f'(x)$ tramite la formula:
+
+\[
+f^*(k) = k x(k) - f(x(k))
+\]
+dove $x(k)$ è ottenuta invertendo la relazione $f'(x) = k$.
+
+Tuttavia, questo approccio fallisce in due situazioni cruciali:
+
+\begin{enumerate}
+  \item Se $f(x)$ \textbf{non è ovunque differenziabile} (ha cuspidi o angoli vivi), la derivata $f'(x)$ non è definita.
+  \item Se $f(x)$ \textbf{non è strettamente convessa} (ad esempio ha massimi locali o regioni con $f''(x) < 0$), l'equazione $f'(x) = k$ ammette più soluzioni distinte per lo stesso valore di $k$, rendendo la mappa $x(k)$ non univoca.
+\end{enumerate}
+\subsubsection*{Definizione variazionale di Legendre-Fenchel (LF)}
+Per superare queste limitazioni, Fenchel ha generalizzato la trasformazione a qualsiasi funzione $f: \mathbb{R} \to \mathbb{R} \cup \{+\infty\}$ tramite una formulazione puramente variazionale (usando il \textit{supremum}):
+
+\[
+f^*(k) \equiv \sup_{x \in \mathbb{R}} \big[kx - f(x) \big]
+\]
+Questa definizione possiede proprietà matematiche straordinarie:
+
+\begin{enumerate}
+  \item \textbf{Convessità universale:} La funzione $f^*(k)$ è \textbf{sempre convessa}, indipendentemente dal fatto che la funzione di partenza $f(x)$ sia convessa o no. Infatti, $f^*(k)$ è definita come il supremo di una famiglia di rette affini in $k$ (le funzioni $k \mapsto kx - f(x)$), e il supremo di funzioni convesse è rigorosamente convesso.
+  \item \textbf{Involuzione condizionata:} Applicando due volte la trasformazione (biconiugata di Legendre-Fenchel):
+  \[
+  f^{**}(x) \equiv \sup_{k \in \mathbb{R}} \big[kx - f^*(k) \big]
+  \]
+  \item ci si chiede quando valga l'uguaglianza $f^{**}(x) = f(x)$. La risposta richiede il concetto geometrico di retta di supporto.
+\end{enumerate}
+\subsection{Rette di Supporto e Inviluppo Convesso}
+\subsubsection*{Definizione rigorosa di Retta di Supporto}
+Una funzione $f: \mathbb{R} \to \mathbb{R}$ ammette una \textbf{retta di supporto} nel punto $x_0$ se esiste una costante $\alpha \in \mathbb{R}$ (la pendenza) tale che la retta passante per $(x_0, f(x_0))$ stia \textbf{interamente al di sotto} del grafico della funzione per ogni $y \in \mathbb{R}$:
+
+\[
+f(y) \ge f(x_0) + \alpha (y - x_0) \quad \forall y \in \mathbb{R}
+\]
+\begin{itemize}
+  \item Se $f(x)$ è differenziabile in $x_0$, l'unica retta di supporto possibile coincide con la retta tangente: $\alpha = f'(x_0)$.
+  \item Se $f(x)$ è \textbf{ovunque convessa}, ammette una retta di supporto in ogni suo punto.
+  \item Se $f(x)$ ha una regione \textbf{non convessa} (un avvallamento o "gobba"), i punti situati all'interno della concavità \textbf{non ammettono alcuna retta di supporto}, perché qualsiasi retta passante per quei punti finisce inevitabilmente per tagliare il grafico e trovarsi al di sopra di $f(y)$ per qualche intervallo.
+\end{itemize}
+\subsubsection*{Il Teorema Fondamentale di Fenchel-Moreau}
+\textbf{Teorema:} \textit{La trasformata di Legendre-Fenchel è involutiva, ossia:}
+
+\[
+f^{**}(x) = f(x)
+\]
+\textit{se e solo se $f(x)$ ammette una retta di supporto in $x$.}
+
+Se la funzione originale $f(x)$ presenta una regione non convessa, la doppia trasformata non restituisce la funzione originaria $f(x)$, bensì il suo \textbf{Inviluppo Convesso}:
+
+\[
+f^{**}(x) = f_{\text{conv}}(x)
+\]
+L'\textbf{inviluppo convesso} $f_{\text{conv}}(x)$ è la più grande funzione convessa che sta ovunque al di sotto o coincidente con $f(x)$. Geometricamente, esso si ottiene "tirando una corda" tesa al di sotto della concavità, ossia \textbf{sostituendo la parte non convessa con il segmento rettilineo di bitangente comune} che tocca la funzione in due punti di minimo/supporto $x_1$ e $x_2$.
+
+\subsection{Derivazione Rigorosa della Costruzione di Maxwell}
+Colleghiamo ora questo formalismo matematico alla termodinamica di un gas reale descritto dal volume specifico $v \equiv V/N$ e dall'energia libera specifica $g(v) \equiv F/N$.
+
+Per $T < T_c$, l'energia libera teorica $g(v)$ perde la convessità nell'intervallo compreso tra due volumi specifici $v_1$ (liquido saturo) e $v_2$ (vapore saturo).
+
+La pressione teorica è data da:
+
+\[
+P(v) = -\frac{\partial g}{\partial v} = -g'(v)
+\]
+Poiché $g(v)$ ha una concavità (un flesso con derivata seconda negativa), la curva $P(v)$ presenta il classico tratto instabile a pendenza positiva $dP/dv > 0$.
+
+\subsubsection*{Passo 1: La retta di bitangenza comune}
+L'inviluppo convesso $g_{\text{conv}}(v)$ sostituisce il tratto non convesso di $g(v)$ con la \textbf{retta di supporto comune} che tocca la funzione nei due punti estremi $v_1$ e $v_2$.
+
+Affinché una retta $y(v) = -P_{\text{eq}} v + C$ sia simultaneamente tangente a $g(v)$ sia in $v_1$ che in $v_2$, devono valere contemporaneamente due condizioni:
+
+\begin{enumerate}
+  \item \textbf{Uguaglianza delle pendenze (equilibrio meccanico):}
+  \[
+  g'(v_1) = g'(v_2) = -P_{\text{eq}} \implies P(v_1) = P(v_2) = P_{\text{eq}}
+  \]
+  \item \textbf{Coincidenza con la retta secante passante per i due punti:}
+  \[
+  \frac{g(v_2) - g(v_1)}{v_2 - v_1} = g'(v_1) = -P_{\text{eq}}
+  \]
+  \item Moltiplicando per $(v_2 - v_1)$:
+  \[
+  g(v_2) - g(v_1) = -P_{\text{eq}} (v_2 - v_1)
+  \]
+\end{enumerate}
+\subsubsection*{Passo 2: Dall'uguaglianza dei potenziali all'uguaglianza delle aree}
+Esprimiamo la differenza di energia libera $g(v_2) - g(v_1)$ come l'integrale della sua derivata prima lungo la curva teorica (il teorema fondamentale del calcolo integrale):
+
+\[
+g(v_2) - g(v_1) = \int_{v_1}^{v_2} g'(v) \, dv = -\int_{v_1}^{v_2} P(v) \, dv
+\]
+Sostituendo questa espressione nella condizione geometrica ricavata al Passo 1:
+
+\[
+-\int_{v_1}^{v_2} P(v) \, dv = -P_{\text{eq}} (v_2 - v_1)
+\]
+Portiamo entrambi i termini allo stesso membro:
+
+\[
+\int_{v_1}^{v_2} \big[P(v) - P_{\text{eq}} \big] \, dv = 0
+\]
+\subsubsection*{Passo 3: La regola delle aree uguali di Maxwell}
+Sia $v_m$ il punto intermedio in cui la retta orizzontale $P = P_{\text{eq}}$ interseca la curva teorica $P(v)$. Spezziamo l'integrale nei due intervalli $[v_1, v_m]$ e $[v_m, v_2]$:
+
+\[
+\int_{v_1}^{v_m} \big[P(v) - P_{\text{eq}} \big] \, dv + \int_{v_m}^{v_2} \big[P(v) - P_{\text{eq}} \big] \, dv = 0
+\]
+\[
+\int_{v_1}^{v_m} \big[P(v) - P_{\text{eq}} \big] \, dv = \int_{v_m}^{v_2} \big[P_{\text{eq}} - P(v) \big] \, dv
+\]
+\begin{itemize}
+  \item Il membro di sinistra rappresenta l'area geometrica $A_1$ delimitata dall'isoterma sopra la retta isobarica $P_{\text{eq}}$.
+  \item Il membro di destra rappresenta l'area geometrica $A_2$ delimitata dall'isoterma sotto la retta isobarica $P_{\text{eq}}$.
+\end{itemize}
+Otteniamo così la dimostrazione analitica della \textbf{costruzione delle aree uguali di Maxwell}:
+
+\[
+A_1 = A_2
+\]
+\subsection{Il Significato nello Spazio Duale: La Nascita di una Cuspide}
+Che cosa accade al potenziale termodinamico trasformato (il potenziale gran canonico o l'energia libera di Gibbs) durante questa trasformazione?
+
+Questa è una domanda tipica dei compiti d'esame del docente (come nell'Esercizio 10 del compito scritto del 13.01.2020):
+
+\begin{itemize}
+  \item Nel piano $(v, g)$, l'inviluppo convesso sostituisce un arco di curva con un \textbf{segmento rettilineo} di pendenza costante $-P_{\text{eq}}$ che si estende da $v_1$ a $v_2$.
+  \item Nella trasformata di Legendre-Fenchel, una regione lineare a pendenza costante in $x$ collassa in un \textbf{singolo punto angoloso (o cuspide)} nella variabile coniugata $k = -P_{\text{eq}}$!
+  \item In questo punto di cuspide, la derivata prima del potenziale rispetto alla pressione subisce un salto discontinuo pari a:
+  \[
+  \Delta v = v_2 - v_1
+  \]
+  \item Questo salto corrisponde esattamente alla \textbf{discontinuità del volume specifico tipica di una transizione di fase del 1° ordine} (coesistenza liquido-vapore).
+\end{itemize}
+\subsection{Esempio Pratico Risolto: L'Esercizio d'Esame del Professor Potestio}
+Nel compito scritto ufficiale (Esercizio 10 della prova del 13.01.2020), il docente propone:
+
+\textit{"Consider the following function: $f(x) = x^4 - 15x^2 + 5x$. Find the position of the cusp of the Legendre-Fenchel transform of $f(x)$ and the corresponding range of $x$ over which $f(x)$ is affected by the Maxwell construction."}
+
+Risolviamolo passo-passo per comprendere l'algoritmo operativo da adottare allo scritto:
+
+\subsubsection*{1. Identificazione della pendenza e della cuspide}
+La funzione $f(x) = x^4 - 15x^2 + 5x$ è un polinomio di quarto grado con termine armonico negativo (un tipico potenziale a doppio pozzo). Possiamo riscriverla separando la parte pari da quella lineare:
+
+\[
+f(x) = \phi(x) + 5x, \quad \text{con } \phi(x) = x^4 - 15x^2
+\]
+La funzione $\phi(x)$ è una funzione \textbf{perfettamente pari}: $\phi(-x) = \phi(x)$. I suoi minimi si trovano azzerando la derivata prima:
+
+\[
+\phi'(x) = 4x^3 - 30x = 2x(2x^2 - 15) = 0 \implies x = 0 \quad \text{oppure} \quad x = \pm \sqrt{\frac{15}{2}}
+\]
+Poiché $\phi(x)$ è pari, i due minimi hanno la stessa altezza:
+
+\[
+\phi\left(\sqrt{\frac{15}{2}}\right) = \phi\left(-\sqrt{\frac{15}{2}}\right)
+\]
+La retta di supporto comune che unisce i due minimi di $\phi(x)$ è dunque una retta orizzontale a pendenza nulla: $\alpha_{\phi} = 0$.
+
+Ripristinando il termine lineare $+5x$, l'intera funzione subisce un'inclinazione rigida di pendenza $+5$:
+
+\[
+f'(x) = \phi'(x) + 5
+\]
+Di conseguenza, la retta di supporto bitangente comune a entrambi i rami convessi ha pendenza costante:
+
+\[
+k_c = 5
+\]
+La \textbf{posizione della cuspide} nella trasformata di Legendre-Fenchel $f^*(k)$ si trova quindi esattamente in:
+
+\[
+k_{\text{cusp}} = 5
+\]
+\subsubsection*{2. L'intervallo di $x$ interessato dalla costruzione di Maxwell}
+La retta di supporto bitangente tocca $f(x)$ nei due punti $x_1$ e $x_2$ in cui la derivata prima vale $f'(x) = k_c = 5$:
+
+\[
+f'(x) = 4x^3 - 30x + 5 = 5 \implies 4x^3 - 30x = 0
+\]
+\[
+2x(2x^2 - 15) = 0
+\]
+Le due soluzioni che delimitano i rami convessi esterni sono:
+
+\[
+x_1 = -\sqrt{\frac{15}{2}}, \qquad x_2 = +\sqrt{\frac{15}{2}}
+\]
+L'intervallo di $x$ su cui $f(x)$ viene sostituita dal segmento lineare (la costruzione di Maxwell) è quindi rigorosamente:
+
+\[
+x \in \left[-\sqrt{\frac{15}{2}}, \, +\sqrt{\frac{15}{2}} \right]
+\]
+\subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+\begin{enumerate}
+  \item \textbf{Definizione variazionale:} $f^*(k) = \sup_x [kx - f(x)]$; la funzione trasformata $f^*(k)$ è sempre convessa, a prescindere dalla forma di $f(x)$.
+  \item \textbf{Retta di supporto:} Una retta che passa per un punto del grafico e giace interamente al di sotto della funzione per ogni valore della variabile.
+  \item \textbf{Involuzione e inviluppo convesso:} $f^{**}(x) = f(x)$ vale se e solo se $f$ ammette una retta di supporto in $x$. Se $f$ non è convessa, $f^{**}(x)$ genera l'\textbf{inviluppo convesso} $f_{\text{conv}}(x)$, sostituendo la concavità con la bitangente comune.
+  \item \textbf{Origine di Maxwell:} L'inviluppo convesso impone la stessa retta tangente in due punti estremi ($P(v_1) = P(v_2) = P_{\text{eq}}$), da cui discende matematicamente l'uguaglianza delle aree $\int_{v_1}^{v_2} [P(v) - P_{\text{eq}}] dv = 0$.
+  \item \textbf{Duale geometrico:} A una regione lineare a pendenza costante in $f_{\text{conv}}(x)$ corrisponde una \textbf{cuspide (punto non differenziabile)} nella variabile coniugata $f^*(k)$, che rappresenta la discontinuità del volume in una transizione del 1° ordine.
+\end{enumerate}

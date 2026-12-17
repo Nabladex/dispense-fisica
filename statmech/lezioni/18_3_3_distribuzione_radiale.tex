@@ -1,0 +1,303 @@
+\section{Unità 3.3 — Funzione di Distribuzione Radiale $g(r)$}
+\textit{(Fonti: Tuckerman pag. 151–157, 160–166, Kardar pag. 141–143)}
+
+\subsection{Intuizione Fisica: Che Cos'è $g(r)$ e Perché Supera l'Espansione a Cluster?}
+Nelle Unità 3.1 e 3.2 abbiamo visto come trattare un gas reale a bassa densità tramite l'espansione a cluster di Mayer. Tuttavia, quando un gas viene compresso e la densità aumenta fino a quella di un \textbf{liquido denso}, le particelle interagiscono costantemente e simultaneamente con decine di vicini. In questo regime, l'espansione del viriale perde utilità pratica a causa della lentezza di convergenza della serie e della complessità dei grafi a molti corpi.
+
+Serve allora un approccio alternativo, basato sulla \textbf{struttura microscopica reale del fluido}.
+
+La \textbf{funzione di distribuzione radiale} $g(r)$ risponde a una domanda fisica elementare:
+
+\textit{Se mi siedo su una particella del fluido posta all'origine, qual è la probabilità relativa di trovare un'altra particella a distanza $r$ da me, rispetto a una distribuzione puramente casuale (gas ideale)?}
+
+\begin{enumerate}
+  \item \textbf{Se il sistema fosse un gas ideale non interagente:} Le particelle si ignorerebbero a vicenda; la densità attorno a una particella sarebbe uniforme e coinciderebbe con la densità media $\rho = N/V$ a qualsiasi distanza. In questo caso, $g(r) \equiv 1$ ovunque.
+  \item \textbf{In un fluido reale con potenziale intermolecolare $u(r)$:}
+  \item A cortissima distanza ($r < \sigma$), l'enorme repulsione di nocciolo duro impedisce la compenetrazione degli atomi: \textbf{$g(r) = 0$} (zona di volume escluso).
+  \item A distanze dell'ordine del minimo del potenziale, le particelle tendono ad addensarsi per minimizzare l'energia potenziale: si forma un \textbf{picco pronunciato con $g(r) > 1$} (la \textit{prima shell di coordinazione} o solvatazione).
+  \item A distanze successive si osservano oscillazioni smorzate (seconda e terza shell), finché per $r \to \infty$ le correlazioni svaniscono e \textbf{$g(r) \to 1$}.
+\end{enumerate}
+La funzione $g(r)$ è misurabile sperimentalmente tramite scattering di raggi X o neutroni (trasformata di Fourier del fattore di struttura $S(k)$) ed è direttamente accessibile nelle simulazioni di dinamica molecolare.
+
+\subsection{Definizione Microscopica Rigorosa di $g(r)$}
+Consideriamo un sistema di $N$ particelle identiche in un volume $V$, all'equilibrio nel Canonical Ensemble alla temperatura $T$ ($\beta = 1/k_B T$).
+
+La densità di probabilità congiunta nello spazio configurazionale è:
+
+\[
+P^{(N)}(\mathbf{r}_1, \dots, \mathbf{r}_N) = \frac{e^{-\beta U(\mathbf{r}_1, \dots, \mathbf{r}_N)}}{Z_N(V, T)}
+\]
+dove $Z_N = \int d^{3N}r \, e^{-\beta U}$ è l'integrale configurazionale.
+
+\subsubsection*{Densità a coppie $\rho^{(2)}(\mathbf{r}_1, \mathbf{r}_2)$}
+La probabilità di trovare una particella qualsiasi nel volume elementare $d^3r_1$ e una seconda particella qualsiasi in $d^3r_2$ (indipendentemente da dove si trovino le rimanenti $N-2$ particelle) è data da:
+
+\[
+\rho^{(2)}(\mathbf{r}_1, \mathbf{r}_2) = N(N-1) \frac{1}{Z_N} \int d^3r_3 \dots d^3r_N \, e^{-\beta U(\mathbf{r}_1, \dots, \mathbf{r}_N)}
+\]
+In termini di operatori microscopici con delta di Dirac, questa densità si scrive come media di ensemble:
+
+\[
+\rho^{(2)}(\mathbf{r}_1, \mathbf{r}_2) = \left\langle \sum_{i \neq j} \delta(\mathbf{r}_1 - \mathbf{r}_i) \, \delta(\mathbf{r}_2 - \mathbf{r}_j) \right\rangle
+\]
+\subsubsection*{Definizione di $g(r)$ per un fluido omogeneo e isotropo}
+Per un fluido omogeneo (invariante per traslazione) e isotropo (invariante per rotazione), la densità a singola particella è costante:
+
+\[
+\rho^{(1)}(\mathbf{r}) = \rho = \frac{N}{V}
+\]
+La densità a coppie $\rho^{(2)}(\mathbf{r}_1, \mathbf{r}_2)$ non dipende dalle posizioni assolute ma solo dalla distanza scalare $r = |\mathbf{r}_1 - \mathbf{r}_2|$.
+
+Definiamo la \textbf{funzione di distribuzione radiale $g(r)$} dividendo per la densità a coppie che si avrebbe in assenza totale di correlazioni ($\rho^2$):
+
+\[
+\rho^{(2)}(\mathbf{r}_1, \mathbf{r}_2) \equiv \rho^2 g(|\mathbf{r}_1 - \mathbf{r}_2|) = \rho^2 g(r)
+\]
+Dalla definizione segue che il numero medio di particelle che si trovano all'interno di un guscio sferico di raggio $r$ e spessore $dr$ centrato su una particella all'origine è dato da:
+
+\[
+dN(r) = 4\pi \rho \, r^2 g(r) \, dr
+\]
+Integrando su tutto lo spazio, poiché una particella vede attorno a sé tutte le rimanenti $N-1$ particelle del sistema:
+
+\[
+4\pi \rho \int_0^\infty r^2 g(r) \, dr = N - 1 \approx N
+\]
+\subsection{Calcolo dell'Energia Interna Media $E$ tramite $g(r)$}
+Supponiamo che le particelle interagiscano tramite un \textbf{potenziale a coppie centrale}:
+
+\[
+U(\mathbf{r}_1, \dots, \mathbf{r}_N) = \sum_{1 \le i < j \le N} u(|\mathbf{r}_i - \mathbf{r}_j|) = \frac{1}{2} \sum_{i \neq j} u(r_{ij})
+\]
+L'energia interna macroscopica del fluido nel canonico è la media di ensemble dell'Hamiltoniana:
+
+\[
+E = \langle H \rangle = \langle K \rangle + \langle U \rangle
+\]
+Per il teorema di equipartizione dell'energia, l'energia cinetica media è identica a quella classica del gas ideale:
+
+\[
+\langle K \rangle = \frac{3}{2} N k_B T
+\]
+Calcoliamo l'energia potenziale media $\langle U \rangle$ sfruttando la simmetria di scambio tra le $N(N-1)/2$ coppie identiche:
+
+\[
+\langle U \rangle = \left\langle \frac{1}{2} \sum_{i \neq j} u(r_{ij}) \right\rangle = \frac{1}{2} N(N-1) \langle u(r_{12}) \rangle
+\]
+Esplicitando l'integrale configurazionale:
+
+\[
+\langle U \rangle = \frac{1}{2} N(N-1) \frac{1}{Z_N} \int d^3r_1 \dots d^3r_N \, u(r_{12}) \, e^{-\beta U}
+\]
+Riconosciamo all'interno la definizione di densità a coppie $\rho^{(2)}(\mathbf{r}_1, \mathbf{r}_2) = \rho^2 g(r_{12})$:
+
+\[
+\langle U \rangle = \frac{1}{2} \int d^3r_1 d^3r_2 \, u(|\mathbf{r}_1 - \mathbf{r}_2|) \, \rho^{(2)}(\mathbf{r}_1, \mathbf{r}_2) = \frac{1}{2} \rho^2 \int d^3r_1 d^3r_2 \, u(|\mathbf{r}_1 - \mathbf{r}_2|) g(|\mathbf{r}_1 - \mathbf{r}_2|)
+\]
+Passiamo alle coordinate relative $\mathbf{r} = \mathbf{r}_1 - \mathbf{r}_2$ e del centro di massa $\mathbf{R} = \frac{\mathbf{r}_1 + \mathbf{r}_2}{2}$:
+
+\begin{itemize}
+  \item L'integrale su $\mathbf{R}$ fornisce l'intero volume del contenitore: $\int d^3R = V$.
+  \item L'integrale sulla coordinata relativa si scrive in coordinate sferiche ($d^3r = 4\pi r^2 dr$):
+  \[
+  \langle U \rangle = \frac{1}{2} \rho^2 V \int d^3r \, u(r) g(r) = \frac{1}{2} \rho N \int_0^\infty 4\pi r^2 u(r) g(r) \, dr = 2\pi N \rho \int_0^\infty r^2 u(r) g(r) \, dr
+  \]
+\end{itemize}
+Sommando il contributo cinetico, otteniamo l'\textbf{espressione esatta dell'energia interna}:
+
+\[
+E = \frac{3}{2} N k_B T + 2\pi N \rho \int_0^\infty r^2 u(r) g(r) \, dr
+\]
+\subsection{Calcolo della Pressione $P$: L'Equazione di Stato del Viriale}
+Per ricavare la pressione nel Canonical Ensemble usiamo la derivata termodinamica dell'energia libera di Helmholtz:
+
+\[
+P = -\left(\frac{\partial F}{\partial V}\right)_{T, N} = k_B T \left(\frac{\partial \ln Q_N}{\partial V}\right)_{T, N} = \frac{k_B T}{Z_N} \left(\frac{\partial Z_N}{\partial V}\right)_{T}
+\]
+\subsubsection*{Il trucco del riscalamento delle coordinate (Scaled Coordinates)}
+I limiti di integrazione dell'integrale configurazionale $Z_N = \int_V d^{3N}r \, e^{-\beta U}$ dipendono dalla geometria e dal volume $V$ della scatola. Per portare la derivata rispetto al volume dentro l'integrando, introduciamo le \textbf{coordinate adimensionali scalate} $\mathbf{s}_i \in [0, 1]^3$:
+
+\[
+\mathbf{r}_i = V^{1/3} \mathbf{s}_i \implies d^3r_i = V d^3s_i \implies d^{3N}r = V^N d^{3N}s
+\]
+La distanza tra due particelle diventa:
+
+\[
+r_{ij} = |\mathbf{r}_i - \mathbf{r}_j| = V^{1/3} |\mathbf{s}_i - \mathbf{s}_j| = V^{1/3} s_{ij}
+\]
+L'integrale configurazionale si riscrive con estremi fissi indipendenti da $V$:
+
+\[
+Z_N(V, T) = V^N \int_{[0, 1]^{3N}} d^{3N}s \, \exp\left( -\beta \sum_{i < j} u(V^{1/3} s_{ij}) \right)
+\]
+Deriviamo rispetto a $V$ tramite la regola del prodotto:
+
+\[
+\frac{\partial Z_N}{\partial V} = N V^{N-1} \int d^{3N}s \, e^{-\beta U} + V^N \int d^{3N}s \, \left[-\beta \sum_{i < j} \frac{\partial u(r_{ij})}{\partial V} \right] e^{-\beta U}
+\]
+Calcoliamo la derivata del potenziale rispetto al volume:
+
+\[
+\frac{\partial u(r_{ij})}{\partial V} = \frac{du(r_{ij})}{dr_{ij}} \frac{\partial r_{ij}}{\partial V} = u'(r_{ij}) \cdot \left( \frac{1}{3} V^{-2/3} s_{ij} \right) = \frac{1}{3V} r_{ij} u'(r_{ij})
+\]
+Sostituendo e tornando alle coordinate originali $\mathbf{r}_i$:
+
+\[
+\frac{1}{Z_N} \frac{\partial Z_N}{\partial V} = \frac{N}{V} - \frac{\beta}{3V} \left\langle \sum_{i < j} r_{ij} u'(r_{ij}) \right\rangle
+\]
+Moltiplicando per $k_B T$, la pressione macroscopica assume la celebre forma dell'\textbf{equazione del viriale di Clausius}:
+
+\[
+P = \rho k_B T - \frac{1}{3V} \left\langle \sum_{i < j} r_{ij} u'(r_{ij}) \right\rangle
+\]
+Come fatto per l'energia, esprimiamo la sommatoria a coppie tramite la densità a due corpi $\rho^{(2)}(\mathbf{r}_1, \mathbf{r}_2) = \rho^2 g(r)$:
+
+\[
+\left\langle \sum_{i < j} r_{ij} u'(r_{ij}) \right\rangle = \frac{1}{2} N(N-1) \langle r_{12} u'(r_{12}) \rangle = \frac{1}{2} \rho^2 V \int d^3r \, r u'(r) g(r)
+\]
+Integrando sulle coordinate angolari ($d^3r = 4\pi r^2 dr$):
+
+\[
+\left\langle \sum_{i < j} r_{ij} u'(r_{ij}) \right\rangle = \frac{1}{2} \rho^2 V \int_0^\infty 4\pi r^3 u'(r) g(r) \, dr = 2\pi \rho^2 V \int_0^\infty r^3 u'(r) g(r) \, dr
+\]
+Sostituendo nell'equazione di stato, otteniamo l'\textbf{Equazione di Stato della Pressione per $g(r)$}:
+
+\[
+P = \rho k_B T - \frac{2\pi}{3} \rho^2 \int_0^\infty r^3 u'(r) g(r) \, dr
+\]
+oppure, dividendo per $k_B T$:
+
+\[
+\frac{P}{k_B T} = \rho - \frac{2\pi \rho^2}{3 k_B T} \int_0^\infty r^3 u'(r) g(r) \, dr
+\]
+\subsection{Il Limite a Bassa Densità ($\rho \to 0$): $g(r) \approx e^{-\beta u(r)}$}
+Cosa accade alla funzione di distribuzione radiale quando il gas è molto diluito ($\rho \to 0$)?
+
+In un gas rarefatto, la probabilità che tre particelle si trovino contemporaneamente vicine è trascurabile rispetto alle interazioni a due corpi isolate.
+
+Isolando due particelle $1$ e $2$ a distanza $r$, l'interazione con le restanti particelle del bagno termico svanisce e l'energia potenziale totale si riduce al solo potenziale a coppie $u(r_{12})$:
+
+\[
+\lim_{\rho \to 0} g(r) = e^{-\beta u(r)}
+\]
+\begin{itemize}
+  \item Fisicamente, questo risultato coincide con la pura \textbf{legge di Boltzmann per un sistema a due corpi}: la probabilità relativa di trovare due particelle a distanza $r$ è pesata unicamente dal fattore di Boltzmann della loro interazione diretta.
+\end{itemize}
+\subsubsection*{Riconnessione con il Secondo Coefficiente del Viriale $B_2(T)$:}
+Sostituiamo il limite di bassa densità $g(r) \approx e^{-\beta u(r)}$ nell'integrale della pressione:
+
+\[
+\frac{P}{k_B T} = \rho - \frac{2\pi \rho^2}{3 k_B T} \int_0^\infty r^3 u'(r) e^{-\beta u(r)} \, dr
+\]
+Notiamo che:
+
+\[
+u'(r) e^{-\beta u(r)} = -\frac{1}{\beta} \frac{d}{dr} \left( e^{-\beta u(r)} \right) = -k_B T \frac{d}{dr} \left( e^{-\beta u(r)} - 1 \right) = -k_B T f'(r)
+\]
+dove $f(r) = e^{-\beta u(r)} - 1$ è la funzione di Mayer dell'Unità 3.1!
+
+Sostituendo e integrando per parti:
+
+\[
+\int_0^\infty r^3 \Big( -k_B T f'(r) \Big) dr = -k_B T \left[ \Big[ r^3 f(r) \Big]_0^\infty - \int_0^\infty 3r^2 f(r) \, dr \right]
+\]
+Poiché $f(r) \to 0$ a $\infty$ e $r^3 \to 0$ a $0$, il termine di bordo svanisce identicamente:
+
+\[
+= 3 k_B T \int_0^\infty r^2 f(r) \, dr
+\]
+Sostituendo nell'equazione della pressione:
+
+\[
+\frac{P}{k_B T} = \rho - \frac{2\pi \rho^2}{3 k_B T} \left( 3 k_B T \int_0^\infty r^2 f(r) \, dr \right) = \rho - 2\pi \rho^2 \int_0^\infty r^2 f(r) \, dr
+\]
+Raccogliendo $\rho^2$:
+
+\[
+\frac{P}{k_B T} = \rho + B_2(T) \rho^2, \qquad \text{con } B_2(T) = -2\pi \int_0^\infty r^2 f(r) \, dr
+\]
+Riotteniamo esattamente l'espressione di $B_2(T)$ derivata per via combinatoria nell'Unità 3.2.
+
+\subsection{Risoluzione Dettagliata dell'Esercizio d'Esame 8 (Compito 22.01.2020)}
+Nel compito del professor Potestio (foto 20200122_112926.jpg, Esercizio 8), compare il seguente problema d'esame:
+
+\textit{"Consider a system of particles interacting via a pairwise, central potential of the form $u(r) = \frac{A}{r^n} - \frac{B}{r^m}$, with $A, B > 0$ and $n > m$ positive integers.}
+
+\begin{enumerate}
+  \item \textit{Express the energy and the pressure of the system in terms of the radial distribution function.}
+  \item \textit{In the low density limit, write down explicitly the functional form of the $g(r)$.}
+  \item \textit{In this limit, find the distance at which the radial distribution function has its maximum. Motivate the temperature dependence of the position of the maximum."}
+\end{enumerate}
+Risolviamolo passo dopo passo applicando le formule appena derivate.
+
+\subsubsection*{Punto 1: Espressione di Energia e Pressione}
+Le espressioni formali esatte sono quelle ricavate nelle sezioni 3 e 4:
+
+\[
+E = \frac{3}{2} N k_B T + 2\pi N \rho \int_0^\infty r^2 u(r) g(r) \, dr
+\]
+\[
+P = \rho k_B T - \frac{2\pi}{3} \rho^2 \int_0^\infty r^3 u'(r) g(r) \, dr
+\]
+dove per il potenziale dato:
+
+\[
+u(r) = \frac{A}{r^n} - \frac{B}{r^m} \implies u'(r) = -\frac{n A}{r^{n+1}} + \frac{m B}{r^{m+1}}
+\]
+\subsubsection*{Punto 2: Forma Funzionale di $g(r)$ nel Limite di Bassa Densità}
+Nel limite di bassa densità $\rho \to 0$, la funzione di distribuzione radiale si riduce al fattore di Boltzmann a due corpi:
+
+\[
+g(r) \approx e^{-\beta u(r)} = \exp\left[-\frac{1}{k_B T} \left( \frac{A}{r^n} - \frac{B}{r^m} \right) \right] = \exp\left[-\frac{\beta A}{r^n} + \frac{\beta B}{r^m} \right]
+\]
+\subsubsection*{Punto 3: Posizione del Massimo di $g(r)$ e Dipendenza dalla Temperatura}
+Vogliamo trovare la distanza $r_{\max}$ in cui $g(r)$ assume il valore massimo.
+
+Poiché la funzione esponenziale è strettamente crescente, massimizzare $g(r)$ equivale a massimizzare l'esponente $-\beta u(r)$, il che equivale a \textbf{minimizzare l'energia potenziale $u(r)$}!
+
+\[
+\frac{d g(r)}{dr} = 0 \iff \frac{d}{dr} \left( e^{-\beta u(r)} \right) = -\beta u'(r) e^{-\beta u(r)} = 0 \iff u'(r) = 0
+\]
+Calcoliamo la derivata prima di $u(r)$ e poniamola uguale a zero:
+
+\[
+u'(r) = -\frac{n A}{r^{n+1}} + \frac{m B}{r^{m+1}} = 0
+\]
+Moltiplichiamo entrambi i membri per $r^{n+1}$ (con $r \neq 0$):
+
+\[
+-n A + m B \, r^{n-m} = 0 \implies r^{n-m} = \frac{n A}{m B}
+\]
+Estraendo la radice $(n-m)$-esima:
+
+\[
+r_{\max} = \left( \frac{n A}{m B} \right)^{\frac{1}{n-m}}
+\]
+\textit{(Verifica: per il potenziale di Lennard-Jones standard, dove $n=12, m=6, A=4\varepsilon \sigma^{12}, B=4\varepsilon \sigma^6$, otteniamo $r_{\max} = (2\sigma^6)^{1/6} = 2^{1/6}\sigma \approx 1.122\sigma$, che è esattamente la posizione del fondo della buca di potenziale!)}.
+
+\subsubsection*{Motivazione fisica della dipendenza dalla temperatura:}
+Guardando la formula appena trovata:
+
+\[
+r_{\max} = \left( \frac{n A}{m B} \right)^{\frac{1}{n-m}}
+\]
+osserviamo che \textbf{$r_{\max}$ è totalmente indipendente dalla temperatura $T$}!
+
+\begin{itemize}
+  \item \textbf{Motivazione fisica:} Nel limite di bassa densità (gas diluito), le uniche forze che regolano la correlazione spaziale tra due particelle sono le interazioni binarie dirette descritte da $u(r)$. La temperatura entra solo come scala termica globale nell'esponente di Boltzmann ($\beta = \frac{1}{k_B T}$): cambiando $T$, varia l'altezza e la larghezza del picco di probabilità (a temperature più alte il picco è più basso e allargato per agitazione termica, a temperature più basse diventa un picco acuto e concentrato), ma \textbf{la posizione del punto di equilibrio meccanico a due corpi è rigidamente fissata dalla geometria del potenziale microscopico $u(r)$}.
+  \item \textit{(Solo a densità finite e liquide, l'impaccamento sterico dovuto alla presenza degli altri atomi vicini sposterà leggermente la posizione del primo picco a distanze minori rispetto al minimo di $u(r)$)}.
+\end{itemize}
+\subsection{Sintesi per l'esame: formule e concetti-chiave da ricordare}
+\begin{enumerate}
+  \item \textbf{Significato fisico di $g(r)$:} Densità di probabilità condizionata di trovare un'altra particella a distanza $r$, normalizzata a 1 per un gas ideale.
+  \item \textbf{Energia interna:}
+  \[
+  E = \frac{3}{2} N k_B T + 2\pi N \rho \int_0^\infty r^2 u(r) g(r) \, dr
+  \]
+  \item \textbf{Pressione (equazione del viriale):}
+  \[
+  P = \rho k_B T - \frac{2\pi}{3} \rho^2 \int_0^\infty r^3 u'(r) g(r) \, dr
+  \]
+  \item \textbf{Limite di bassa densità:} $g(r) \approx e^{-\beta u(r)}$.
+  \item \textbf{Massimo di $g(r)$ a bassa densità:} Coincide con il minimo del potenziale a coppie ($u'(r) = 0$), $r_{\max} = \left(\frac{nA}{mB}\right)^{\frac{1}{n-m}}$, ed è \textbf{indipendente da $T$}.
+\end{enumerate}

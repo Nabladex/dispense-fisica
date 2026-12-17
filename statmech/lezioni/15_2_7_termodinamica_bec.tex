@@ -1,0 +1,259 @@
+\section{Unità 2.7 — Termodinamica della BEC e Rottura Spontanea di Simmetria}
+\subsection{Intuizione Fisica: Natura Termodinamica della BEC e la Cuspide del Calore Specifico}
+Nel gas ideale di Bose in tre dimensioni, la Condensazione di Bose-Einstein (BEC) rappresenta una transizione di fase continua:
+
+\begin{itemize}
+  \item \textbf{L'energia interna $E(T)$} e l'\textbf{entropia $S(T)$} sono funzioni continue di $T$ attraverso $T_c$; non vi è alcun calore latente scambiato nel punto di transizione ($L = T_c \Delta S = 0$).
+  \item Il \textbf{calore specifico a volume costante $C_V(T)$} è continuo in $T_c$. Tuttavia, il grafico di $C_V$ contro $T$ sviluppa una caratteristica \textbf{cuspide} aguzza a $T = T_c$: la derivata prima $\frac{dC_V}{dT}$ subisce un salto finito discontinuo tra la fase condensata e la fase normale.
+\end{itemize}
+Vediamo come si calcola analiticamente questo comportamento termodinamico sia sotto che sopra $T_c$.
+
+\subsection{Il Calore Specifico per $T < T_c$ (Fase Condensata)}
+Dall'Unità 2.6, per $T \le T_c$ la fugacità è rigorosamente bloccata al suo valore critico nel limite termodinamico: $z = 1$ (ossia $\mu = 0$). Le particelle nello stato fondamentale non contribuiscono all'energia cinetica, per cui l'energia interna del gas deriva unicamente dai bosoni termicamente eccitati:
+
+\[
+E(T) = \frac{3}{2} P V = \frac{3}{2} k_B T \frac{V}{\lambda^3} g_{5/2}(1) = \frac{3}{2} k_B T \frac{V}{\lambda^3} \zeta(5/2)
+\]
+dove $\lambda = \frac{h}{\sqrt{2\pi m k_B T}} \propto T^{-1/2}$. Di conseguenza $\frac{T}{\lambda^3} \propto T^{5/2}$.
+
+Derivando rispetto alla temperatura a volume $V$ e numero totale di particelle $N$ costanti:
+
+\[
+C_V(T) = \left( \frac{\partial E}{\partial T} \right)_V = \frac{3}{2} k_B V \zeta(5/2) \frac{d}{dT}\left( \frac{T}{\lambda^3} \right) = \frac{3}{2} k_B V \zeta(5/2) \left( \frac{5}{2} \frac{1}{\lambda^3} \right) = \frac{15}{4} k_B \frac{V}{\lambda^3} \zeta(5/2)
+\]
+Esprimiamo $C_V$ in termini di $N$ ricordando che alla temperatura critica $n = \frac{N}{V} = \frac{\zeta(3/2)}{\lambda_c^3}$:
+
+\[
+\frac{V}{\lambda^3} = \frac{V}{\lambda_c^3} \left( \frac{\lambda_c}{\lambda} \right)^3 = \frac{N}{\zeta(3/2)} \left( \frac{T}{T_c} \right)^{3/2}
+\]
+Sostituendo:
+
+\[
+C_V(T) = \frac{15}{4} N k_B \frac{\zeta(5/2)}{\zeta(3/2)} \left( \frac{T}{T_c} \right)^{3/2} \qquad (T \le T_c)
+\]
+Valutato esattamente a $T = T_c^-$ (avvicinandosi da sinistra):
+
+\[
+C_V(T_c^-) = \frac{15}{4} \frac{\zeta(5/2)}{\zeta(3/2)} N k_B \approx \frac{15}{4} \frac{1.341}{2.612} N k_B \approx 1.925 \, N k_B
+\]
+Calcoliamo ora la pendenza della curva, ossia la \textbf{derivata prima rispetto a $T$ da sinistra}:
+
+\[
+\left( \frac{dC_V}{dT} \right)_{T \to T_c^-} = \frac{15}{4} N k_B \frac{\zeta(5/2)}{\zeta(3/2)} \left( \frac{3}{2 T_c} \right) = \frac{45}{8} \frac{\zeta(5/2)}{\zeta(3/2)} \frac{N k_B}{T_c} \approx 2.888 \, \frac{N k_B}{T_c}
+\]
+\subsection{Il Calore Specifico per $T > T_c$ (Fase Normale)}
+Per $T > T_c$, non vi è condensato ($N_0 = 0$), e la fugacità $z < 1$ ($\mu < 0$) varia con la temperatura. L'energia interna è data da:
+
+\[
+E(T) = \frac{3}{2} k_B T \frac{V}{\lambda^3} g_{5/2}(z)
+\]
+e la conservazione del numero di particelle impone:
+
+\[
+N = \frac{V}{\lambda^3} g_{3/2}(z) \implies \frac{V}{\lambda^3} = \frac{N}{g_{3/2}(z)}
+\]
+Sostituendo $V/\lambda^3$ nell'energia:
+
+\[
+E(T) = \frac{3}{2} N k_B T \frac{g_{5/2}(z)}{g_{3/2}(z)}
+\]
+Deriviamo rispetto a $T$ tenendo conto che anche $z$ dipende da $T$:
+
+\[
+C_V = \left( \frac{\partial E}{\partial T} \right)_{V, N} = \frac{3}{2} N k_B \frac{g_{5/2}(z)}{g_{3/2}(z)} + \frac{3}{2} N k_B T \frac{\partial}{\partial T}\left( \frac{g_{5/2}(z)}{g_{3/2}(z)} \right)
+\]
+Sfruttando la proprietà delle funzioni di Bose $z \frac{\partial g_\nu}{\partial z} = g_{\nu-1}(z)$ e differenziando la condizione $N = \text{costante}$ a volume fisso:
+
+\[
+\frac{d}{dT}\left( \frac{V}{\lambda^3} g_{3/2}(z) \right) = 0 \implies \frac{3}{2T} g_{3/2}(z) + \frac{g_{1/2}(z)}{z} \left( \frac{\partial z}{\partial T} \right)_v = 0
+\]
+da cui ricaviamo la derivata termica della fugacità:
+
+\[
+\frac{1}{z}\left( \frac{\partial z}{\partial T} \right)*v = -\frac{3}{2T} \frac{g_{3/2}(z)}{g_{1/2}(z)}
+\]
+Sostituendo questa espressione, si ottiene la formula esatta di $C_V$ per $T > T_c$:
+
+\[
+C_V(T) = \frac{15}{4} N k_B \frac{g_{5/2}(z)}{g_{3/2}(z)} - \frac{9}{4} N k_B \frac{g_{3/2}(z)}{g_{1/2}(z)} \qquad (T > T_c)
+\]
+\subsubsection*{Limite per $T \to T_c^+$ (da destra):}
+Quando ci avviciniamo alla temperatura critica da destra, $z \to 1^-$. Ricordiamo che mentre $g_{5/2}(1) = \zeta(5/2)$ e $g_{3/2}(1) = \zeta(3/2)$ sono finiti, la funzione $g_{1/2}(z)$ \textbf{diverge}:
+
+\[
+\lim_{z \to 1^-} g_{1/2}(z) = \infty
+\]
+Di conseguenza, il secondo termine si annulla identicamente:
+
+\[
+\lim_{T \to T_c^+} \frac{g_{3/2}(z)}{g_{1/2}(z)} = \frac{\zeta(3/2)}{\infty} = 0
+\]
+Otteniamo quindi:
+
+\[
+C_V(T_c^+) = \frac{15}{4} N k_B \frac{\zeta(5/2)}{\zeta(3/2)} = C_V(T_c^-) \approx 1.925 \, N k_B
+\]
+\textbf{Il calore specifico è continuo in $T_c$}.
+
+\subsection{Il Salto Discontinuo nella Derivata: $\Delta \left( \frac{dC_V}{dT} \right)_{T_c}$}
+Calcoliamo ora la derivata di $C_V$ da destra ($T \to T_c^+$). Per studiare il comportamento asintotico quando $z \to 1^-$, usiamo lo sviluppo di Robinson/Huang delle funzioni di Bose vicino a $z = e^{-\alpha}$ con $\alpha = -\beta \mu \to 0^+$:
+
+\[
+g_{3/2}(e^{-\alpha}) \approx \zeta(3/2) - 2\sqrt{\pi} \sqrt{\alpha} + \mathcal{O}(\alpha)
+\]
+\[
+g_{1/2}(e^{-\alpha}) \approx \sqrt{\frac{\pi}{\alpha}} + \zeta(1/2) + \dots
+\]
+Dalla conservazione della densità $n = \frac{1}{\lambda^3} g_{3/2}(z)$, ponendo $t = \frac{T - T_c}{T_c}$ (con $t \ll 1$):
+
+\[
+\frac{g_{3/2}(z)}{\lambda^3} = \frac{\zeta(3/2)}{\lambda_c^3} \implies g_{3/2}(z) = \zeta(3/2) \left( \frac{\lambda}{\lambda_c} \right)^3 \approx \zeta(3/2) \left( 1 - \frac{3}{2} t \right)
+\]
+Uguagliando allo sviluppo:
+
+\[
+\zeta(3/2) - 2\sqrt{\pi} \sqrt{\alpha} \approx \zeta(3/2) - \frac{3}{2} \zeta(3/2) t \implies \sqrt{\alpha} \approx \frac{3}{4\sqrt{\pi}} \zeta(3/2) t
+\]
+Quindi $\alpha \propto t^2$, da cui:
+
+\[
+\frac{1}{g_{1/2}(z)} \approx \sqrt{\frac{\alpha}{\pi}} \approx \frac{3}{4\pi} \zeta(3/2) \left( \frac{T - T_c}{T_c} \right)
+\]
+Nel calcolo di $C_V$ per $T > T_c$, il secondo termine produce un contributo lineare in $(T - T_c)$:
+
+\[
+-\frac{9}{4} N k_B \frac{g_{3/2}(z)}{g_{1/2}(z)} \approx -\frac{9}{4} N k_B \zeta(3/2) \left[\frac{3}{4\pi} \zeta(3/2) \frac{T - T_c}{T_c} \right] = -\frac{27}{16\pi} \zeta(3/2)^2 N k_B \left( \frac{T - T_c}{T_c} \right)
+\]
+Derivando rispetto a $T$ e calcolando la differenza tra la derivata a sinistra e quella a destra a $T = T_c$:
+
+\[
+\Delta \left( \frac{dC_V}{dT} \right)_{T_c} \equiv \left( \frac{dC_V}{dT} \right)_{T \to T_c^-} - \left( \frac{dC_V}{dT} \right)_{T \to T_c^+} = \frac{27}{16\pi} \zeta(3/2)^2 \frac{N k_B}{T_c}
+\]
+Sostituendo il valore numerico $\zeta(3/2) \approx 2.612$:
+
+\[
+\Delta \left( \frac{dC_V}{dT} \right)_{T_c} \approx \frac{27}{16 \times 3.1416} (2.612)^2 \frac{N k_B}{T_c} \approx 3.665 \, \frac{N k_B}{T_c}
+\]
+\begin{itemize}
+  \item \textbf{Classificazione della transizione (secondo Ehrenfest):} Poiché l'energia libera e la sua derivata prima (l'entropia $S$) sono continue, mentre la derivata seconda (tramite $dC_V/dT \propto \partial^3 F / \partial T^3$) è discontinua, la BEC nel gas ideale è una \textbf{transizione di fase continua (del 3° ordine nella classificazione storica di Ehrenfest)}.
+  \item Nel grafico di $C_V(T)$, la curva cresce come $T^{3/2}$ fino a $T_c$, forma una \textbf{cuspide aguzza} in $T_c$, e poi decresce per $T > T_c$ tendendo asintoticamente al limite classico $\frac{3}{2} N k_B$.
+\end{itemize}
+\subsection{Il Condensato come Stato Coerente: Perché Serve l'Insieme Gran Canonico?}
+Negli appunti del corso (StatMechAppuntiLorenzonip2, pag. 27–28), viene affrontata una domanda teorica fondamentale: \textit{Come si descrive matematicamente lo stato fondamentale del condensato in seconda quantizzazione?}
+
+\subsubsection*{1. Nell'Insieme Canonico (a $N$ particelle fissate):}
+Se abbiamo un numero rigido $N$ di bosoni tutti condensati nel livello $\mathbf{k} = 0$, lo stato vettoriale nello spazio di Fock è:
+
+\[
+|N, \mathbf{k}=0\rangle = \frac{(\hat{a}_0^\dagger)^N}{\sqrt{N!}} |0\rangle
+\]
+Calcoliamo il valore medio dell'operatore di annichilazione $\hat{a}_0$ su questo stato a particelle fissate:
+
+\[
+\langle N | \hat{a}_0 | N \rangle = \frac{1}{N!} \langle 0 | (\hat{a}_0)^N \, \hat{a}_0 \, (\hat{a}_0^\dagger)^N | 0 \rangle = 0
+\]
+Questo valore è rigorosamente zero perché $\hat{a}_0 |N\rangle = \sqrt{N} |N-1\rangle$, e stati con numero diverso di particelle sono ortogonali tra loro. Se $\langle \hat{a}_0 \rangle = 0$, \textbf{non abbiamo un parametro d'ordine complesso non nullo} per descrivere la fase ordinata.
+
+\subsubsection*{2. Nell'Insieme Gran Canonico (Stato Coerente di Glauber):}
+Nel Gran Canonico il numero totale di particelle non è rigidamente conservato ma fluttua. Lo stato fondamentale dell'Hamiltoniana gran canonica $\hat{H} - \mu \hat{N}$ (con $\mu = 0$) è descritto da uno \textbf{Stato Coerente} $|\text{coh}(\Phi)\rangle$:
+
+\[
+|\text{coh}(\Phi)\rangle \equiv e^{-\frac{|\Phi|^2}{2}} \sum_{M=0}^\infty \frac{\Phi^M}{\sqrt{M!}} |M\rangle = e^{-\frac{|\Phi|^2}{2}} \exp\left( \Phi \, \hat{a}_0^\dagger \right) |0\rangle
+\]
+dove $\Phi$ è un numero complesso:
+
+\[
+\Phi = |\Phi| e^{i\theta}
+\]
+Verifichiamo le proprietà fisiche dello stato coerente:
+
+\begin{enumerate}
+  \item \textbf{È un autostato dell'operatore di annichilazione $\hat{a}_0$:}
+  \[
+  \hat{a}_0 |\text{coh}(\Phi)\rangle = \Phi |\text{coh}(\Phi)\rangle
+  \]
+  \item \textbf{Il valore medio dell'operatore di campo non è zero:}
+  \[
+  \langle \text{coh}(\Phi) | \hat{a}_0 | \text{coh}(\Phi) \rangle = \Phi = |\Phi| e^{i\theta}
+  \]
+  \item \textbf{Fissazione del modulo via normalizzazione del numero di particelle:}
+  \[
+  \langle \hat{N} \rangle = \langle \hat{a}_0^\dagger \hat{a}_0 \rangle = |\Phi|^2 \equiv N_0 \implies |\Phi| = \sqrt{N_0}
+  \]
+  \item Quindi:
+  \[
+  \langle \hat{a}_0 \rangle = \sqrt{N_0} \, e^{i\theta}
+  \]
+  \item \textbf{Limite termodinamico e distribuzione di Poisson:} La proiezione dello stato coerente sullo stato a $M$ particelle fissate ha modulo quadro poissoniano:
+  \[
+  |\langle M | \text{coh}(\Phi) \rangle|^2 = e^{-N_0} \frac{N_0^M}{M!}
+  \]
+  \item Nel limite macroscopico $N_0 \to \infty$, la distribuzione è piccata attorno a $M = N_0$ con una dispersione relativa infinitesima:
+  \[
+  \frac{\Delta N}{N_0} = \frac{\sqrt{N_0}}{N_0} = \frac{1}{\sqrt{N_0}} \xrightarrow{N_0 \to \infty} 0
+  \]
+  \item Nel limite termodinamico la descrizione canonica e quella gran canonica sono perfettamente equivalenti.
+\end{enumerate}
+\subsection{La Rottura Spontanea della Simmetria di Gauge Globale $U(1)$}
+Consideriamo l'Hamiltoniana del gas di bosoni in seconda quantizzazione:
+
+\[
+\hat{H} = \sum_\mathbf{k} \varepsilon_\mathbf{k} \, \hat{a}_{\mathbf{k}}^\dagger \hat{a}_{\mathbf{k}}
+\]
+\subsubsection*{1. La simmetria dell'Hamiltoniana}
+L'Hamiltoniana è invariante sotto una \textbf{trasformazione di gauge globale continua $U(1)$}, che corrisponde a moltiplicare ciascun operatore per un fattore di fase arbitrario $\alpha \in \mathbb{R}$:
+
+\[
+\hat{a}_{\mathbf{k}} \longrightarrow e^{-i\alpha} \hat{a}_{\mathbf{k}}, \qquad \hat{a}_{\mathbf{k}}^\dagger \longrightarrow e^{i\alpha} \hat{a}_{\mathbf{k}}^\dagger
+\]
+Infatti:
+
+\[
+\hat{H} \longrightarrow \sum_\mathbf{k} \varepsilon_\mathbf{k} \big( e^{i\alpha} \hat{a}_{\mathbf{k}}^\dagger \big) \big( e^{-i\alpha} \hat{a}_{\mathbf{k}} \big) = \hat{H}
+\]
+Per il teorema di Noether, questa simmetria continua riflette la \textbf{conservazione rigorosa del numero totale di particelle} $\hat{N}$.
+
+\subsubsection*{2. La rottura spontanea di simmetria (SSB)}
+Cosa accade allo stato fondamentale per $T < T_c$? Applichiamo la trasformazione $U(1)$ allo stato coerente:
+
+\[
+|\text{coh}(\Phi)\rangle \longrightarrow |\text{coh}(\Phi')\rangle, \quad \text{con } \Phi' = \Phi e^{-i\alpha} = \sqrt{N_0} e^{i(\theta - \alpha)}
+\]
+\begin{itemize}
+  \item Tutti gli stati al variare della fase $\theta \in [0, 2\pi)$ hanno la \textbf{stessa identica energia fondamentale} (stati degeneri).
+  \item Tuttavia, quando il gas condensa spontaneamente al di sotto di $T_c$, il sistema \textbf{è costretto a "scegliere" un valore particolare per la fase macroscopica $\theta$}!
+  \item Una volta scelta una fase $\theta$, lo stato fondamentale \textbf{non è più invariante} sotto la rotazione di fase $U(1)$:
+  \[
+  \langle \hat{a}_0 \rangle = \sqrt{N_0} e^{i\theta} \neq 0
+  \]
+\end{itemize}
+Questo fenomeno prende il nome di \textbf{Rottura Spontanea della Simmetria $U(1)$}:
+
+\textit{L'Hamiltoniana microscopica possiede la simmetria di gauge $U(1)$, ma lo stato macroscopico reale del condensato non la rispetta, acquisendo una fase globale ben definita.}
+
+\subsubsection*{3. Il Parametro d'Ordine del Condensato}
+In analogia con la magnetizzazione spontanea $\mathbf{M}$ nel modello di Ising (dove viene rotta la simmetria discreta $\mathbb{Z}_2$), nella Condensazione di Bose-Einstein il \textbf{parametro d'ordine} macroscopico è il valore di aspettazione dell'operatore di campo sullo stato del condensato:
+
+\[
+\Psi_0(\mathbf{r}) \equiv \langle \hat{\psi}(\mathbf{r}) \rangle = \frac{1}{\sqrt{V}} \langle \hat{a}_0 \rangle = \sqrt{\frac{N_0}{V}} e^{i\theta} = \sqrt{n_0} \, e^{i\theta}
+\]
+\begin{itemize}
+  \item \textbf{Per $T > T_c$:} $n_0 = 0 \implies \Psi_0 = 0$ (fase disordinata normale, simmetria $U(1)$ intatta).
+  \item \textbf{Per $T < T_c$:} $n_0 > 0 \implies |\Psi_0| = \sqrt{n_0} \neq 0$ (fase ordinata condensata con rottura spontanea di simmetria).
+\end{itemize}
+La funzione complessa $\Psi_0(\mathbf{r})$ prende il nome di \textbf{funzione d'onda macroscopica del condensato} (o parametro d'ordine di Ginzburg-Landau/Gross-Pitaevskii): il suo modulo quadro determina la densità del condensato $|\Psi_0|^2 = n_0$, mentre il suo gradiente spaziale fissa la velocità del superfluido:
+
+\[
+\mathbf{v}_s = \frac{\hbar}{m} \nabla \theta
+\]
+\subsection{Sintesi per l'esame: formule e concetti da ricordare}
+\begin{enumerate}
+  \item \textbf{Continuità di $C_V$:} $C_V$ è continuo a $T_c$ con valore $C_V(T_c) = \frac{15}{4} \frac{\zeta(5/2)}{\zeta(3/2)} N k_B \approx 1.925 \, N k_B$.
+  \item \textbf{Cuspide e Salto in $dC_V/dT$:} A $T_c$ si forma una cuspide; la derivata prima subisce un salto finito discontinuo:
+  \[
+  \Delta \left( \frac{dC_V}{dT} \right)_{T_c} = \frac{27}{16\pi} \zeta(3/2)^2 \frac{N k_B}{T_c} \approx 3.665 \, \frac{N k_B}{T_c}
+  \]
+  \item \textbf{Stato Coerente di Fock:} Nel Gran Canonico il condensato è descritto dallo stato coerente $|\text{coh}(\Phi)\rangle$, autostato di $\hat{a}_0$ con autovalore $\Phi = \sqrt{N_0} e^{i\theta}$.
+  \item \textbf{Rottura della Simmetria $U(1)$:} L'invarianza di gauge dell'Hamiltoniana sotto $\hat{a} \to e^{-i\alpha}\hat{a}$ è rotta spontaneamente dalla scelta di una fase termodinamica fissata $\theta$ nello stato condensato.
+  \item \textbf{Parametro d'ordine:} $\Psi_0 = \langle \hat{\psi} \rangle = \sqrt{n_0} e^{i\theta}$; è nullo per $T > T_c$ e non nullo per $T < T_c$.
+\end{enumerate}

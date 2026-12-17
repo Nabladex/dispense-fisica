@@ -1,0 +1,235 @@
+\section{Unità 2.2 — Formalismo di Seconda Quantizzazione}
+\subsection{Intuizione Fisica: Perché Serve la Seconda Quantizzazione?}
+In prima quantizzazione, per descrivere un sistema di $N$ particelle identiche dobbiamo definire una funzione d'onda nello spazio delle coordinate:
+
+\[
+\psi(\mathbf{r}_1, \dots, \mathbf{r}_N)
+\]
+e poi imporre esplicitamente la simmetria di scambio attraverso proiettori di simmetrizzazione $\hat{\mathcal{S}}$ o antisimmetrizzazione $\hat{\mathcal{A}}$:
+
+\begin{itemize}
+  \item \textbf{Bosoni:} la funzione d'onda deve essere invariante sotto lo scambio di due particelle qualsiasi (permanente della matrice degli stati a singola particella).
+  \item \textbf{Fermioni:} la funzione d'onda deve cambiare segno sotto lo scambio di due particelle (determinante di Slater).
+\end{itemize}
+Questo approccio presenta due gravi inconvenienti operativi in meccanica statistica:
+
+\begin{enumerate}
+  \item \textbf{Calcoli proibitivi:} manipolare determinanti o permanenti con $N \sim 10^{23}$ particelle genera $N!$ termini in ogni integrale o prodotto scalare.
+  \item \textbf{Numero variabile di particelle:} nell'\textbf{Insieme Gran Canonico}, il numero di particelle $N$ non è costante, ma fluttua scambiando materia con il bagno chimico. Lo spazio di Hilbert a $N$ corpi fissi, $\mathcal{H}_N$, non è sufficiente; serve uno spazio vettoriale in grado di accogliere stati con qualsiasi numero di particelle.
+\end{enumerate}
+La \textbf{Seconda Quantizzazione} risolve entrambi i problemi con un cambio di paradigma:
+
+Non etichettiamo più \textit{"la particella $1$, la particella $2$, ..., la particella $N$"}, ma \textbf{etichettiamo i singoli stati quantistici a una particella} $|\alpha\rangle$ e specifichiamo semplicemente \textbf{quante particelle occupano ciascuno stato}: il set dei \textbf{numeri di occupazione} $\{n_\alpha\}$.
+
+\subsection{Lo Spazio di Fock}
+Lo \textbf{Spazio di Fock} $\mathcal{F}$ è definito come la somma diretta infinita degli spazi di Hilbert a $N$ corpi simmetrizzati (bosoni) o antisimmetrizzati (fermioni) per tutti i possibili valori di $N \ge 0$:
+
+\[
+\mathcal{F} = \mathcal{H}_0 \oplus \mathcal{H}_1 \oplus \mathcal{H}_2 \oplus \dots \oplus \mathcal{H}_N \oplus \dots = \bigoplus_{N=0}^\infty \mathcal{H}_N
+\]
+\begin{itemize}
+  \item \textbf{Il vuoto $|0\rangle$:} Lo spazio $\mathcal{H}_0$ è uno spazio a una dimensione generato da un unico stato normalizzato privo di particelle, il \textbf{vuoto} $|0\rangle$:
+  \[
+  \langle 0 | 0 \rangle = 1
+  \]
+  \item \textbf{La base dei numeri di occupazione:} Sia $\{|\alpha\rangle\}$ una base ortonormale completa per lo spazio a una singola particella $\mathcal{H}_1$. Un generico vettore di base dello spazio di Fock è specificato dalla sequenza dei numeri di occupazione di ciascun livello:
+  \[
+  |n_1, n_2, \dots, n_\alpha, \dots\rangle \equiv |\{n_\alpha\}\rangle
+  \]
+  \item con il vincolo che il numero totale di particelle nello stato è dato da:
+  \[
+  N = \sum_\alpha n_\alpha
+  \]
+\end{itemize}
+\subsection{Operatori di Creazione e Annichilazione: Bosoni}
+Per i bosoni, qualsiasi numero di particelle può occupare il medesimo stato a una particella $\alpha$ ($n_\alpha = 0, 1, 2, \dots, \infty$).
+
+Definiamo per ciascuno stato $\alpha$ gli operatori di \textbf{creazione} $\hat{a}_\alpha^\dagger$ e \textbf{annichilazione} $\hat{a}_\alpha$:
+
+\begin{enumerate}
+  \item \textbf{Azione sul vuoto:}
+  \[
+  \hat{a}_{\alpha} |0\rangle = 0, \qquad \langle 0 | \hat{a}_{\alpha}^\dagger = 0
+  \]
+  \item L'operatore di annichilazione applicato al vuoto distrugge lo stato (restituisce il vettore nullo).
+  \item \textbf{Azione su un generico stato di Fock:}
+  \[
+  \hat{a}_{\alpha}^\dagger |n_1, \dots, n_{\alpha}, \dots\rangle = \sqrt{n_\alpha + 1} \, |n_1, \dots, n_\alpha + 1, \dots\rangle
+  \]
+  \[
+  \hat{a}_{\alpha} |n_1, \dots, n_{\alpha}, \dots\rangle = \sqrt{n_\alpha} \, |n_1, \dots, n_\alpha - 1, \dots\rangle
+  \]
+  \item \textit{(notare la perfetta analogia con gli operatori di scala dell'oscillatore armonico quantistico)}.
+  \item \textbf{Costruzione di uno stato bosonico a partire dal vuoto:}
+  \[
+  |n_1, n_2, \dots, n_\alpha, \dots\rangle = \prod_\alpha \frac{(\hat{a}_{\alpha}^\dagger)^{n_{\alpha}}}{\sqrt{n_\alpha!}} \, |0\rangle
+  \]
+  \item I fattori $\sqrt{n_\alpha!}$ al denominatore garantiscono l'esatta normalizzazione dello stato simmetrico.
+\end{enumerate}
+\subsubsection*{Relazioni di Commutazione Canoniche Bosoniche (CCR)}
+Poiché lo scambio di due particelle bosonizzate non genera alcun cambio di segno (la funzione d'onda è totalmente simmetrica), gli operatori associati a stati diversi commutano tra loro:
+
+\[
+[\hat{a}_{\alpha}, \hat{a}_{\beta}^\dagger] \equiv \hat{a}_{\alpha} \hat{a}_{\beta}^\dagger - \hat{a}_{\beta}^\dagger \hat{a}_{\alpha} = \delta_{\alpha\beta}
+\]
+\[
+[\hat{a}_{\alpha}, \hat{a}_{\beta}] = 0, \qquad [\hat{a}_{\alpha}^\dagger, \hat{a}_{\beta}^\dagger] = 0
+\]
+\subsection{Operatori di Creazione e Annichilazione: Fermioni}
+Per i fermioni vige il \textbf{Principio di Esclusione di Pauli}: ciascuno stato a singola particella può essere o vuoto ($n_\alpha = 0$) o occupato da una sola particella ($n_\alpha = 1$):
+
+\[
+n_\alpha \in \{0, 1\}
+\]
+Per incorporare l'antisimmetria intrinseca della funzione d'onda direttamente nell'algebra degli operatori, definiamo gli operatori fermionici tramite l'\textbf{anticommutatore}:
+
+\[
+[\hat{A}, \hat{B}]_+ \equiv \{\hat{A}, \hat{B}\} \equiv \hat{A}\hat{B} + \hat{B}\hat{A}
+\]
+\subsubsection*{Relazioni di Anticommutazione Canoniche Fermioniche (CAR)}
+\[
+\{\hat{c}_{\alpha}, \hat{c}_{\beta}^\dagger\} \equiv \hat{c}_{\alpha} \hat{c}_{\beta}^\dagger + \hat{c}_{\beta}^\dagger \hat{c}_{\alpha} = \delta_{\alpha\beta}
+\]
+\[
+\{\hat{c}_{\alpha}, \hat{c}_{\beta}\} = 0, \qquad \{\hat{c}_{\alpha}^\dagger, \hat{c}_{\beta}^\dagger\} = 0
+\]
+\subsubsection*{Conseguenze fondamentali dell'algebra fermionica:}
+\begin{enumerate}
+  \item Ponendo $\alpha = \beta$ nelle relazioni di annichilazione e creazione:
+  \[
+  \{\hat{c}_{\alpha}^\dagger, \hat{c}_{\alpha}^\dagger\} = 2 (\hat{c}_{\alpha}^\dagger)^2 = 0 \implies (\hat{c}_{\alpha}^\dagger)^2 = 0
+  \]
+  \[
+  \{\hat{c}_{\alpha}, \hat{c}_{\alpha}\} = 2 (\hat{c}_{\alpha})^2 = 0 \implies (\hat{c}_{\alpha})^2 = 0
+  \]
+  \item \textbf{Il Principio di Pauli emerge dall'algebra:} tentare di creare due fermioni nello stesso identico stato quantistico $\alpha$ annulla lo stato!
+  \item \textbf{Il fattore di fase di Jordan-Wigner:} Poiché $\hat{c}_{\alpha}^\dagger \hat{c}_{\beta}^\dagger = -\hat{c}_{\beta}^\dagger \hat{c}_{\alpha}^\dagger$ per $\alpha \neq \beta$, l'ordine con cui applichiamo gli operatori al vuoto determina il segno globale dello stato. Fissiamo un ordinamento convenzionale dei livelli $\alpha_1 < \alpha_2 < \dots < \alpha_k$:
+  \[
+  |n_1, n_2, \dots\rangle = (\hat{c}_1^\dagger)^{n_1} (\hat{c}_2^\dagger)^{n_2} \dots |0\rangle
+  \]
+  \item L'azione di $\hat{c}_{\lambda}^\dagger$ su uno stato introduce un segno $(-1)^{s_{\lambda}}$, dove $s_\lambda = \sum_{j < \lambda} n_j$ è il numero di fermioni presenti negli stati che precedono $\lambda$:
+  \[
+  \hat{c}_{\lambda}^\dagger |n_1, \dots, n_{\lambda}, \dots\rangle = (1 - n_\lambda) \, (-1)^{\sum_{j < \lambda} n_j} \, |n_1, \dots, n_\lambda = 1, \dots\rangle
+  \]
+  \[
+  \hat{c}_{\lambda} |n_1, \dots, n_{\lambda}, \dots\rangle = n_\lambda \, (-1)^{\sum_{j < \lambda} n_j} \, |n_1, \dots, n_\lambda = 0, \dots\rangle
+  \]
+\end{enumerate}
+\subsection{L'Operatore Numero di Particelle}
+Per entrambe le statistiche, definiamo l'\textbf{operatore numero del livello $\alpha$} come:
+
+\[
+\hat{n}_{\alpha} \equiv \hat{a}_{\alpha}^\dagger \hat{a}_{\alpha} \quad (\text{bosoni}), \qquad \hat{n}_{\alpha} \equiv \hat{c}_{\alpha}^\dagger \hat{c}_{\alpha} \quad (\text{fermioni})
+\]
+Verifichiamo che gli autovalori di $\hat{n}_\alpha$ sono esattamente i numeri di occupazione $n_\alpha$:
+
+\begin{itemize}
+  \item \textbf{Caso fermionico:}
+  \[
+  \hat{n}_{\alpha}^2 = (\hat{c}_{\alpha}^\dagger \hat{c}_{\alpha})(\hat{c}_{\alpha}^\dagger \hat{c}_{\alpha}) = \hat{c}_{\alpha}^\dagger (1 - \hat{c}_{\alpha}^\dagger \hat{c}_{\alpha}) \hat{c}_{\alpha} = \hat{c}_{\alpha}^\dagger \hat{c}_{\alpha} - \hat{c}_{\alpha}^\dagger (\hat{c}_{\alpha}^\dagger \hat{c}_{\alpha}) \hat{c}_\alpha
+  \]
+  \item Poiché $(\hat{c}_\alpha^\dagger)^2 = 0$, il secondo termine si annulla identicamente:
+  \[
+  \hat{n}_\alpha^2 = \hat{n}_\alpha \iff \hat{n}_\alpha(\hat{n}_\alpha - 1) = 0
+  \]
+  \item Dunque gli autovalori di $\hat{n}_\alpha$ possono essere \textbf{soltanto 0 oppure 1}!
+\end{itemize}
+L'\textbf{operatore numero totale di particelle} sull'intero spazio di Fock è la somma su tutti i possibili stati a una particella:
+
+\[
+\hat{N} = \sum_\alpha \hat{a}_{\alpha}^\dagger \hat{a}_{\alpha}
+\]
+\subsection{Operatori a 1 Corpo in Seconda Quantizzazione}
+Un'osservabile a \textbf{un corpo} è una grandezza fisica data dalla somma di contributi individuali indipendenti per ciascuna particella del sistema (es. energia cinetica, momento lineare totale, potenziale esterno applicato):
+
+\[
+\hat{F}_N = \sum_{i=1}^N \hat{f}_1^{(i)}
+\]
+dove $\hat{f}_1$ è un operatore hermitiano che agisce sul singolo spazio di Hilbert a una particella $\mathcal{H}_1$.
+
+\subsubsection*{Rappresentazione generale in seconda quantizzazione}
+Sia $\{|\alpha\rangle\}$ una base arbitraria di $\mathcal{H}_1$. Gli elementi di matrice dell'operatore a un corpo su questa base sono:
+
+\[
+\langle \alpha | \hat{f}_1 | \beta \rangle = f_{\alpha\beta}
+\]
+In seconda quantizzazione, l'operatore corrispondente valido sull'intero spazio di Fock assume la forma universale:
+
+\[
+\hat{F} = \sum_{\alpha, \beta} \langle \alpha | \hat{f}_1 | \beta \rangle \, \hat{a}_{\alpha}^\dagger \hat{a}_\beta
+\]
+\begin{itemize}
+  \item \textbf{Intuizione fisica:} L'operatore $\hat{F}$ distrugge una particella nello stato $|\beta\rangle$, la ricrea nello stato $|\alpha\rangle$, e pesa questo processo con l'ampiezza quantistica $\langle \alpha | \hat{f}_1 | \beta \rangle$.
+  \item Se la base scelta diagonalizza $\hat{f}_1$ (ossia $\hat{f}_1 |\alpha\rangle = \epsilon_\alpha |\alpha\rangle$), la matrice diventa diagonale $\langle \alpha | \hat{f}_1 | \beta \rangle = \epsilon_\alpha \delta_{\alpha\beta}$ e l'operatore assume la forma intuitiva:
+  \[
+  \hat{F} = \sum_\alpha \epsilon_\alpha \, \hat{a}_{\alpha}^\dagger \hat{a}_{\alpha} = \sum_\alpha \epsilon_\alpha \, \hat{n}_\alpha
+  \]
+\end{itemize}
+\subsubsection*{Esempi fondamentali d'esame:}
+\begin{enumerate}
+  \item \textbf{Energia Cinetica nella base dei momenti coniugati $|\mathbf{k}\rangle$:} Poiché le onde piane sono autostati dell'operatore impulso con autovalori $\mathbf{p} = \hbar \mathbf{k}$ e l'energia cinetica a una particella è $\epsilon_\mathbf{k} = \frac{\hbar^2 k^2}{2m}$:
+  \[
+  \hat{T} = \sum_{\mathbf{k}, \sigma} \frac{\hbar^2 k^2}{2m} \, \hat{a}_{\mathbf{k}\sigma}^\dagger \hat{a}_{\mathbf{k}\sigma}
+  \]
+  \item dove $\sigma$ indica l'eventuale proiezione dello spin.
+  \item \textbf{Operatori di Campo nello spazio reale:} Definiamo l'\textbf{operatore di campo} $\hat{\psi}(\mathbf{r})$, che distrugge una particella nella posizione continua $\mathbf{r}$:
+  \[
+  \hat{\psi}(\mathbf{r}) = \sum_\alpha \phi_\alpha(\mathbf{r}) \, \hat{a}_{\alpha}, \qquad \hat{\psi}^\dagger(\mathbf{r}) = \sum_{\alpha} \phi_\alpha^*(\mathbf{r}) \, \hat{a}_\alpha^\dagger
+  \]
+  \item dove $\phi_\alpha(\mathbf{r}) = \langle \mathbf{r} | \alpha \rangle$ è la funzione d'onda a una particella. Gli operatori di campo soddisfano le relazioni canoniche locali continue:
+  \[
+  [\hat{\psi}(\mathbf{r}), \hat{\psi}^\dagger(\mathbf{r}')]_\mp = \delta(\mathbf{r} - \mathbf{r}')
+  \]
+  \item In questa rappresentazione, l'energia cinetica e un potenziale esterno $U(\mathbf{r})$ si scrivono come:
+  \[
+  \hat{T} = \int d^3r \, \hat{\psi}^\dagger(\mathbf{r}) \left( -\frac{\hbar^2 \nabla^2}{2m} \right) \hat{\psi}(\mathbf{r})
+  \]
+  \[
+  \hat{U} = \int d^3r \, U(\mathbf{r}) \, \hat{\psi}^\dagger(\mathbf{r}) \hat{\psi}(\mathbf{r}) = \int d^3r \, U(\mathbf{r}) \, \hat{n}(\mathbf{r})
+  \]
+  \item dove $\hat{n}(\mathbf{r}) = \hat{\psi}^\dagger(\mathbf{r}) \hat{\psi}(\mathbf{r})$ è l'\textbf{operatore densità di particelle locale}.
+\end{enumerate}
+\subsection{Operatori a 2 Corpi in Seconda Quantizzazione}
+Le interazioni fisiche microscopiche tra particelle (es. repulsione coulombiana tra elettroni o potenziale a due corpi di Lennard-Jones) agiscono a coppie:
+
+\[
+\hat{V}_N = \sum_{1 \le i < j \le N} \hat{v}_2^{(i, j)} = \frac{1}{2} \sum_{i \neq j} \hat{v}_2^{(i, j)}
+\]
+dove $\hat{v}_2$ è un operatore a due particelle che agisce sullo spazio prodotto $\mathcal{H}_1 \otimes \mathcal{H}_1$.
+
+\subsubsection*{Rappresentazione generale nello spazio di Fock}
+Siano $\{|\alpha\rangle, |\beta\rangle, |\gamma\rangle, |\delta\rangle\}$ stati a una particella. L'elemento di matrice a due corpi è:
+
+\[
+\langle \alpha \beta | \hat{v}_2 | \gamma \delta \rangle = \int d^3r_1 d^3r_2 \, \phi_{\alpha}^*(\mathbf{r}_1) \phi_{\beta}^*(\mathbf{r}_2) v(\mathbf{r}_1, \mathbf{r}_2) \phi_{\gamma}(\mathbf{r}_2) \phi_{\delta}(\mathbf{r}_1)
+\]
+In seconda quantizzazione, l'operatore a due corpi assume la forma rigorosa:
+
+\[
+\hat{V} = \frac{1}{2} \sum_{\alpha, \beta, \gamma, \delta} \langle \alpha \beta | \hat{v}_2 | \gamma \delta \rangle \, \hat{a}_{\alpha}^\dagger \hat{a}_{\beta}^\dagger \hat{a}_{\gamma} \hat{a}_\delta
+\]
+\subsubsection*{Dettagli da ricordare per l'esame:}
+\begin{enumerate}
+  \item \textbf{Il fattore $1/2$:} serve a evitare di contare due volte la stessa coppia interagente $(i, j)$ e $(j, i)$.
+  \item \textbf{L'ordine inverso degli operatori di annichilazione (Normal Ordering):} Nota la sequenza degli indici: prima compaiono le creazioni $\hat{a}_\alpha^\dagger \hat{a}_\beta^\dagger$, e poi le annichilazioni in \textbf{ordine scambiato} $\hat{a}_\gamma \hat{a}_\delta$! \textit{Perché questo ordine è obbligatorio?} Se il sistema contiene una sola particella ($N=1$), l'energia di interazione tra coppie deve essere rigorosamente nulla (una particella non interagisce con se stessa). Applicando $\hat{a}_\gamma \hat{a}_\delta$ a uno stato a una particella $|\psi_1\rangle$: il primo operatore di annichilazione riduce lo stato al vuoto $|0\rangle$, e il secondo applicato al vuoto restituisce 0. Se gli operatori non fossero in questo ordine normale (o se usassimo $\hat{n}_\alpha \hat{n}_\beta$), comparirebbe un'autointerazione spuria non fisica.
+\end{enumerate}
+\subsubsection*{Rappresentazioni classiche dell'interazione a due corpi:}
+\begin{itemize}
+  \item \textbf{Nello spazio delle posizioni (tramite operatori di campo):} Per un potenziale dipendente solo dalla distanza $V(\mathbf{r}_1 - \mathbf{r}_2)$:
+  \[
+  \hat{V} = \frac{1}{2} \int d^3r_1 \int d^3r_2 \, V(\mathbf{r}_1 - \mathbf{r}_2) \, \hat{\psi}^\dagger(\mathbf{r}_1) \hat{\psi}^\dagger(\mathbf{r}_2) \hat{\psi}(\mathbf{r}_2) \hat{\psi}(\mathbf{r}_1)
+  \]
+  \item \textbf{Nello spazio dei momenti (onde piane):} Scrivendo il potenziale in trasformata di Fourier $V(\mathbf{r}) = \frac{1}{V}\sum_\mathbf{q} V_\mathbf{q} e^{i \mathbf{q} \cdot \mathbf{r}}$, l'integrale sulle coordinate seleziona la conservazione del momento lineare totale:
+  \[
+  \hat{V} = \frac{1}{2V} \sum_{\mathbf{k}, \mathbf{k}', \mathbf{q}} V_\mathbf{q} \, \hat{a}_{\mathbf{k}+\mathbf{q}}^\dagger \hat{a}_{\mathbf{k}'-\mathbf{q}}^\dagger \hat{a}_{\mathbf{k}'} \hat{a}_{\mathbf{k}}
+  \]
+  \item \textit{Interpretazione fisica:} due particelle con momenti iniziali $\mathbf{k}$ e $\mathbf{k}'$ collidono scambiandosi un impulso $\hbar \mathbf{q}$ e finendo negli stati finali $\mathbf{k}+\mathbf{q}$ e $\mathbf{k}'-\mathbf{q}$, conservando rigorosamente l'impulso totale: $\mathbf{k} + \mathbf{k}' = (\mathbf{k}+\mathbf{q}) + (\mathbf{k}'-\mathbf{q})$.
+\end{itemize}
+\subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+\begin{enumerate}
+  \item \textbf{Spazio di Fock:} Somma diretta $\mathcal{F} = \bigoplus_{N=0}^\infty \mathcal{H}_N$, necessaria per trattare sistemi a numero di particelle variabile (Gran Canonico).
+  \item \textbf{Bosoni:} $[\hat{a}_\alpha, \hat{a}_\beta^\dagger] = \delta_{\alpha\beta}$; occupazioni illimitate $n_\alpha \in \{0, 1, 2, \dots\}$.
+  \item \textbf{Fermioni:} $\{\hat{c}_\alpha, \hat{c}_\beta^\dagger\} = \delta_{\alpha\beta}$; $(\hat{c}_\alpha^\dagger)^2 = 0 \implies$ Principio di Pauli incorporato nell'algebra, $n_\alpha \in \{0, 1\}$.
+  \item \textbf{Operatore a 1 corpo:} $\hat{F} = \sum_{\alpha,\beta} \langle \alpha|\hat{f}_1|\beta\rangle \hat{a}_\alpha^\dagger \hat{a}_\beta$.
+  \item \textbf{Operatore a 2 corpi:} $\hat{V} = \frac{1}{2} \sum \langle \alpha\beta|\hat{v}_2|\gamma\delta\rangle \hat{a}_\alpha^\dagger \hat{a}_\beta^\dagger \hat{a}_\gamma \hat{a}_\delta$ con normal ordering (creazioni a sinistra, annichilazioni a destra) per escludere l'auto-interazione.
+\end{enumerate}

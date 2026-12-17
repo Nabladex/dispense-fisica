@@ -1,0 +1,53 @@
+\section{Approfondimento 2.5.1 — La Derivata della Distribuzione di Fermi-Dirac}
+Partiamo dalla distribuzione di Fermi:
+
+\[
+\langle n(\varepsilon) \rangle = \frac{1}{e^{\beta(\varepsilon - \mu)} + 1} = \Big( e^{\beta(\varepsilon - \mu)} + 1 \Big)^{-1}
+\]
+Vogliamo calcolare la derivata rispetto all'energia col segno meno davanti, ossia:
+
+\[
+-\frac{\partial \langle n \rangle}{\partial \varepsilon}
+\]
+\subsubsection*{1. Derivata della funzione reciproca $\frac{d}{dx}\left(\frac{1}{f(x)}\right) = -\frac{f'(x)}{f(x)^2}$}
+La funzione a denominatore è:
+
+\[
+f(\varepsilon) = e^{\beta(\varepsilon - \mu)} + 1
+\]
+La sua derivata rispetto a $\varepsilon$ è:
+
+\[
+\frac{\partial f}{\partial \varepsilon} = \beta \, e^{\beta(\varepsilon - \mu)}
+\]
+\subsubsection*{2. Calcolo esplicito}
+Applicando la regola di derivazione:
+
+\[
+\frac{\partial \langle n \rangle}{\partial \varepsilon} = -\frac{1}{\big( e^{\beta(\varepsilon - \mu)} + 1 \big)^2} \cdot \left( \beta \, e^{\beta(\varepsilon - \mu)} \right) = -\beta \, \frac{e^{\beta(\varepsilon - \mu)}}{\big( e^{\beta(\varepsilon - \mu)} + 1 \big)^2}
+\]
+Cambiando di segno (moltiplicando per $-1$):
+
+\[
+-\frac{\partial \langle n \rangle}{\partial \varepsilon} = \beta \, \frac{e^{\beta(\varepsilon - \mu)}}{\big( e^{\beta(\varepsilon - \mu)} + 1 \big)^2}
+\]
+\subsubsection*{3. Forma equivalente in termini di coseno iperbolico}
+Se dividiamo sia il numeratore che il denominatore per $e^{\beta(\varepsilon - \mu)}$ (o moltiplichiamo per $e^{-\beta(\varepsilon - \mu)/2}$), la frazione si può riscrivere in una forma alternativa:
+
+\[
+-\frac{\partial \langle n \rangle}{\partial \varepsilon} = \frac{\beta}{4 \, \cosh^2\left( \frac{\beta(\varepsilon - \mu)}{2} \right)}
+\]
+\subsection{Perché questa formula è fondamentale per l'esame?}
+\begin{enumerate}
+  \item \textbf{È una funzione rigorosamente pari} rispetto a $(\varepsilon - \mu)$: il coseno iperbolico è pari, quindi la funzione è perfettamente simmetrica attorno al potenziale chimico.
+  \item \textbf{È piccata attorno a $\varepsilon = \mu$}: il suo valore massimo al centro vale:
+  \[
+  \frac{\beta}{4} = \frac{1}{4 k_B T}
+  \]
+  \item e la sua larghezza a mezza altezza è dell'ordine dell'energia termica $k_B T$.
+  \item \textbf{Nel limite $T \to 0$ (ossia $\beta \to \infty$)}: il picco diventa infinitamente alto e stretto, trasformandosi esattamente nella \textbf{delta di Dirac}:
+  \[
+  \lim_{T \to 0} \left( -\frac{\partial \langle n \rangle}{\partial \varepsilon} \right) = \delta(\varepsilon - \mu)
+  \]
+\end{enumerate}
+Ecco perché nell'integrale di Sommerfeld tutti i contributi termici derivano solo da ciò che accade nell'intorno immediato della superficie di Fermi!

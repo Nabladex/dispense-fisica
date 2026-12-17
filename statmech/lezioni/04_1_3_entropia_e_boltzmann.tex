@@ -1,0 +1,225 @@
+\section{Unità 1.3 — Ipotesi Ergodica, Microcanonico ed Entropia di Boltzmann}
+\subsection{L'Intuizione Fisica: Dalla Traiettoria nel Tempo alla Media Statistica}
+Negli esperimenti di laboratorio su sistemi macroscopici non possiamo scattare una fotografia istantanea dei singoli atomi. Quando misuriamo una quantità termodinamica osservabile $A$ (come la pressione esercitata sulle pareti di un contenitore da un gas o la magnetizzazione di un solido), il nostro apparato sperimentale possiede un tempo di risposta macroscopico finito $\Delta t$ (tipicamente da frazioni di millisecondo a molti secondi), mentre i moti molecolari avvengono su scale temporali di $10^{-14} - 10^{-12}$ secondi.
+
+Quello che il laboratorio misura sperimentalmente è dunque la \textbf{media temporale} lungo l'orbita fisica $x(t) = (q(t), p(t))$ tracciata dal singolo sistema:
+
+\[
+\overline{A} \equiv \lim_{\Delta t \to \infty} \frac{1}{\Delta t} \int_{t_0}^{t_0 + \Delta t} a(q(t), p(t)) \, dt
+\]
+dove $a(q, p)$ è lo stimatore microscopico associato all'osservabile.
+
+\begin{itemize}
+  \item \textbf{Il problema teorico:} Calcolare analiticamente $\overline{A}$ richiederebbe di risolvere le equazioni di moto microscopiche per $10^{23}$ corpi e integrarle nel tempo, operazione impossibile.
+  \item \textbf{La soluzione: l'Ipotesi Ergodica (Boltzmann):} Boltzmann e Gibbs formularono l'ipotesi secondo cui, se lasciamo evolvere il sistema per un tempo sufficientemente lungo, la traiettoria deterministica $x(t)$ esplora uniformemente tutti i punti microscopici compatibili con l'energia totale fissata $E$. Ne consegue il postulato fondamentale dell'ergodicità:
+  \item \textbf{La media temporale $\overline{A}$ misurata su un singolo sistema reale coincide con la media d'ensemble $\langle A \rangle$ calcolata staticamente su tutte le copie dell'insieme statistico:}
+  \[
+  \overline{A} = \langle A \rangle_{\text{ensemble}} \equiv \int_\Gamma a(q, p) \, \rho(q, p) \, d\Gamma
+  \]
+\end{itemize}
+\textit{(Nota rigorosa per l'esame: per sistemi hamiltoniani generici a molti corpi, una traiettoria continua non può riempire punto per punto una varietà ipersferica continua senza auto-intersecarsi. Si parla quindi di \textbf{ipotesi quasi-ergodica}: la traiettoria passa arbitrariamente vicina a ogni punto dell'ipersuperficie di energia costante).}
+
+\subsection{L'Insieme Microcanonico: Postulato dell'Eguale Probabilità a Priori}
+Consideriamo un sistema classico isolato dal resto dell'universo:
+
+\begin{itemize}
+  \item Numero di particelle fisso: $N$
+  \item Volume fisso: $V$
+  \item Energia totale isolata: $H(q, p) = E$
+\end{itemize}
+Nello spazio delle fasi $\Gamma$, il vincolo di conservazione dell'energia $H(q, p) = E$ isola una varietà a $6N - 1$ dimensioni: l'\textbf{ipersuperficie a energia costante}.
+
+Poiché il sistema non ha alcuna ragione a priori per preferire un microstato rispetto a un altro tra quelli che hanno la medesima energia $E$, formuliamo il \textbf{postulato fondamentale dell'eguale probabilità a priori}:
+
+\textit{Tutti i microstati accessibili aventi la stessa energia $E$ sono equiprobabili.}
+
+La densità di probabilità nello spazio delle fasi $\rho(q, p)$ per l'Insieme Microcanonico è quindi espressa analiticamente tramite la delta di Dirac:
+
+\[
+\rho_{\text{micro}}(q, p) = \frac{1}{\Omega_{\text{raw}}(E)} \, \delta(H(q, p) - E)
+\]
+dove $\Omega_{\text{raw}}(E)$ è la costante di normalizzazione determinata dalla condizione $\int_\Gamma \rho \, d\Gamma = 1$:
+
+\[
+\Omega_{\text{raw}}(E) = \int_\Gamma \delta(H(q, p) - E) \, d^{3N}q \, d^{3N}p
+\]
+\subsection{Densità degli Stati $\Omega(E)$ e Volume dello Spazio delle Fasi $\Sigma(E)$}
+In fisica quantistica i livelli energetici sono quantizzati e discreti. Definire un'energia classica infinitamente sottile $H(q, p) = E$ crea una singolarità matematica. Consideriamo allora un guscio energetico sottile di spessore macroscopico $\Delta E$ compreso tra $E$ ed $E + \Delta E$ (con $\Delta E \ll E$).
+
+Definiamo anzitutto il \textbf{volume cumulativo dello spazio delle fasi} $\Sigma(E)$, che misura tutti i microstati con energia minore o uguale a $E$:
+
+\[
+\Sigma(E) = \frac{1}{N! \, h^{3N}} \int_{H(q, p) \le E} d^{3N}q \, d^{3N}p = \frac{1}{N! \, h^{3N}} \int_\Gamma \Theta(E - H(q, p)) \, d^{3N}q \, d^{3N}p
+\]
+dove $\Theta(x)$ è la funzione gradino di Heaviside.
+
+\subsubsection*{L'origine dei fattori di correzione quantistica:}
+\begin{enumerate}
+  \item \textbf{Il quanto d'azione $h^{3N}$:} Dal principio di indeterminazione di Heisenberg, una celletta elementare dello spazio delle fasi per una singola particella 3D ha volume minimo indivisibile $h^3$ (dove $h$ è la costante di Planck). Per $N$ particelle, il volume elementare è $h^{3N}$, rendendo $\Sigma(E)$ e $\Omega(E)$ numeri puri adimensionali.
+  \item \textbf{Il fattore $N!$ (Indistinguibilità di Gibbs):} Scambiare due particelle identiche non crea un nuovo stato fisico distinguibile. Dividere per $N!$ elimina il sovra-conteggio ed evita il celebre \textit{Paradosso di Gibbs} per l'estensività dell'entropia.
+\end{enumerate}
+La \textbf{densità degli stati} $g(E)$ è la derivata del volume cumulativo rispetto all'energia:
+
+\[
+g(E) \equiv \frac{\partial \Sigma(E)}{\partial E} = \frac{1}{N! \, h^{3N}} \int_\Gamma \delta(H(q, p) - E) \, d^{3N}q \, d^{3N}p
+\]
+Il numero effettivo di microstati quantistici contenuti nel guscio energetico $[E, E + \Delta E]$ è:
+
+\[
+\Omega(E, V, N) \equiv g(E) \, \Delta E = \frac{\Delta E}{N! \, h^{3N}} \int_\Gamma \delta(H(q, p) - E) \, d^{3N}q \, d^{3N}p
+\]
+\subsubsection*{Perché lo spessore $\Delta E$ è irrilevante nel limite termodinamico?}
+Questa è una domanda classica d'esame. Per un sistema di $N$ particelle libere in $d$ dimensioni, l'integrale sui momenti equivale al calcolo del volume di un'ipersfera a $3N$ dimensioni con raggio $R \propto \sqrt{2mE}$. Dunque:
+
+\[
+\Sigma(E) \propto V^N E^{\frac{3N}{2}}
+\]
+Derivando rispetto a $E$:
+
+\[
+\Omega(E) = \frac{\partial \Sigma}{\partial E} \Delta E \propto V^N \left( \frac{3N}{2} \right) E^{\frac{3N}{2} - 1} \Delta E = \Sigma(E) \cdot \left( \frac{3N}{2} \frac{\Delta E}{E} \right)
+\]
+Calcolando il logaritmo naturale:
+
+\[
+\ln \Omega(E) = \ln \Sigma(E) + \ln \left( \frac{3N}{2} \frac{\Delta E}{E} \right)
+\]
+Mentre il primo termine cresce proporzionalmente al numero di particelle, $\ln \Sigma \propto N \sim 10^{23}$, il secondo termine cresce solo logaritmicamente, $\ln N \sim \ln(10^{23}) \approx 53$. Nel limite termodinamico $N \to \infty$:
+
+\[
+\lim_{N \to \infty} \frac{\ln \Omega(E)}{N} = \lim_{N \to \infty} \frac{\ln \Sigma(E)}{N}
+\]
+I microstati di un sistema a molti corpi sono concentrati per la quasi totalità sulla crosta esterna dell'ipersfera: il volume racchiuso $\Sigma(E)$ e la superficie del guscio $\Omega(E)$ conducono alla medesima termodinamica.
+
+\subsection{Il Ponte tra Meccanica e Termodinamica: L'Entropia di Boltzmann}
+Boltzmann stabilì la connessione tra la molteplicità microscopica $\Omega$ e l'entropia termodinamica $S$ attraverso la formula fondamentale incisa sulla sua tomba:
+
+\[
+S(E, V, N) = k_B \ln \Omega(E, V, N)
+\]
+dove $k_B = 1.3806 \times 10^{-23} \, \text{J/K}$ è la costante di Boltzmann.
+
+\begin{itemize}
+  \item \textbf{Perché compare il logaritmo?} Consideriamo due sistemi isolati e indipendenti $A$ e $B$.
+  \item Dal punto di vista probabilistico e combinatorio, il numero totale di microstati accessibili al sistema combinato è moltiplicativo:
+  \[
+  \Omega_{\text{tot}} = \Omega_A \times \Omega_B
+  \]
+  \item Dal punto di vista termodinamico, l'entropia è una grandezza estensiva e additiva:
+  \[
+  S_{\text{tot}} = S_A + S_B
+  \]
+  \item L'unica funzione continua e monotona crescente che trasforma un prodotto in una somma è la funzione logaritmo:
+  \[
+  f(\Omega_A \times \Omega_B) = f(\Omega_A) + f(\Omega_B) \implies f(\Omega) \propto \ln \Omega
+  \]
+\end{itemize}
+\subsection{Contatto Termico ed Emergenza della Temperatura: $\beta = 1/k_B T$}
+Mostriamo ora analiticamente come la temperatura termodinamica emerga in modo naturale studiando lo scambio di energia tra due sottosistemi all'equilibrio.
+
+Immaginiamo due sistemi macroscopici, $S_1$ e $S_2$:
+
+\begin{itemize}
+  \item $S_1$ è caratterizzato da parametri fissi $(N_1, V_1)$ e ha energia $E_1$.
+  \item $S_2$ è caratterizzato da parametri fissi $(N_2, V_2)$ e ha energia $E_2$.
+\end{itemize}
+Poniamo $S_1$ e $S_2$ in \textbf{contatto termico} tra loro, interponendo una parete rigida, impermeabile alle particelle, ma diatermica (cioè permeabile al calore). L'intero sistema composito $S = S_1 \cup S_2$ è isolato meccanicamente e termicamente dall'ambiente esterno.
+
+L'Hamiltoniana totale è:
+
+\[
+H(x) = H_1(x_1) + H_2(x_2) + H_{\text{int}}(x_1, x_2)
+\]
+Poiché i due sistemi interagiscono solo attraverso la superficie di contatto microscopica, l'energia di interazione $H_{\text{int}}$ è un effetto puramente superficiale (proporzionale all'area $\sim V^{2/3}$), mentre le energie interne $H_1$ e $H_2$ sono volumetriche ed estensive ($\sim V$). Nel limite termodinamico, l'interazione microscopica è infinitesima rispetto all'energia totale:
+
+\[
+E_{\text{tot}} = E_1 + E_2 = \text{costante} \implies E_2 = E_{\text{tot}} - E_1
+\]
+\subsubsection*{Calcolo della distribuzione congiunta:}
+Il numero di microstati accessibili al sistema composito con energia totale $E_{\text{tot}}$ è dato dalla somma su tutte le possibili ripartizioni dell'energia:
+
+\[
+\Omega_{\text{tot}}(E_{\text{tot}}) = \int_0^{E_{\text{tot}}} \Omega_1(E_1) \, \Omega_2(E_{\text{tot}} - E_1) \, dE_1
+\]
+Esprimiamo le molteplicità $\Omega_i$ in funzione delle rispettive entropie $S_i = k_B \ln \Omega_i$:
+
+\[
+\Omega_i(E_i) = e^{\frac{S_i(E_i)}{k_B}}
+\]
+L'integrale diventa:
+
+\[
+\Omega_{\text{tot}}(E_{\text{tot}}) = \int_0^{E_{\text{tot}}} \exp \left( \frac{S_1(E_1) + S_2(E_{\text{tot}} - E_1)}{k_B} \right) dE_1
+\]
+Poiché $S_1$ e $S_2$ sono grandezze estensive (proporzionali a $N_1, N_2 \sim 10^{23}$), l'argomento dell'esponenziale è un numero positivo dell'ordine di $10^{23}$. Di conseguenza, l'integrando non è una curva piatta, ma ha un picco stretto attorno al suo valore massimo.
+
+\subsubsection*{Massimizzazione (Condizione di Sella):}
+Applichiamo il metodo di Laplace (punto di sella): l'integrale è dominato dal valore $E_1^*$ che rende massimo l'esponente. Poniamo la derivata prima rispetto a $E_1$ uguale a zero:
+
+\[
+\frac{d}{dE_1} \left[S_1(E_1) + S_2(E_{\text{tot}} - E_1) \right]_{E_1 = E_1^*} = 0
+\]
+Applicando la regola della catena:
+
+\[
+\left( \frac{\partial S_1}{\partial E_1} \right)_{V_1, N_1} + \left( \frac{\partial S_2}{\partial E_2} \right)_{V_2, N_2} \cdot \frac{dE_2}{dE_1} = 0
+\]
+Poiché $E_2 = E_{\text{tot}} - E_1$, abbiamo $\frac{dE_2}{dE_1} = -1$:
+
+\[
+\left( \frac{\partial S_1}{\partial E_1} \right)_{V_1, N_1} - \left( \frac{\partial S_2}{\partial E_2} \right)_{V_2, N_2} = 0
+\]
+\[
+\left( \frac{\partial S_1}{\partial E_1} \right)_{V_1, N_1} = \left( \frac{\partial S_2}{\partial E_2} \right)_{V_2, N_2}
+\]
+Definiamo il parametro statistico intensivo fondamentale $\beta$:
+
+\[
+\beta(E, V, N) \equiv \frac{\partial \ln \Omega}{\partial E} = \frac{1}{k_B} \left( \frac{\partial S}{\partial E} \right)_{V, N}
+\]
+La condizione di equilibrio statistico si scrive in modo compatto come:
+
+\[
+\beta_1 = \beta_2
+\]
+\subsubsection*{Connessione con il Primo e Secondo Principio della Termodinamica:}
+Dalla termodinamica classica, la relazione fondamentale per l'energia interna $dE = T dS - P dV + \mu dN$ implica:
+
+\[
+dS = \frac{1}{T} dE + \frac{P}{T} dV - \frac{\mu}{T} dN \implies \left( \frac{\partial S}{\partial E} \right)_{V, N} = \frac{1}{T}
+\]
+Uguagliando la definizione statistica con quella termodinamica:
+
+\[
+\frac{1}{T} = \left( \frac{\partial S}{\partial E} \right)_{V, N} = k_B \beta \implies \beta \equiv \frac{1}{k_B T}
+\]
+La condizione di equilibrio per contatto termico $\beta_1 = \beta_2$ coincide con l'uguaglianza delle temperature empiriche:
+
+\[
+T_1 = T_2
+\]
+\subsection{Relazioni Termodinamiche Complete nel Microcanonico}
+Una volta calcolato il volume dello spazio delle fasi $\Omega(E, V, N)$, il potenziale termodinamico naturale dell'insieme microcanonico è l'\textbf{Entropia} $S(E, V, N)$. Differenziando $S$ ricaviamo tutte le grandezze intensive di stato:
+
+\begin{enumerate}
+  \item \textbf{Temperatura assoluta $T$:}
+  \[
+  \frac{1}{T} = \left( \frac{\partial S}{\partial E} \right)_{V, N} = k_B \left( \frac{\partial \ln \Omega}{\partial E} \right)_{V, N} = k_B \beta
+  \]
+  \item \textbf{Pressione $P$:}
+  \[
+  \frac{P}{T} = \left( \frac{\partial S}{\partial V} \right)_{E, N} = k_B \left( \frac{\partial \ln \Omega}{\partial V} \right)_{E, N} \implies P = T \left( \frac{\partial S}{\partial V} \right)_{E, N}
+  \]
+  \item \textbf{Potenziale chimico $\mu$:}
+  \[
+  -\frac{\mu}{T} = \left( \frac{\partial S}{\partial N} \right)_{E, V} = k_B \left( \frac{\partial \ln \Omega}{\partial N} \right)_{E, V} \implies \mu = -T \left( \frac{\partial S}{\partial N} \right)_{E, V}
+  \]
+\end{enumerate}
+\subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+\begin{enumerate}
+  \item \textbf{Ipotesi Ergodica:} Uguaglianza formale tra medie temporali continue su un singolo sistema e medie statiche pesate su un ensemble infinito di microstati.
+  \item \textbf{Equiprobabilità a priori:} Nel microcanonico, tutti i microstati sull'ipersuperficie a energia costante $H(q, p) = E$ hanno la stessa densità di probabilità uniforme.
+  \item \textbf{Densità degli stati e volume di fase:} $\Sigma(E)$ è il volume cumulativo sotto l'energia $E$, $g(E) = \partial \Sigma / \partial E$, e $\Omega(E) = g(E) \Delta E$. Nel limite termodinamico, $\ln \Omega \approx \ln \Sigma$ all'ordine $\mathcal{O}(N)$.
+  \item \textbf{Entropia di Boltzmann:} $S = k_B \ln \Omega$, stabilita per garantire l'additività termodinamica rispetto alla molteplicità moltiplicativa dei microstati.
+  \item \textbf{Contatto termico:} Massimizzando l'entropia totale di due sistemi a contatto termico si ottiene l'uguaglianza delle derivate rispetto all'energia, $\beta_1 = \beta_2$, che identifica $\beta \equiv \frac{1}{k_B T}$.
+\end{enumerate}

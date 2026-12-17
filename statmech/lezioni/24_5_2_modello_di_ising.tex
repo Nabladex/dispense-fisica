@@ -1,0 +1,307 @@
+\section{Unità 5.2 — Lunghezza di Correlazione e Assenza di Transizione di Fase in 1D}
+\textit{(Fonti: Pathria pag. 451–454 / 476–479, Huang pag. 341–346, Compito d'esame 22.01.2020: Esercizio 12 parte 2 in 20200122_112952.jpg ed Esercizio 13 in 20200122_113005.jpg)}
+
+\subsection{Intuizione Fisica: Cosa Misura il Correlatore Spin-Spin?}
+Nell'Unità 5.1 abbiamo risolto la funzione di partizione del modello di Ising 1D tramite la \textbf{matrice di trasferimento $P$}, trovando i due autovalori a campo nullo ($h = 0$):
+
+\[
+\lambda_+ = 2 \cosh(\beta J), \qquad \lambda_- = 2 \sinh(\beta J)
+\]
+Ora vogliamo rispondere a una domanda fisica cruciale per la comprensione delle transizioni di fase:
+
+\textit{Se fisso lo spin al sito $i$ verso l'alto ($\sigma_i = +1$), quanto "sente" questo allineamento un altro spin posto a distanza $r$ lungo la catena ($\sigma_{i+r}$)?}
+
+La grandezza che quantifica questa influenza reciproca è la \textbf{funzione di correlazione a due punti (o correlatore spin-spin)}:
+
+\[
+G(r) \equiv \langle \sigma_i \sigma_{i+r} \rangle - \langle \sigma_i \rangle \langle \sigma_{i+r} \rangle
+\]
+A campo esterno nullo ($h = 0$), per la simmetria di inversione $\sigma \to -\sigma$, la magnetizzazione media su ciascun sito è identicamente nulla:
+
+\[
+\langle \sigma_i \rangle = 0 \implies G(r) = \langle \sigma_i \sigma_{i+r} \rangle
+\]
+\begin{itemize}
+  \item \textbf{Se $G(r) = 1$:} I due spin sono perfettamente bloccati e paralleli.
+  \item \textbf{Se $G(r) = 0$:} I due spin sono del tutto indipendenti e scorrelati.
+  \item \textbf{Se $G(r) \xrightarrow{r \to \infty} m_0^2 > 0$:} Esiste \textbf{ordine a lungo raggio} (\textit{long-range order}), indice inequivocabile di una fase ferromagnetica con magnetizzazione spontanea non nulla $m_0$.
+  \item \textbf{Se $G(r) \sim e^{-r/\xi} \xrightarrow{r \to \infty} 0$:} L'influenza decade esponenzialmente a zero su una scala caratteristica $\xi$, detta \textbf{lunghezza di correlazione}. Il sistema è disordinato (paramagnetico).
+\end{itemize}
+\subsection{Calcolo Esplicito di $G(r) = \langle \sigma_i \sigma_{i+r} \rangle$ con la Matrice di Trasferimento}
+Consideriamo la catena periodica di $N$ spin ($\sigma_{N+1} \equiv \sigma_1$). Per definizione di media canonica:
+
+\[
+\langle \sigma_i \sigma_{i+r} \rangle = \frac{1}{Z_N} \sum_{\{\sigma\}} \sigma_i \sigma_{i+r} e^{-\beta H}
+\]
+Esprimiamo la somma sulle configurazioni usando gli elementi di matrice dell'operatore $P$:
+
+\[
+\langle \sigma_i \sigma_{i+r} \rangle = \frac{1}{Z_N} \sum_{\sigma_1 \dots \sigma_N} \langle \sigma_1 | P | \sigma_2 \rangle \dots \langle \sigma_{i-1} | P | \sigma_i \rangle \sigma_i \langle \sigma_i | P | \sigma_{i+1} \rangle \dots \langle \sigma_{i+r-1} | P | \sigma_{i+r} \rangle \sigma_{i+r} \langle \sigma_{i+r} | P | \dots | \sigma_1 \rangle
+\]
+Introduciamo la \textbf{matrice di Pauli $\sigma_z$}, che agisce sulla base $|+\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ e $|-\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ come:
+
+\[
+\sigma_z |+\rangle = (+1)|+\rangle, \qquad \sigma_z |-\rangle = (-1)|-\rangle \implies \langle \sigma | \sigma_z | \sigma' \rangle = \sigma \, \delta_{\sigma, \sigma'}
+\]
+In forma matriciale esplicita:
+
+\[
+\sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+\]
+L'inserimento della variabile scalare $\sigma_i$ equivale all'inserzione dell'operatore $\sigma_z$ nella catena di matrici:
+
+\[
+\sum_{\sigma_i} \langle \sigma_{i-1} | P | \sigma_i \rangle \sigma_i \langle \sigma_i | P | \sigma_{i+1} \rangle = \langle \sigma_{i-1} | P \sigma_z P | \sigma_{i+1} \rangle
+\]
+Raggruppando tutti i fattori da $i$ a $i+r$ (che contengono $r$ matrici $P$) e da $i+r$ fino a richiudere l'anello su $i$ (che contengono le rimanenti $N-r$ matrici $P$):
+
+\[
+\langle \sigma_i \sigma_{i+r} \rangle = \frac{1}{Z_N} \text{Tr}\left( \sigma_z P^r \sigma_z P^{N-r} \right)
+\]
+\subsection{Diagonalizzazione e Valutazione della Traccia}
+Ricordiamo che a campo nullo ($h = 0$) la matrice di trasferimento è:
+
+\[
+P = \begin{pmatrix} e^{\beta J} & e^{-\beta J} \\ e^{-\beta J} & e^{\beta J} \end{pmatrix}
+\]
+I suoi autovalori sono:
+
+\[
+\lambda_+ = 2 \cosh(\beta J), \qquad \lambda_- = 2 \sinh(\beta J)
+\]
+I corrispondenti autovettori normalizzati sono:
+
+\[
+|v_+\rangle = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad |v_-\rangle = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ -1 \end{pmatrix}
+\]
+La matrice ortogonale diagonalizzante $U = (|v_+\rangle, |v_-\rangle)$ è la matrice di Hadamard:
+
+\[
+U = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \implies U = U^{-1} = U^T
+\]
+Quindi:
+
+\[
+P = U \begin{pmatrix} \lambda_+ & 0 \\ 0 & \lambda_- \end{pmatrix} U^T
+\]
+Calcoliamo come si trasforma l'operatore $\sigma_z$ nella base degli autostati di $P$:
+
+\[
+\tilde{\sigma}_z \equiv U^T \sigma_z U = \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+\]
+\[
+= \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix} = \frac{1}{2} \begin{pmatrix} 0 & 2 \\ 2 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \sigma_x
+\]
+L'operatore $\sigma_z$ \textbf{diventa puramente antidiagonale} nella base degli autovettori!
+
+Calcoliamo ora la traccia ciclica:
+
+\[
+\text{Tr}\left( \sigma_z P^r \sigma_z P^{N-r} \right) = \text{Tr}\left( \tilde{\sigma}_z \begin{pmatrix} \lambda_+^r & 0 \\ 0 & \lambda_-^r \end{pmatrix} \tilde{\sigma}_z \begin{pmatrix} \lambda_+^{N-r} & 0 \\ 0 & \lambda_-^{N-r} \end{pmatrix} \right)
+\]
+Moltiplichiamo i primi due blocchi:
+
+\[
+\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} \lambda_+^r & 0 \\ 0 & \lambda_-^r \end{pmatrix} = \begin{pmatrix} 0 & \lambda_-^r \\ \lambda_+^r & 0 \end{pmatrix}
+\]
+Moltiplichiamo per il terzo e quarto blocco:
+
+\[
+\begin{pmatrix} 0 & \lambda_-^r \\ \lambda_+^r & 0 \end{pmatrix} \begin{pmatrix} 0 & \lambda_-^{N-r} \\ \lambda_+^{N-r} & 0 \end{pmatrix} = \begin{pmatrix} \lambda_-^r \lambda_+^{N-r} & 0 \\ 0 & \lambda_+^r \lambda_-^{N-r} \end{pmatrix}
+\]
+Facendo la traccia (somma della diagonale):
+
+\[
+\text{Tr}\left( \sigma_z P^r \sigma_z P^{N-r} \right) = \lambda_+^r \lambda_-^{N-r} + \lambda_-^r \lambda_+^{N-r}
+\]
+Dividendo per $Z_N = \lambda_+^N + \lambda_-^N$:
+
+\[
+\langle \sigma_i \sigma_{i+r} \rangle = \frac{\lambda_+^r \lambda_-^{N-r} + \lambda_-^r \lambda_+^{N-r}}{\lambda_+^N + \lambda_-^N} = \frac{\left(\frac{\lambda_-}{\lambda_+}\right)^r + \left(\frac{\lambda_-}{\lambda_+}\right)^{N-r}}{1 + \left(\frac{\lambda_-}{\lambda_+}\right)^N}
+\]
+\subsection{Il Limite Termodinamico e la Derivazione di $\xi(T)$}
+Prendiamo ora il \textbf{limite termodinamico} $N \to \infty$, mantenendo la distanza di separazione tra gli spin $r$ fissa e finita. Poiché $\lambda_- < \lambda_+$, il rapporto è strettamente minore di 1:
+
+\[
+\frac{\lambda_-}{\lambda_+} = \frac{2\sinh(\beta J)}{2\cosh(\beta J)} = \tanh(\beta J) < 1 \qquad (\forall T > 0)
+\]
+Nel limite $N \to \infty$, i termini $\left(\frac{\lambda_-}{\lambda_+}\right)^{N-r} \to 0$ e $\left(\frac{\lambda_-}{\lambda_+}\right)^N \to 0$ svaniscono rigorosamente.
+
+Resta soltanto il primo termine:
+
+\[
+G(r) = \langle \sigma_i \sigma_{i+r} \rangle = \left( \frac{\lambda_-}{\lambda_+} \right)^r = \big[\tanh(\beta J) \big]^r
+\]
+Vogliamo esprimere questo decadimento nella forma universale continua \textbf{$e^{-r/\xi}$}:
+
+\[
+G(r) = \big[\tanh(\beta J) \big]^r \equiv e^{-r/\xi}
+\]
+Uguagliando gli esponenti facendo il logaritmo:
+
+\[
+\ln\big( e^{-r/\xi} \big) = \ln\left( \left[\frac{\lambda_-}{\lambda_+} \right]^r \right) \implies -\frac{r}{\xi} = r \ln\left( \frac{\lambda_-}{\lambda_+} \right) = -r \ln\left( \frac{\lambda_+}{\lambda_-} \right)
+\]
+Otteniamo la formula fondamentale e rigorosa per la \textbf{lunghezza di correlazione $\xi(T)$}:
+
+\[
+\mathbf{\xi(T) = \frac{1}{\ln\left( \frac{\lambda_+}{\lambda_-} \right)} = \frac{1}{\ln\left[\coth(\beta J) \right]} = -\frac{1}{\ln\left[\tanh\left(\frac{J}{k_B T}\right) \right]}}
+\]
+\subsection{Dimostrazione Rigorosa dell'Assenza di Transizione a $T > 0$}
+Analizziamo il comportamento di $G(r)$ e di $\xi(T)$ al variare della temperatura $T$.
+
+\subsubsection*{A. A qualsiasi temperatura finita $T > 0$}
+\begin{itemize}
+  \item Poiché $T > 0$, l'argomento $\beta J = \frac{J}{k_B T}$ è un numero reale finito e strettamente positivo.
+  \item La funzione tangente iperbolica soddisfa:
+  \[
+  0 < \tanh(\beta J) < 1
+  \]
+  \item Di conseguenza, l'argomento del logaritmo soddisfa $\coth(\beta J) > 1$, il che implica che:
+  \[
+  \mathbf{\xi(T) < \infty \quad \text{è FINITA per ogni } T > 0}
+  \]
+  \item Calcoliamo ora l'ordine a lungo raggio mandando la distanza tra gli spin all'infinito ($r \to \infty$):
+  \[
+  \lim_{r \to \infty} \langle \sigma_i \sigma_{i+r} \rangle = \lim_{r \to \infty} e^{-r/\xi} = 0
+  \]
+\end{itemize}
+\subsubsection*{Conclusione fisica:}
+Il correlatore a due punti decade a zero per grandi distanze: due spin sufficientemente lontani nella catena sono completamente disaccoppiati e orientati a caso. La magnetizzazione spontanea è rigorosamente nulla:
+
+\[
+m_0 = \lim_{r \to \infty} \sqrt{\langle \sigma_i \sigma_{i+r} \rangle} = 0 \quad \forall T > 0
+\]
+\textbf{Non può esistere alcuna fase ferromagnetica, né rottura spontanea di simmetria, né alcuna transizione di fase a temperatura finita in una dimensione!}
+
+\subsubsection*{B. Il limite a temperatura zero ($T \to 0^+$, cioè $\beta \to \infty$)}
+Cosa accade se raffreddiamo il sistema verso lo zero assoluto?
+
+Per $x \equiv \beta J \to \infty$:
+
+\[
+\tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}} = \frac{1 - e^{-2x}}{1 + e^{-2x}} \approx (1 - e^{-2x})(1 - e^{-2x}) \approx 1 - 2e^{-2x} = 1 - 2 e^{-2\beta J}
+\]
+Espandiamo il logaritmo per ricavare la divergenza asintotica di $\xi(T)$:
+
+\[
+\ln\left[\tanh(\beta J) \right] \approx \ln\left( 1 - 2e^{-2\beta J} \right) \approx -2e^{-2\beta J}
+\]
+Sostituendo nella definizione di $\xi$:
+
+\[
+\xi(T) = -\frac{1}{\ln[\tanh(\beta J)]} \approx \frac{1}{2e^{-2\beta J}} = \mathbf{\frac{1}{2} e^{2\beta J} = \frac{1}{2} \exp\left( \frac{2J}{k_B T} \right)}
+\]
+Quando $T \to 0$:
+
+\[
+\lim_{T \to 0^+} \xi(T) = \lim_{T \to 0^+} \frac{1}{2} e^{\frac{2J}{k_B T}} = +\infty
+\]
+La lunghezza di correlazione \textbf{diverge a infinito con legge esponenziale essenziale (non a legge di potenza!) unicamente a $T = 0$}.
+
+\begin{itemize}
+  \item \textbf{A $T = 0$:} $\tanh(\beta J) = 1 \implies G(r) = 1^r = 1 \quad \forall r$. Tutti gli spin della catena sono congelati nello stato fondamentale ferromagnetico ordinato (tutti SU oppure tutti GIÙ).
+  \item La "temperatura critica" del modello di Ising 1D è:
+  \[
+  T_c = 0
+  \]
+\end{itemize}
+\subsection{L'Argomento Intuitivo di Peierls: Perché le Fluttuazioni Distruggono l'Ordine in 1D}
+\textit{(Domanda classica gettonatissima agli esami orali: "Mi spieghi intuitivamente dal punto di vista termodinamico perché in 1D non c'è transizione e in 2D sì?")}
+
+Consideriamo la catena a $T = 0$, in cui tutti gli $N$ spin sono allineati:
+
+\[
+\uparrow \uparrow \uparrow \uparrow \uparrow \uparrow \dots \uparrow \uparrow \uparrow
+\]
+Creiamo un'eccitazione elementare: ribaltiamo tutti gli spin da un certo punto in poi, creando una \textbf{parete di dominio (domain wall)}:
+
+\[
+\uparrow \uparrow \uparrow \uparrow \Big| \downarrow \downarrow \downarrow \downarrow
+\]
+Calcoliamo la variazione dell'energia libera di Helmholtz $\Delta F = \Delta E - T \Delta S$ dovuta all'inserimento di questa parete di dominio:
+
+\begin{enumerate}
+  \item \textbf{Costo Energetico ($\Delta E$):} L'unico legame perturbato è quello attraverso la parete, dove due spin vicini sono antiparalleli ($\uparrow \downarrow$) invece che paralleli ($\uparrow \uparrow$):
+  \[
+  \Delta E = (-J)(-1) - (-J)(+1) = J - (-J) = 2J
+  \]
+  \item Il costo energetico è \textbf{finito e costante} (vale solo $2J$), indipendentemente da quanti milioni di spin abbiamo ribaltato!
+  \item \textbf{Guadagno Entropico ($\Delta S$):} La parete di dominio può essere posizionata tra una qualunque delle $N-1 \approx N$ coppie di siti della catena. Il numero di microstati accessibili è $\Omega = N$:
+  \[
+  \Delta S = k_B \ln \Omega = k_B \ln N
+  \]
+\end{enumerate}
+Valutiamo la variazione netta di energia libera:
+
+\[
+\Delta F = 2J - k_B T \ln N
+\]
+Nel limite termodinamico ($N \to \infty$):
+
+\begin{itemize}
+  \item Per qualsiasi temperatura, per quanto minuscola, purché \textbf{$T > 0$}:
+  \[
+  \lim_{N \to \infty} \Delta F = 2J - k_B T (\infty) = -\infty < 0
+  \]
+  \item Il guadagno entropico vince sempre sul modesto costo energetico $2J$!
+  \item Il sistema ha tutto l'interesse termodinamico a riempirsi spontaneamente di una miriade di pareti di dominio a costo zero. Queste pareti spezzettano la catena in isole disordinate di spin su e giù, \textbf{distruggendo istantaneamente qualsiasi correlazione a lungo raggio per ogni $T > 0$}!
+\end{itemize}
+\textit{(In 2 dimensioni, invece, creare una parete di dominio chiusa attorno a una goccia di spin ribaltati di raggio $L$ costa un'energia proporzionale al perimetro $\Delta E \propto L$, che per gocce macroscopiche scala all'infinito e riesce a resistere al disordine termico fino a una temperatura critica finita $k_B T_c \approx 2.269 J$)}.
+
+\subsection{Risoluzione dell'Esercizio d'Esame 13 (Compito 22.01.2020)}
+Nel compito del professor Potestio (foto 20200122_113005.jpg, Esercizio 13/15), compare letteralmente questa domanda:
+
+\textit{"1. Express the correlator $G^{(2)}(r)$ in terms of the correlation length $\xi$ and show that the 1D Ising model does not admit a phase transition at any finite temperature. 2. Show that $\xi$ diverges at $T = 0$."}
+
+Ecco la risposta formale e impeccabile da scrivere al compito:
+
+\begin{enumerate}
+  \item \textbf{Espressione del correlatore e assenza di transizione a $T > 0$:} Tramite il metodo della matrice di trasferimento a campo nullo ($h=0$), con autovalori $\lambda_+ = 2\cosh(\beta J)$ e $\lambda_- = 2\sinh(\beta J)$, il correlatore a due punti nel limite termodinamico $N \to \infty$ vale:
+  \[
+  G^{(2)}(r) = \langle \sigma_i \sigma_{i+r} \rangle = \left(\frac{\lambda_-}{\lambda_+}\right)^r = [\tanh(\beta J)]^r \equiv e^{-r/\xi(T)}
+  \]
+  \item dove la lunghezza di correlazione è data da:
+  \[
+  \xi(T) = -\frac{1}{\ln[\tanh(\beta J)]}
+  \]
+  \item Poiché per ogni $T > 0$ l'argomento $\beta J$ è finito, si ha $0 < \tanh(\beta J) < 1$, il che implica che $\xi(T)$ è strettamente finita. Di conseguenza:
+  \[
+  \lim_{r \to \infty} G^{(2)}(r) = \lim_{r \to \infty} e^{-r/\xi} = 0 \quad \forall T > 0
+  \]
+  \item Non essendovi ordine a lungo raggio ($m_0 = \sqrt{\lim_{r \to \infty} G(r)} = 0$), il modello di Ising 1D \textbf{non ammette alcuna transizione di fase a temperatura finita}.
+  \item \textbf{Divergenza di $\xi$ a $T = 0$:} Nel limite $T \to 0^+$ ($\beta J \to \infty$), espandiamo la tangente iperbolica:
+  \[
+  \tanh(\beta J) \approx 1 - 2e^{-2\beta J}
+  \]
+  \item Sviluppando il logaritmo al primo ordine:
+  \[
+  \ln[\tanh(\beta J)] \approx \ln(1 - 2e^{-2\beta J}) \approx -2e^{-2\beta J}
+  \]
+  \item Sostituendo nell'espressione della lunghezza di correlazione:
+  \[
+  \xi(T) \approx \frac{1}{2e^{-2\beta J}} = \frac{1}{2} e^{\frac{2J}{k_B T}}
+  \]
+  \item Prendendo il limite per $T \to 0^+$:
+  \[
+  \lim_{T \to 0^+} \xi(T) = \lim_{T \to 0^+} \frac{1}{2} \exp\left(\frac{2J}{k_B T}\right) = +\infty
+  \]
+  \item La lunghezza di correlazione diverge esponenzialmente solo allo zero assoluto, che rappresenta l'unico punto critico del sistema ($T_c = 0$).
+\end{enumerate}
+\subsection{Sintesi per l'esame: formule e passaggi-chiave da ricordare}
+\begin{enumerate}
+  \item \textbf{Correlatore a campo nullo:}
+  \[
+  G(r) = \langle \sigma_i \sigma_{i+r} \rangle = \left(\frac{\lambda_-}{\lambda_+}\right)^r = [\tanh(\beta J)]^r = e^{-r/\xi}
+  \]
+  \item \textbf{Formula esatta per $\xi(T)$:}
+  \[
+  \xi(T) = \frac{1}{\ln(\lambda_+/\lambda_-)} = -\frac{1}{\ln[\tanh(\beta J)]}
+  \]
+  \item \textbf{Comportamento a $T > 0$:} $\xi(T) < \infty \implies G(r) \xrightarrow{r \to \infty} 0 \implies m_0 = 0$ (nessuna transizione a $T > 0$).
+  \item \textbf{Comportamento asintotico a $T \to 0$:}
+  \[
+  \xi(T) \approx \frac{1}{2} e^{2J / k_B T} \xrightarrow{T \to 0} \infty
+  \]
+  \item \textbf{Argomento di Peierls:} Creare una parete di dominio costa un'energia finita $\Delta E = 2J$ ma fa guadagnare un'entropia divergente $\Delta S = k_B \ln N$; per $N \to \infty$, $\Delta F = 2J - k_B T \ln N \to -\infty$ per ogni $T > 0$, distruggendo l'ordine magnetico.
+\end{enumerate}

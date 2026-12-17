@@ -1,0 +1,206 @@
+\section{Unità 4.3 — Teoremi di Lee-Yang}
+\textit{(Fonti: Pathria pag. 407, 418–423, Huang pag. 220–225, dispense del corso STATISTICAL MECHANICS lecture notes.pdf pag. 67–74, 86–87)}
+
+\subsection{Intuizione Fisica: Il Paradosso Matematico delle Transizioni di Fase}
+All'Unità 4.1 abbiamo visto che le transizioni di fase si manifestano sperimentalmente attraverso \textbf{singolarità e discontinuità} nelle grandezze termodinamiche:
+
+\begin{itemize}
+  \item Nelle transizioni del primo ordine, la derivata prima dell'energia libera salta (discontinuità della densità o della magnetizzazione).
+  \item Nelle transizioni continue, le derivate seconde divergono (calore specifico, comprimibilità o suscettività vanno a infinito).
+\end{itemize}
+Tuttavia, se guardiamo la definizione microscopica della meccanica statistica per un sistema in un volume finito $V < \infty$, ci troviamo di fronte a un profondo paradosso matematico:
+
+\begin{enumerate}
+  \item La gran funzione di partizione $\mathcal{Q}(z, V, T)$ è definita come una somma di termini con pesi di Boltzmann strettamente positivi:
+  \[
+  \mathcal{Q}(z, V, T) = \sum_{N=0}^{N_{\max}(V)} z^N Q_N(V, T)
+  \]
+  \item Poiché gli atomi possiedono un nocciolo duro repulsivo (\textit{hard-core}), in un volume finito $V$ non possiamo stipare un numero infinito di particelle: esiste un numero massimo di impaccamento compatto $N_{\max} \sim V/\sigma^3$.
+  \item Dunque, per ogni $V < \infty$, \textbf{$\mathcal{Q}(z)$ è un banale polinomio di grado finito $N_{\max}$ nella fugacità $z$}, con tutti i coefficienti $Q_N > 0$ strettamente reali e positivi.
+  \item La pressione termodinamica è data dal logaritmo di questo polinomio:
+  \[
+  \frac{P}{k_B T} = \frac{1}{V} \ln \mathcal{Q}(z, V, T)
+  \]
+  \item Poiché tutti i $Q_N$ sono positivi e la fugacità fisica è reale e positiva ($z = e^{\beta \mu} > 0$), abbiamo $\mathcal{Q} \ge 1$ per ogni $z \ge 0$. L'argomento del logaritmo non si annulla mai sull'asse reale positivo.
+\end{enumerate}
+\textbf{La conseguenza matematica inevitabile è questa:} Per qualsiasi sistema finito (anche con $10^{20}$ particelle), $P(z)$ e tutte le sue derivate sono \textbf{funzioni analitiche, lisce e prive di qualunque singolarità} su tutto l'intervallo reale. Non possono esistere salti, né cuspidi, né infiniti a volume finito!
+
+Nel 1952, Tsung-Dao Lee e Chen-Ning Yang (premi Nobel per la fisica) risolsero definitivamente questo dilemma pubblicando due articoli storici. La loro risposta fu:
+
+\textit{Le singolarità termodinamiche nascono dalla distribuzione degli \textbf{zeri della funzione di partizione nel piano complesso}. A volume finito questi zeri risiedono lontani dall'asse reale; ma nel limite termodinamico $V \to \infty$, essi formano una linea continua che può \textbf{strozzare ("pizzicare") l'asse reale fisico}, generando la transizione di fase.}
+
+\subsection{Gli Zeri di Lee-Yang nel Piano Complesso della Fugacità}
+Estendiamo analiticamente la fugacità $z$ dall'asse reale al \textbf{piano complesso} $z \in \mathbb{C}$. Per il teorema fondamentale dell'algebra, il polinomio $\mathcal{Q}(z)$ di grado $N_{\max}$ ammette esattamente $N_{\max}$ radici complesse $\{z_1, z_2, \dots, z_{N_{\max}}\}$:
+
+\[
+\mathcal{Q}(z, V, T) = \prod_{k=1}^{N_{\max}(V)} \left( 1 - \frac{z}{z_k} \right)
+\]
+\subsubsection*{Proprietà matematiche delle radici complesse $z_k$:}
+\begin{enumerate}
+  \item \textbf{Nessuno zero sull'asse reale positivo:} Poiché tutti i coefficienti del polinomio $Q_N$ sono strettamente positivi, se valutiamo $\mathcal{Q}(z)$ per un qualunque numero reale $z \ge 0$, ogni addendo è positivo, quindi $\mathcal{Q}(z) \ge Q_0 = 1 > 0$. Dunque:
+  \[
+  z_k \notin \mathbb{R}^+ \quad \forall k \quad (\text{per ogni } V < \infty)
+  \]
+  \item \textbf{Simmetria rispetto all'asse reale (coniugio complesso):} Poiché il polinomio ha coefficienti reali, le radici complesse non reali si presentano sempre in \textbf{coppie a due a due complesse coniugate}:
+  \[
+  \mathcal{Q}(z_k) = 0 \implies \mathcal{Q}(z_k^*) = 0
+  \]
+\end{enumerate}
+Scriviamo ora il potenziale termodinamico fattorizzando il logaritmo:
+
+\[
+\frac{P(z, V)}{k_B T} = \frac{1}{V} \ln \mathcal{Q}(z) = \frac{1}{V} \sum_{k=1}^{N_{\max}} \ln \left( 1 - \frac{z}{z_k} \right)
+\]
+La densità numerica di particelle $n = 1/v$ si ottiene derivando rispetto a $\ln z$:
+
+\[
+n(z, V) = \frac{z}{V} \frac{\partial \ln \mathcal{Q}}{\partial z} = \frac{1}{V} \sum_{k=1}^{N_{\max}} \frac{z}{z - z_k}
+\]
+Finché $V$ è finito, la distanza tra l'asse reale positivo e il più vicino zero $z_k$ è finita: le funzioni $P(z)$ e $n(z)$ non incontrano mai il punto in cui il denominatore si annulla (singolarità polare o logaritmica), risultando perfettamente regolari.
+
+\subsection{I Due Teoremi Fondamentali di Lee-Yang}
+Lee e Yang formalizzarono il passaggio al \textbf{limite termodinamico} ($V \to \infty$ con $N_{\max}/V = \text{costante}$) enunciando due teoremi rigorosi:
+
+\subsubsection*{Primo Teorema di Lee-Yang (Esistenza del Limite Termodinamico)}
+\textit{Per ogni valore reale positivo della fugacità $z > 0$ e per una generica classe di potenziali fisici intermolecolari (a corto raggio con nocciolo duro), nel limite $V \to \infty$ la pressione intensiva:}
+
+\[
+\frac{P(z)}{k_B T} \equiv \lim_{V \to \infty} \frac{1}{V} \ln \mathcal{Q}(z, V, T)
+\]
+\textit{esiste, è finita, indipendente dalla forma del volume $V$, ed è una funzione continua e monotona non decrescente di $z$.}
+
+\subsubsection*{Secondo Teorema di Lee-Yang (Analiticità e Criterio di Transizione)}
+\textit{Sia $R$ una regione del piano complesso $z$ che contiene un segmento reale positivo. Se all'aumentare del volume $V \to \infty$ la regione $R$ rimane \textbf{completamente priva di zeri} della partizione $\mathcal{Q}(z)$, allora nel limite termodinamico la quantità $\frac{1}{V} \ln \mathcal{Q}$ converge a una funzione \textbf{analitica} in tutto $R$. In tale regione, le operazioni di derivata rispetto a $z$ e di limite termodinamico commutano liberamente:}
+
+\[
+n(z) = \lim_{V \to \infty} \frac{z}{V} \frac{\partial \ln \mathcal{Q}}{\partial z} = z \frac{\partial}{\partial z} \left[\lim_{V \to \infty} \frac{1}{V} \ln \mathcal{Q}(z) \right]
+\]
+
+\begin{verbatim}
+                     PIANO COMPLESSO DELLA FUGACITA z
+
+              Im(z) ^
+                    |         x (Zeri zk a V finito)
+                    |    x
+                    |  x
+                    | x
+                    |x
+       -------------+--------------o----------------------> Re(z)
+                    |             zc (Punto di pizzicamento a V -> inf)
+                    |x
+                    | x
+                    |  x
+                    |    x    x
+                    |
+\end{verbatim}
+\subsection{Il Meccanismo del "Pizzicamento" (\textit{Pinching}) e l'Ordine della Transizione}
+Cosa accade agli zeri quando il volume $V$ cresce verso l'infinito?
+
+\begin{itemize}
+  \item Il loro numero totale $N_{\max} \propto V$ cresce a dismisura (diventa dell'ordine di $10^{23}$).
+  \item I singoli punti discreti si infittiscono fino a diventare una \textbf{linea o distribuzione continua di zeri} nel piano complesso, descritta da una densità lineare di cariche/zeri $\rho(z)$.
+  \item Possono verificarsi due scenari fisici:
+\end{itemize}
+\subsubsection*{Scenario A: Nessuna Transizione di Fase (Fase Unica, es. gas ad alta temperatura)}
+La linea degli zeri complessi si arresta a una distanza finita dall'asse reale: esiste un "canale di sicurezza" aperto attorno all'asse reale privo di radici. Il Secondo Teorema garantisce che $P(z)$ e $n(z)$ rimangono analitiche per ogni valore reale di fugacità. Non vi è alcuna transizione di fase.
+
+\subsubsection*{Scenario B: Presenza di Transizione di Fase (Pizzicamento dell'Asse Reale)}
+All'aumentare di $V$, i due rami complessi coniugati di zeri si allungano verso l'asse reale positivo e \textbf{collidono su di esso in un punto critico $z = z_c$}:
+
+\[
+\lim_{V \to \infty} \text{Im}(z_k) = 0 \quad \text{per } \text{Re}(z_k) \to z_c
+\]
+Il punto reale $z_c$ separa l'asse reale in due regioni analitiche distinte e disconnesse:
+
+\begin{enumerate}
+  \item \textbf{Regione 1 ($z < z_c$):} Descrive la fase gassosa diluita.
+  \item \textbf{Regione 2 ($z > z_c$):} Descrive la fase liquida densa.
+\end{enumerate}
+Anche se per il Primo Teorema la pressione $P(z)$ rimane continua in $z_c$, la sua derivata prima (la densità numerica $n(z) = \frac{z}{k_B T}\frac{dP}{dz}$) \textbf{subisce un salto discontinuo}:
+
+\[
+\Delta n = n(z_c^+) - n(z_c^-) = \rho_L - \rho_G > 0
+\]
+\subsubsection*{Relazione elettrostatica ed estrazione dell'ordine della transizione:}
+Il potenziale di Lee-Yang ha una meravigliosa analogia con l'\textbf{elettrostatica bidimensionale}:
+
+\[
+\phi(z) \equiv \text{Re}\left[\frac{1}{V} \ln \mathcal{Q}(z) \right] = \int d^2z' \, \rho(z') \ln |z - z'| \implies \nabla^2 \phi(z) = 2\pi \rho(z)
+\]
+Il potenziale termodinamico è formalmente equivalente al \textbf{potenziale elettrostatico generato da una distribuzione di cariche piane con densità $\rho(z)$}!
+
+La densità lineare di cariche/zeri $\mu(s)$ nel punto in cui la curva attraversa l'asse reale determina direttamente il salto delle derivate termodinamiche per il teorema di Gauss:
+
+\begin{itemize}
+  \item \textbf{Transizione del 1° ordine:} La densità lineare di zeri al punto di contatto è finita e non nulla ($\mu(0) > 0$). Il campo elettrico (derivata prima) salta bruscamente, generando la discontinuità finita di densità:
+  \[
+  \Delta n = n_2 - n_1 = 2\pi z_c \, \mu(0)
+  \]
+  \item \textbf{Transizione del 2° ordine (continua):} La densità di zeri sfuma a zero nel punto di contatto ($\mu(s) \propto |s| \to 0$). La derivata prima (densità) è continua (nessun salto), ma la derivata seconda (compressibilità o suscettività) diverge a infinito!
+\end{itemize}
+\subsection{Il Teorema del Cerchio Unitario di Lee-Yang (Lattice Gas \& Modello di Ising)}
+Nei fluidi generici determinare la traiettoria esatta degli zeri nel piano $z$ è complicato. Tuttavia, Lee e Yang dimostrarono un teorema di bellezza matematica strabiliante per il \textbf{gas su reticolo (Lattice Gas)} e per il \textbf{modello di Ising ferromagnetico}.
+
+\subsubsection*{Mappatura tra Lattice Gas e Modello di Ising:}
+Consideriamo un reticolo di $N$ siti:
+
+\begin{itemize}
+  \item Nel \textbf{gas su reticolo}, ogni sito può essere vuoto ($n_i = 0$) o occupato al massimo da una particella ($n_i = 1$) per nocciolo duro sterico, con attrazione tra vicini $-\epsilon$.
+  \item Nel \textbf{modello di Ising}, ogni sito ha uno spin $\sigma_i = \pm 1$ con interazione ferromagnetica $-J$ e campo magnetico esterno $B$.
+\end{itemize}
+La corrispondenza formale tra le variabili microscopiche è esatta:
+
+\[
+\sigma_i = 2 n_i - 1 \iff n_i = \frac{1 + \sigma_i}{2}
+\]
+La fugacità del gas su reticolo $y$ corrisponde alla fugacità magnetica associata al campo esterno $B$:
+
+\[
+z \equiv e^{-2\beta \mu_B B}
+\]
+\subsubsection*{L'Enunciato del Teorema del Cerchio (Circle Theorem):}
+*Consideriamo un modello di Ising con accoppiamenti ferromagnetici arbitrari $J_{ij} \ge 0$ tra coppie di siti a qualsiasi distanza e in qualunque dimensione $d$. Sia $Z_N(z)$ la funzione di partizione espressa come polinomio nella variabile complessa $z = e^{-2\beta \mu_B B}$. \textbf{TUTTI gli zeri della funzione di partizione giacciono rigorosamente ed esattamente sulla circonferenza unitaria del piano complesso:}
+
+\[
+|z_k| = 1 \quad \forall k=1, \dots, N
+\]
+
+\begin{verbatim}
+                     TEOREMA DEL CERCHIO UNITARIO
+
+                              Im(z) ^
+                                    |     *
+                                *   |   *
+                              *     |     *
+                            *       |       *
+                           *        |        *
+                        ---*--------+--------*---> Re(z)
+                           *        |   0   * (z = 1, h = 0)
+                            *       |       *
+                              *     |     *
+                                *   |   *
+                                    |     *
+\end{verbatim}
+Tutte le radici possono essere scritte in coordinate polari come:
+
+\[
+z_k = e^{i \theta_k} \qquad \text{con } \theta_k \in (-\pi, \pi]
+\]
+\subsubsection*{Conseguenze fisiche fondamentali del Teorema del Cerchio:}
+\begin{itemize}
+  \item \textbf{La transizione può avvenire SOLO a campo esterno nullo ($B = 0$):} L'unico punto in cui la circonferenza unitaria $|z| = 1$ interseca l'asse reale positivo fisico ($\text{Im}(z) = 0, \text{Re}(z) > 0$) è il punto:
+  \[
+  z = 1 \iff e^{-2\beta \mu_B B} = 1 \iff B = 0
+  \]
+  \item Questo dimostra rigorosamente che \textbf{per qualsiasi campo magnetico finito $B \neq 0$, il ferromagnete non può mai subire alcuna transizione di fase}: l'isoterma di magnetizzazione è sempre una funzione analitica liscia!
+  \item \textbf{Il ruolo della temperatura critica $T_c$:}
+  \item \textbf{Per $T > T_c$ (fase paramagnetica ad alta temperatura):} Gli zeri sulla circonferenza lasciano un \textbf{arco vuoto aperto} attorno al punto $z = 1$ (nessuna radice ha angolo $\theta \approx 0$). Dunque, anche a campo nullo $B=0$, la funzione di partizione è analitica e la magnetizzazione spontanea è zero.
+  \item \textbf{Per $T < T_c$ (fase ferromagnetica a bassa temperatura):} Nel limite termodinamico $N \to \infty$, gli zeri densificano e \textbf{chiudono l'arco}, pizzicando il punto reale $z = 1$ ($\theta \to 0$)! Attraversando $z = 1$ da dentro a fuori il cerchio (variando il campo $B$ da positivo a negativo), la magnetizzazione salta bruscamente da $+M_0$ a $-M_0$: emerge la \textbf{magnetizzazione spontanea} macroscopica!
+\end{itemize}
+\subsection{Sintesi per l'esame: concetti e risposte-chiave}
+\begin{enumerate}
+  \item \textbf{Perché a $V < \infty$ non esistono transizioni di fase?} Perché a volume finito la gran partizione $\mathcal{Q}(z)$ è un polinomio di grado finito con coefficienti reali strettamente positivi; il suo logaritmo è analitico e regolare per tutti i valori fisici reali $z > 0$.
+  \item \textbf{Come nascono le singolarità nel limite termodinamico?} Nel limite $V \to \infty$, il numero di zeri complessi cresce a infinito e si addensa in linee continue che possono "pizzicare" l'asse reale fisico in un punto $z_c$, spezzando l'analiticità del potenziale termodinamico tra le diverse fasi.
+  \item \textbf{Cosa stabilisce il Teorema del Cerchio di Lee-Yang?} Per un sistema di Ising ferromagnetico (o gas su reticolo con attrazione), tutti gli zeri della funzione di partizione nella fugacità complessa $z = e^{-2\beta \mu_B B}$ giacciono \textbf{rigorosamente sulla circonferenza unitaria $|z| = 1$}.
+  \item \textbf{Cosa implica fisicamente il Teorema del Cerchio?} La circonferenza tocca l'asse reale positivo unicamente in $z = 1$ (ossia $B = 0$): la transizione ferromagnetica può aver luogo \textbf{esclusivamente a campo magnetico esterno nullo}.
+\end{enumerate}

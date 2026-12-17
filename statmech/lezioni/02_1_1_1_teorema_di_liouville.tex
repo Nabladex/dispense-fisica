@@ -1,0 +1,297 @@
+\section{Unità 1.1.1 --- Spazio delle Fasi, Densità d'Ensemble e Teorema di Liouville}
+
+\subsection{1. Intuizione Fisica: Dal Microstato all'Insieme Statistico (Ensemble)}
+
+Consideriamo un sistema classico costituito da \(N\) particelle identiche prive di struttura interna (ad esempio un gas nobile monoatomico) vincolate all'interno di un contenitore di volume \(V\).\\
+In meccanica classica, lo stato microscopico del sistema a un istante fissato \(t\) --- detto \textbf{microstato} --- è specificato in modo completo ed esaustivo assegnando le posizioni tridimensionali e i momenti coniugati di tutte le particelle:
+
+\[
+\mathbf{r} = (\mathbf{r}_1, \dots, \mathbf{r}_N), \quad \mathbf{p} = (\mathbf{p}_1, \dots, \mathbf{p}_N) \quad \text{con } \mathbf{r}_i, \mathbf{p}_i \in \mathbb{R}^3 \quad (i = 1, \dots, N)
+\]
+
+Dal punto di vista geometrico, questa coppia di vettori definisce un singolo punto rappresentativo:
+
+\[
+x \equiv (q, p) = (q_1, \dots, q_{3N}, p_1, \dots, p_{3N})
+\]
+
+che vive in uno spazio euclideo a \(6N\) dimensioni: lo \textbf{spazio delle fasi} \(\Gamma\).
+
+\begin{itemize}
+\item
+  \textbf{Perché la meccanica pura fallisce macroscopicamente?}Per un sistema macroscopico tipico, il numero di particelle è dell'ordine del numero di Avogadro, \(N \sim 10^{23}\). Lo spazio delle fasi ha quindi una dimensionalità astronomica (\(6N \sim 10^{24}\)). Risolvere analiticamente o numericamente le \(6N\) equazioni differenziali del moto accoppiate è impossibile, e tracciare la traiettoria del singolo atomo è termodinamicamente irrilevante. Negli esperimenti macroscopici non misuriamo le coordinate microscopiche, bensì grandezze medie come pressione, temperatura, magnetizzazione ed energia interna.\\
+\item
+  \textbf{L'idea di Gibbs: l'Ensemble Statistico:}Invece di seguire nel tempo l'evoluzione deterministica di un singolo sistema fisico isolato, Gibbs ha introdotto il concetto di \textbf{insieme statistico (ensemble)}: una collezione ideale costituita da un numero infinito \(\mathcal{N} \to \infty\) di copie mentali identiche del sistema macroscopico (stesso volume \(V\), stesso numero di particelle \(N\), stessa Hamiltoniana \(H\)). Ciascuna di queste copie si trova a un dato istante in uno specifico microstato compatibile con i vincoli macroscopici imposti.
+\end{itemize}
+
+Nello spazio delle fasi \(\Gamma\), l'ensemble appare come una ``nuvola'' continua o uno sciame di punti rappresentativi. Introduciamo quindi la \textbf{densità di probabilità nello spazio delle fasi} (o densità d'insieme) \(\rho(q, p; t)\):
+
+\[
+\rho(q, p; t) \, d^{3N}q \, d^{3N}p
+\]
+
+rappresenta la frazione di copie del sistema (ossia la probabilità oggettiva) che all'istante \(t\) si trovano nel volumetto infinitesimo \(d\Gamma \equiv d^{3N}q \, d^{3N}p\) centrato attorno al punto di coordinate \((q, p)\).\\
+Essendo una densità di probabilità, \(\rho\) deve essere non negativa ovunque e normalizzata a \(1\) sull'intero spazio \(\Gamma\):
+
+\[
+\rho(q, p; t) \ge 0, \quad \int_\Gamma \rho(q, p; t) \, d^{3N}q \, d^{3N}p = 1
+\]
+
+La misura sperimentale di una qualsiasi osservabile macroscopica \(A\) associata a una funzione microscopica dello spazio delle fasi \(a(q, p)\) (chiamata \emph{stimatore microscopico}) viene calcolata teoricamente come la media d'insieme pesata con \(\rho\):
+
+\[
+\langle A \rangle(t) = \int_\Gamma a(q, p) \, \rho(q, p; t) \, d^{3N}q \, d^{3N}p
+\]
+
+\subsection{2. Dinamica nello Spazio delle Fasi ed Equazione di Continuità}
+
+Ciascun membro dell'ensemble evolve deterministicamente nel tempo secondo le \textbf{equazioni canoniche di Hamilton}:
+
+\[
+\dot{q}_i = \frac{\partial H}{\partial p_i}, \quad \dot{p}_i = -\frac{\partial H}{\partial q_i} \qquad (i = 1, \dots, 3N)
+\]
+
+dove \(H(q, p)\) è l'Hamiltoniana classica del sistema.\\
+Ogni punto \(x(t) = (q(t), p(t))\) si muove nello spazio delle fasi seguendo una traiettoria determinata dal vettore velocità \(6N\)-dimensionale \(\mathbf{v}\):
+
+\[
+\mathbf{v} \equiv (\dot{q}*1, \dots, \dot{q}*{3N}, \dot{p}*1, \dots, \dot{p}*{3N}) = \left( \frac{\partial H}{\partial p_1}, \dots, \frac{\partial H}{\partial p_{3N}}, -\frac{\partial H}{\partial q_1}, \dots, -\frac{\partial H}{\partial q_{3N}} \right)
+\]
+
+Poiché le traiettorie hamiltoniane sono deterministiche e uniche (non si creano né si distruggono copie dei sistemi, cioè non vi sono ``sorgenti'' né ``pozzi'' di probabilità nello spazio delle fasi), il numero totale di punti dello sciame deve conservarsi rigidamente.\\
+Consideriamo una regione arbitraria a volume fisso \(\omega \subset \Gamma\) racchiusa da un'ipersuperficie chiusa \(\partial \omega = \sigma\).La variazione temporale della probabilità contenuta all'interno di \(\omega\) è:
+
+\[
+\frac{\partial}{\partial t} \int_\omega \rho \, d\omega = \int_\omega \frac{\partial \rho}{\partial t} \, d\omega
+\]
+
+Questa variazione deve essere bilanciata dal flusso netto di probabilità che attraversa il bordo \(\sigma\) verso l'esterno:
+
+\[
+\Phi_\sigma = \int_\sigma \rho \, \mathbf{v} \cdot \hat{\mathbf{n}} \, d\sigma
+\]
+
+dove \(\hat{\mathbf{n}}\) è il versore normale uscente da \(d\sigma\). Applicando il \textbf{teorema della divergenza} a \(6N\) dimensioni:
+
+\[
+\int_\sigma \rho \, \mathbf{v} \cdot \hat{\mathbf{n}} \, d\sigma = \int_\omega \nabla_\Gamma \cdot (\rho \mathbf{v}) \, d\omega
+\]
+
+dove l'operatore di divergenza nello spazio delle fasi è definito esplicitamente come:\\
+\strut \\
+\[
+\nabla_\Gamma \cdot (\rho \mathbf{v}) \equiv \sum_{i=1}^{3N} \left\frac{\partial (\rho \dot{q}_i)}{\partial q_i} + \frac{\partial (\rho \dot{p}_i)}{\partial p_i} \right \
+\]
+
+Uguagliando la derivata temporale all'opposto del flusso uscente:\\
+\strut \\
+\[
+\int_\omega \left\frac{\partial \rho}{\partial t} + \nabla_\Gamma \cdot (\rho \mathbf{v}) \right d\omega = 0 \
+\]
+
+Poiché il volume di integrazione \(\omega\) è del tutto arbitrario, l'integrando deve annullarsi identicamente in ogni punto dello spazio delle fasi. Otteniamo così la rigorosa \textbf{equazione di continuità per la densità d'ensemble}:
+
+\[
+\frac{\partial \rho}{\partial t} + \nabla_\Gamma \cdot (\rho \mathbf{v}) = 0
+\]
+
+\subsection{3. Divergenza Nulla del Campo di Velocità (Incomprimibilità)}
+
+Sviluppiamo la divergenza del prodotto nell'equazione di continuità applicando la regola di Leibniz:
+
+\[
+\nabla_\Gamma \cdot (\rho \mathbf{v}) = \mathbf{v} \cdot \nabla_\Gamma \rho + \rho \, (\nabla_\Gamma \cdot \mathbf{v})
+\]
+
+Scritto per componenti:\\
+\strut \\
+\[
+\sum_{i=1}^{3N} \left\frac{\partial (\rho \dot{q}_i)}{\partial q_i} + \frac{\partial (\rho \dot{p}_i)}{\partial p_i} \right = \sum_{i=1}^{3N} \left( \dot{q}_i \frac{\partial \rho}{\partial q_i} + \dot{p}*i \frac{\partial \rho}{\partial p_i} \right) + \rho \sum*{i=1}^{3N} \left( \frac{\partial \dot{q}_i}{\partial q_i} + \frac{\partial \dot{p}_i}{\partial p_i} \right) \
+\]
+
+Calcoliamo il termine \(\nabla_\Gamma \cdot \mathbf{v}\) (la \emph{compressibilità dello spazio delle fasi}) sfruttando le equazioni canoniche di Hamilton:
+
+\[
+\frac{\partial \dot{q}_i}{\partial q_i} = \frac{\partial}{\partial q_i} \left( \frac{\partial H}{\partial p_i} \right) = \frac{\partial^2 H}{\partial q_i \partial p_i}
+\]
+
+\[
+\frac{\partial \dot{p}_i}{\partial p_i} = \frac{\partial}{\partial p_i} \left( -\frac{\partial H}{\partial q_i} \right) = -\frac{\partial^2 H}{\partial p_i \partial q_i}
+\]
+
+Poiché l'Hamiltoniana \(H(q, p)\) è una funzione regolare (di classe \(C^2\)), il \textbf{teorema di Schwarz} assicura che l'ordine delle derivazioni parziali miste è invertibile:
+
+\[
+\frac{\partial^2 H}{\partial q_i \partial p_i} = \frac{\partial^2 H}{\partial p_i \partial q_i}
+\]
+
+Di conseguenza, ciascun addendo della sommatoria si annulla termine a termine:
+
+\[
+\frac{\partial \dot{q}_i}{\partial q_i} + \frac{\partial \dot{p}_i}{\partial p_i} = \frac{\partial^2 H}{\partial q_i \partial p_i} - \frac{\partial^2 H}{\partial p_i \partial q_i} = 0 \quad (\forall i = 1, \dots, 3N)
+\]
+
+Dunque:
+
+\[
+\nabla_\Gamma \cdot \mathbf{v} \equiv \sum_{i=1}^{3N} \left( \frac{\partial \dot{q}_i}{\partial q_i} + \frac{\partial \dot{p}_i}{\partial p_i} \right) = 0
+\]
+
+\textbf{Significato fisico profondo:}Il campo delle velocità microscopiche nello spazio delle fasi è \textbf{rigorosamente solenoidale (a divergenza nulla)}. Lo sciame delle traiettorie microscopiche si muove esattamente come un \textbf{fluido incomprimibile}. Un volumetto infinitesimo \(d\Gamma_t = d^{3N}q(t) \, d^{3N}p(t)\) guidato dalle equazioni di Hamilton può deformarsi, allungarsi o contorcersi drammaticamente a causa di moti caotici e non lineari, ma il suo volume complessivo nello spazio delle fasi resta rigorosamente invariato nel tempo:
+
+\[
+d\Gamma_t = d\Gamma_0 \iff J(t) \equiv \det \left( \frac{\partial (q(t), p(t))}{\partial (q(0), p(0))} \right) = 1
+\]
+
+(l'evoluzione temporale classica hamiltoniana è una trasformazione canonica continua, con determinante Jacobiano identicamente pari a 1).
+
+\subsection{\texorpdfstring{4. La Derivazione del Teorema di Liouville: \(d\rho / dt = 0\)}{4. La Derivazione del Teorema di Liouville: d\textbackslash rho / dt = 0}}
+
+Sostituendo la divergenza nulla \(\nabla_\Gamma \cdot \mathbf{v} = 0\) nell'equazione di continuità, il termine proporzionale a \(\rho\) scompare, lasciando:
+
+\[
+\frac{\partial \rho}{\partial t} + \sum_{i=1}^{3N} \left( \dot{q}_i \frac{\partial \rho}{\partial q_i} + \dot{p}_i \frac{\partial \rho}{\partial p_i} \right) = 0
+\]
+
+Riconosciamo al primo membro la definizione classica della \textbf{derivata temporale totale (o derivata lagrangiana/sostanziale)} della funzione \(\rho(q(t), p(t); t)\) calcolata lungo la traiettoria fisica di un elemento di volume fluido:
+
+\[
+\frac{d\rho}{dt} \equiv \frac{\partial \rho}{\partial t} + \sum_{i=1}^{3N} \left( \frac{\partial \rho}{\partial q_i} \frac{dq_i}{dt} + \frac{\partial \rho}{\partial p_i} \frac{dp_i}{dt} \right) = 0
+\]
+
+Questo risultato costituisce l'enunciato del \textbf{Teorema di Liouville}:\\
+\emph{La densità di probabilità nello spazio delle fasi \(\rho\) attorno a qualunque punto rappresentativo rimane costante durante il moto del punto stesso.}Ovvero: se un osservatore ``sale a bordo'' di un punto del sistema e ne segue l'orbita nello spazio delle fasi, vede la densità di punti circostante restare invariabile per tutti i tempi:
+
+\[
+\rho(q(t), p(t); t) = \rho(q(0), p(0); 0\)
+\]
+
+\subsection{5. L'Equazione di Liouville e la Condizione di Equilibrio Statistico}
+
+Riscriviamo l'equazione di continuità esplicitando la derivata parziale temporale \(\frac{\partial \rho}{\partial t}\) (detta \emph{visione euleriana}, in cui ci posizioniamo in un punto geometrico fisso dello spazio delle fasi e osserviamo come varia la densità del fluido che vi transita):
+
+\[
+\frac{\partial \rho}{\partial t} = -\sum_{i=1}^{3N} \left( \dot{q}_i \frac{\partial \rho}{\partial q_i} + \dot{p}_i \frac{\partial \rho}{\partial p_i} \right)
+\]
+
+Sostituiamo le equazioni di moto di Hamilton per \(\dot{q}_i\) e \(\dot{p}_i\):
+
+\[
+\frac{\partial \rho}{\partial t} = -\sum_{i=1}^{3N} \left( \frac{\partial \rho}{\partial q_i} \frac{\partial H}{\partial p_i} - \frac{\partial \rho}{\partial p_i} \frac{\partial H}{\partial q_i} \right)
+\]
+
+Ricordiamo la definizione formale di \textbf{Parentesi di Poisson} tra due funzioni generiche \(A(q, p)\) e \(B(q, p)\) definite sullo spazio delle fasi:
+
+\[
+\{A, B\}*{PB} \equiv \sum*{i=1}^{3N} \left( \frac{\partial A}{\partial q_i} \frac{\partial B}{\partial p_i} - \frac{\partial A}{\partial p_i} \frac{\partial B}{\partial q_i} \right)
+\]
+
+La sommatoria al secondo membro coincide con la parentesi di Poisson tra \(\rho\) e l'Hamiltoniana \(H\). Otteniamo così la celebre \textbf{Equazione di Liouville}:
+
+\[
+\frac{\partial \rho}{\partial t} = -\{\rho, H\}*{PB} \iff \frac{\partial \rho}{\partial t} + \{\rho, H\}*{PB} = 0
+\]
+
+\paragraph{Attenzione all'insidia d'esame sul segno:}
+
+Per una generica grandezza osservabile esplicita \(A(q, p; t)\), la derivata temporale lungo le traiettorie è data da:
+
+\[
+\frac{dA}{dt} = \frac{\partial A}{\partial t} + \{A, H\}_{PB}
+\]
+
+Per la densità di probabilità \(\rho\), invece, il teorema di Liouville impone \(d\rho/dt = 0\), da cui consegue:
+
+\[
+\frac{\partial \rho}{\partial t} = -\{\rho, H\}_{PB}
+\]
+
+La presenza del segno meno riflette la struttura delle equazioni di continuità. In meccanica quantistica ritroveremo l'analogo esatto con l'equazione di Liouville-von Neumann per la matrice densità:\\
+\strut \\
+\[
+i\hbar \frac{\partial \hat{\rho}}{\partial t} = \hat{H}, \hat{\rho} \iff \frac{\partial \hat{\rho}}{\partial t} = -\frac{1}{i\hbar}\hat{\rho}, \hat{H} \
+\]
+
+\subsection{6. La Condizione di Equilibrio Termodinamico}
+
+Un sistema si trova all'\textbf{equilibrio macroscopico (ensemble stazionario)} quando la distribuzione di probabilità non varia esplicitamente nel tempo:
+
+\[
+\frac{\partial \rho}{\partial t} = 0
+\]
+
+Affinché un ensemble sia stazionario, l'equazione di Liouville impone che la parentesi di Poisson con l'Hamiltoniana si annulli:
+
+\[
+\{\rho, H\}_{PB} = 0
+\]
+
+Come si realizza questa condizione matematica?
+
+\begin{itemize}
+\item
+  \textbf{\(\rho\) dipende dalle coordinate \((q, p)\) esclusivamente tramite l'Hamiltoniana del sistema \(H(q, p)\)}:\\
+\item
+  \[
+  \rho(q, p) = f(H(q, p))
+  \]
+\item
+  \textbf{Dimostrazione analitica:}Calcoliamo le derivate parziali di \(\rho\) usando la regola della catena:\\
+\item
+  \[
+  \frac{\partial \rho}{\partial q_i} = \frac{df}{dH} \frac{\partial H}{\partial q_i} = f'(H) \frac{\partial H}{\partial q_i}
+  \]
+\item
+  \[
+  \frac{\partial \rho}{\partial p_i} = \frac{df}{dH} \frac{\partial H}{\partial p_i} = f'(H) \frac{\partial H}{\partial p_i}
+  \]
+\item
+  Sostituendo queste espressioni nella parentesi di Poisson:\\
+\item
+  \hfill\break
+  \[
+  \{\rho, H\}*{PB} = \sum*{i=1}^{3N} \left( \leftf'(H) \frac{\partial H}{\partial q_i} \right \frac{\partial H}{\partial p_i} - \leftf'(H) \frac{\partial H}{\partial p_i} \right \frac{\partial H}{\partial q_i} \right) \
+  \]
+\item
+  Raccogliendo lo scalare \(f'(H)\) all'esterno della sommatoria:\\
+\item
+  \[
+  \{\rho, H\}*{PB} = f'(H) \sum*{i=1}^{3N} \left( \frac{\partial H}{\partial q_i} \frac{\partial H}{\partial p_i} - \frac{\partial H}{\partial p_i} \frac{\partial H}{\partial q_i} \right)
+  \]
+\item
+  All'interno della parentesi tonda i due termini sono identici e si annullano per ciascun indice \(i\):\\
+\item
+  \[
+  \frac{\partial H}{\partial q_i} \frac{\partial H}{\partial p_i} - \frac{\partial H}{\partial p_i} \frac{\partial H}{\partial q_i} = 0
+  \]
+\item
+  Dunque:\\
+\item
+  \[
+  \{\rho, H\}*{PB} = f'(H) \, \{H, H\}*{PB} = f'(H) \cdot 0 = 0
+  \]
+\item
+  poiché la parentesi di Poisson di una qualunque grandezza con se stessa è identicamente nulla.\\
+\item
+  \emph{Questo risultato teorico pone le fondamenta degli insiemi statistici all'equilibrio:}\\
+\item
+  Se scegliamo \(f(H) \propto \delta(H(q, p) - E)\), otteniamo l'\textbf{Insieme Microcanonico}.\\
+\item
+  Se scegliamo \(f(H) \propto e^{-\beta H(q, p)}\), otteniamo l'\textbf{Insieme Canonico}.\\
+\item
+  \textbf{\(\rho\) dipende da ulteriori costanti del moto globali:}Se il sistema possiede altre grandezze conservate \(I_k(q, p)\) in involuzione con l'Hamiltoniana (\(\{I_k, H\}_{PB} = 0\), come il momento lineare totale per invarianza traslazionale o il momento angolare per invarianza rotazionale), \(\rho\) può essere una funzione generica \(f(H, I_1, I_2, \dots)\).
+\end{itemize}
+
+\subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Teorema di Liouville:} \(\frac{d\rho}{dt} = 0\) lungo le traiettorie hamiltoniane.\\
+\item
+  \textbf{Incomprimibilità del volume di fase:} \(\nabla_\Gamma \cdot \mathbf{v} = 0 \iff d\Gamma_t = d\Gamma_0\) (le trasformazioni temporali hamiltoniane sono canoniche e hanno Jacobiano \(J = 1\)).\\
+\item
+  \textbf{Equazione di Liouville:} \(\frac{\partial \rho}{\partial t} = -\{\rho, H\}_{PB}\).\\
+\item
+  \textbf{Condizione di equilibrio:} \(\frac{\partial \rho}{\partial t} = 0 \implies \{\rho, H\}_{PB} = 0\), la cui soluzione fondamentale e generale è una distribuzione che dipende solo dall'energia, \(\rho(q, p) = f(H(q, p))\).
+\end{enumerate}

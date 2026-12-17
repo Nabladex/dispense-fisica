@@ -1,0 +1,292 @@
+\section{Unità 6.1 — Ipotesi di Scaling di Widom e Relazioni tra Esponenti Critici}
+\textit{(Fonti: Pathria Cap. 12, pag. 446–450, 456–460; Cap. 14, pag. 540–543, dispense del corso STATISTICAL MECHANICS lecture notes.pdf pag. 94–102, Tuckerman pag. 637–640)}
+
+\subsection{Intuizione Fisica: Perché Serviva l'Ipotesi di Scaling?}
+Nei moduli precedenti abbiamo incontrato una situazione apparentemente paradossale:
+
+\begin{enumerate}
+  \item \textbf{La Teoria di Landau (Campo Medio):} descriveva la transizione con una bella teoria analitica, ma falliva quantitativamente prevedendo sempre gli stessi esponenti rigidi:
+  \[
+  \alpha = 0, \quad \beta = 1/2, \quad \gamma = 1, \quad \delta = 3, \quad \nu = 1/2, \quad \eta = 0
+  \]
+  \item \textbf{Gli Esperimenti e i Modelli Esatti (Ising 2D):} mostravano esponenti reali completamente diversi (ad esempio, in Ising 2D si ha $\beta = 1/8$, $\gamma = 7/4$, $\nu = 1$, $\eta = 1/4$).
+\end{enumerate}
+Tuttavia, confrontando i dati sperimentali tra sistemi chimicamente diversissimi (fluidi semplici, miscele binarie, ferromagneti unassiali), emerse una regolarità sorprendente:
+
+\begin{itemize}
+  \item Anche se i singoli esponenti cambiano da una classe di universalità all'altra, \textbf{le combinazioni algebriche tra di essi danno sempre identici numeri interi o costanti}.
+  \item Ad esempio:
+  \item Nel campo medio: $\alpha + 2\beta + \gamma = 0 + 2(1/2) + 1 = 2$.
+  \item In Ising 2D esatto: $\alpha + 2\beta + \gamma = 0 + 2(1/8) + 7/4 = 0 + 2/8 + 14/8 = 16/8 = 2$.
+\end{itemize}
+Perché accade questo? Nel 1965 Benjamin Widom propose una spiegazione geniale: Vicino al punto critico ($t = \frac{T - T_c}{T_c} \to 0$, $h \to 0$), l'unica lunghezza rilevante del sistema diventa la lunghezza di correlazione macroscopica $\xi \to \infty$. I dettagli microscopici del reticolo o del potenziale atomico perdono importanza. Di conseguenza, \textbf{l'energia libera termodinamica non è una funzione arbitraria a due variabili indipendenti $t$ ed $h$, ma una funzione omogenea generalizzata (scaling)}.
+
+Questo implica che \textbf{dei 6 esponenti critici ($\alpha, \beta, \gamma, \delta, \nu, \eta$), solo 2 sono indipendenti}! Gli altri 4 si ricavano per via puramente algebrica.
+
+\subsection{Proprietà di Omogeneità dell'Energia Libera Singolare}
+Dividiamo la densità di energia libera per spin (o per particella) $\psi(t, h) = \frac{F}{N k_B T}$ in una parte regolare (che non dà singolarità) e in una \textbf{parte singolare $\psi_s(t, h)$} che governa la transizione di fase:
+
+\[
+\psi(t, h) = \psi_{\text{reg}}(t, h) + \psi_s(t, h)
+\]
+\subsubsection*{L'ipotesi di omogeneità di Widom}
+Una funzione $f(x, y)$ si dice \textbf{omogenea generalizzata} se, riscalando le variabili di scala con un fattore arbitrario $\ell > 0$, la funzione riscala moltiplicandosi per una potenza globale di $\ell$:
+
+\[
+\psi_s(\ell^{y_t} t, \, \ell^{y_h} h) = \ell^d \psi_s(t, h) \iff \mathbf{\psi_s(t, h) = \ell^{-d} \psi_s(\ell^{y_t} t, \, \ell^{y_h} h)}
+\]
+dove:
+
+\begin{itemize}
+  \item $d$ è la dimensionalità spaziale del sistema.
+  \item $y_t$ e $y_h$ sono due numeri caratteristici (gli esponenti di scaling termico e magnetico, che nel Gruppo di Rinormalizzazione si riveleranno essere gli autovalori degli operatori rilevanti).
+\end{itemize}
+\subsubsection*{Riduzione da due variabili a una sola variabile di scala}
+Poiché la relazione deve valere per \textbf{qualsiasi} fattore di dilatazione $\ell > 0$, scegliamo un valore furbo di $\ell$ che elimini la dipendenza esplicita da $t$. Poniamo:
+
+\[
+\ell^{y_t} |t| = 1 \implies \ell = |t|^{-1/y_t}
+\]
+Sostituendo questo valore di $\ell$ nell'espressione dell'energia libera:
+
+\[
+\psi_s(t, h) = \Big( |t|^{-1/y_t} \Big)^{-d} \psi_s\left( \pm 1, \, \frac{h}{|t|^{y_h / y_t}} \right) = |t|^{d / y_t} \psi_s\left( \pm 1, \, \frac{h}{|t|^{y_h / y_t}} \right)
+\]
+Definiamo:
+
+\begin{enumerate}
+  \item L'esponente combinato di scala del campo magnetico:
+  \[
+  \Delta \equiv \frac{y_h}{y_t}
+  \]
+  \item La funzione universale di una sola variabile adimensionale $x = \frac{h}{|t|^\Delta}$ (con due rami $f_+$ per $t > 0$ e $f_-$ per $t < 0$):
+  \[
+  f_\pm\left( \frac{h}{|t|^\Delta} \right) \equiv \psi_s\left( \pm 1, \, \frac{h}{|t|^\Delta} \right)
+  \]
+\end{enumerate}
+L'energia libera singolare assume la celebre \textbf{forma di scaling di Widom}:
+
+\[
+\mathbf{\psi_s(t, h) = |t|^{2 - \alpha} f_\pm\left( \frac{h}{|t|^\Delta} \right)}
+\]
+dove abbiamo identificato l'esponente di testa con il calore specifico:
+
+\[
+2 - \alpha \equiv \frac{d}{y_t} \implies \alpha = 2 - \frac{d}{y_t}
+\]
+\subsection{Derivazione delle Grandezze Termodinamiche dall'Energia Libera}
+Tutte le grandezze termodinamiche macroscopiche sono derivate prime o seconde di $\psi_s(t, h)$:
+
+\begin{enumerate}
+  \item \textbf{Calore specifico a campo nullo ($C_h$):}
+  \item Derivando due volte rispetto alla temperatura $t$ per $h = 0$:
+  \[
+  C_h = -T \frac{\partial^2 \psi_s}{\partial t^2} \propto |t|^{(2 - \alpha) - 2} f_\pm(0) \propto |t|^{-\alpha}
+  \]
+  \item L'esponente $\alpha$ descrive esattamente la divergenza di $C_h$!
+  \item \textbf{Magnetizzazione spontanea ($m$):}
+  \item È la derivata prima rispetto al campo $h$ valutata per $h \to 0$ nella fase a bassa temperatura ($t < 0$):
+  \[
+  m(t, h) = -\left( \frac{\partial \psi_s}{\partial h} \right)_t = -|t|^{2 - \alpha} \cdot \frac{1}{|t|^\Delta} f'_-\left( \frac{h}{|t|^\Delta} \right) = -|t|^{2 - \alpha - \Delta} f'_-\left( \frac{h}{|t|^\Delta} \right)
+  \]
+  \item Mandando $h \to 0$ a $t < 0$, poiché $f'_-(0) = \text{costante finita} \neq 0$:
+  \[
+  m_0(t) \propto |t|^{2 - \alpha - \Delta} \equiv |t|^\beta
+  \]
+  \item Identifichiamo immediatamente:
+  \[
+  \mathbf{\beta = 2 - \alpha - \Delta}
+  \]
+  \item \textbf{Suscettività magnetica isoterma ($\chi$):}
+  \item È la derivata seconda rispetto al campo $h$ per $h \to 0$:
+  \[
+  \chi(t) = -\left( \frac{\partial^2 \psi_s}{\partial h^2} \right)_t = -|t|^{2 - \alpha - 2\Delta} f''_\pm(0) \propto |t|^{-(2\Delta + \alpha - 2)} \equiv |t|^{-\gamma}
+  \]
+  \item Identifichiamo:
+  \[
+  \mathbf{\gamma = 2\Delta + \alpha - 2}
+  \]
+  \item \textbf{Isoterma critica a $t = 0$ (esponente $\delta$):}
+  \item All'isoterma critica, $t = 0$, quindi l'argomento $x = h/|t|^\Delta \to \infty$. Affinché la magnetizzazione $m(t, h)$ non diverga né si annulli al tendere di $t \to 0$, la funzione $f'(x)$ per grandi valori dell'argomento $x \to \infty$ deve comportarsi asintoticamente come una potenza pura:
+  \[
+  f'(x) \propto x^p \implies m \propto |t|^{2 - \alpha - \Delta} \left( \frac{h}{|t|^\Delta} \right)^p = h^p |t|^{2 - \alpha - \Delta - p\Delta}
+  \]
+  \item Perché il termine in $|t|$ scompaia a $t = 0$, l'esponente di $|t|$ deve annullarsi identicamente:
+  \[
+  2 - \alpha - \Delta - p\Delta = 0 \implies p = \frac{2 - \alpha - \Delta}{\Delta} = \frac{\beta}{\Delta}
+  \]
+  \item Dunque a $t = 0$ abbiamo:
+  \[
+  m \propto h^{\beta / \Delta} \iff h \propto m^{\Delta / \beta}
+  \]
+  \item Confrontando con la definizione $h \propto m^\delta$:
+  \[
+  \mathbf{\delta = \frac{\Delta}{\beta}}
+  \]
+\end{enumerate}
+\subsection{Derivazione delle Prime Due Leggi di Scala Termodinamiche}
+Mettiamo insieme le espressioni ricavate sopra:
+
+\[
+\begin{cases} \beta = 2 - \alpha - \Delta \\ \gamma = 2\Delta + \alpha - 2 \\ \delta = \frac{\Delta}{\beta} \end{cases}
+\]
+\subsubsection*{1. La Relazione di Rushbrooke: $\alpha + 2\beta + \gamma = 2$}
+Dalla prima equazione ricaviamo $\Delta$:
+
+\[
+\Delta = 2 - \alpha - \beta
+\]
+Sostituiamo questa espressione per $\Delta$ nell'equazione di $\gamma$:
+
+\[
+\gamma = 2(2 - \alpha - \beta) + \alpha - 2 = 4 - 2\alpha - 2\beta + \alpha - 2 = 2 - \alpha - 2\beta
+\]
+Portando tutti gli esponenti a sinistra:
+
+\[
+\mathbf{\alpha + 2\beta + \gamma = 2} \qquad \text{\textbf{(Legge di Rushbrooke)}}
+\]
+\begin{itemize}
+  \item \textbf{Verifica Campo Medio:} $0 + 2(1/2) + 1 = 2$. Vale esattamente!
+  \item \textbf{Verifica Ising 2D:} $0 + 2(1/8) + 7/4 = 1/4 + 7/4 = 8/4 = 2$. Vale esattamente!
+\end{itemize}
+\subsubsection*{2. La Relazione di Widom: $\gamma = \beta(\delta - 1)$}
+Dalla relazione di $\delta$ abbiamo:
+
+\[
+\Delta = \beta \delta
+\]
+Ma sappiamo anche che:
+
+\[
+\Delta = 2 - \alpha - \beta
+\]
+E dalla legge di Rushbrooke sappiamo che $2 - \alpha = 2\beta + \gamma$. Sostituendolo:
+
+\[
+\Delta = (2\beta + \gamma) - \beta = \beta + \gamma
+\]
+Uguagliando le due espressioni per $\Delta$:
+
+\[
+\beta \delta = \beta + \gamma \implies \gamma = \beta \delta - \beta
+\]
+Raccogliendo $\beta$:
+
+\[
+\mathbf{\gamma = \beta(\delta - 1)} \qquad \text{\textbf{(Legge di Widom)}}
+\]
+\begin{itemize}
+  \item \textbf{Verifica Campo Medio:} $\beta(\delta - 1) = \frac{1}{2}(3 - 1) = \frac{1}{2}(2) = 1 = \gamma$. Perfetto!
+  \item \textbf{Verifica Ising 2D:} $\beta(\delta - 1) = \frac{1}{8}(15 - 1) = \frac{14}{8} = \frac{7}{4} = \gamma$. Perfetto!
+\end{itemize}
+\subsection{Scaling della Funzione di Correlazione e Relazione di Fisher}
+Consideriamo ora la funzione di correlazione a due punti $G(r; t) = \langle \sigma(0) \sigma(r) \rangle - \langle \sigma \rangle^2$ a campo nullo. Ricordiamo le definizioni degli esponenti spaziali dell'Unità 4.1:
+
+\begin{itemize}
+  \item La lunghezza di correlazione diverge come: $\xi(t) \propto |t|^{-\nu}$.
+  \item Esattamente al punto critico ($t = 0$, dove $\xi = \infty$), la correlazione decade come:
+  \[
+  G(r; 0) \propto \frac{1}{r^{d - 2 + \eta}}
+  \]
+\end{itemize}
+\subsubsection*{L'ipotesi di scaling spaziale}
+In prossimità del punto critico, l'unica scala di lunghezza rilevante nel sistema è $\xi(t)$. Pertanto, la distanza $r$ deve entrare nella funzione di correlazione \textbf{esclusivamente attraverso il rapporto adimensionale $r/\xi$}:
+
+\[
+G(r; t) = \frac{1}{r^{d - 2 + \eta}} \, \mathcal{D}\left( \frac{r}{\xi} \right) = \frac{1}{r^{d - 2 + \eta}} \, \mathcal{D}\big( r |t|^\nu \big)
+\]
+dove $\mathcal{D}(y)$ è una funzione universale che vale $1$ per $y \to 0$ e decade esponenzialmente per $y \gg 1$ ($\mathcal{D}(y) \sim e^{-y}$).
+
+\subsubsection*{Il Teorema di Fluttuazione-Dissipazione per la suscettività}
+Dalla termodinamica statistica sappiamo che la suscettività magnetica è l'integrale su tutto lo spazio della funzione di correlazione:
+
+\[
+\chi(t) = \frac{1}{k_B T} \int d^d r \, G(r; t) \propto \int_0^\infty dr \, r^{d-1} \, G(r; t)
+\]
+Sostituendo la forma di scaling di $G(r; t)$:
+
+\[
+\chi(t) \propto \int_0^\infty dr \, r^{d-1} \, \frac{1}{r^{d - 2 + \eta}} \, \mathcal{D}\big( r |t|^\nu \big) = \int_0^\infty dr \, r^{1 - \eta} \, \mathcal{D}\big( r |t|^\nu \big)
+\]
+Eseguiamo il cambio di variabile adimensionale $u = r |t|^\nu \implies r = u |t|^{-\nu}$, da cui $dr = |t|^{-\nu} du$:
+
+\[
+\chi(t) \propto \int_0^\infty \big( |t|^{-\nu} du \big) \, \big( u |t|^{-\nu} \big)^{1 - \eta} \, \mathcal{D}(u) = |t|^{-\nu(1 + 1 - \eta)} \underbrace{\int_0^\infty du \, u^{1 - \eta} \mathcal{D}(u)}_{\text{costante numerica finita}}
+\]
+\[
+\chi(t) \propto |t|^{-\nu(2 - \eta)}
+\]
+Ma per definizione di esponente critico sappiamo che $\chi(t) \propto |t|^{-\gamma}$. Uguagliando gli esponenti:
+
+\[
+\mathbf{\gamma = (2 - \eta)\nu} \qquad \text{\textbf{(Legge di Fisher)}}
+\]
+\begin{itemize}
+  \item \textbf{Verifica Campo Medio:} $(2 - 0)(1/2) = 2 \cdot (1/2) = 1 = \gamma$. Perfetto!
+  \item \textbf{Verifica Ising 2D:} $(2 - 1/4) \cdot 1 = \frac{7}{4} \cdot 1 = \frac{7}{4} = \gamma$. Perfetto!
+\end{itemize}
+\subsection{Relazione di Hyperscaling di Josephson: $d\nu = 2 - \alpha$}
+Fino a questo momento, le relazioni (Rushbrooke, Widom, Fisher) non contengono esplicitamente la \textbf{dimensionalità spaziale $d$}. Esiste però una relazione fondamentale che coinvolge direttamente $d$, detta \textbf{relazione di hyperscaling} (introdotta da Brian Josephson nel 1967).
+
+\subsubsection*{L'argomento fisico dei volumi di correlazione}
+Immaginiamo il sistema vicino a $T_c$. Le fluttuazioni formano domini cooperativi correlati di estensione lineare pari alla lunghezza di correlazione $\xi$. Il volume caratteristico di ciascun blocco o dominio correlato in $d$ dimensioni è:
+
+\[
+\Omega_{\text{corr}} \sim \xi^d
+\]
+All'interno di ciascun blocco di volume $\xi^d$, i gradi di libertà sono fortemente accoppiati ed equivalgono a un singolo grado di libertà efficace fluttuante. Per il principio di equipartizione termodinamica, l'energia libera termica singolare contenuta in un singolo blocco correlato deve essere dell'ordine dell'energia termica elementare:
+
+\[
+F_{\text{blocco}} \sim k_B T_c \sim \mathcal{O}(1)
+\]
+Dunque, la \textbf{densità di energia libera per unità di volume} $\psi_s$ si ottiene dividendo l'energia del blocco per il suo volume geometrico:
+
+\[
+\psi_s(t) \sim \frac{F_{\text{blocco}}}{\Omega_{\text{corr}}} \sim \frac{k_B T_c}{\xi^d} \propto \xi^{-d}
+\]
+Ma ricordiamo come scalano le due grandezze al tendere di $t \to 0$:
+
+\begin{itemize}
+  \item $\psi_s(t) \propto |t|^{2 - \alpha}$.
+  \item $\xi(t) \propto |t|^{-\nu} \implies \xi^{-d} \propto \big(|t|^{-\nu}\big)^{-d} = |t|^{d\nu}$.
+\end{itemize}
+Uguagliando i due comportamenti in potenza:
+
+\[
+|t|^{2 - \alpha} \sim |t|^{d\nu} \implies \mathbf{d\nu = 2 - \alpha} \qquad \text{\textbf{(Legge di Josephson / Hyperscaling)}}
+\]
+\subsection{Quando Vale l'Hyperscaling? Il Limite della Dimensione Critica Superiore ($d_u = 4$)}
+Attenzione a un punto cruciale per l'esame orale!
+
+\begin{itemize}
+  \item \textbf{In Ising 2D ($d=2$):} $d\nu = 2 \cdot 1 = 2$. $2 - \alpha = 2 - 0 = 2$. $2 = 2$: l'hyperscaling è \textbf{perfettamente verificato}!
+  \item \textbf{Nel Campo Medio / Landau ($\alpha = 0, \nu = 1/2$):} $d\nu = d \cdot \frac{1}{2} = \frac{d}{2}$. $2 - \alpha = 2 - 0 = 2$. L'uguaglianza $\frac{d}{2} = 2$ è soddisfatta \textbf{SOLO per $d = 4$}! Se ci troviamo in $d = 3$, il campo medio dà $d\nu = 3/2 = 1.5 \neq 2$.
+\end{itemize}
+Questo ci rivela un segreto profondo della fisica teorica:
+
+\begin{itemize}
+  \item Per \textbf{$d < 4$} (come $d = 2$ e $d = 3$): le fluttuazioni a grande distanza sono dominanti, l'hyperscaling di Josephson è valido, e gli esponenti critici reali dipendono dalla dimensione $d$.
+  \item Per \textbf{$d > 4$}: lo spazio ha così tante dimensioni/vicini che le fluttuazioni si mediano via; l'hyperscaling convenzionale si rompe (sostituito dalla presenza di operatori "irrilevanti pericolosi" nel Gruppo di Rinormalizzazione) e gli esponenti si congelano per sempre sui valori classici di Landau.
+  \item La dimensione \textbf{$d_u = 4$} è detta \textbf{dimensione critica superiore (Upper Critical Dimension)}.
+\end{itemize}
+\subsection{Sintesi per l'esame: le 4 leggi di scala da memorizzare}
+\begin{enumerate}
+  \item \textbf{Rushbrooke:}
+  \[
+  \alpha + 2\beta + \gamma = 2
+  \]
+  \item \textbf{Widom:}
+  \[
+  \gamma = \beta(\delta - 1)
+  \]
+  \item \textbf{Fisher:}
+  \[
+  \gamma = (2 - \eta)\nu
+  \]
+  \item \textbf{Josephson (Hyperscaling):}
+  \[
+  d\nu = 2 - \alpha
+  \]
+\end{enumerate}
+\textbf{La regola pratica:} Con sole due grandezze (ad esempio $y_t$ e $y_h$, oppure $\nu$ ed $\eta$), conosci TUTTI gli altri esponenti termodinamici.

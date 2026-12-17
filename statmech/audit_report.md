@@ -100,3 +100,73 @@ Analisi di `statmech/sources_raw/dispense_complete/Dispense_StatMech_Complete_Or
 - **Blocchi `verbatim` / `lstlisting` in `.tex`**: `verbatim` = 5, `lstlisting` = 0
 - **Marker `TODO`/`FIXME`/`XXX` in `.tex`**: 0
 - **Markdown export (`Lezioni Gemini`)**: code fences = 0, immagini = 0, lezioni con numeri di citazione inline = 23/29
+
+---
+
+## Micro-chat 2 — Diagnosi gap, Modularizzazione e Audit Offline
+
+- **Timestamp (UTC)**: `2026-12-17T15:04:12Z`
+- **Modalità**: 100% offline (sorgenti locali + `statmech/scripts/drive_baseline.json`)
+- **Script di modularizzazione**: `statmech/scripts/build_statmech.py`
+- **Script di audit offline**: `statmech/scripts/audit_offline.py`
+
+### 1. Diagnosi quantitativa dello scarto (`-2.81%` .. `-20.28%`)
+
+**Esito: Caso A (0% perdita reale di prosa o sottosezioni nelle 28 sezioni del `.tex`).**
+
+Il controllo deterministico su tutte le 28 sezioni comuni tra `lezioni_gemini/*.md` e `Dispense_StatMech_Complete_Ordinate.tex` ha confermato che:
+- **28/28 sezioni** hanno lo **stesso identico numero di titoli e sottosezioni** (`diff = 0` su tutte le 28 unità).
+- Le cause dello scarto negativo emerso in Micro-chat 1 sono esclusivamente strutturali e di formattazione:
+  1. **Rimozione dei numeri di citazione inline** presenti nei Google Doc esportati in `.md` (23/29 file): es. in `3.1` (`-14.64%`, `2,377` vs `2,029`) i numeri isolati passano da `387` nel `.md` a `133` nel `.tex` (compaiono numeri di citazione come `46`, `26`, `32`, `57`, `23`); in `4.1` (`-14.24%`, `1,756` vs `1,506`) da `281` a `67` (`39`, `37`, `36`, `77`); in `6.4` (`-15.80%`, `1,696` vs `1,428`) da `303` a `112` (`14`, `25`, `18`, `22`).
+  2. **Rimozione di filler conversazionale Gemini** nei `.md`: es. in `2.5.1` (`-20.28%`, `286` vs `228`, scarto più alto in %) le righe 1 e 39 del `.md` contengono saluti/commenti di chat (`Ecco la derivata...`, `Dimmi se ora si legge tutto...`, ~45 parole su 58 di differenza).
+  3. **Differenza di tokenizzazione markup** tra Markdown con doppi escape (`\\\\( ... \\\\)`, `\_`, `\=`) e LaTeX nativo (`$...$`, `\[...]`).
+
+Di conseguenza, come da regola deterministica **Caso A**, le 28 sezioni già strutturate provengono da `Dispense_StatMech_Complete_Ordinate.tex` e la `1.1.1 Teorema di Liouville` viene convertita deterministicamente da `1.1.1_Teorema_di_Liouville.md` tramite `pandoc` e inserita subito dopo la `1.1`.
+
+### 2. Tracciamento filler conversazionale rimosso
+
+- **28 moduli da `.tex`**: `0` righe rimosse (nessun filler presente nella sorgente `.tex`).
+- **Modulo `02_1_1_1_teorema_di_liouville.tex` (da `1.1.1_Teorema_di_Liouville.md`)**: rimosse **3 righe** di filler conversazionale Gemini (oltre alla riga 4 `# Modulo 1: ...` spostata a `\chapter` in `main.tex`):
+  - Riga `1`: `Il problema è causato dai caratteri matematici e dai pedici formattati con le doppie barre \\\[ ... \\\] o con i simboli di underscore non interpretati correttamente dall'interfaccia.`
+  - Riga `2`: `Ecco l'intera **Unità 1.1** completamente ripulita: ho usato la formattazione standard **\\\\... \\\\** per le formule isolate su riga intera e **\\\\( ... \\\\)** per i simboli nel testo, evitando caratteri speciali di escape. In questo modo tutto il testo e la matematica saranno perfettamente nitidi e leggibili.`
+  - Riga `132`: `Ora che tutti i passaggi sono nitidi e ben formattati, dimmi se si legge tutto perfettamente così procediamo spediti con l'**Unità 1.2 — Il Paradosso dell'Irreversibilità e il Coarse-Graining di Gibbs**\!`
+
+### 3. Verifica integrità dei 29 moduli e confronto con le sorgenti esatte
+
+- **Moduli generati**: `29/29` in `statmech/lezioni/` (ordine naturale `1.1` .. `6.4`, con `1.1.1` in posizione `02` e `2.5.1` in posizione `13`).
+- **Sequenza `main.tex`**: `6` `\chapter{...}` e `29` `\input{lezioni/...}` allineati 1-a-1.
+- **Blocchi `\begin{verbatim}`**: `5/5` preservati byte-per-byte in `21_4_2_teoria_di_landau.tex` (1), `22_4_3_teoremi_lee_yang.tex` (2), `27_6_2_gruppo_rinormalizzazione.tex` (1), `29_6_4_ising_1d_decimazione.tex` (1).
+- **Totale parole sorgenti esatte (28 `.tex` + `1.1.1` `.md`)**: **52,088** (di cui `49,875` nelle 28 sezioni `.tex` di `drive_baseline.json` + `1,944` in `1.1.1` `.md`; `1.1.1` senza le 3 righe di filler = `1,832` parole).
+- **Totale parole moduli `statmech/lezioni/*.tex`**: **51,987** (**-0.19%** rispetto alle sorgenti esatte).
+
+| ID | Modulo `.tex` | Sorgente esatta | Parole sorgente | Parole modulo | Delta % |
+|---|---|---|---:|---:|---:|
+| 1.1 | `01_1_1_teorema_di_liouville.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,828 | 1,828 | +0.00% |
+| 1.1.1 | `02_1_1_1_teorema_di_liouville.tex` | `1.1.1_Teorema_di_Liouville.md` (pandoc) | 1,944 | 1,843 | -5.20% |
+| 1.2 | `03_1_2_paradosso_di_loschmidt.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,650 | 1,650 | +0.00% |
+| 1.3 | `04_1_3_entropia_e_boltzmann.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,823 | 1,823 | +0.00% |
+| 1.4 | `05_1_4_insiemi_statistici.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,941 | 1,941 | +0.00% |
+| 1.5 | `06_1_5_entropia_e_informazione.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,256 | 1,256 | +0.00% |
+| 1.6 | `07_1_6_legendre_fenchel.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,920 | 1,920 | +0.00% |
+| 2.1 | `08_2_1_matrice_densita_quantistica.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,491 | 1,491 | +0.00% |
+| 2.2 | `09_2_2_seconda_quantizzazione.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,693 | 1,693 | +0.00% |
+| 2.3 | `10_2_3_statistica_quantistica.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,196 | 1,196 | +0.00% |
+| 2.4 | `11_2_4_gas_di_fermi.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 2,355 | 2,355 | +0.00% |
+| 2.5 | `12_2_5_gas_di_fermi.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 2,162 | 2,162 | +0.00% |
+| 2.5.1 | `13_2_5_1_derivata_fermi_dirac.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 239 | 239 | +0.00% |
+| 2.6 | `14_2_6_statistica_di_bose_einstein.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 2,073 | 2,073 | +0.00% |
+| 2.7 | `15_2_7_termodinamica_bec.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 2,064 | 2,064 | +0.00% |
+| 3.1 | `16_3_1_serie_di_mayer.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 2,040 | 2,040 | +0.00% |
+| 3.2 | `17_3_2_coefficienti_viriali.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 2,223 | 2,223 | +0.00% |
+| 3.3 | `18_3_3_distribuzione_radiale.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 2,457 | 2,457 | +0.00% |
+| 3.4 | `19_3_4_teoria_campo_medio.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 2,082 | 2,082 | +0.00% |
+| 4.1 | `20_4_1_transizioni_di_fase.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,517 | 1,517 | +0.00% |
+| 4.2 | `21_4_2_teoria_di_landau.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 2,414 | 2,414 | +0.00% |
+| 4.3 | `22_4_3_teoremi_lee_yang.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,922 | 1,922 | +0.00% |
+| 5.1 | `23_5_1_modello_di_ising.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,529 | 1,529 | +0.00% |
+| 5.2 | `24_5_2_modello_di_ising.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,865 | 1,865 | +0.00% |
+| 5.3 | `25_5_3_modello_di_ising_2d.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 2,044 | 2,044 | +0.00% |
+| 6.1 | `26_6_1_scaling_critico.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,734 | 1,734 | +0.00% |
+| 6.2 | `27_6_2_gruppo_rinormalizzazione.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,436 | 1,436 | +0.00% |
+| 6.3 | `28_6_3_punti_fissi_rg.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,749 | 1,749 | +0.00% |
+| 6.4 | `29_6_4_ising_1d_decimazione.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,441 | 1,441 | +0.00% |

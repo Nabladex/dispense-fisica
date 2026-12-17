@@ -1,0 +1,211 @@
+\section{Unità 2.1 — Matrice Densità ed Equazione di Liouville-von Neumann}
+\subsection{Intuizione Fisica: Perché la Meccanica Quantistica Ordinaria non Basta?}
+In meccanica quantistica standard, lo stato di un sistema fisico è descritto da un vettore di stato (o ket) normalizzato $|\psi\rangle$ appartenente a uno spazio di Hilbert $\mathcal{H}$. Se conosciamo $|\psi\rangle$, diciamo che il sistema si trova in uno \textbf{stato puro}.
+
+In meccanica quantistica, anche conoscendo perfettamente il vettore di stato $|\psi\rangle$, il risultato della misura di un'osservabile $\hat{A}$ non è deterministico: esiste un'\textbf{incertezza quantistica intrinseca} descritta dalle ampiezze di probabilità:
+
+\[
+P(a_n) = |\langle a_n | \psi \rangle|^2
+\]
+Tuttavia, quando studiamo un sistema termodinamico reale a molti corpi (ad esempio un gas o un solido a temperatura $T > 0$ a contatto con un bagno termico), si aggiunge un secondo livello di incertezza: \textbf{l'ignoranza statistica macroscopica}.
+
+\begin{itemize}
+  \item Non sappiamo con certezza in quale stato quantistico si trovi il sistema.
+  \item Sappiamo soltanto che il sistema ha una certa probabilità classica $p_k$ di trovarsi nello stato quantistico $|\psi_k\rangle$.
+\end{itemize}
+Ci troviamo quindi di fronte a \textbf{due livelli distinti di probabilità}:
+
+\begin{enumerate}
+  \item \textbf{Probabilità quantistica intrinseca:} dovuta alla sovrapposizione coerente degli stati all'interno di ciascun ket $|\psi_k\rangle$.
+  \item \textbf{Probabilità statistica classica:} dovuta alla nostra ignoranza su quale sia l'effettivo microstato preparato dall'ambiente macroscopico.
+\end{enumerate}
+Un sistema siffatto non può essere descritto da un singolo vettore di stato $|\psi\rangle$. Si trova in una \textbf{miscela statistica} (o \textit{stato misto}). Lo strumento matematico introdotto da von Neumann e Landau per trattare sia l'incertezza quantistica sia quella statistica in un unico formalismo è l'\textbf{operatore densità} (o \textbf{matrice densità}) $\hat{\rho}$.
+
+\subsection{Definizione dell'Operatore Densità: Stati Puri vs Miscele Statistiche}
+Consideriamo un ensemble statistico di sistemi fisici identici. Supponiamo che una frazione $p_k$ dei sistemi si trovi nello stato quantistico normalizzato $|\psi_k\rangle$ (con $k = 1, 2, \dots$). Le probabilità classiche $p_k$ devono soddisfare le condizioni canoniche:
+
+\[
+p_k \ge 0, \qquad \sum_k p_k = 1
+\]
+\textit{(Attenzione: gli stati $\{|\psi_k\rangle\}$ non devono essere necessariamente ortogonali tra loro, basta che siano normalizzati: $\langle \psi_k | \psi_k \rangle = 1$)}.
+
+Definiamo l'\textbf{operatore densità} $\hat{\rho}$ come la combinazione convessa dei proiettori sui singoli stati:
+
+\[
+\hat{\rho} \equiv \sum_k p_k |\psi_k\rangle \langle \psi_k|
+\]
+\subsubsection*{Stato Puro vs Stato Misto:}
+\begin{itemize}
+  \item \textbf{Stato Puro:} abbiamo massima informazione sul sistema; esiste un unico stato $|\psi\rangle$ con probabilità $p = 1$ (tutti gli altri $p_k = 0$). L'operatore densità coincide con un semplice proiettore unidimensionale:
+  \[
+  \hat{\rho}_{\text{puro}} = |\psi\rangle \langle \psi|
+  \]
+  \item \textbf{Stato Misto (Miscela Statistica):} la distribuzione $\{p_k\}$ non è concentrata su un solo stato. Non esiste alcun vettore ket nello spazio di Hilbert che possa rappresentare il sistema.
+\end{itemize}
+\subsection{Valore di Aspettazione di un'Osservabile e Traccia Unitaria}
+Calcoliamo il valore medio macroscopico misurato sperimentalmente per un'osservabile rappresentata da un operatore autoaggiunto $\hat{A}$.
+
+Per ciascun singolo stato quantistico $|\psi_k\rangle$, il valore di aspettazione quantistico standard è:
+
+\[
+\langle \hat{A} \rangle_k = \langle \psi_k | \hat{A} | \psi_k \rangle
+\]
+La media macroscopica osservabile nell'ensemble è la media statistica classica di questi valori quantistici pesata con le probabilità $p_k$:
+
+\[
+\langle A \rangle = \sum_k p_k \langle \hat{A} \rangle_k = \sum_k p_k \langle \psi_k | \hat{A} | \psi_k \rangle
+\]
+Inseriamo tra l'operatore $\hat{A}$ e il ket una relazione di completezza (risoluzione dell'identità $\hat{\mathbb{I}} = \sum_n |n\rangle \langle n|$) su una base ortonormale arbitraria $\{|n\rangle\}$ dello spazio di Hilbert:
+
+\[
+\langle A \rangle = \sum_k p_k \sum_n \langle \psi_k | \hat{A} | n \rangle \langle n | \psi_k \rangle
+\]
+Poiché i termini dentro la sommatoria sono semplici numeri scalari complessi, possiamo scambiarne l'ordine:
+
+\[
+\langle A \rangle = \sum_n \sum_k p_k \langle n | \psi_k \rangle \langle \psi_k | \hat{A} | n \rangle
+\]
+Riconosciamo al centro la definizione dell'operatore densità $\hat{\rho} = \sum_k p_k |\psi_k\rangle \langle \psi_k|$:
+
+\[
+\langle A \rangle = \sum_n \langle n | \left( \sum_k p_k |\psi_k\rangle \langle \psi_k| \right) \hat{A} | n \rangle = \sum_n \langle n | \hat{\rho} \hat{A} | n \rangle
+\]
+La somma degli elementi diagonali di un operatore su una base ortonormale è, per definizione, la \textbf{traccia}:
+
+\[
+\langle A \rangle = \text{Tr}(\hat{\rho} \hat{A})
+\]
+Questo risultato è universale: \textbf{qualunque misura media in meccanica statistica quantistica si calcola come la traccia del prodotto tra la matrice densità e l'osservabile}.
+
+\subsection{Proprietà Fondamentali dell'Operatore Densità}
+Ogni operatore densità fisico $\hat{\rho}$ soddisfa quattro proprietà matematiche inderogabili:
+
+\begin{itemize}
+  \item \textbf{Autoaggiunzione (Hermiticità):}
+  \[
+  \hat{\rho}^\dagger = \left( \sum_k p_k |\psi_k\rangle \langle \psi_k| \right)^\dagger = \sum_k p_k |\psi_k\rangle \langle \psi_k| = \hat{\rho}
+  \]
+  \item Gli autovalori di $\hat{\rho}$ sono quindi tutti reali e la matrice è diagonalizzabile.
+  \item \textbf{Traccia Unitaria (Conservazione della probabilità totale):} Ponendo l'operatore osservabile uguale all'identità $\hat{A} = \hat{\mathbb{I}}$:
+  \[
+  \text{Tr}(\hat{\rho}) = \text{Tr}(\hat{\rho} \hat{\mathbb{I}}) = \langle \hat{\mathbb{I}} \rangle = 1
+  \]
+  \item Infatti:
+  \[
+  \text{Tr}(\hat{\rho}) = \sum_n \langle n | \left( \sum_k p_k |\psi_k\rangle \langle \psi_k| \right) | n \rangle = \sum_k p_k \sum_n |\langle n | \psi_k \rangle|^2 = \sum_k p_k \langle \psi_k | \psi_k \rangle = \sum_k p_k = 1
+  \]
+  \item \textbf{Positività Semidefinita:} Per qualunque vettore di stato arbitrario $|\phi\rangle \in \mathcal{H}$:
+  \[
+  \langle \phi | \hat{\rho} | \phi \rangle = \sum_k p_k \langle \phi | \psi_k \rangle \langle \psi_k | \phi \rangle = \sum_k p_k |\langle \phi | \psi_k \rangle|^2 \ge 0
+  \]
+  \item Di conseguenza, tutti gli autovalori $\{\lambda_m\}$ di $\hat{\rho}$ sono non negativi: $\lambda_m \ge 0$, con $\sum_m \lambda_m = 1$. Essi rappresentano le popolazioni degli stati propri.
+  \item \textbf{Criterio di Purezza ($\text{Tr}(\hat{\rho}^2) \le 1$):} Calcoliamo la traccia del quadrato di $\hat{\rho}$:
+  \item Se lo stato è \textbf{puro}, $\hat{\rho} = |\psi\rangle \langle \psi|$ è un proiettore idempotente ($\hat{\rho}^2 = \hat{\rho}$), quindi:
+  \[
+  \text{Tr}(\hat{\rho}^2) = \text{Tr}(\hat{\rho}) = 1
+  \]
+  \item Se lo stato è \textbf{misto}, poiché gli autovalori soddisfano $0 \le \lambda_m < 1$ e $\sum \lambda_m = 1$, elevandoli al quadrato si ha $\lambda_m^2 < \lambda_m$, quindi:
+  \[
+  \text{Tr}(\hat{\rho}^2) = \sum_m \lambda_m^2 < \sum_m \lambda_m = 1 \implies \text{Tr}(\hat{\rho}^2) < 1
+  \]
+  \item \textit{(Se lo spazio di Hilbert ha dimensione $d$, il minimo valore possibile per uno stato totalmente disordinato $\hat{\rho} = \frac{1}{d}\hat{\mathbb{I}}$ è $\text{Tr}(\hat{\rho}^2) = 1/d$)}.
+\end{itemize}
+\subsection{Evoluzione Temporale: Derivazione dell'Equazione di Liouville-von Neumann}
+Vogliamo ora determinare come evolve nel tempo l'operatore densità $\hat{\rho}(t)$ quando il sistema è governato dall'Hamiltoniana quantistica autoaggiunta $\hat{H}$.
+
+\subsubsection*{Passo 1: Evoluzione dei singoli stati quantistici}
+Ciascuno stato costituente $|\psi_k(t)\rangle$ evolve nel tempo secondo l'\textbf{equazione di Schrödinger dipendente dal tempo}:
+
+\[
+i\hbar \frac{\partial}{\partial t} |\psi_k(t)\rangle = \hat{H} |\psi_k(t)\rangle \implies \frac{\partial}{\partial t} |\psi_k(t)\rangle = -\frac{i}{\hbar} \hat{H} |\psi_k(t)\rangle
+\]
+Prendendo l'aggiunto hermitiano (ricordando che $\hat{H}^\dagger = \hat{H}$):
+
+\[
+-i\hbar \frac{\partial}{\partial t} \langle \psi_k(t)| = \langle \psi_k(t)| \hat{H} \implies \frac{\partial}{\partial t} \langle \psi_k(t)| = \frac{i}{\hbar} \langle \psi_k(t)| \hat{H}
+\]
+\subsubsection*{Passo 2: Derivata temporale della matrice densità}
+Le probabilità statistiche di preparazione classica $p_k$ rimangono costanti nel tempo durante l'evoluzione hamiltoniana deterministica. Deriviamo rispetto al tempo $\hat{\rho}(t) = \sum_k p_k |\psi_k(t)\rangle \langle \psi_k(t)|$ applicando la regola del prodotto di Leibniz:
+
+\[
+\frac{\partial \hat{\rho}}{\partial t} = \sum_k p_k \left[\left( \frac{\partial}{\partial t} |\psi_k(t)\rangle \right) \langle \psi_k(t)| + |\psi_k(t)\rangle \left( \frac{\partial}{\partial t} \langle \psi_k(t)| \right) \right]
+\]
+Sostituiamo le derivate ricavate dall'equazione di Schrödinger:
+
+\[
+\frac{\partial \hat{\rho}}{\partial t} = \sum_k p_k \left[\left( -\frac{i}{\hbar} \hat{H} |\psi_k\rangle \right) \langle \psi_k| + |\psi_k\rangle \left( \frac{i}{\hbar} \langle \psi_k| \hat{H} \right) \right]
+\]
+Raccogliamo i fattori scalari costanti $\pm \frac{i}{\hbar}$:
+
+\[
+\frac{\partial \hat{\rho}}{\partial t} = -\frac{i}{\hbar} \hat{H} \left( \sum_k p_k |\psi_k\rangle \langle \psi_k| \right) + \frac{i}{\hbar} \left( \sum_k p_k |\psi_k\rangle \langle \psi_k| \right) \hat{H}
+\]
+Riconosciamo nuovamente l'operatore $\hat{\rho}$:
+
+\[
+\frac{\partial \hat{\rho}}{\partial t} = -\frac{i}{\hbar} \hat{H} \hat{\rho} + \frac{i}{\hbar} \hat{\rho} \hat{H} = -\frac{i}{\hbar} \big( \hat{H} \hat{\rho} - \hat{\rho} \hat{H} \big)
+\]
+Ricordando la definizione di \textbf{commutatore} $[\hat{A}, \hat{B}] \equiv \hat{A}\hat{B} - \hat{B}\hat{A}$:
+
+\[
+\hat{H}\hat{\rho} - \hat{\rho}\hat{H} = [\hat{H}, \hat{\rho}] = -[\hat{\rho}, \hat{H}]
+\]
+Moltiplicando ambo i membri per $i\hbar$, otteniamo la celebre \textbf{Equazione di Liouville-von Neumann}:
+
+\[
+i\hbar \frac{\partial \hat{\rho}}{\partial t} = [\hat{H}, \hat{\rho}] \iff \frac{\partial \hat{\rho}}{\partial t} = -\frac{1}{i\hbar} [\hat{\rho}, \hat{H}]
+\]
+\subsection{Confronto Rigoroso tra Classico e Quantistico (Attenzione all'Orale!)}
+All'esame orale il docente spesso chiede di mettere a confronto l'equazione di Heisenberg per le osservabili, l'equazione di Liouville classica e l'equazione di Liouville-von Neumann per la matrice densità:
+
+\begin{enumerate}
+  \item \textbf{Equazione di Heisenberg per un'osservabile $\hat{A}_H(t)$:}
+  \[
+  \frac{d\hat{A}_H}{dt} = \frac{i}{\hbar} [\hat{H}, \hat{A}_H] = \frac{1}{i\hbar}[\hat{A}_H, \hat{H}]
+  \]
+  \item \textbf{Equazione di Liouville-von Neumann per la densità $\hat{\rho}(t)$:}
+  \[
+  \frac{\partial \hat{\rho}}{\partial t} = -\frac{1}{i\hbar} [\hat{\rho}, \hat{H}] = \frac{1}{i\hbar} [\hat{H}, \hat{\rho}]
+  \]
+  \item \textit{Notare il segno opposto rispetto alla dinamica di un'osservabile!} $\hat{\rho}$ non è un'osservabile che viene misurata nel quadro di Heisenberg, ma rappresenta la distribuzione dello stato quantistico d'insieme nel quadro di Schrödinger.
+  \item \textbf{Limite Classico (Principio di Corrispondenza di Dirac):} Nel limite classico $\hbar \to 0$, il commutatore quantistico tra due operatori si mappa nella parentesi di Poisson classica secondo la regola:
+  \[
+  \frac{1}{i\hbar}[\hat{A}, \hat{B}] \xrightarrow{\hbar \to 0} \{A, B\}_{PB}
+  \]
+  \item \textbf{Applicando questa sostituzione all'equazione per $\hat{\rho}$:}
+  \[
+  \frac{\partial \hat{\rho}}{\partial t} = -\frac{1}{i\hbar} [\hat{\rho}, \hat{H}] \xrightarrow{\hbar \to 0} -\{\rho, H\}_{PB}
+  \]
+  \item Riotteniamo esattamente l'\textbf{Equazione di Liouville classica} derivata nell'Unità 1.1!
+\end{enumerate}
+\subsection{Condizione di Equilibrio Termodinamico Quantistico}
+Un sistema quantistico si trova all'\textbf{equilibrio statistico macroscopico (ensemble stazionario)} quando la matrice densità non varia esplicitamente nel tempo:
+
+\[
+\frac{\partial \hat{\rho}}{\partial t} = 0 \iff [\hat{H}, \hat{\rho}] = 0
+\]
+Affinché due operatori autoaggiunti commutino, essi devono ammettere una base comune di autostati. Sia $\{|E_n, \alpha\rangle\}$ la base degli autostati dell'Hamiltoniana ($\hat{H}|E_n, \alpha\rangle = E_n |E_n, \alpha\rangle$). La condizione $[\hat{H}, \hat{\rho}] = 0$ impone che, nella base dell'energia, \textbf{la matrice densità all'equilibrio sia rigorosamente diagonale}:
+
+\[
+\langle E_n | \hat{\rho} | E_m \rangle = \rho_n \, \delta_{nm}
+\]
+\begin{itemize}
+  \item \textbf{Significato fisico:} All'equilibrio termodinamico non possono esistere coerenze di fase quantistiche (termini fuori diagonale) tra autostati a energie diverse!
+  \item L'operatore $\hat{\rho}$ deve essere una funzione pura dell'Hamiltoniana: $\hat{\rho} = f(\hat{H})$.
+\end{itemize}
+Da questo principio discendono gli insiemi statistici quantistici:
+
+\begin{itemize}
+  \item \textbf{Microcanonico:} $\hat{\rho} \propto \delta(E - \hat{H}) \implies \rho_n = \frac{1}{\Omega(E)}$ per gli stati nel guscio $[E, E + \Delta E]$.
+  \item \textbf{Canonico:} $\hat{\rho} = \frac{e^{-\beta \hat{H}}}{Z} \implies Z = \text{Tr}(e^{-\beta \hat{H}})$.
+  \item \textbf{Gran Canonico:} $\hat{\rho} = \frac{e^{-\beta (\hat{H} - \mu \hat{N})}}{\mathcal{Z}} \implies \mathcal{Z} = \text{Tr}(e^{-\beta (\hat{H} - \mu \hat{N})})$.
+\end{itemize}
+\subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+\begin{enumerate}
+  \item \textbf{Operatore Densità:} $\hat{\rho} = \sum p_k |\psi_k\rangle \langle \psi_k|$, con $p_k \ge 0$ e $\sum p_k = 1$.
+  \item \textbf{Proprietà obbligatorie:} Hermitiano ($\hat{\rho}^\dagger = \hat{\rho}$), Traccia unitaria ($\text{Tr}(\hat{\rho}) = 1$), Positivo semidefinito ($\langle \phi | \hat{\rho} | \phi \rangle \ge 0$).
+  \item \textbf{Stato puro vs misto:} $\text{Tr}(\hat{\rho}^2) = 1$ (stato puro, $\hat{\rho}^2 = \hat{\rho}$); $\text{Tr}(\hat{\rho}^2) < 1$ (stato misto).
+  \item \textbf{Valore medio:} $\langle A \rangle = \text{Tr}(\hat{\rho} \hat{A})$.
+  \item \textbf{Dinamica (Liouville-von Neumann):} $i\hbar \partial_t \hat{\rho} = [\hat{H}, \hat{\rho}]$, con segno coerente con l'equazione classica $\partial_t \rho = -\{\rho, H\}_{PB}$ via corrispondenza di Dirac.
+  \item \textbf{Equilibrio:} $\partial_t \hat{\rho} = 0 \iff [\hat{H}, \hat{\rho}] = 0$, che implica che $\hat{\rho}$ sia diagonale nella base degli autostati dell'energia.
+\end{enumerate}

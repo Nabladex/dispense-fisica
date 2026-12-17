@@ -1,0 +1,309 @@
+\section{Unità 2.5 — Gas di Fermi a Basse Temperature ed Espansione di Sommerfeld}
+\subsection{Intuizione Fisica: Perché la Termodinamica a Basse Temperature è Guidata Solo dal Bordo?}
+Nell'Unità 2.4 abbiamo visto che a $T = 0$ il gas di Fermi forma una struttura a gradino perfetto: tutti gli stati con energia $\varepsilon \le \varepsilon_F$ sono occupati con certezza ($\langle n(\varepsilon) \rangle = 1$), mentre tutti quelli con $\varepsilon > \varepsilon_F$ sono rigorosamente vuoti ($\langle n(\varepsilon) \rangle = 0$).
+
+Quando scaldiamo leggermente il sistema portandolo a una temperatura finita ma molto bassa rispetto alla scala di degenerazione ($T \ll T_F$, ossia $k_B T \ll \varepsilon_F$):
+
+\begin{itemize}
+  \item Un elettrone posto in profondità nel mare di Fermi (con $\varepsilon \ll \varepsilon_F$) riceve un'energia termica dell'ordine di $k_B T$. Se tentasse di assorbire questo quanto di calore per passare a uno stato vicino con energia $\varepsilon + k_B T$, troverebbe quello stato \textbf{già occupato} da un altro fermione. Il \textbf{Principio di Esclusione di Pauli} blocca categoricamente la transizione.
+  \item L'eccitazione termica è consentita \textbf{soltanto ai fermioni che si trovano in una buccia sottilissima} attorno alla superficie di Fermi, avente spessore dell'ordine di:
+  \[
+  |\varepsilon - \mu| \lesssim k_B T
+  \]
+  \item La frazione di particelle fisicamente attive (in grado di assorbire calore) non è la totalità $N$, bensì una minuscola frazione proporzionale a:
+  \[
+  \frac{N_{\text{attivi}}}{N} \sim \frac{k_B T}{\varepsilon_F} = \frac{T}{T_F} \ll 1
+  \]
+\end{itemize}
+Ogni particella eccitata guadagna un'energia termica $\sim k_B T$, quindi l'aumento di energia termica totale del gas rispetto al valore fondamentale di punto zero è:
+
+\[
+\Delta E(T) = E(T) - E_0 \sim N_{\text{attivi}} \cdot k_B T \sim N \left( \frac{k_B T}{\varepsilon_F} \right) k_B T = N \frac{(k_B T)^2}{\varepsilon_F}
+\]
+Derivando rispetto a $T$, ci aspettiamo fin da subito che la capacità termica a volume costante sia \textbf{strettamente lineare con la temperatura}:
+
+\[
+C_V = \frac{\partial E}{\partial T} \sim N k_B \left( \frac{T}{T_F} \right) \propto T
+\]
+Questa intuizione qualitativa risolve lo storico paradosso del modello classico di Drude-Lorentz (dove gli elettroni avrebbero dovuto contribuire con un calore specifico costante $\frac{3}{2} N k_B$, mai osservato sperimentalmente nei metalli a temperatura ambiente). Vediamo ora come Sommerfeld ha formalizzato analiticamente questo calcolo.
+
+\subsection{Il Problema Matematico: Gli Integrali di Fermi}
+Nel Gran Canonico, qualsiasi osservabile macroscopica media $X(T)$ (come il numero totale di particelle $N$, l'energia interna $E$, o la pressione $P$) si scrive come un integrale continuo sulla densità degli stati pesato con la distribuzione di Fermi-Dirac:
+
+\[
+I = \int_0^\infty \phi(\varepsilon) \, \langle n(\varepsilon) \rangle \, d\varepsilon = \int_0^\infty \frac{\phi(\varepsilon)}{e^{\beta(\varepsilon - \mu)} + 1} \, d\varepsilon
+\]
+dove:
+
+\begin{itemize}
+  \item Se $\phi(\varepsilon) = g(\varepsilon)$, otteniamo il numero di particelle $N$.
+  \item Se $\phi(\varepsilon) = \varepsilon \, g(\varepsilon)$, otteniamo l'energia interna $E$.
+\end{itemize}
+A basse temperature abbiamo $\beta \mu = \frac{\mu}{k_B T} \gg 1$. La funzione $\langle n(\varepsilon) \rangle$ non è più un gradino netto, ma è "smussata" attorno a $\varepsilon = \mu$ su un intervallo di larghezza $k_B T$. Vogliamo sviluppare l'integrale asintoticamente in potenze del parametro adimensionale piccolo $\frac{k_B T}{\mu} \sim \frac{T}{T_F}$.
+
+\subsection{Derivazione Rigorosa del Lemma di Sommerfeld}
+Consideriamo una generica funzione $\phi(\varepsilon)$ regolare e priva di singolarità sull'asse reale positivo. Definiamo la sua primitiva $\psi(\varepsilon)$ tale che:
+
+\[
+\psi(\varepsilon) \equiv \int_0^\varepsilon \phi(\varepsilon') \, d\varepsilon', \qquad \psi(0) = 0
+\]
+Integriamo $I$ per parti:
+
+\[
+I = \left[\psi(\varepsilon) \frac{1}{e^{\beta(\varepsilon - \mu)} + 1} \right]_0^\infty - \int_0^\infty \psi(\varepsilon) \, \frac{\partial}{\partial \varepsilon} \left( \frac{1}{e^{\beta(\varepsilon - \mu)} + 1} \right) d\varepsilon
+\]
+\begin{itemize}
+  \item Il termine di bordo a $\varepsilon = 0$ si annulla poiché $\psi(0) = 0$.
+  \item A $\varepsilon \to \infty$, l'esponenziale a denominatore diverge molto più rapidamente di qualsiasi potenza polinomiale di $\psi(\varepsilon)$, quindi il termine di bordo all'infinito è rigorosamente nullo.
+\end{itemize}
+Resta dunque:
+
+\[
+I = \int_0^\infty \psi(\varepsilon) \left( -\frac{\partial \langle n(\varepsilon) \rangle}{\partial \varepsilon} \right) d\varepsilon
+\]
+\subsubsection*{La proprietà della derivata della distribuzione di Fermi}
+Calcoliamo la derivata:
+
+\[
+-\frac{\partial \langle n \rangle}{\partial \varepsilon} = -\frac{\partial}{\partial \varepsilon} \left( \frac{1}{e^{\beta(\varepsilon - \mu)} + 1} \right) = \beta \frac{e^{\beta(\varepsilon - \mu)}}{\big( e^{\beta(\varepsilon - \mu)} + 1 \big)^2}
+\]
+Questa funzione è straordinaria:
+
+\begin{enumerate}
+  \item È \textbf{rigorosamente pari} rispetto a $\varepsilon - \mu$.
+  \item È \textbf{fortemente piccata attorno a $\varepsilon = \mu$}, con un'ampiezza di picco pari a $\beta/4$ e una larghezza a mezza altezza dell'ordine di $k_B T$.
+  \item Nel limite $T \to 0$ ($\beta \to \infty$), converge esattamente alla delta di Dirac: $-\frac{\partial \langle n \rangle}{\partial \varepsilon} \to \delta(\varepsilon - \mu)$.
+\end{enumerate}
+\subsubsection*{Cambio di variabile ed espansione in serie di Taylor}
+Introduciamo la variabile adimensionale centrata sul potenziale chimico:
+
+\[
+x \equiv \beta(\varepsilon - \mu) = \frac{\varepsilon - \mu}{k_B T} \implies \varepsilon = \mu + x k_B T, \quad d\varepsilon = k_B T \, dx
+\]
+L'estremo inferiore di integrazione $\varepsilon = 0$ diventa $x = -\beta \mu$. Poiché $\beta \mu \gg 1$, l'integrando a $x = -\beta \mu$ è soppresso esponenzialmente come $e^{-\beta \mu} \approx 0$; possiamo quindi estendere con eccellente approssimazione l'estremo inferiore a $-\infty$:
+
+\[
+I = \int_{-\infty}^{+\infty} \psi(\mu + x k_B T) \, \frac{e^x}{(e^x + 1)^2} \, dx
+\]
+Sviluppiamo la funzione $\psi(\mu + x k_B T)$ in serie di Taylor attorno a $x = 0$ (ossia $\varepsilon = \mu$):
+
+\[
+\psi(\mu + x k_B T) = \psi(\mu) + \psi'(\mu)(x k_B T) + \frac{1}{2} \psi''(\mu)(x k_B T)^2 + \dots
+\]
+Ricordando che $\psi'(\mu) = \phi(\mu)$ e $\psi''(\mu) = \phi'(\mu)$:
+
+\[
+\psi(\mu + x k_B T) = \int_0^\mu \phi(\varepsilon) \, d\varepsilon + \phi(\mu)(x k_B T) + \frac{1}{2} \phi'(\mu)(x k_B T)^2 + \dots
+\]
+Sostituendo lo sviluppo nell'integrale:
+
+\[
+I = \int_0^\mu \phi(\varepsilon) \, d\varepsilon \int_{-\infty}^{+\infty} \frac{e^x}{(e^x + 1)^2} \, dx + (k_B T) \phi(\mu) \int_{-\infty}^{+\infty} \frac{x e^x}{(e^x + 1)^2} \, dx + \frac{1}{2} (k_B T)^2 \phi'(\mu) \int_{-\infty}^{+\infty} \frac{x^2 e^x}{(e^x + 1)^2} \, dx + \dots
+\]
+Calcoliamo i singoli integrali definiti:
+
+\begin{enumerate}
+  \item \textbf{Termine di ordine 0:}
+  \[
+  \int_{-\infty}^{+\infty} \frac{e^x}{(e^x + 1)^2} \, dx = \left[-\frac{1}{e^x + 1} \right]_{-\infty}^{+\infty} = 0 - (-1) = 1
+  \]
+  \item \textbf{Termine del 1° ordine (dispari):} L'integrando è il prodotto di una funzione dispari ($x$) per una funzione pari $\left(\frac{e^x}{(e^x + 1)^2}\right)$ integrata su un intervallo simmetrico $(-\infty, +\infty)$:
+  \[
+  \int_{-\infty}^{+\infty} \frac{x e^x}{(e^x + 1)^2} \, dx \equiv 0
+  \]
+  \item \textit{(Tutti i termini a potenze dispari in $T$ svaniscono identicamente per simmetria!)}
+  \item \textbf{Termine del 2° ordine (pari):} Sfruttando la parità dell'integrando:
+  \[
+  \int_{-\infty}^{+\infty} \frac{x^2 e^x}{(e^x + 1)^2} \, dx = 2 \int_0^\infty \frac{x^2 e^x}{(e^x + 1)^2} \, dx
+  \]
+  \item Integrando per parti:
+  \[
+  2 \int_0^\infty x^2 \left( -\frac{d}{dx} \frac{1}{e^x + 1} \right) dx = 2 \left[-\frac{x^2}{e^x + 1} \right]_0^\infty + 2 \int_0^\infty \frac{2x}{e^x + 1} \, dx = 4 \int_0^\infty \frac{x}{e^x + 1} \, dx
+  \]
+  \item Questo integrale è standard ed è legato alla funzione Zeta di Riemann: $\int_0^\infty \frac{x}{e^x + 1} dx = \frac{\pi^2}{12}$. Dunque:
+  \[
+  \int_{-\infty}^{+\infty} \frac{x^2 e^x}{(e^x + 1)^2} \, dx = 4 \left( \frac{\pi^2}{12} \right) = \frac{\pi^2}{3}
+  \]
+\end{enumerate}
+Moltiplicando per il fattore $1/2$ davanti all'integrale:
+
+\[
+\frac{1}{2} (k_B T)^2 \phi'(\mu) \cdot \frac{\pi^2}{3} = \frac{\pi^2}{6} (k_B T)^2 \phi'(\mu)
+\]
+Otteniamo così la \textbf{formula generale dell'espansione di Sommerfeld} arrestata all'ordine quadratico:
+
+\[
+\int_0^\infty \frac{\phi(\varepsilon)}{e^{\beta(\varepsilon - \mu)} + 1} \, d\varepsilon = \int_0^\mu \phi(\varepsilon) \, d\varepsilon + \frac{\pi^2}{6} (k_B T)^2 \phi'(\mu) + \mathcal{O}\left( (k_B T)^4 \right)
+\]
+\subsection{L'Andamento del Potenziale Chimico $\mu(T)$}
+Applichiamo ora l'espansione di Sommerfeld alla conservazione del numero totale di particelle $N$. Poniamo $\phi(\varepsilon) = g(\varepsilon)$, dove $g(\varepsilon)$ è la densità degli stati tridimensionale derivata nell'Unità 2.4:
+
+\[
+N = \int_0^\infty \frac{g(\varepsilon)}{e^{\beta(\varepsilon - \mu)} + 1} \, d\varepsilon = \int_0^\mu g(\varepsilon) \, d\varepsilon + \frac{\pi^2}{6} (k_B T)^2 g'(\mu) + \dots
+\]
+D'altra parte, sappiamo che per definizione di energia di Fermi $\varepsilon_F = \mu(T = 0)$, il numero totale di particelle è anche dato esattamente dall'integrale a $T = 0$:
+
+\[
+N = \int_0^{\varepsilon_F} g(\varepsilon) \, d\varepsilon
+\]
+Uguagliamo le due espressioni per $N$:
+
+\[
+\int_0^{\varepsilon_F} g(\varepsilon) \, d\varepsilon = \int_0^\mu g(\varepsilon) \, d\varepsilon + \frac{\pi^2}{6} (k_B T)^2 g'(\mu)
+\]
+Portiamo l'integrale da $0$ a $\varepsilon_F$ al secondo membro:
+
+\[
+\int_{\varepsilon_F}^\mu g(\varepsilon) \, d\varepsilon + \frac{\pi^2}{6} (k_B T)^2 g'(\mu) = 0
+\]
+Poiché $T$ è molto piccola, $\mu(T)$ si scosterà pochissimo da $\varepsilon_F$ ($|\mu - \varepsilon_F| \ll \varepsilon_F$). Nell'intervallo compreso tra $\varepsilon_F$ e $\mu$, possiamo approssimare la densità degli stati con il suo valore costante al bordo: $g(\varepsilon) \approx g(\varepsilon_F)$, e la derivata con $g'(\mu) \approx g'(\varepsilon_F)$:
+
+\[
+\int_{\varepsilon_F}^\mu g(\varepsilon) \, d\varepsilon \approx g(\varepsilon_F) (\mu - \varepsilon_F)
+\]
+Sostituendo:
+
+\[
+g(\varepsilon_F) (\mu - \varepsilon_F) + \frac{\pi^2}{6} (k_B T)^2 g'(\varepsilon_F) = 0
+\]
+Risolviamo per $\mu(T)$:
+
+\[
+\mu(T) = \varepsilon_F - \frac{\pi^2}{6} (k_B T)^2 \frac{g'(\varepsilon_F)}{g(\varepsilon_F)}
+\]
+\subsubsection*{Calcolo per particelle non relativistiche in $d=3$:}
+Nell'Unità 2.4 abbiamo dimostrato che la densità degli stati in 3 dimensioni è proporzionale alla radice dell'energia:
+
+\[
+g(\varepsilon) = C V \varepsilon^{1/2} \implies g'(\varepsilon) = \frac{1}{2} C V \varepsilon^{-1/2}
+\]
+Quindi il loro rapporto calcolato in $\varepsilon_F$ è:
+
+\[
+\frac{g'(\varepsilon_F)}{g(\varepsilon_F)} = \frac{\frac{1}{2} C V \varepsilon_F^{-1/2}}{C V \varepsilon_F^{1/2}} = \frac{1}{2\varepsilon_F}
+\]
+Sostituendo questo rapporto nell'equazione di $\mu(T)$:
+
+\[
+\mu(T) = \varepsilon_F - \frac{\pi^2}{6} (k_B T)^2 \left( \frac{1}{2\varepsilon_F} \right) = \varepsilon_F \left[1 - \frac{\pi^2}{12} \left( \frac{k_B T}{\varepsilon_F} \right)^2 \right]
+\]
+Introducendo la Temperatura di Fermi $T_F \equiv \varepsilon_F / k_B$:
+
+\[
+\mu(T) = \varepsilon_F \left[1 - \frac{\pi^2}{12} \left( \frac{T}{T_F} \right)^2 \right]
+\]
+\subsubsection*{Perché il potenziale chimico cala all'aumentare di $T$?}
+Questa è una domanda concettuale frequente all'esame orale:
+
+\begin{itemize}
+  \item La densità degli stati $g(\varepsilon) \propto \sqrt{\varepsilon}$ è una funzione \textbf{monotona crescente}. Ciò significa che a destra della superficie di Fermi ($\varepsilon > \varepsilon_F$) ci sono \textbf{più stati disponibili} per unità di energia rispetto alla regione a sinistra ($\varepsilon < \varepsilon_F$).
+  \item Quando la temperatura sale, le particelle vengono promosse termicamente da sotto la superficie di Fermi a sopra di essa.
+  \item Se il potenziale chimico rimanesse fermo a $\varepsilon_F$, verrebbero occupati più stati eccitati di quanti se ne svuotano in basso, causando un aumento fittizio del numero totale di particelle $N$.
+  \item Per compensare questa asimmetria e mantenere rigorosamente costante il numero di particelle $N$, \textbf{il potenziale chimico $\mu(T)$ deve scendere verso il basso} all'aumentare della temperatura.
+\end{itemize}
+\subsection{Calcolo dell'Energia Interna $E(T)$}
+Calcoliamo ora l'energia interna del gas a bassa temperatura applicando il lemma di Sommerfeld alla funzione $\phi(\varepsilon) = \varepsilon \, g(\varepsilon)$:
+
+\[
+E(T) = \int_0^\infty \frac{\varepsilon \, g(\varepsilon)}{e^{\beta(\varepsilon - \mu)} + 1} \, d\varepsilon = \int_0^\mu \varepsilon \, g(\varepsilon) \, d\varepsilon + \frac{\pi^2}{6} (k_B T)^2 \left. \frac{d(\varepsilon g(\varepsilon))}{d\varepsilon} \right|_{\varepsilon = \mu} + \dots
+\]
+Calcoliamo la derivata del prodotto:
+
+\[
+\frac{d(\varepsilon g(\varepsilon))}{d\varepsilon} = g(\varepsilon) + \varepsilon g'(\varepsilon)
+\]
+Valutandola all'ordine dominante $\mu \approx \varepsilon_F$:
+
+\[
+\left. \frac{d(\varepsilon g(\varepsilon))}{d\varepsilon} \right|_{\varepsilon_F} = g(\varepsilon_F) + \varepsilon_F g'(\varepsilon_F)
+\]
+Ora spezziamo il primo integrale:
+
+\[
+\int_0^\mu \varepsilon \, g(\varepsilon) \, d\varepsilon = \int_0^{\varepsilon_F} \varepsilon \, g(\varepsilon) \, d\varepsilon + \int_{\varepsilon_F}^\mu \varepsilon \, g(\varepsilon) \, d\varepsilon
+\]
+\begin{itemize}
+  \item Il primo termine è per definizione l'energia di punto zero allo zero assoluto: $E_0 = \frac{3}{5} N \varepsilon_F$.
+  \item Per il secondo integrale, poiché l'intervallo $|\mu - \varepsilon_F|$ è piccolo, approssimiamo l'integrando al primo ordine:
+  \[
+  \int_{\varepsilon_F}^\mu \varepsilon \, g(\varepsilon) \, d\varepsilon \approx \varepsilon_F g(\varepsilon_F) (\mu - \varepsilon_F)
+  \]
+\end{itemize}
+Sostituendo la relazione già trovata $g(\varepsilon_F)(\mu - \varepsilon_F) = -\frac{\pi^2}{6} (k_B T)^2 g'(\varepsilon_F)$:
+
+\[
+\int_{\varepsilon_F}^\mu \varepsilon \, g(\varepsilon) \, d\varepsilon \approx \varepsilon_F \left[-\frac{\pi^2}{6} (k_B T)^2 g'(\varepsilon_F) \right] = -\frac{\pi^2}{6} (k_B T)^2 \varepsilon_F g'(\varepsilon_F)
+\]
+Mettiamo insieme tutti i pezzi dell'energia interna $E(T)$:
+
+\[
+E(T) = E_0 - \frac{\pi^2}{6} (k_B T)^2 \varepsilon_F g'(\varepsilon_F) + \frac{\pi^2}{6} (k_B T)^2 \Big[g(\varepsilon_F) + \varepsilon_F g'(\varepsilon_F) \Big]
+\]
+I due termini proporzionali a $\varepsilon_F g'(\varepsilon_F)$ \textbf{si cancellano a vicenda} con una semplificazione:
+
+\[
+E(T) = E_0 + \frac{\pi^2}{6} (k_B T)^2 g(\varepsilon_F) + \mathcal{O}(T^4)
+\]
+Ricordiamo dall'Unità 2.4 la relazione per la densità degli stati al livello di Fermi per particelle libere in $d=3$:
+
+\[
+N = \int_0^{\varepsilon_F} C V \varepsilon^{1/2} d\varepsilon = \frac{2}{3} C V \varepsilon_F^{3/2} = \frac{2}{3} \varepsilon_F g(\varepsilon_F) \implies g(\varepsilon_F) = \frac{3}{2} \frac{N}{\varepsilon_F}
+\]
+Sostituendo $g(\varepsilon_F)$ nell'energia interna:
+
+\[
+E(T) = E_0 + \frac{\pi^2}{6} (k_B T)^2 \left( \frac{3}{2} \frac{N}{\varepsilon_F} \right) = E_0 + \frac{\pi^2}{4} N \frac{(k_B T)^2}{\varepsilon_F}
+\]
+Raccogliendo $E_0 = \frac{3}{5} N \varepsilon_F$:
+
+\[
+E(T) = \frac{3}{5} N \varepsilon_F \left[1 + \frac{5\pi^2}{12} \left( \frac{k_B T}{\varepsilon_F} \right)^2 \right] = E_0 \left[1 + \frac{5\pi^2}{12} \left( \frac{T}{T_F} \right)^2 \right]
+\]
+\subsection{Il Calore Specifico Elettronico Lineare: $C_V \propto T$}
+Derivando l'energia interna rispetto alla temperatura a volume e numero di particelle fissati, otteniamo la \textbf{capacità termica a volume costante}:
+
+\[
+C_V = \left( \frac{\partial E}{\partial T} \right)_{V, N} = \frac{\partial}{\partial T} \left[E_0 + \frac{\pi^2}{6} g(\varepsilon_F) k_B^2 T^2 \right]
+\]
+\[
+C_V = \frac{\pi^2}{3} g(\varepsilon_F) k_B^2 T
+\]
+Sostituendo $g(\varepsilon_F) = \frac{3N}{2\varepsilon_F} = \frac{3N}{2 k_B T_F}$:
+
+\[
+C_V = \frac{\pi^2}{3} \left( \frac{3N}{2 k_B T_F} \right) k_B^2 T = \frac{\pi^2}{2} N k_B \left( \frac{T}{T_F} \right)
+\]
+Definendo il \textbf{coefficiente di Sommerfeld} $\gamma$:
+
+\[
+C_V = \gamma T, \qquad \text{con } \gamma \equiv \frac{\pi^2}{3} k_B^2 g(\varepsilon_F) = \frac{\pi^2}{2} \frac{N k_B}{T_F}
+\]
+\subsubsection*{Confronto Sperimentale nei Solidi (Metalli Reali):}
+In un solido reale a basse temperature, la capacità termica totale è la somma di due contributi indipendenti:
+
+\begin{enumerate}
+  \item Il contributo delle \textbf{vibrazioni reticolari (fononi)}, descritto dal modello di Debye: $C_{\text{reticolo}} = \delta T^3$.
+  \item Il contributo degli \textbf{elettroni di conduzione (gas di Fermi)}: $C_{\text{elettroni}} = \gamma T$.
+\end{enumerate}
+La capacità termica totale del metallo si scrive:
+
+\[
+C_{\text{tot}}(T) = \gamma T + \delta T^3 \iff \frac{C_{\text{tot}}}{T} = \gamma + \delta T^2
+\]
+Se rappresentiamo sperimentalmente i dati in un grafico di $\frac{C_{\text{tot}}}{T}$ in funzione di $T^2$ (il celebre \textit{grafico di Corak}, come mostrato nel Pathria):
+
+\begin{itemize}
+  \item I punti sperimentali si allineano su una linea retta.
+  \item La \textbf{pendenza} della retta determina il coefficiente fononico $\delta$ (da cui si estrae la temperatura di Debye $\Theta_D$).
+  \item L'\textbf{intercetta all'asse verticale} ($T^2 = 0$) fornisce direttamente il \textbf{coefficiente di Sommerfeld $\gamma$}, permettendo di misurare sperimentalmente la densità degli stati elettronici sulla superficie di Fermi $g(\varepsilon_F)$!
+\end{itemize}
+\subsection{Sintesi per l'esame: formule e concetti da ricordare}
+\begin{enumerate}
+  \item \textbf{Lemma di Sommerfeld:} $\int_0^\infty \frac{\phi(\varepsilon)}{e^{\beta(\varepsilon-\mu)}+1} d\varepsilon = \int_0^\mu \phi(\varepsilon) d\varepsilon + \frac{\pi^2}{6}(k_B T)^2 \phi'(\mu) + \mathcal{O}(T^4)$.
+  \item \textbf{Andamento del potenziale chimico:} $\mu(T) = \varepsilon_F \left[1 - \frac{\pi^2}{12} \left(\frac{T}{T_F}\right)^2 \right]$; diminuisce monotonicamente con $T^2$ a causa della pendenza positiva di $g(\varepsilon) \propto \sqrt{\varepsilon}$.
+  \item \textbf{Energia interna:} $E(T) = \frac{3}{5}N\varepsilon_F \left[1 + \frac{5\pi^2}{12} \left(\frac{T}{T_F}\right)^2 \right]$.
+  \item \textbf{Calore specifico lineare:} $C_V = \frac{\pi^2}{3} k_B^2 g(\varepsilon_F) T = \frac{\pi^2}{2} N k_B \left(\frac{T}{T_F}\right) \propto T$.
+  \item \textbf{Fisica microscopica:} Solo una frazione $T/T_F$ di fermioni vicino a $\varepsilon_F$ può partecipare ai processi termici a causa del principio di esclusione di Pauli.
+\end{enumerate}
+
+% === APPROFONDIMENTO 2.5.1 ===

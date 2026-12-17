@@ -1,0 +1,271 @@
+\section{Unità 5.1 — Modello di Ising 1D e Metodo della Matrice di Trasferimento}
+\textit{(Fonti: Pathria pag. 444–451 / 476–479, Huang pag. 341–346, Appunti Lorenzoni p. 25–26, Esercizio 12 del compito scritto)}
+
+\subsection{Intuizione Fisica: Che Cos'è il Metodo della Matrice di Trasferimento?}
+Nelle unità precedenti abbiamo visto modelli approssimati (Mayer, campo medio di Van der Waals e Landau). Ora entriamo nel terreno delle \textbf{soluzioni analitiche esatte}.
+
+Nel modello di Ising 1D abbiamo una catena di $N$ spin, ciascuno dei quali può puntare solo in alto ($\sigma_i = +1$) oppure in basso ($\sigma_i = -1$). Il numero totale di configurazioni microscopiche possibili del sistema è:
+
+\[
+2 \times 2 \times \dots \times 2 = 2^N
+\]
+Per un sistema macroscopico ($N \sim 10^{23}$), sommare $2^{10^{23}}$ termini esponenziali sembra un'impresa impossibile.
+
+L'idea geniale della \textbf{Matrice di Trasferimento} (introdotta da Kramers e Wannier nel 1941) consiste nel trasformare una gigantesca sommatoria combinatoria su $2^N$ configurazioni in un \textbf{prodotto tra matrici $2 \times 2$}:
+
+\begin{itemize}
+  \item In 1D, ogni spin interagisce \textbf{esclusivamente con il suo vicino immediato} lungo la catena.
+  \item L'effetto di "aggiungere un anello" alla catena non richiede di ricalcolare tutto il sistema da capo, ma equivale a moltiplicare a destra per una semplice matrice $2 \times 2$, detta appunto \textit{matrice di trasferimento}.
+  \item Imponendo condizioni al contorno periodiche (chiudendo la catena a cerchio come un anello), la funzione di partizione si riduce alla \textbf{traccia della matrice elevata alla potenza $N$}:
+  \[
+  Z_N = \text{Tr}\big( P^N \big) = \lambda_+^N + \lambda_-^N
+  \]
+  \item dove $\lambda_\pm$ sono semplicemente i due autovalori della matrice $2 \times 2$!
+\end{itemize}
+\subsection{L'Hamiltoniana e le Condizioni Periodiche al Contorno}
+Consideriamo una catena lineare di $N$ spin $\sigma_i \in \{+1, -1\}$ ($i = 1, \dots, N$) immersa in un campo magnetico esterno uniforme $h$:
+
+\[
+H[\{\sigma_i\}] = -J \sum_{i=1}^N \sigma_i \sigma_{i+1} - h \sum_{i=1}^N \sigma_i
+\]
+dove $J > 0$ è l'accoppiamento ferromagnetico.
+
+Per eliminare gli effetti di bordo (le estremità libere della catena), è matematicamente naturale e fisicamente trasparente adottare le \textbf{condizioni al contorno periodiche} (PBC - \textit{Periodic Boundary Conditions}), chiudendo la catena a collana:
+
+\[
+\sigma_{N+1} \equiv \sigma_1
+\]
+Sfruttando la ciclicità della sommatoria, possiamo riscrivere il termine di campo magnetico dividendo equamente il contributo tra i due siti adiacenti del legame $(i, i+1)$:
+
+\[
+\sum_{i=1}^N \sigma_i = \frac{1}{2} \sum_{i=1}^N (\sigma_i + \sigma_{i+1})
+\]
+L'Hamiltoniana totale assume una forma perfettamente simmetrizzata sui singoli legami:
+
+\[
+H[\{\sigma_i\}] = -\sum_{i=1}^N \left[J \sigma_i \sigma_{i+1} + \frac{h}{2} (\sigma_i + \sigma_{i+1}) \right]
+\]
+La funzione di partizione canonica è la somma dei pesi di Boltzmann su tutti i possibili stati di spin:
+
+\[
+Z_N(h, T) = \sum_{\sigma_1 = \pm 1} \sum_{\sigma_2 = \pm 1} \dots \sum_{\sigma_N = \pm 1} \exp\left\{ \beta \sum_{i=1}^N \left[J \sigma_i \sigma_{i+1} + \frac{h}{2} (\sigma_i + \sigma_{i+1}) \right] \right\}
+\]
+dove $\beta = \frac{1}{k_B T}$. Poiché l'esponenziale di una somma è il prodotto degli esponenziali:
+
+\[
+Z_N(h, T) = \sum_{\sigma_1 = \pm 1} \dots \sum_{\sigma_N = \pm 1} \prod_{i=1}^N \exp\left\{ \beta J \sigma_i \sigma_{i+1} + \frac{\beta h}{2} (\sigma_i + \sigma_{i+1}) \right\}
+\]
+\subsection{Costruzione della Matrice di Trasferimento $2 \times 2$}
+Definiamo il fattore di Boltzmann relativo al singolo legame tra il sito $i$ e il sito $i+1$ come l'elemento di matrice di un operatore $P$:
+
+\[
+\langle \sigma_i | P | \sigma_{i+1} \rangle \equiv \exp\left\{ \beta J \sigma_i \sigma_{i+1} + \frac{\beta h}{2} (\sigma_i + \sigma_{i+1}) \right\}
+\]
+Poiché ogni spin $\sigma$ può assumere solo due valori ($\sigma = +1$ oppure $\sigma = -1$), $P$ è una \textbf{matrice quadrata $2 \times 2$}. Scegliamo la base ordinata:
+
+\[
+|+\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \quad (\text{spin } +1), \qquad |-\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix} \quad (\text{spin } -1)
+\]
+Calcoliamo i 4 elementi di matrice espliciti:
+
+\begin{enumerate}
+  \item \textbf{Entrambi spin SU ($\sigma_i = +1, \sigma_{i+1} = +1$):}
+  \[
+  \langle + | P | + \rangle = \exp\left\{ \beta J (+1)(+1) + \frac{\beta h}{2} (+1 + 1) \right\} = e^{\beta(J + h)}
+  \]
+  \item \textbf{Entrambi spin GIÙ ($\sigma_i = -1, \sigma_{i+1} = -1$):}
+  \[
+  \langle - | P | - \rangle = \exp\left\{ \beta J (-1)(-1) + \frac{\beta h}{2} (-1 - 1) \right\} = e^{\beta(J - h)}
+  \]
+  \item \textbf{Spin antiparalleli ($\sigma_i = +1, \sigma_{i+1} = -1$ oppure $\sigma_i = -1, \sigma_{i+1} = +1$):} Il termine lineare nel campo si cancella poiché $\sigma_i + \sigma_{i+1} = +1 - 1 = 0$, mentre il prodotto $\sigma_i \sigma_{i+1} = -1$:
+  \[
+  \langle + | P | - \rangle = \langle - | P | + \rangle = e^{-\beta J}
+  \]
+\end{enumerate}
+Possiamo dunque scrivere la \textbf{matrice di trasferimento} $P$ in forma matriciale esplicita:
+
+\[
+P = \begin{pmatrix} \langle + | P | + \rangle & \langle + | P | - \rangle \\ \langle - | P | + \rangle & \langle - | P | - \rangle \end{pmatrix} = \begin{pmatrix} e^{\beta(J + h)} & e^{-\beta J} \\ e^{-\beta J} & e^{\beta(J - h)} \end{pmatrix}
+\]
+\textit{(Osserva che $P$ è una matrice reale, simmetrica ed a elementi strettamente positivi)}.
+
+\subsection{La Funzione di Partizione come Traccia}
+Sostituiamo la definizione della matrice $P$ nell'espressione di $Z_N$:
+
+\[
+Z_N = \sum_{\sigma_1 = \pm 1} \sum_{\sigma_2 = \pm 1} \dots \sum_{\sigma_N = \pm 1} \langle \sigma_1 | P | \sigma_2 \rangle \langle \sigma_2 | P | \sigma_3 \rangle \dots \langle \sigma_{N-1} | P | \sigma_N \rangle \langle \sigma_N | P | \sigma_1 \rangle
+\]
+Ricordiamo la relazione di completezza per uno spin:
+
+\[
+\sum_{\sigma_k = \pm 1} |\sigma_k \rangle \langle \sigma_k | = |+\rangle \langle +| + |-\rangle \langle -| = \mathbb{I}_2
+\]
+La sommatoria sullo spin $\sigma_2$ non è altro che il consueto prodotto riga per colonna tra matrici:
+
+\[
+\sum_{\sigma_2 = \pm 1} \langle \sigma_1 | P | \sigma_2 \rangle \langle \sigma_2 | P | \sigma_3 \rangle = \langle \sigma_1 | P^2 | \sigma_3 \rangle
+\]
+Eseguendo in cascata tutte le sommatorie intermedie su $\sigma_2, \sigma_3, \dots, \sigma_N$, tutti i fattori intermedi si fondono nel prodotto di $N$ matrici identiche:
+
+\[
+Z_N = \sum_{\sigma_1 = \pm 1} \langle \sigma_1 | P^N | \sigma_1 \rangle
+\]
+Ma la somma degli elementi diagonali di una matrice è, per definizione, la sua \textbf{traccia}!
+
+\[
+Z_N(h, T) = \text{Tr}\big( P^N \big)
+\]
+Questo è il cuore del metodo: \textbf{il calcolo della funzione di partizione di $N$ particelle interagenti si riduce a calcolare le potenze di una matrice $2 \times 2$}!
+
+\subsection{Calcolo Esplicito degli Autovalori $\lambda_\pm$}
+Poiché la traccia di un operatore è invariante per trasformazioni unitarie di similitudine (cioè non dipende dalla base scelta), se diagonalizziamo la matrice simmetrica $P$ tramite una matrice ortogonale $U$ ($P = U \operatorname{diag}(\lambda_+, \lambda_-) U^T$), avremo:
+
+\[
+P^N = U \begin{pmatrix} \lambda_+^N & 0 \\ 0 & \lambda_-^N \end{pmatrix} U^T \implies \text{Tr}\big(P^N\big) = \lambda_+^N + \lambda_-^N
+\]
+dove $\lambda_+$ e $\lambda_-$ sono gli \textbf{autovalori di $P$}.
+
+Troviamo gli autovalori risolvendo l'equazione secolare del determinante:
+
+\[
+\det(P - \lambda \mathbb{I}) = \det \begin{pmatrix} e^{\beta(J+h)} - \lambda & e^{-\beta J} \\ e^{-\beta J} & e^{\beta(J-h)} - \lambda \end{pmatrix} = 0
+\]
+Sviluppiamo il determinante:
+
+\[
+\big( e^{\beta(J+h)} - \lambda \big) \big( e^{\beta(J-h)} - \lambda \big) - \big( e^{-\beta J} \big)^2 = 0
+\]
+\[
+\lambda^2 - \lambda \Big( e^{\beta(J+h)} + e^{\beta(J-h)} \Big) + e^{\beta(J+h)} e^{\beta(J-h)} - e^{-2\beta J} = 0
+\]
+Raccogliamo i termini:
+
+\begin{enumerate}
+  \item Il coefficiente di primo grado contiene:
+  \[
+  e^{\beta(J+h)} + e^{\beta(J-h)} = e^{\beta J} \big( e^{\beta h} + e^{-\beta h} \big) = 2 e^{\beta J} \cosh(\beta h)
+  \]
+  \item Il termine noto vale:
+  \[
+  e^{2\beta J} - e^{-2\beta J} = 2 \sinh(2\beta J)
+  \]
+\end{enumerate}
+L'equazione caratteristica per $\lambda$ è:
+
+\[
+\lambda^2 - 2 \lambda e^{\beta J} \cosh(\beta h) + 2 \sinh(2\beta J) = 0
+\]
+Risolviamo tramite la formula quadratica ridotta:
+
+\[
+\lambda_\pm = e^{\beta J} \cosh(\beta h) \pm \sqrt{ e^{2\beta J} \cosh^2(\beta h) - 2 \sinh(2\beta J) }
+\]
+Semplifichiamo l'argomento sotto la radice. Ricordando che $2\sinh(2\beta J) = e^{2\beta J} - e^{-2\beta J}$ e usando l'identità iperbolica $\cosh^2 x = 1 + \sinh^2 x$:
+
+\[
+e^{2\beta J} \cosh^2(\beta h) - e^{2\beta J} + e^{-2\beta J} = e^{2\beta J} \big( \cosh^2(\beta h) - 1 \big) + e^{-2\beta J} = e^{2\beta J} \sinh^2(\beta h) + e^{-2\beta J}
+\]
+Otteniamo così la celebre formula per i \textbf{due autovalori della matrice di trasferimento}:
+
+\[
+\mathbf{\lambda_\pm = e^{\beta J} \cosh(\beta h) \pm \sqrt{ e^{2\beta J} \sinh^2(\beta h) + e^{-2\beta J} }}
+\]
+oppure, estraendo un fattore globale $e^{\beta J}$ dalla radice:
+
+\[
+\mathbf{\lambda_\pm = e^{\beta J} \left[\cosh(\beta h) \pm \sqrt{ \sinh^2(\beta h) + e^{-4\beta J} } \right]}
+\]
+\textit{Nota sui segni:} Poiché la radice quadrata è strettamente positiva per qualsiasi valore reale di $\beta, J, h$, abbiamo sempre:
+
+\[
+\lambda_+ > \lambda_- > 0
+\]
+\subsection{La Funzione di Partizione e il Limite Termodinamico ($N \to \infty$)}
+La funzione di partizione esatta a numero $N$ finito di spin è data da:
+
+\[
+Z_N(h, T) = \lambda_+^N + \lambda_-^N = \lambda_+^N \left[1 + \left( \frac{\lambda_-}{\lambda_+} \right)^N \right]
+\]
+Nel \textbf{limite termodinamico} ($N \to \infty$), poiché il rapporto tra i due autovalori è strettamente minore di 1:
+
+\[
+\frac{\lambda_-}{\lambda_+} < 1 \implies \lim_{N \to \infty} \left( \frac{\lambda_-}{\lambda_+} \right)^N = 0
+\]
+Il termine $\lambda_-^N$ diventa esponenzialmente trascurabile e la funzione di partizione è \textbf{completamente dominata dall'autovalore massimo $\lambda_+$}:
+
+\[
+Z_N(h, T) \approx \lambda_+^N \qquad (N \to \infty)
+\]
+L'energia libera di Helmholtz per spin (o potenziale termodinamico intensivo) è data da:
+
+\[
+f(h, T) = -\lim_{N \to \infty} \frac{k_B T}{N} \ln Z_N = -k_B T \ln \lambda_+
+\]
+Sostituendo l'espressione di $\lambda_+$:
+
+\[
+f(h, T) = -J - k_B T \ln \left[\cosh(\beta h) + \sqrt{\sinh^2(\beta h) + e^{-4\beta J}} \right]
+\]
+\subsection{Il Caso a Campo Nullo ($h = 0$): Esercizio 12 del Compito Scritto}
+Nel compito d'esame (20200122_112952.jpg, Esercizio 12/15) compare il seguente problema:
+
+\textit{"Consider a 1-dimensional Ising model: $H[\{\sigma_i\}] = -\sum_{i=1}^N J \sigma_i \sigma_{i+1}$, where $\sigma_i = \pm 1$. Assume periodic boundary conditions, i.e. $\sigma_{N+1} \equiv \sigma_1$. 1. Write down explicitly the partition function of the system."}
+
+Risolviamolo applicando le formule appena ricavate.
+
+Ponendo campo magnetico esterno nullo ($h = 0$):
+
+\[
+\cosh(\beta h) = \cosh(0) = 1, \qquad \sinh(\beta h) = \sinh(0) = 0
+\]
+La matrice di trasferimento si semplifica notevolmente:
+
+\[
+P = \begin{pmatrix} e^{\beta J} & e^{-\beta J} \\ e^{-\beta J} & e^{\beta J} \end{pmatrix}
+\]
+I due autovalori diventano immediatamente:
+
+\[
+\lambda_+ = e^{\beta J} \big( 1 + \sqrt{e^{-4\beta J}} \big) = e^{\beta J} \big( 1 + e^{-2\beta J} \big) = e^{\beta J} + e^{-\beta J} = \mathbf{2 \cosh(\beta J)}
+\]
+\[
+\lambda_- = e^{\beta J} \big( 1 - \sqrt{e^{-4\beta J}} \big) = e^{\beta J} \big( 1 - e^{-2\beta J} \big) = e^{\beta J} - e^{-\beta J} = \mathbf{2 \sinh(\beta J)}
+\]
+La funzione di partizione esatta per $N$ spin con condizioni periodiche al contorno a campo nullo è dunque:
+
+\[
+\mathbf{Z_N(T) = \lambda_+^N + \lambda_-^N = \big[2 \cosh(\beta J) \big]^N + \big[2 \sinh(\beta J) \big]^N }
+\]
+oppure, raccogliendo il termine $2^N$:
+
+\[
+\mathbf{Z_N(T) = 2^N \left[\cosh^N\left( \frac{J}{k_B T} \right) + \sinh^N\left( \frac{J}{k_B T} \right) \right]}
+\]
+Nel limite termodinamico $N \to \infty$:
+
+\[
+Z_N(T) \approx \lambda_+^N = \big[2 \cosh(\beta J) \big]^N
+\]
+\subsection{Sintesi per l'esame: formule da ricordare a memoria}
+\begin{enumerate}
+  \item \textbf{Hamiltoniana 1D simmetrizzata:}
+  \[
+  H = -\sum_{i=1}^N \left[J \sigma_i \sigma_{i+1} + \frac{h}{2} (\sigma_i + \sigma_{i+1}) \right]
+  \]
+  \item \textbf{Matrice di trasferimento $2 \times 2$:}
+  \[
+  P = \begin{pmatrix} e^{\beta(J+h)} & e^{-\beta J} \\ e^{-\beta J} & e^{\beta(J-h)} \end{pmatrix}
+  \]
+  \item \textbf{Autovalori generali ($h \neq 0$):}
+  \[
+  \lambda_\pm = e^{\beta J} \left[\cosh(\beta h) \pm \sqrt{\sinh^2(\beta h) + e^{-4\beta J}} \right]
+  \]
+  \item \textbf{Autovalori a campo nullo ($h = 0$):}
+  \[
+  \lambda_+ = 2 \cosh(\beta J), \qquad \lambda_- = 2 \sinh(\beta J)
+  \]
+  \item \textbf{Funzione di partizione:}
+  \[
+  Z_N = \text{Tr}(P^N) = \lambda_+^N + \lambda_-^N \xrightarrow{N \to \infty} \lambda_+^N
+  \]
+\end{enumerate}

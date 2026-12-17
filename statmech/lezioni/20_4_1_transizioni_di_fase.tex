@@ -1,0 +1,224 @@
+\section{Unità 4.1 — Fenomenologia delle Transizioni di Fase ed Esponenti Critici}
+\textit{(Fonti: Pathria pag. 403–407, 412–415, Huang pag. 157–167, Kardar pag. 147–148, Tuckerman pag. 611–615)}
+
+\subsection{Intuizione Fisica: Che Cos'è una Transizione di Fase?}
+Fino ad ora abbiamo studiato sistemi in singole fasi omogenee (gas ideali o fluidi a densità uniforme). Tuttavia, variando parametri termodinamici intensivi esterni — come la temperatura $T$, la pressione $P$, o un campo magnetico applicato $h$ — i sistemi fisici possono subire \textbf{riorganizzazioni cooperative macroscopiche spontanee}:
+
+\begin{itemize}
+  \item L'acqua bolle trasformandosi in vapore o congela in ghiaccio.
+  \item Un materiale ferromagnetico (come ferro o nichel), riscaldato al di sopra di una certa temperatura critica $T_c$ (temperatura di Curie), perde la magnetizzazione spontanea e diventa paramagnetico.
+  \item L'elio liquido al di sotto di $T_\lambda \approx 2.18\text{ K}$ diventa superfluido.
+\end{itemize}
+In meccanica statistica, a volume finito $V < \infty$, la funzione di partizione è una somma finita di esponenziali analitici strettamente positivi, per cui i potenziali termodinamici risultano funzioni lisce e prive di singolarità. Le transizioni di fase e le relative singolarità matematiche possono manifestarsi rigorosamente \textbf{solo nel limite termodinamico} ($N, V \to \infty$ con densità $N/V = \text{costante}$).
+
+\subsection{Classificazione delle Transizioni di Fase}
+Il modo moderno e operativo di classificare le transizioni si basa sulla regolarità del potenziale termodinamico fondamentale (come l'energia libera di Gibbs $G(T, P)$ o $G(T, h)$) e sulla nozione di \textbf{parametro d'ordine}.
+
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{0.46\textwidth}|p{0.46\textwidth}|}
+\hline
+\multicolumn{2}{|c|}{\textbf{TRANSIZIONI DI FASE}} \\
+\hline
+\textbf{PRIMO ORDINE (Discontinue)} & \textbf{CONTINUE / SECONDO ORDINE} \\
+\hline
+\begin{itemize}[leftmargin=*,nosep]
+  \item Derivate 1\textsuperscript{e} di $G$ discontinue (salto in $S, V, M$)
+  \item Calore latente: $L = T \Delta S \neq 0$
+  \item Coesistenza di fasi eterogenee
+  \item Parametro d'ordine discontinuo (salto da $0$ a valore finito)
+\end{itemize}
+&
+\begin{itemize}[leftmargin=*,nosep]
+  \item Derivate 1\textsuperscript{e} di $G$ continue ($S, V, M$ non hanno salti)
+  \item Calore latente nullo: $L = 0$
+  \item Derivate 2\textsuperscript{e} divergenti/singolari ($C_V, \kappa_T, \chi$ divergono a $T_c$)
+  \item Fluttuazioni e correlazioni macroscopiche ($\xi \to \infty$)
+  \item Parametro d'ordine continuo: $m \sim |t|^\beta$
+\end{itemize}
+\\
+\hline
+\end{tabular}
+\end{center}
+\subsubsection*{A. Transizioni del Primo Ordine (Discontinue)}
+Si dicono del \textbf{primo ordine} le transizioni in cui \textbf{almeno una derivata prima dell'energia libera di Gibbs presenta una discontinuità a salto} nel punto di transizione:
+
+\begin{itemize}
+  \item La derivata rispetto alla temperatura è l'entropia:
+  \[
+  S = -\left(\frac{\partial G}{\partial T}\right)_P
+  \]
+  \item Se $S$ ha un salto finito $\Delta S = S_B - S_A \neq 0$, la transizione assorbe o cede una quantità finita di calore, il \textbf{calore latente}:
+  \[
+  L = T \Delta S \neq 0
+  \]
+  \item La derivata rispetto alla pressione è il volume:
+  \[
+  V = \left(\frac{\partial G}{\partial P}\right)_T
+  \]
+  \item Se $V$ subisce un salto $\Delta V = V_B - V_A \neq 0$, vi è una variazione discontinua di densità (come tra acqua liquida e vapore).
+  \item Nei sistemi magnetici, la derivata rispetto al campo magnetico è la magnetizzazione:
+  \[
+  M = -\left(\frac{\partial G}{\partial h}\right)_T
+  \]
+  \item Attraversando la linea a campo nullo $h=0$ per $T < T_c$, la magnetizzazione salta bruscamente da $+M_0$ a $-M_0$.
+\end{itemize}
+La curva di coesistenza nel piano $(P, T)$ per le transizioni del primo ordine è retta dalla \textbf{relazione di Clausius-Clapeyron}:
+
+\[
+\frac{dP}{dT} = \frac{\Delta S}{\Delta V} = \frac{L}{T \Delta V}
+\]
+\subsubsection*{B. Transizioni Continue (Secondo Ordine e Fenomeni Critici)}
+Lungo una linea di coesistenza del primo ordine (ad esempio liquido-gas nel diagramma $P-T$), all'aumentare della temperatura la differenza di densità $\Delta \rho = \rho_L - \rho_G$ e il calore latente $L$ diminuiscono progressivamente.
+
+Nel \textbf{punto critico} $(T_c, P_c)$, la discontinuità svanisce del tutto:
+
+\[
+\Delta S = 0 \implies L = 0, \qquad \Delta V = 0 \implies \Delta \rho = 0
+\]
+Nelle transizioni \textbf{continue} (o del secondo ordine):
+
+\begin{itemize}
+  \item \textbf{Le derivate prime dell'energia libera sono continue}: non c'è calore latente e le due fasi non sono più distinguibili microscopicamente per separazione netta di fase.
+  \item \textbf{Le derivate seconde dell'energia libera (o superiori) divergono o presentano singolarità}:
+  \item Il calore specifico a volume costante: $C_V = -T \left(\frac{\partial^2 F}{\partial T^2}\right)_V$.
+  \item La compressibilità isoterma: $\kappa_T = -\frac{1}{V}\left(\frac{\partial V}{\partial P}\right)_T \propto -\left(\frac{\partial^2 G}{\partial P^2}\right)_T$.
+  \item La suscettività magnetica: $\chi = \left(\frac{\partial M}{\partial h}\right)_T = -\left(\frac{\partial^2 G}{\partial h^2}\right)_T$.
+  \item \textbf{La lunghezza di correlazione $\xi$ diverge} ($\xi \to \infty$): le fluttuazioni microscopiche si propagano a tutte le scale di lunghezza, rendendo il sistema otticamente opaco (\textit{opalescenza critica}) e determinando il fenomeno dell'\textbf{universalità}.
+\end{itemize}
+\subsection{La Temperatura Ridotta $t$ e il Parametro d'Ordine $m$}
+Per studiare il comportamento universale nell'intorno immediato del punto critico $T_c$, si introduce la \textbf{temperatura ridotta adimensionale} $t$:
+
+\[
+t \equiv \frac{T - T_c}{T_c}
+\]
+\begin{itemize}
+  \item $t > 0$ ($T > T_c$): fase ad alta temperatura, disordinata e simmetrica.
+  \item $t = 0$ ($T = T_c$): punto critico.
+  \item $t < 0$ ($T < T_c$): fase a bassa temperatura, ordinata con rottura spontanea di simmetria.
+\end{itemize}
+Si definisce \textbf{parametro d'ordine} ($m$) una grandezza termodinamica intensiva locale o globale tale che:
+
+\[
+m = 0 \quad \text{per } t \ge 0 \quad (T \ge T_c)
+\]
+\[
+m \neq 0 \quad \text{per } t < 0 \quad (T < T_c)
+\]
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Sistema Fisico} & \textbf{Parametro d'Ordine $m$} & \textbf{Campo Coniugato $h$} & \textbf{Risposta Termodinamica $\chi$} \\
+\hline
+Ferromagnete (Ising) & Magnetizzazione ridotta $m = \frac{M}{N\mu_B}$ & Campo magnetico esterno $h = \frac{\mu_B B}{k_B T_c}$ & Suscettività magnetica $\chi = \left(\frac{\partial m}{\partial h}\right)_T$ \\
+\hline
+Fluido (Van der Waals) & Differenza di densità $\rho - \rho_c$ (o $\rho_L - \rho_G$) & Differenza di pressione $P - P_c$ & Compressibilità isoterma $\kappa_T = -\frac{1}{v}\left(\frac{\partial v}{\partial P}\right)_T$ \\
+\hline
+\end{tabular}
+\end{center}
+\subsection{Definizione Formale dei 6 Esponenti Critici Principali}
+In prossimità del punto critico ($|t| \ll 1$, $h \to 0$), le grandezze fisiche non dipendono dai dettagli chimici microscopici, ma seguono asintoticamente delle \textbf{leggi di potenza (power laws)} regolate da esponenti universali, detti \textbf{esponenti critici}:
+
+\[
+f(t) \sim |t|^\lambda \iff \lambda = \lim_{t \to 0} \frac{\ln |f(t)|}{\ln |t|}
+\]
+I sei esponenti critici fondamentali sono convenzionalmente definiti dalle seguenti relazioni:
+
+\subsubsection*{1. Esponente $\beta$ — Scomparsa del Parametro d'Ordine ($t \to 0^-$ in campo nullo)}
+Descrive come il parametro d'ordine spontaneo emerge e cresce con continuità quando si raffredda il sistema al di sotto di $T_c$ a campo nullo ($h = 0$):
+
+\[
+m(t, h=0) \propto (-t)^\beta = |t|^\beta \qquad (t < 0)
+\]
+\begin{itemize}
+  \item Per i fluidi reali corrisponde alla chiusura della curva di coesistenza: $\rho_L - \rho_G \propto (T_c - T)^\beta$.
+\end{itemize}
+\subsubsection*{2. Esponente $\alpha$ (ed $\alpha'$) — Singolarità del Calore Specifico ($h = 0$)}
+Descrive l'eventuale divergenza a legge di potenza del calore specifico al tendere di $T$ a $T_c$:
+
+\[
+C_V(t) \propto \begin{cases} t^{-\alpha} & \text{per } t > 0 \quad (T \to T_c^+) \\ |t|^{-\alpha'} & \text{per } t < 0 \quad (T \to T_c^-) \end{cases}
+\]
+\begin{itemize}
+  \item Se $\alpha = 0$, il calore specifico non diverge a potenza: può presentare un \textbf{salto finito a gradino} (come nel campo medio o in Landau) oppure una \textbf{divergenza logaritmica} $C_V \propto \ln(1/|t|)$ (come nel modello di Ising 2D di Onsager).
+  \item Di norma si riscontra simmetria tra i due lati: $\alpha = \alpha'$.
+\end{itemize}
+\subsubsection*{3. Esponente $\gamma$ (ed $\gamma'$) — Divergenza della Risposta / Suscettività ($h = 0$)}
+Misura la divergenza della suscettività (o della compressibilità isoterma per i fluidi) all'avvicinarsi della temperatura critica a campo nullo:
+
+\[
+\chi(t, h=0) \propto \begin{cases} t^{-\gamma} & \text{per } t > 0 \quad (T \to T_c^+) \\ |t|^{-\gamma'} & \text{per } t < 0 \quad (T \to T_c^-) \end{cases}
+\]
+\[
+\kappa_T(t) \propto |t|^{-\gamma} \qquad (\text{per i fluidi lungo l'isocora critica } \rho = \rho_c)
+\]
+\begin{itemize}
+  \item Quasi universalmente si verifica $\gamma = \gamma'$.
+\end{itemize}
+\subsubsection*{4. Esponente $\delta$ — Isoterma Critica ($t = 0$, $T = T_c$ al variare del campo)}
+Descrive la relazione non lineare tra il campo coniugato applicato e il parametro d'ordine indotto esattamente alla temperatura critica ($t = 0$):
+
+\[
+h \propto |m|^\delta \operatorname{sign}(m) \iff m(t=0, h) \propto |h|^{1/\delta} \operatorname{sign}(h) \qquad (h \to 0)
+\]
+\begin{itemize}
+  \item Nei fluidi descrive il grado di piattezza dell'isoterma critica nel punto di flesso: $P - P_c \propto |\rho - \rho_c|^\delta \operatorname{sign}(\rho - \rho_c)$.
+\end{itemize}
+\subsubsection*{5. Esponente $\nu$ — Divergenza della Lunghezza di Correlazione $\xi$}
+Descrive la divergenza della scala spaziale su cui le fluttuazioni microscopiche restano correlate tra loro:
+
+\[
+\xi(t) \propto |t|^{-\nu} \qquad (h = 0, \, t \to 0)
+\]
+\begin{itemize}
+  \item Quando $t \to 0$, $\xi \to \infty$: le fluttuazioni diventano di estensione macroscopica.
+\end{itemize}
+\subsubsection*{6. Esponente $\eta$ — Decadimento Spaziale delle Correlazioni al Punto Critico ($t = 0, h = 0$)}
+Lontano dal punto critico, la funzione di correlazione a due punti decade esponenzialmente su scala $\xi$: $G(r) \sim \frac{e^{-r/\xi}}{r^{d-2}}$. Esattamente a $T = T_c$ ($t = 0$), essendo $\xi = \infty$, il decadimento diventa puramente a legge di potenza:
+
+\[
+G(r) \propto \frac{1}{r^{d - 2 + \eta}} \qquad (t = 0, \, h = 0, \, r \to \infty)
+\]
+dove $d$ è la dimensionalità spaziale del sistema e $\eta$ è detto \textbf{esponente di anomalia dimensionale} (o correzione di Fisher). Nella teoria classica di Ornstein-Zernike (campo medio) si ha $\eta = 0$.
+
+\subsection{Quadro Riassuntivo degli Esponenti Critici}
+Ecco il quadro numerico di riferimento a confronto con i valori storici di campo medio (che ricaveremo analiticamente nell'Unità 4.2 con la Teoria di Landau):
+
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|l|l|l|l|}
+\hline
+\textbf{Esponente} & \textbf{Definizione Termodinamica} & \textbf{Campo Medio / Landau} & \textbf{Ising 2D (Onsager)} & \textbf{Ising 3D (Reale / RG)} \\
+\hline
+$\alpha$ & $C_V \sim |t|^{-\alpha}$ & $0$ (salto discontinuo) & $0$ ($\ln|t|$ divergente) & $\approx 0.11$ \\
+\hline
+$\beta$ & $m \sim |t|^\beta$ ($t < 0$) & $1/2$ & $1/8 = 0.125$ & $\approx 0.326$ \\
+\hline
+$\gamma$ & $\chi \sim |t|^{-\gamma}$ & $1$ & $7/4 = 1.75$ & $\approx 1.237$ \\
+\hline
+$\delta$ & $h \sim |m|^\delta$ ($t = 0$) & $3$ & $15$ & $\approx 4.78$ \\
+\hline
+$\nu$ & $\xi \sim |t|^{-\nu}$ & $1/2$ & $1$ & $\approx 0.630$ \\
+\hline
+$\eta$ & $G(r) \sim r^{-(d-2+\eta)}$ & $0$ & $1/4 = 0.25$ & $\approx 0.036$ \\
+\hline
+\end{tabular}
+\end{center}
+\subsection{Sintesi per l'esame: concetti da memorizzare}
+\begin{itemize}
+  \item \textbf{Transizione del 1° ordine:} derivate prime di $G$ discontinue (salto in volume $V$ o entropia $S$) $\implies$ calore latente non nullo ($L = T \Delta S \neq 0$).
+  \item \textbf{Transizione del 2° ordine (continua):} derivate prime continue ($L = 0$), ma derivate seconde divergenti ($\kappa_T, \chi \to \infty$) e lunghezza di correlazione infinita ($\xi \to \infty$).
+  \item \textbf{Temperatura ridotta:} $t = \frac{T - T_c}{T_c}$.
+  \item \textbf{I 4 esponenti termodinamici:}
+  \item $m \propto |t|^\beta$ per $t < 0$;
+  \item $C_V \propto |t|^{-\alpha}$;
+  \item $\chi \propto |t|^{-\gamma}$;
+  \item $h \propto |m|^\delta$ a $t = 0$.
+  \item \textbf{I 2 esponenti di correlazione spaziale:}
+  \item $\xi \propto |t|^{-\nu}$;
+  \item $G(r) \propto r^{-(d-2+\eta)}$ a $t = 0$.
+\end{itemize}

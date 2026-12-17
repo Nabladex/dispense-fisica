@@ -1,0 +1,231 @@
+\section{Unità 3.1 — Espansione a Cluster di Mayer (Mayer-Ursell Formalism)}
+\textit{(Fonti: Pathria pag. 299–307, Huang pag. 213–220)}
+
+\subsection{Intuizione Fisica: Perché il Potenziale Reale Manda in Crisi la Meccanica Statistica Ordinaria?}
+Fino a questo momento abbiamo trattato quasi esclusivamente gas ideali, in cui le particelle non interagiscono tra loro: l'Hamiltoniana è puramente cinetica e la funzione di partizione si fattorizza nel prodotto banale di termini a singola particella.
+
+In un \textbf{fluido classico reale}, le molecole interagiscono tramite un potenziale a coppie centrale $u(r_{ij})$ (come il potenziale di Lennard-Jones):
+
+\begin{enumerate}
+  \item A \textbf{grandi distanze} ($r \to \infty$) vi è una debole attrazione di van der Waals ($u(r) \sim -1/r^6$) dovuta a dipoli indotti.
+  \item A \textbf{cortissime distanze} ($r \to 0$) la sovrapposizione delle nubi elettroniche genera una repulsione violentissima, schematizzata come un nocciolo duro (\textit{hard-core}): $u(r) \to +\infty$.
+\end{enumerate}
+Se tentassimo una banale espansione perturbativa dell'energia potenziale espandendo direttamente il fattore di Boltzmann in serie di Taylor rispetto a $\beta u$:
+
+\[
+e^{-\beta u(r)} = 1 - \beta u(r) + \frac{1}{2} (\beta u(r))^2 - \dots
+\]
+ci scontreremmo con un disastro matematico: poiché $u(r) \to +\infty$ a distanze ravvicinate, \textbf{ogni singolo termine dell'espansione diverge all'infinito} all'interno del nocciolo duro!
+
+L'idea geniale di Joseph Mayer (1937) fu quella di non espandere il potenziale $u(r_{ij})$, bensì \textbf{l'intero fattore di Boltzmann meno uno}, introducendo una funzione ausiliaria che rimane sempre finita, limitata e integrabile su tutto lo spazio.
+
+\subsection{La Funzione di Mayer $f_{ij}$}
+Consideriamo l'Hamiltoniana di un gas classico monoatomico di $N$ particelle identiche di massa $m$ in un volume $V$:
+
+\[
+H = \sum_{i=1}^N \frac{\mathbf{p}_i^2}{2m} + U(\mathbf{r}_1, \dots, \mathbf{r}_N) = \sum_{i=1}^N \frac{\mathbf{p}_i^2}{2m} + \sum_{1 \le i < j \le N} u(r_{ij})
+\]
+dove $r_{ij} = |\mathbf{r}_i - \mathbf{r}_j|$ e la somma corre su tutte le $\frac{N(N-1)}{2}$ coppie distinte.
+
+La funzione di partizione canonica è:
+
+\[
+Q_N(V, T) = \frac{1}{N! h^{3N}} \int d^{3N}p \, d^{3N}r \, e^{-\beta H} = \frac{1}{N! \lambda^{3N}} Z_N(V, T)
+\]
+dove $\lambda = \frac{h}{\sqrt{2\pi m k_B T}}$ è la lunghezza d'onda termica e $Z_N(V, T)$ è l'\textbf{integrale configurazionale}:
+
+\[
+Z_N(V, T) \equiv \int_V d^3r_1 \dots d^3r_N \prod_{i<j} e^{-\beta u(r_{ij})}
+\]
+Definiamo la \textbf{funzione di Mayer} $f_{ij} \equiv f(r_{ij})$:
+
+\[
+f_{ij} \equiv e^{-\beta u(r_{ij})} - 1 \iff e^{-\beta u(r_{ij})} = 1 + f_{ij}
+\]
+\subsubsection*{Proprietà matematiche e fisiche di $f(r)$:}
+\begin{enumerate}
+  \item \textbf{Comportamento a corto raggio (nocciolo duro):} Quando due particelle collidono ($r \to 0$), $u(r) \to +\infty$, dunque:
+  \[
+  \lim_{r \to 0} f(r) = e^{-\infty} - 1 = -1
+  \]
+  \item La funzione non diverge: vale semplicemente $-1$!
+  \item \textbf{Comportamento asintotico a lungo raggio:} Quando due particelle sono lontane ($r \gg r_0$, dove $r_0$ è il raggio d'azione del potenziale), $u(r) \to 0$, quindi:
+  \[
+  \lim_{r \to \infty} f(r) = e^0 - 1 = 0
+  \]
+  \item \textbf{Limite di alta temperatura / bassa densità:} Per $T \to \infty$ ($\beta \to 0$), dove l'energia termica domina sulle interazioni, $f_{ij} \approx -\beta u(r_{ij}) \ll 1$ nella regione attrattiva.
+\end{enumerate}
+La funzione di Mayer è \textbf{ovunque limitata tra $-1$ e un valore positivo finito}, ed è diversa da zero solo quando due particelle si trovano effettivamente a contatto o a brevissima distanza.
+
+\subsection{Sviluppo dell'Integrale Configurazionale e Rappresentazione a Grafi}
+Sostituendo $e^{-\beta u_{ij}} = 1 + f_{ij}$ all'interno dell'integrale configurazionale:
+
+\[
+Z_N(V, T) = \int d^3r_1 \dots d^3r_N \prod_{1 \le i < j \le N} (1 + f_{ij})
+\]
+Sviluppiamo il prodotto su tutte le $\frac{N(N-1)}{2}$ coppie:
+
+\[
+\prod_{i<j} (1 + f_{ij}) = 1 + \sum_{i<j} f_{ij} + \sum_{i<j} \sum_{k<l} f_{ij} f_{kl} + \dots
+\]
+Possiamo associare a ogni termine di questo sviluppo una precisa \textbf{rappresentazione topologica a grafi (Mayer Graphs)}:
+
+\begin{itemize}
+  \item Disegniamo \textbf{$N$ cerchietti (vertici)} numerati da $1$ a $N$, che rappresentano le posizioni delle particelle $\mathbf{r}_1, \dots, \mathbf{r}_N$.
+  \item Ogni fattore $f_{ij}$ che compare nel termine corrisponde a un \textbf{legame (linea/bordo)} tracciato tra il vertice $i$ e il vertice $j$.
+  \item Il termine "$1$" corrisponde a un grafo formato da $N$ vertici totalmente isolati (nessun legame, gas ideale: $\int d^{3N}r \cdot 1 = V^N$).
+  \item Il termine $\sum f_{ij}$ corrisponde a tutte le configurazioni in cui \textbf{una sola coppia} di particelle è legata da una linea, mentre le altre $N-2$ sono isolate.
+\end{itemize}
+\subsubsection*{Esempio esplicito d'esame per $N = 4$ particelle \textit{(vedi foto 20200122_112926.jpg, Esercizio 7)}:}
+Al \textbf{primo ordine} nelle funzioni di Mayer:
+
+\[
+Z_4(V, T) = \int d^3r_1 d^3r_2 d^3r_3 d^3r_4 \left[1 + \sum_{1 \le i < j \le 4} f_{ij} + \mathcal{O}(f^2) \right]
+\]
+Il numero di coppie possibili tra 4 particelle è $\binom{4}{2} = \frac{4 \times 3}{2} = 6$. Poiché tutte le particelle sono identiche e il sistema è invariante per traslazione, ciascuno dei 6 integrali fornisce lo stesso valore:
+
+\[
+\int d^3r_1 d^3r_2 d^3r_3 d^3r_4 \, f_{12} = \left( \int d^3r_3 \right) \left( \int d^3r_4 \right) \int d^3r_1 d^3r_2 \, f(|\mathbf{r}_1 - \mathbf{r}_2|) = V \cdot V \cdot V \int d^3r_{12} \, f(r_{12})
+\]
+Dunque, al primo ordine:
+
+\[
+Z_4(V, T) = V^4 + 6 V^3 \int d^3r \, f(r) + \mathcal{O}(f^2)
+\]
+\subsection{Definizione degli $l$-Cluster Connessi e degli Integrali di Cluster $b_l$}
+Un grafo generico a $N$ particelle si scompone naturalmente in sotto-grafi disconnessi tra loro. Definiamo un \textbf{$l$-cluster connesso} come un sottografo composto da $l$ vertici in cui ciascun vertice è collegato (direttamente o indirettamente tramite una catena continua di legami) a ogni altro vertice del gruppo.
+
+Un $l$-cluster \textbf{non può essere ulteriormente fattorizzato} in integrali indipendenti. Definiamo l'\textbf{integrale di cluster adimensionale $b_l(T)$} come:
+
+\[
+b_l(V, T) \equiv \frac{1}{l! \, \lambda^{3(l-1)} V} \times \Big( \text{somma di tutti i possibili } l\text{-cluster connessi formati da } l \text{ particelle} \Big)
+\]
+\subsubsection*{Perché c'è il fattore $1/V$? (Indipendenza dal volume nel limite termodinamico):}
+In un cluster connesso di $l$ particelle, la posizione di $l-1$ particelle è vincolata a trovarsi entro il raggio d'azione del potenziale attorno alla prima particella. Se integriamo sulle coordinate relative $\mathbf{r}_{12}, \mathbf{r}_{13}, \dots, \mathbf{r}_{1l}$, otteniamo una quantità finita microscopica. L'ultimo integrale sulla posizione del "centro di massa" $\mathbf{r}_1$ spazia liberamente su tutto il volume del contenitore, generando un fattore estensivo $V$:
+
+\[
+\int d^3r_1 \dots d^3r_l \, (\text{cluster}) = V \times (\text{integrale sulle coordinate relative})
+\]
+Il fattore $1/V$ a denominatore nella definizione di $b_l$ cancella esattamente questo volume: nel limite termodinamico ($V \to \infty$), \textbf{$b_l(T)$ è una costante finita e intensiva, che dipende solo dalla temperatura}.
+
+\subsubsection*{I primi integrali di cluster espliciti:}
+\begin{enumerate}
+  \item \textbf{Per $l = 1$ (particella singola isolata, nessun legame $f$):}
+  \[
+  b_1 = \frac{1}{1! \lambda^0 V} \int d^3r_1 = \frac{V}{V} = 1
+  \]
+  \item \textbf{Per $l = 2$ (due particelle con un legame $f_{12}$):}
+  \[
+  b_2 = \frac{1}{2! \lambda^3 V} \int d^3r_1 d^3r_2 \, f_{12}
+  \]
+  \item Passando alle coordinate del baricentro $\mathbf{R} = \frac{\mathbf{r}_1+\mathbf{r}_2}{2}$ e relative $\mathbf{r} = \mathbf{r}_1 - \mathbf{r}_2$ (con Jacobiano 1):
+  \[
+  b_2 = \frac{1}{2 \lambda^3 V} \left( \int d^3R \right) \left( \int d^3r \, f(r) \right) = \frac{1}{2\lambda^3} \int d^3r \, f(r) = \frac{2\pi}{\lambda^3} \int_0^\infty r^2 \big( e^{-\beta u(r)} - 1 \big) dr
+  \]
+  \item \textbf{Per $l = 3$ (tre particelle connesse):}
+  \item Esistono 4 grafi connessi possibili tra 3 particelle: 3 a "catena aperta" ($f_{12}f_{23}$, $f_{12}f_{13}$, $f_{13}f_{23}$, topologicamente identici) e 1 a "triangolo chiuso" ($f_{12}f_{23}f_{31}$):
+  \[
+  b_3 = \frac{1}{3! \lambda^6 V} \int d^3r_1 d^3r_2 d^3r_3 \Big[3 f_{12}f_{23} + f_{12}f_{23}f_{31} \Big] = 2 b_2^2 + \frac{1}{6\lambda^6} \int d^3r_{12} d^3r_{13} \, f_{12} f_{23} f_{31}
+  \]
+\end{enumerate}
+\subsection{Decomposizione Combinatoria nel Canonico}
+Un generico grafo a $N$ particelle può essere decomposto in:
+
+\begin{itemize}
+  \item $m_1$ cluster da 1 particella,
+  \item $m_2$ cluster da 2 particelle,
+  \item ...,
+  \item $m_l$ cluster da $l$ particelle,
+\end{itemize}
+con il \textbf{vincolo cinematico rigido} che il numero totale di particelle sia conservato:
+
+\[
+\sum_{l=1}^N l \, m_l = N
+\]
+In quanti modi possiamo distribuire le $N$ particelle distinte in questi cluster?
+
+\begin{enumerate}
+  \item Il numero di permutazioni per ripartire le etichette $1, \dots, N$ nei gruppi è:
+  \[
+  \frac{N!}{\prod_l (l!)^{m_l}}
+  \]
+  \item Scambiare l'ordine dei cluster della stessa dimensione non genera una nuova configurazione fisica, introducendo un fattore correttivo:
+  \[
+  \prod_l \frac{1}{m_l!}
+  \]
+  \item Ciascun $l$-cluster contribuisce con il suo integrale pesato $(b_l \, l! \, \lambda^{3(l-1)} V)^{m_l}$.
+\end{enumerate}
+Moltiplicando tutti i fattori, i fattoriali $(l!)^{m_l}$ si semplificano esattamente! L'integrale configurazionale $Z_N$ assume la forma compatta:
+
+\[
+Z_N(V, T) = N! \, \lambda^{3N} \sum_{\{m_l\}}' \prod_l \frac{1}{m_l!} \left( \frac{b_l V}{\lambda^3} \right)^{m_l}
+\]
+dove la sommatoria con apice $\sum_{\{m_l\}}'$ indica la somma vincolata a $\sum l m_l = N$.
+
+Sostituendo $Z_N$ nella partizione canonica $Q_N = \frac{Z_N}{N! \lambda^{3N}}$:
+
+\[
+Q_N(V, T) = \sum_{\{m_l\}}' \prod_l \frac{1}{m_l!} \left( \frac{b_l V}{\lambda^3} \right)^{m_l}
+\]
+\subsection{La Fattorizzazione Miracolosa nel Gran Canonico (Teorema del Cluster Connesso)}
+Come abbiamo già visto per i gas quantistici, il vincolo $\sum l m_l = N$ rende la somma canonica proibitiva da calcolare. Passiamo quindi alla \textbf{Gran Funzione di Partizione} introducendo la fugacità $z = e^{\beta \mu}$:
+
+\[
+\mathcal{Q}(z, V, T) = \sum_{N=0}^\infty z^N Q_N(V, T)
+\]
+Poiché $N = \sum_l l m_l$, possiamo riscrivere la fugacità come:
+
+\[
+z^N = z^{\sum_l l m_l} = \prod_l (z^l)^{m_l}
+\]
+La somma su tutti i possibili valori di $N \ge 0$ combinata con la somma vincolata su $\{m_l\}$ equivale a \textbf{sommare in modo totalmente libero e indipendente ciascun $m_l$ da $0$ a $\infty$}!
+
+\[
+\mathcal{Q}(z, V, T) = \sum_{m_1=0}^\infty \sum_{m_2=0}^\infty \dots \prod_l \frac{1}{m_l!} \left( \frac{b_l V z^l}{\lambda^3} \right)^{m_l} = \prod_{l=1}^\infty \left[\sum_{m_l=0}^\infty \frac{1}{m_l!} \left( \frac{b_l V z^l}{\lambda^3} \right)^{m_l} \right]
+\]
+Riconosciamo dentro la parentesi quadra lo sviluppo in serie dell'esponenziale $\sum_{m=0}^\infty \frac{x^m}{m!} = e^x$:
+
+\[
+\mathcal{Q}(z, V, T) = \prod_{l=1}^\infty \exp \left( \frac{V}{\lambda^3} b_l z^l \right) = \exp \left( \frac{V}{\lambda^3} \sum_{l=1}^\infty b_l z^l \right)
+\]
+Prendendo il logaritmo naturale, la produttoria infinita si trasforma in una semplice somma:
+
+\[
+\ln \mathcal{Q}(z, V, T) = \frac{V}{\lambda^3} \sum_{l=1}^\infty b_l z^l
+\]
+\subsubsection*{Il significato fisico del Teorema dei Cluster Connessi:}
+Questo risultato (noto anche come \textit{Linked-Cluster Theorem}) ha una portata concettuale enorme:
+
+\textit{Mentre la partizione $\mathcal{Q}$ contiene tutti i grafi possibili (connessi e disconnessi), il potenziale termodinamico estensivo $\ln \mathcal{Q}$ contiene \textbf{esclusivamente i cluster connessi} $b_l$.}
+
+Ciò garantisce in modo automatico e rigoroso che $\ln \mathcal{Q}$ sia \textbf{strettamente proporzionale al volume $V$}, assicurando la corretta estensività della termodinamica!
+
+\subsection{Le Equazioni Parametriche di Stato di Mayer-Ursell}
+Dal potenziale gran canonico $\ln \mathcal{Q} = \frac{PV}{k_B T}$ ricaviamo direttamente la \textbf{pressione}:
+
+\[
+\frac{P}{k_B T} = \frac{\ln \mathcal{Q}}{V} = \frac{1}{\lambda^3} \sum_{l=1}^\infty b_l(T) \, z^l
+\]
+Dalla relazione termodinamica per la \textbf{densità numerica} $n = \frac{\langle N \rangle}{V} = \frac{z}{V} \frac{\partial \ln \mathcal{Q}}{\partial z}$ ricaviamo:
+
+\[
+n = \frac{z}{\lambda^3} \sum_{l=1}^\infty l \, b_l(T) \, z^{l-1} = \frac{1}{\lambda^3} \sum_{l=1}^\infty l \, b_l(T) \, z^l
+\]
+Scrivendo i primi termini espliciti (ricordando che $b_1 = 1$):
+
+\[
+\frac{P}{k_B T} = \frac{1}{\lambda^3} \left( z + b_2 z^2 + b_3 z^3 + \dots \right)
+\]
+\[
+n = \frac{1}{\lambda^3} \left( z + 2 b_2 z^2 + 3 b_3 z^3 + \dots \right)
+\]
+Queste due relazioni costituiscono la celebre \textbf{espansione a cluster di Mayer-Ursell}: definiscono l'equazione di stato del gas reale in forma parametrica rispetto alla fugacità $z$.
+
+\subsection{Sintesi per l'esame: formule e concetti da ricordare}
+\begin{enumerate}
+  \item \textbf{Perché Mayer:} L'espansione di $e^{-\beta u}$ in potenze di $\beta u$ diverge per via del nocciolo duro repulsivo; la funzione di Mayer $f(r) = e^{-\beta u(r)} - 1$ è invece sempre limitata tra $-1$ e $0$ (o piccoli valori positivi).
+  \item \textbf{Proprietà asintotiche:} $f(r \to 0) = -1$ e $f(r \to \infty) = 0$.
+  \item \textbf{Cluster connesso $b_l$:} Sottografo di $l$ particelle collegate senza parti isolate; $b_1 = 1$, $b_2 = \frac{1}{2\lambda^3} \int d^3r \, f(r)$. Nel limite termodinamico $b_l$ è indipendente dal volume $V$.
+  \item \textbf{Teorema del cluster connesso:} Nel Gran Canonico la sommatoria sui grafi si fattorizza, dando $\ln \mathcal{Q} = \frac{V}{\lambda^3} \sum_{l=1}^\infty b_l z^l$. Solo i cluster connessi sopravvivono nel logaritmo, garantendo l'estensività.
+  \item \textbf{Formule di Mayer-Ursell:} $\frac{P}{k_B T} = \frac{1}{\lambda^3} \sum_{l=1}^\infty b_l z^l$ e $n = \frac{1}{\lambda^3} \sum_{l=1}^\infty l b_l z^l$.
+\end{enumerate}
