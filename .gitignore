@@ -1,1 +1,4 @@
 qft2/build/
+statmech/build/
+**/__pycache__/
+*.pyc
