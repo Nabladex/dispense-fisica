@@ -1,0 +1,210 @@
+\section{4.3.1 Teoria Quantistica Campi}
+
+È normalissimo perdersi qui: è il punto in cui si passa dalle formule di meccanica quantistica alle derivate funzionali in teoria dei campi, e se non è chiaro il \textbf{perché} di ogni mossa, i simboli sembrano cadere dal cielo.
+
+Rifacciamo tutto il \textbf{Punto 4.3} con calma, senza saltare neanche un passaggio mentale e usando solo la notazione del professore.
+
+\subsection{L'idea generale: cosa vogliamo ottenere?}
+
+Vogliamo fare con un campo scalare $\phi(x)$ la stessa cosa che abbiamo fatto con l'oscillatore armonico $q(t)$:
+
+1.  Calcolare il funzionale generatore per il \textbf{campo libero} $Z_0J$ (facile, perché è un integrale gaussiano) 1.
+2.  Trovare un trucco per scrivere il funzionale del \textbf{campo interagente} $ZJ$ (teoria $\lambda\phi^4$) partendo da $Z_0J$, senza dover fare integrali impossibili \textbf{(Problema 11)} 2, 3.
+3.  Isolare solo i diagrammi fisici utili (quelli \textbf{connessi}) usando $WJ = \ln ZJ$ e fare il conto esplicito al prim'ordine in $\lambda$ 4, 5.
+
+\subsection{1. Il campo scalare libero $Z_0J$ (Sez. III.6)}
+
+Per l'oscillatore armonico avevamo una variabile $q(t)$ che dipendeva solo dal tempo $t$ 6. Ora abbiamo un campo scalare reale $\phi(x)$ che dipende da tutte e 4 le coordinate spazio-temporali $x^\mu = (t, \mathbf{x})$ 1. La sua Lagrangiana libera è:
+
+$$
+\mathcal{L}_{\text{free}} = \frac{1}{2}\partial_\mu\phi\partial^\mu\phi - \frac{1}{2}m^2\phi^2 \qquad 1
+$$
+
+Per scrivere il funzionale generatore $Z_0J$ facciamo esattamente le stesse 3 mosse viste per l'oscillatore armonico 1:
+
+1.  \textbf{Aggiungiamo la sorgente $J(x)$ e la prescrizione $+i\epsilon$} (che serve a proiettare sul vuoto e a far convergere l'integrale) 1, 6:
+2.  \[Z_0J = \int \mathcal{D}\phi \exp\left[i \int d^4x \left( \frac{1}{2}\partial_\mu\phi\partial^\mu\phi - \frac{1}{2}m^2\phi^2 + \frac{i\epsilon}{2}\phi^2 + J(x)\phi(x) \right) \right] \qquad 1\]
+3.  \textbf{Integriamo per parti (IBP) il termine cinetico}: spostiamo una derivata da un $\phi$ all'altro (i termini all'infinito si annullano), così $\frac{1}{2}\partial_\mu\phi\partial^\mu\phi \to -\frac{1}{2}\phi\square\phi$ 1:
+4.  \[Z_0J = \int \mathcal{D}\phi \exp\left[i \int d^4x \left( -\frac{1}{2}\phi(\square + m^2 - i\epsilon)\phi + J(x)\phi(x) \right) \right] \qquad 1\]
+5.  \textbf{Risolviamo l'integrale gaussiano}: esattamente come nell'integrale 1D $\int dx\, e^{-\frac{1}{2}ax^2 + Jx} \propto e^{\frac{1}{2}J a^{-1} J}$, integrare su $\phi$ fa sparire $\phi$ e lascia nell'esponente solo le sorgenti $J$ collegate dall'\textbf{inverso} dell'operatore quadratico $(\square + m^2 - i\epsilon)$ 1, 7:
+6.  \[Z_0J = \exp\left[-\frac{1}{2} \int d^4x\, d^4x' \, J(x)\Delta_F(x - x')J(x') \right] \qquad 1\]
+7.  \textbf{(Il prefattore costante davanti all'esponenziale lo buttiamo via perché imponiamo che $Z_0 = 1$ 7.)}
+
+Qui $\Delta_F(x - x')$ è la funzione di Green (cioè l'inversa) dell'operatore di Klein-Gordon:
+
+$$
+(\square_x + m^2 - i\epsilon)\Delta_F(x - x') = -i\delta^{(4)}(x - x') \qquad 3
+$$
+
+che nello spazio dei momenti è proprio il \textbf{propagatore di Feynman} $\Delta_F(x) = \int \frac{d^4k}{(2\pi)^4} \frac{i e^{-ik\cdot x}}{k^2 - m^2 + i\epsilon}$ 3.
+
+\subsection{2. Il Problema 11: come accendere l'interazione $\lambda\phi^4$}
+
+Ora aggiungiamo alla Lagrangiana il termine di interazione $\mathcal{L}_{\text{int}} = -\frac{\lambda}{4\!}\phi^4$ 2, 3. Il funzionale generatore diventa:
+
+$$
+ZJ = N \int \mathcal{D}\phi \exp\left[i \int d^4x \left( \mathcal{L}_{\text{free}} + \frac{i\epsilon}{2}\phi^2 + \mathcal{L}_{\text{int}}(\phi(x)) + J(x)\phi(x) \right) \right]
+$$
+
+\textbf{Il problema}: c'è $\phi^4$ all'esponente! Non è più una gaussiana, quindi \textbf{non sappiamo calcolare l'integrale}.
+
+\textbf{Il trucco del Problema 11}: portare $\mathcal{L}_{\text{int}}$ \textit{fuori} dall'integrale trasformando $\phi(x)$ in una derivata rispetto a $J(x)$ 2, 3.
+
+Guarda quanto è diretto:
+
+1.  Prendi il pezzetto con la sorgente: $\exp\left[i \int d^4y \, J(y)\phi(y) \right]$.
+2.  Se lo derivi funzionalmente una volta rispetto a $J(x)$, per la regola della catena scende giù ciò che moltiplica $J(x)$, cioè $i\phi(x)$:
+3.  \[\frac{\delta}{\delta J(x)} \exp\left[i \int d^4y \, J(y)\phi(y) \right] = i\phi(x) \exp\left[i \int d^4y \, J(y)\phi(y) \right]\]
+4.  Moltiplica tutto per $-i$ (siccome $(-i)\cdot i = +1$):
+5.  \[\left( -i\frac{\delta}{\delta J(x)} \right) \exp\left[i \int d^4y \, J(y)\phi(y) \right] = \phi(x) \exp\left[i \int d^4y \, J(y)\phi(y) \right]\]
+6.  Questo vale per qualsiasi potenza di $\phi(x)$! Quindi, se dentro $\exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}(\phi(x)) \right]$ sostituiamo ogni $\phi(x)$ con l'operatore $-i\frac{\delta}{\delta J(x)}$, otteniamo lo stesso identico risultato.
+7.  Ma c'è un vantaggio enorme: l'operatore $\exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left(-i\frac{\delta}{\delta J(x)}\right) \right]$ \textbf{non dipende più dal campo $\phi$}, agisce solo su $J$! Quindi possiamo portarlo fuori dall'integrale $\int \mathcal{D}\phi$:
+8.  \[ZJ = N \exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left( -i\frac{\delta}{\delta J(x)} \right) \right] \underbrace{\int \mathcal{D}\phi \exp\left[i \int d^4y \left( \mathcal{L}_{\text{free}} + \frac{i\epsilon}{2}\phi^2 + J(y)\phi(y) \right) \right]}_{=\, Z_0J}\]
+9.  Ciò che rimane dentro l'integrale è esattamente $Z_0J$, che conosciamo già! Otteniamo così la formula (16) del Problema 11:
+10. \[ZJ = N \exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left( -i\frac{\delta}{\delta J(x)} \right) \right] Z_0J \qquad 2, 3\]
+
+Nel nostro caso, $\mathcal{L}_{\text{int}} = -\frac{\lambda}{4\!}\phi^4$, e siccome $(-i)^4 = +1$, l'operatore all'esponente è semplicemente:
+
+$$
+\Lambda \equiv -\frac{i\lambda}{4\!} \int d^4z \frac{\delta^4}{\delta J^4(z)} \qquad 5
+$$
+
+quindi $ZJ = N e^{\Lambda} Z_0J$ 5.
+
+\subsection{3. Perché passiamo a $WJ = \ln ZJ$? (Connessi vs Sconnessi)}
+
+Se derivi $ZJ$ rispetto alle sorgenti $J$, ottieni tutte le funzioni di correlazione, ma dentro ci finiscono \textbf{anche i diagrammi sconnessi} 4 (ad esempio, a 4 punti ottieni sia il vertice a croce, sia due propagatori separati che non si incontrano mai, sia "bolle di vuoto" fluttuanti scollegate da tutto).
+
+Per isolare \textbf{solo i diagrammi connessi}, si definisce il \textbf{funzionale generatore connesso} prendendo il logaritmo 4:
+
+$$
+W_0J = \ln Z_0J, \qquad WJ = \ln ZJ \qquad 4
+$$
+
+Nella teoria libera, togliendo l'esponenziale da $Z_0J$ resta solo:
+
+$$
+W_0J = -\frac{1}{2} \int d^4x\, d^4x' \, J(x)\Delta_F(x - x')J(x') \qquad 4
+$$
+
+Siccome è quadratico in $J$, se derivi $W_0$ due volte ottieni il propagatore $\Delta_F$, se lo derivi 4 o più volte ottieni $0$ (nella teoria libera non c'è nessuna interazione connessa a 4 punti) 4.
+
+\subsection{4. Il calcolo di $WJ$ all'ordine $\lambda$ (la parte che sembra più ostica!)}
+
+Vogliamo calcolare $WJ = \ln ZJ$ tenendo solo i termini fino al \textbf{prim'ordine in $\lambda$} (cioè lineari in $\Lambda$) 4, 5.
+
+Scriviamo $ZJ = N e^{\Lambda} e^{W_0}$ e prendiamo il logaritmo 5:
+
+$$
+WJ = \ln N + \ln\left( e^{\Lambda} e^{W_0} \right)
+$$
+
+Siccome $\Lambda \propto \lambda$ è piccolo, sviluppiamo $e^\Lambda \simeq 1 + \Lambda$:
+
+$$
+WJ \simeq \ln N + \ln\left( e^{W_0} + \Lambda e^{W_0} \right)
+$$
+
+Mettiamo in evidenza $e^{W_0}$ dentro il logaritmo:
+
+$$
+WJ \simeq \ln N + \ln\left[e^{W_0} \left( 1 + e^{-W_0}\Lambda e^{W_0} \right) \right] = \ln N + W_0 + \ln\left( 1 + e^{-W_0}\Lambda e^{W_0} \right)
+$$
+
+Usando $\ln(1 + \text{piccolo}) \simeq \text{piccolo}$ 5:
+
+$$
+WJ \simeq \ln N + W_0 + e^{-W_0}\Lambda e^{W_0} \qquad 5
+$$
+
+\subsubsection{Adesso facciamo le 4 derivate passo dopo passo}
+
+Dobbiamo calcolare $\frac{\delta^4}{\delta J^4(z)} e^{W_0}$ 5.
+
+Prima vediamo cosa succede quando deriviamo \textbf{$W_0$} una volta e due volte rispetto a $J(z)$:
+
+\begin{itemize}
+  \item \textbf{Una derivata di $W_0$}: siccome $W_0 = -\frac{1}{2}\int d^4x\,d^4y\, J(x)\Delta_F(x-y)J(y)$, derivare rispetto a $J(z)$ può colpire il primo $J$ oppure il secondo $J$. I due contributi sono uguali (perché $\Delta_F(x-y) = \Delta_F(y-x)$) e cancellano il $\frac{1}{2}$:
+  \item $$
+\frac{\delta W_0}{\delta J(z)} = -\int d^4y \, J(y)\Delta_F(y - z) \qquad 5
+$$
+  \item \textbf{(Per non appesantire la scrittura, chiamiamo questo blocco $B(z) \equiv -\int d^4y \, J(y)\Delta_F(y - z)$. Immaginalo come "un filo $\Delta_F$ che parte da $z$ e finisce in una sorgente $J$".)}
+  \item \textbf{Deriviamo ora $B(z)$ rispetto a $J(z)$}: la derivata colpisce l'unica $J(y)$ rimasta e mette una $\delta^{(4)}(y - z)$, quindi l'integrale su $y$ sparisce e lascia:
+  \item $$
+\frac{\delta B(z)}{\delta J(z)} = -\Delta_F(z - z) = -\Delta_F(0)
+$$
+  \item \textbf{(Immaginalo come "un filo che parte da $z$ e si richiude su $z$": un cappio!)}
+\end{itemize}
+
+Adesso applichiamo le \textbf{4 derivate} una alla volta su $e^{W_0}$ usando solo la regola del prodotto 5, 8:
+
+\begin{itemize}
+  \item \textbf{Prima derivata}:
+  \item $$
+\frac{\delta}{\delta J(z)} e^{W_0} = B(z) \, e^{W_0} \qquad 5
+$$
+  \item \textbf{Seconda derivata} (regola del prodotto su $B(z)\cdot e^{W_0}$):
+  \item deriva $B(z)$ $\to$ $-\Delta_F(0) e^{W_0}$
+  \item deriva $e^{W_0}$ $\to$ $B(z) \cdot B(z) e^{W_0} = B(z)^2 e^{W_0}$
+  \item $$
+\frac{\delta^2}{\delta J^2(z)} e^{W_0} = \left[B(z)^2 - \Delta_F(0) \right] e^{W_0} \qquad 5
+$$
+  \item \textbf{Terza derivata} (derivo la parentesi quadra):
+  \item derivando $B(z)^2$ esce $2 B(z) \cdot (-\Delta_F(0)) = -2\Delta_F(0)B(z)$
+  \item derivando $e^{W_0}$ la quadra si moltiplica per $B(z)$, dando $B(z)^3 - \Delta_F(0)B(z)$
+  \item Sommando i due pezzi con $\Delta_F(0)B(z)$ viene $-3\Delta_F(0)B(z)$ 8:
+  \item $$
+\frac{\delta^3}{\delta J^3(z)} e^{W_0} = \left[B(z)^3 - 3\Delta_F(0)B(z) \right] e^{W_0} \qquad 8
+$$
+  \item \textbf{Quarta derivata} (ultimo passo!):
+  \item derivando $B(z)^3$ esce $3 B(z)^2 \cdot (-\Delta_F(0)) = -3\Delta_F(0)B(z)^2$
+  \item derivando $-3\Delta_F(0)B(z)$ esce $-3\Delta_F(0) \cdot (-\Delta_F(0)) = +3\Delta_F(0)^2$
+  \item derivando $e^{W_0}$ tutta la quadra si moltiplica per $B(z)$, dando $B(z)^4 - 3\Delta_F(0)B(z)^2$
+  \item Mettendo tutto insieme, $-3 - 3 = -6$ 8:
+  \item $$
+\frac{\delta^4}{\delta J^4(z)} e^{W_0} = \left[B(z)^4 - 6\Delta_F(0)B(z)^2 + 3\Delta_F(0)^2 \right] e^{W_0} \qquad 8
+$$
+\end{itemize}
+
+Ora moltiplichiamo per $e^{-W_0}$ (così $e^{-W_0}e^{W_0} = 1$ sparisce!) e rimettiamo davanti $-\frac{i\lambda}{4\!}\int d^4z$ e il vero valore di $B(z) = -\int d^4y \, J(y)\Delta_F(y - z)$ 8:
+
+$$
+e^{-W_0}\Lambda e^{W_0} = -\frac{i\lambda}{4\!} \int d^4z \left[\left( \int d^4y \, J(y)\Delta_F(y - z) \right)^4 - 6\Delta_F(0)\left( \int d^4y \, J(y)\Delta_F(y - z) \right)^2 + 3\Delta_F^2(0) \right] \qquad 8
+$$
+
+*(Per farlo somigliare alle regole di Feynman, il professore sposta una $i$ dentro ogni parentesi di $J$: siccome $i^4 = 1$ e $i^2 = -1$, il $-6$ davanti al secondo termine diventa $+6$ 8.)*
+
+\subsection{5. Cosa significa questo risultato e a cosa serve $\ln N$?}
+
+Guarda i tre pezzi dentro la parentesi:
+
+1.  \textbf{Primo pezzo} (con 4 sorgenti $J$): ha davanti $\frac{1}{4\!}$ 8, 9. È una croce a 4 braccia che partono dal vertice $z$ e vanno a 4 sorgenti $J$ 9.
+2.  \textbf{Secondo pezzo} (con 2 sorgenti $J$ e un $\Delta_F(0)$): ha davanti $\frac{6}{4\!} = \frac{1}{4}$ 8, 9. È un vertice $z$ con un cappio chiuso su sé stesso ($\Delta_F(0)$) e 2 braccia che vanno a due sorgenti $J$ 9.
+3.  \textbf{Terzo pezzo} (nessuna $J$ e due $\Delta_F(0)$): ha davanti $\frac{3}{4\!} = \frac{1}{8}$ 8, 9. È un diagramma a "otto" tutto chiuso su sé stesso, chiamato \textbf{bolla di vuoto} (\textit{bubble diagram}) 9, 10.
+
+\textbf{Come eliminiamo la bolla di vuoto?}
+
+Se poniamo $J = 0$, dobbiamo avere $Z = 1$, cioè $W = 0$ 5. Ma quell'ultimo pezzo senza $J$ resterebbe diverso da zero! Allora scegliamo la costante $\ln N$ esattamente uguale e opposta a quel pezzo:
+
+$$
+\ln N = \frac{i\lambda}{8} \int d^4z \, \Delta_F^2(0) \qquad 10
+$$
+
+Così $\ln N$ cancella la bolla di vuoto e ci garantisce $W = 0$ 5, 10.
+
+\textbf{Come ricaviamo i diagrammi finali?}
+
+Ora su $WJ$ (normalizzato, senza bolle) applichiamo $-i\frac{\delta}{\delta J(x_i)}$ e poi poniamo $J = 0$ 10:
+
+\begin{itemize}
+  \item \textbf{Funzione connessa a 2 punti} (deriviamo due volte rispetto a $J(x_1)$ e $J(x_2)$): sopravvive il pezzo di $W_0$ più il secondo pezzo (quello con $\frac{1}{4}$). Siccome ci sono $2\! = 2$ modi di scegliere quale derivata colpisce quale $J$, il coefficiente diventa $2 \times \frac{1}{4} = \frac{1}{2}$ (che è proprio il fattore di simmetria $S=2$ del diagramma a cappio singolo!) 10:
+  \item $$
+\langle \Omega | T \phi(x_1)\phi(x_2) | \Omega \rangle_{\text{conn}} = \Delta_F(x_1 - x_2) - \frac{i\lambda}{2}\Delta_F(0) \int d^4z \, \Delta_F(x_1 - z)\Delta_F(x_2 - z) \qquad 10
+$$
+  \item \textbf{Funzione connessa a 4 punti} (deriviamo 4 volte rispetto a $J(x_1), \dots, J(x_4)$): sopravvive solo il primo pezzo (quello con $\frac{1}{4\!}$). Siccome ci sono $4\!$ modi di accoppiare le 4 derivate alle 4 sorgenti, il $4\!$ al numeratore cancella il $4\!$ al denominatore 11:
+  \item $$
+\langle \Omega | T \phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4) | \Omega \rangle_{\text{conn}} = -i\lambda \int d^4z \, \Delta_F(x_1 - z)\Delta_F(x_2 - z)\Delta_F(x_3 - z)\Delta_F(x_4 - z) \qquad 11
+$$
+\end{itemize}
+
+Se è tutto chiaro, nel prossimo passo passiamo al \textbf{Punto 4.4}: le \textbf{variabili di Grassmann} (numeri che anticommutano per descrivere i fermioni) e la risoluzione del \textbf{Problema 12}.

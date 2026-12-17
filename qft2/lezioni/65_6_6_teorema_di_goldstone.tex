@@ -1,0 +1,171 @@
+\section{6.6 Teorema di Goldstone}
+
+Nel \textbf{Punto 6.6} (\textbf{Sezione IV.9} delle dispense) dimostriamo il \textbf{Teorema di Goldstone} in modo completamente \textbf{generale e non perturbativo}, senza legarci a un potenziale o a una Lagrangiana specifica come il modello $\sigma$ 1, 2. L'unico ingrediente di cui abbiamo bisogno è l'\textbf{algebra delle correnti} (cioè i commutatori che abbiamo appena imparato nel Problema 16) insieme alla conservazione della corrente assiale 1, 3.
+
+\subsection{1. L'idea di partenza: la funzione di correlazione $\Delta_{5\mu}^{ij}(q)$}
+
+Consideriamo una teoria con \textbf{fermioni a massa nulla} (possiamo pensare alla QCD con quark $u, d$ massless, ma il ragionamento vale in generale) 1. In questa teoria definiamo due oggetti che conosciamo già:
+
+\begin{itemize}
+  \item la \textbf{corrente assiale conservata}:
+  \item $$
+J_{5\mu}^i(x) = \bar{q}(x)\gamma_\mu\gamma^5 \frac{\tau_i}{2} q(x), \qquad \partial^\mu J_{5\mu}^i(x) = 0
+$$
+  \item l'operatore \textbf{bilineare pseudoscalare} (che nel modello $\sigma$ corrispondeva a $\phi_i$):
+  \item $$v^i(x) = i\bar{q}(x)\gamma^5 \tau_i q(x)$$ 1
+\end{itemize}
+
+Per collegare la simmetria al contenuto di particelle dello spettro, definiamo la trasformata di Fourier della funzione a due punti tempo-ordinata sullo stato di vuoto $|\Omega\rangle$ 1:
+
+$$
+\Delta_{5\mu}^{ij}(q) = i \int d^4x \, e^{iq\cdot x} \langle\Omega| T J_{5\mu}^i(x) v^j(0) |\Omega\rangle
+$$
+
+dove il prodotto tempo-ordinato bosonicamente è $T \mathcal{O}_1(x)\mathcal{O}_2(y) = \theta(x^0 - y^0)\mathcal{O}_1(x)\mathcal{O}_2(y) + \theta(y^0 - x^0)\mathcal{O}_2(y)\mathcal{O}_1(x)$ 1.
+
+\subsection{2. Passo 1: Conservazione della corrente e comparsa del polo a $q^2 = 0$}
+
+Vogliamo vedere cosa succede quando contraiamo $\Delta_{5\mu}^{ij}(q)$ con il quadrimpulso $q^\mu$ 3. Usando il fatto che $i q^\mu e^{iq\cdot x} = \partial^\mu (e^{iq\cdot x})$ e integrando per parti (scartando il termine di bordo), portiamo la derivata $\partial^\mu$ sull'elemento di matrice 3:
+
+$$
+q^\mu \Delta_{5\mu}^{ij}(q) = \int d^4x \, \partial^\mu(e^{iq\cdot x}) \langle\Omega| T J_{5\mu}^i(x) v^j(0) |\Omega\rangle = -\int d^4x \, e^{iq\cdot x} \partial^\mu \langle\Omega| T J_{5\mu}^i(x) v^j(0) |\Omega\rangle
+$$
+
+Ora calcoliamo la derivata $\partial^\mu T J_{5\mu}^i(x) v^j(0)$ 3. Scrivendo esplicitamente le funzioni gradino $\theta(\pm x^0)$:
+
+$$
+\partial^\mu \left[\theta(x^0) J_{5\mu}^i(x) v^j(0) + \theta(-x^0) v^j(0) J_{5\mu}^i(x) \right]
+$$
+
+quando $\partial^\mu$ colpisce la corrente $J_{5\mu}^i(x)$, otteniamo $\partial^\mu J_{5\mu}^i(x) = 0$ perché la corrente è conservata 3! Sopravvive quindi \textbf{solo} il termine in cui $\partial^0$ colpisce le funzioni $\theta(x^0)$ e $\theta(-x^0)$ (ricordando che $\partial^0 \theta(x^0) = \delta(x^0)$ e $\partial^0 \theta(-x^0) = -\delta(x^0)$), formando un commutatore a tempi uguali ($x^0 = 0$) 3:
+
+$$
+\partial^\mu T J_{5\mu}^i(x) v^j(0) = \delta(x^0) \left[J_{50}^i(x), v^j(0) \right]
+$$
+
+Calcoliamo questo commutatore a tempi uguali usando esattamente la formula del \textbf{Problema 16} 3, 4:
+
+\begin{itemize}
+  \item $J_{50}^i(\mathbf{x}, 0) = q^\dagger(\mathbf{x}, 0) \gamma^5 \frac{\tau_i}{2} q(\mathbf{x}, 0)$,
+  \item $v^j(0) = i q^\dagger(0) \gamma^0 \gamma^5 \tau_j q(0)$ 3.
+\end{itemize}
+
+Dall'equazione (27) e dall'equazione (31) del Problema 16 sappiamo già che $\left[\gamma^5\frac{\tau_i}{2}, i\gamma^0\gamma^5\tau_j\right] = -i\delta_{ij}\gamma^0$ (quindi senza la $i$ davanti fa $-\delta_{ij}\gamma^0$), per cui 3, 4:
+
+$$
+\delta(x^0) \left[J_{50}^i(x), v^j(0) \right] = i \delta^{(4)}(x) q^\dagger(x) \left[\gamma^5\frac{\tau_i}{2}, \gamma^0\gamma^5\tau_j \right] q(x) = -i \delta_{ij} \delta^{(4)}(x) \bar{q}(x)q(x)
+$$
+
+Sostituendo dentro l'integrale (dove c'è un segno $-$ davanti), la $\delta^{(4)}(x)$ fissa $x = 0$ e dà un risultato semplicissimo 3:
+
+$$
+q^\mu \Delta_{5\mu}^{ij}(q) = i \delta_{ij} \langle\Omega| \bar{q}q |\Omega\rangle
+$$
+
+\subsubsection{Che cosa ci dice la covarianza relativistica?}
+
+Guarda gli indici dell'equazione appena trovata: $\Delta_{5\mu}^{ij}(q)$ ha un solo indice di Lorentz libero ($\mu$) e dipende dall'unico quadrimpulso $q^\mu$, quindi per covarianza relativistica deve essere proporzionale a $q_\mu$ moltiplicato per una funzione scalare di $q^2$ 3. Perché la contrazione con $q^\mu$ dia proprio $i \delta_{ij} \langle\Omega| \bar{q}q |\Omega\rangle$, l'unica forma possibile è 3:
+
+$$
+\Delta_{5\mu}^{ij}(q) = i \delta_{ij} \frac{q_\mu}{q^2} \langle\Omega| \bar{q}q |\Omega\rangle
+$$
+
+Qui si aprono \textbf{due sole possibilità} 3, 5:
+
+1.  Se il condensato di quark è nullo, $\langle\Omega| \bar{q}q |\Omega\rangle = 0 \implies \Delta_{5\mu}^{ij}(q) = 0$ 5.
+2.  Se invece nel vuoto si forma un \textbf{condensato non nullo}, $\langle\Omega| \bar{q}q |\Omega\rangle \neq 0 \implies \Delta_{5\mu}^{ij}(q)$ \textbf{deve avere un polo a $q^2 = 0$} 5! E in teoria dei campi, un polo a $q^2 = 0$ in una funzione di correlazione è il segnale di una \textbf{particella a massa nulla} 5.
+
+\subsection{3. Passo 2: Inserzione di un set completo di stati (la dimostrazione rigorosa)}
+
+Per essere sicuri al 100\% che quel polo a $q^2 = 0$ corrisponda davvero a uno stato fisico di particella a massa nulla (e non a un artefatto), usiamo la stessa tecnica vista per la rappresentazione di Källén–Lehmann: inseriamo una relazione di completezza $\sum_n |n\rangle\langle n| = \mathbf{1}$ tra i due operatori dentro il $T$-prodotto 5, 6:
+
+$$
+\Delta_{5\mu}^{ij}(q) = i \int d^4x \, e^{iq\cdot x} \sum_n \Big[\theta(x^0)\langle\Omega|J_{5\mu}^i(x)|n\rangle\langle n|v^j(0)|\Omega\rangle + \theta(-x^0)\langle\Omega|v^j(0)|n\rangle\langle n|J_{5\mu}^i(x)|\Omega\rangle \Big]
+$$
+
+Usiamo l'invarianza per traslazioni spaziotemporali $J_{5\mu}^i(x) = e^{iP\cdot x} J_{5\mu}^i(0) e^{-iP\cdot x}$: poiché il vuoto ha quadrimpulso nullo ($P^\mu|\Omega\rangle = 0$) e lo stato intermedio ha quadrimpulso $P_n^\mu = (E_n, \mathbf{P}_n)$, otteniamo $\langle\Omega|J_{5\mu}^i(x)|n\rangle = e^{-iP_n\cdot x}\langle\Omega|J_{5\mu}^i(0)|n\rangle$ (e l'esponenziale con il $+$ nell'altro termine) 5. Quindi:
+
+$$
+\Delta_{5\mu}^{ij}(q) = i \int d^4x \sum_n \Big[e^{i(q - P_n)\cdot x} \theta(x^0) \langle\Omega|J_{5\mu}^i(0)|n\rangle\langle n|v^j(0)|\Omega\rangle + e^{i(q + P_n)\cdot x} \theta(-x^0) \langle\Omega|v^j(0)|n\rangle\langle n|J_{5\mu}^i(0)|\Omega\rangle \Big]
+$$
+
+Adesso eseguiamo l'integrale $d^4x = d^3x \, dx^0$ 7:
+
+\begin{itemize}
+  \item L'integrale spaziale $d^3x$ produce le delta di conservazione del momento: $(2\pi)^3\delta^{(3)}(\mathbf{q} - \mathbf{P}_n)$ nel primo termine e $(2\pi)^3\delta^{(3)}(\mathbf{q} + \mathbf{P}_n)$ nel secondo 7.
+  \item Per l'integrale temporale $dx^0$, usiamo la rappresentazione integrale della funzione gradino $\theta(x^0) = \frac{i}{2\pi}\int_{-\infty}^\infty d\omega \frac{e^{-ix^0\omega}}{\omega + i\epsilon}$ (con $\epsilon \to 0^+$) 7:
+  \item $$
+\int_{-\infty}^\infty dx^0 \, e^{i(q^0 - E_n)x^0} \theta(x^0) = \frac{i}{2\pi} \int_{-\infty}^\infty \frac{d\omega}{\omega + i\epsilon} (2\pi)\delta(q^0 - E_n - \omega) = \frac{i}{q^0 - E_n + i\epsilon}
+$$
+  \item (e analogamente per il secondo termine con $\theta(-x^0)$, che dà il segno opposto al denominatore) 7.
+\end{itemize}
+
+Mettendo tutto insieme, otteniamo la decomposizione spettrale di $\Delta_{5\mu}^{ij}(q)$ 7:
+
+$$
+\Delta_{5\mu}^{ij}(q) = -\sum_n \left[\frac{(2\pi)^3\delta^{(3)}(\mathbf{q}-\mathbf{P}_n)}{q^0 - E_n + i\epsilon} \langle\Omega|J_{5\mu}^i(0)|n\rangle\langle n|v^j(0)|\Omega\rangle - \frac{(2\pi)^3\delta^{(3)}(\mathbf{q}+\mathbf{P}_n)}{q^0 + E_n - i\epsilon} \langle\Omega|v^j(0)|n\rangle\langle n|J_{5\mu}^i(0)|\Omega\rangle \right]
+$$
+
+\subsection{4. Passo 3: Il confronto a $\mathbf{q} = \mathbf{0}$ e il Teorema di Goldstone}
+
+Adesso confrontiamo le \textbf{due espressioni} trovate per $\Delta_{5\mu}^{ij}(q)$ scegliendo $\mu = 0$ e prendendo il limite $\mathbf{q} = \mathbf{0}$ 7:
+
+\begin{itemize}
+  \item \textbf{Dal Passo 1} (covarianza relativistica): per $\mathbf{q} = \mathbf{0}$ abbiamo $q^2 = (q^0)^2$, quindi $\frac{q_0}{q^2} = \frac{1}{q^0}$ 7.
+  \item \textbf{Dal Passo 2} (inserzione degli stati): con $\mathbf{q} = \mathbf{0}$, la delta $(2\pi)^3\delta^{(3)}(\mathbf{P}_n)$ trasforma la densità di carica $J_{50}^i(0)$ nella carica totale $Q_{5i} = \int d^3x \, J_{50}^i(0, \mathbf{x})$ 2, 7.
+\end{itemize}
+
+Uguagliando i due risultati otteniamo l'equazione centrale del teorema 2:
+
+$$
+i\delta_{ij} \frac{1}{q^0} \langle\Omega| \bar{q}q |\Omega\rangle = -\sum_n \left[\frac{\langle\Omega|Q_{5i}|n\rangle\langle n|v^j(0)|\Omega\rangle}{q^0 - E_n + i\epsilon} - \frac{\langle\Omega|v^j(0)|n\rangle\langle n|Q_{5i}|\Omega\rangle}{q^0 + E_n - i\epsilon} \right]
+$$
+
+Guarda questa equazione: è una identità esatta in funzione di $q^0$, da cui discendono subito tutte le conclusioni 2:
+
+1.  \textbf{Caso senza SSB ($Q_{5i}|\Omega\rangle = 0$):} il membro destro è identicamente zero, quindi deve essere $\langle\Omega| \bar{q}q |\Omega\rangle = 0$ 2.
+2.  \textbf{Caso con SSB ($Q_{5i}|\Omega\rangle \neq 0$, quindi $\langle\Omega| \bar{q}q |\Omega\rangle \neq 0$):}Affinché la somma a destra non si annulli, devono esistere degli stati intermedi $|n\rangle = |\pi_i\rangle$ tali che $Q_{5i}|\Omega\rangle \propto |\pi_i\rangle$ 2.Ma guarda la dipendenza da $q^0$: a sinistra abbiamo \textbf{solo $\frac{1}{q^0}$}, mentre a destra abbiamo $\frac{1}{q^0 \mp E_n}$! Perché i due lati coincidano per ogni $q^0$, \textbf{deve necessariamente valere $E_n = 0$} (ricordando che siamo a momento $\mathbf{P}_n = \mathbf{0}$) 2.Un'energia a riposo nulla ($E_n = 0$ per $\mathbf{P}_n = \mathbf{0}$) significa una cosa sola: \textbf{gli stati $|\pi_i\rangle$ hanno massa nulla ($m_\pi = 0$)} 2, 8!
+
+Ecco riassunte tutte le proprietà dei \textbf{bosoni di Nambu–Goldstone (NGBs)} ricavate da questa dimostrazione:
+
+\begin{itemize}
+  \item Il loro numero è esattamente uguale al numero di cariche (simmetrie) rotte spontaneamente 2.
+  \item Portano gli stessi numeri quantici di $Q_{5i}$, quindi sono \textbf{bosoni pseudoscalari (spin 0)} 2.
+  \item Il condensato $\langle\Omega| \bar{q}q |\Omega\rangle \neq 0$ funge da \textbf{parametro d'ordine} (ed è invariante sotto trasformazioni vettoriali) 8, 9.
+\end{itemize}
+
+\subsection{5. Controllo di coerenza con $f_\pi$ e applicazioni in QCD}
+
+Non c'è alcuna contraddizione tra il fatto che la corrente assiale sia conservata ($\partial^\mu J_{5\mu}^i = 0$) e il fatto che $\langle\Omega| \bar{q}q |\Omega\rangle \neq 0$: la corrente è conservata, ma il vuoto non è invariante sotto le trasformazioni da essa generate 9. Anzi, è proprio la combinazione delle due cose a imporre l'esistenza degli stati a massa nulla 9.
+
+Possiamo fare un controllo di coerenza immediato definendo l'accoppiamento dello stato di NGB $|\pi_j(p)\rangle$ alla corrente assiale tramite la \textbf{costante di decadimento del pione} $f_\pi$ ($\neq 0$ in presenza di SSB) 9:
+
+$$
+\langle\Omega| J_{5\mu}^i(x) |\pi_j(p)\rangle = i f_\pi p_\mu \delta_{ij} e^{-ip\cdot x}
+$$
+
+Prendendo la divergenza $\partial^\mu$ di entrambi i membri e usando la conservazione della corrente $\partial^\mu J_{5\mu}^i = 0$:
+
+$$0 = \langle\Omega| \partial^\mu J_{5\mu}^i(x) |\pi_j(p)\rangle = f_\pi p^2 \delta_{ij} e^{-ip\cdot x} = f_\pi m_\pi^2 \delta_{ij} e^{-ip\cdot x} \implies m_\pi = 0$$ 8
+
+\subsubsection{Che cosa succede in QCD?}
+
+\begin{itemize}
+  \item Con \textbf{2 flavor senza massa} ($u, d$): $SU(2)_L \otimes SU(2)_R \to SU(2)_V + \mathbf{3\text{ NGBs}}$ 8.
+  \item Con \textbf{3 flavor senza massa} ($u, d, s$): $SU(3)_L \otimes SU(3)_R \to SU(3)_V + \mathbf{8\text{ NGBs}}$ (l'ottetto $\pi^\pm, \pi^0, K^\pm, K^0, \bar{K}^0, \eta$), con parametro d'ordine $\langle\Omega|\bar{q}q|\Omega\rangle = \langle\Omega|\bar{u}u + \bar{d}d + \bar{s}s|\Omega\rangle$ 8.
+  \item Quando includiamo le \textbf{piccole masse dei quark} $m_u, m_d \neq 0$ (rottura esplicita), l'algebra delle correnti o la teoria perturbativa chirale forniscono la celebre \textbf{relazione di Gell-Mann–Oakes–Renner (GMOR)} 8, 10:
+  \item $$
+m_\pi^2 = -\frac{(m_u + m_d)\langle\Omega| \bar{u}u + \bar{d}d |\Omega\rangle}{2f_\pi^2}
+$$
+  \item con $f_\pi \simeq 92\text{ MeV}$ 10. Come nel modello $\sigma$ con rottura esplicita, la massa quadrata dello pseudo-NGB è proporzionale al parametro che rompe esplicitamente la simmetria ($m_u + m_d$) 10.
+\end{itemize}
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{Funzione di correlazione (Sez. IV.9):} $\Delta_{5\mu}^{ij}(q) = i\int d^4x \, e^{iq\cdot x}\langle\Omega|T J_{5\mu}^i(x) v^j(0)|\Omega\rangle$, con $v^i = i\bar{q}\gamma^5\tau_i q$ 1.
+  \item \textbf{Conservazione della corrente + IBP + Problema 16:} $q^\mu\Delta_{5\mu}^{ij}(q) = i\delta_{ij}\langle\Omega|\bar{q}q|\Omega\rangle$ 3. Per covarianza relativistica, $\Delta_{5\mu}^{ij}(q) = i\delta_{ij}\frac{q_\mu}{q^2}\langle\Omega|\bar{q}q|\Omega\rangle$ $\implies$ se $\langle\Omega|\bar{q}q|\Omega\rangle \neq 0$, c'è un \textbf{polo a $q^2 = 0$} 3, 5.
+  \item \textbf{Inserzione stati completi ($\mathbf{q} = \mathbf{0}, \mu = 0$):} confrontando $\frac{1}{q^0}$ a sinistra con $\frac{1}{q^0 \mp E_n}$ a destra, i termini con $Q_{5i}|\Omega\rangle \propto |\pi_i\rangle$ impongono \textbf{$E_n = 0 \implies m_\pi = 0$} 2, 7.
+  \item \textbf{Consistenza con $f_\pi$:} $\langle\Omega|J_{5\mu}^i(x)|\pi_j(p)\rangle = i f_\pi p_\mu \delta_{ij} e^{-ip\cdot x} \implies \partial^\mu J_{5\mu}^i = 0 \implies f_\pi m_\pi^2 = 0 \implies m_\pi = 0$ 8, 9.
+  \item \textbf{QCD reale ($m_u, m_d \neq 0$):} $m_\pi^2 = -\frac{(m_u + m_d)\langle\Omega|\bar{u}u + \bar{d}d|\Omega\rangle}{2f_\pi^2}$, con $f_\pi \simeq 92\text{ MeV}$ 10.
+\end{itemize}

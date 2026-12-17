@@ -1,0 +1,79 @@
+\section{4.1 Path Integrals}
+
+Con questo argomento apriamo il \textbf{Capitolo III: Path Integrals and QCD} (sezioni \textbf{III.1 – III.4} delle dispense, pagg. 108–120) 1, 2. Finora (nei Capitoli I e II) abbiamo fatto la \textbf{quantizzazione canonica}: abbiamo preso i campi classici, li abbiamo trasformati in \textit{operatori} che non commutano e abbiamo imposto commutatori e anticommutatori 3-5. Questo metodo funziona benissimo per la QED, ma quando tra poco passeremo alle teorie non abeliane (QCD) diventerà scomodissimo per gestire la simmetria di gauge 6, 7.
+
+L'\textbf{integrale sui cammini (Path Integral)} di Feynman è una formulazione equivalente della meccanica quantistica e della teoria dei campi che ha un vantaggio enorme: \textbf{non usa operatori che non commutano, ma solo numeri ordinari (c-number) e l'azione classica $Sq$} 5, 8. Vediamo passo per passo come lo costruisce il professore, partendo dall'intuizione fisica fino alle ampiezze vuoto-vuoto 2, 9.
+\par\noindent\rule{\textwidth}{0.4pt}\par
+
+\subsection{1. L'Intuizione Fisica: Dalle Fenditure di Young all'Integrale sui Cammini (Sez. III.1) Partiamo dall'esperimento classico della \textbf{doppia fenditura} (\textit{double-slit experiment}) 2:}
+
+\begin{itemize}
+  \item Una particella parte da una sorgente $S$ al tempo $t=0$, attraversa uno schermo con due fori $A_1$ e $A_2$, e arriva al rivelatore $O$ al tempo $t=T$ 2.
+  \item I principi della meccanica quantistica ci dicono che l'ampiezza di probabilità totale è la somma delle ampiezze attraverso ciascun foro 2: \[\psi(S \to O) = \psi(S \to A_1 \to O) + \psi(S \to A_2 \to O) \quad 10\] Ora facciamo un gioco mentale 10: 1. Buchiamo lo schermo con tantissimi fori $A_i$: l'ampiezza diventa $\psi(S \to O) = \sum_i \psi(S \to A_i \to O)$ 10. 2. Mettiamo un secondo schermo intermedio con fori $B_j$: sommiamo su tutte le coppie $(i, j)$ 10. 3. Continuiamo ad aggiungere infiniti schermi tra $S$ e $O$ e a riempirli di infiniti fori: alla fine gli schermi spariscono e resta lo spazio vuoto, ma il risultato ci dice che \textbf{la particella per andare da $S$ a $O$ esplora simultaneamente tutti i cammini possibili} 10, 11: \[\psi(S \to O) = \sum_{\text{paths}} \psi_{\text{path}}(S \to O) \quad 11\] Questa è l'idea di Feynman: l'ampiezza di transizione è la somma delle ampiezze associate a ogni singolo cammino 11.
+\end{itemize}
+\par\noindent\rule{\textwidth}{0.4pt}\par
+
+\subsection{2. La Derivazione Matematica: Time-Slicing e Formula di Feynman (Sez. III.1)}
+
+Come si calcola esattamente il contributo $\psi_{\text{path}}$ di ciascun cammino 11? Consideriamo una particella di massa $m$ in 1D in un potenziale $V(q)$, con Hamiltoniana 11: \[H = \frac{\hat{P}^2}{2m} + V(\hat{q}) \quad 11\] Vogliamo calcolare l'ampiezza di transizione da $q_I$ (a $t=0$) a $q_F$ (a $t=T$) nella rappresentazione di Schrödinger 11, 12: \[\psi = \langle q_F | e^{-iHT} | q_I \rangle \quad 11\] Il professore esegue questi 5 passaggi precisi:
+
+\subsubsection{Passo 1: Spezzettamento temporale (\textit{Time-slicing})}
+
+Dividiamo l'intervallo di tempo $0, T$ in $N$ intervallini uguali di durata $\Delta = T/N$ (alla fine manderemo $N \to \infty$, così $\Delta \to 0$) 12: \[\psi = \langle q_F | \underbrace{e^{-iH\Delta} e^{-iH\Delta} \cdots e^{-iH\Delta}}_{N \text{ volte}} | q_I \rangle \quad 12\] Inseriamo $N-1$ volte la relazione di completezza degli autostati della posizione $\int dq |q\rangle\langle q| = 1$ tra un operatore di evoluzione e l'altro 12: \[\psi = \prod_{j=1}^{N-1} \int dq_j \, \langle q_F | e^{-iH\Delta} | q_{N-1} \rangle \langle q_{N-1} | e^{-iH\Delta} | q_{N-2} \rangle \cdots \langle q_1 | e^{-iH\Delta} | q_I \rangle \quad 12\] (dove per comodità $q_0 \equiv q_I$ e $q_N \equiv q_F$) 12.
+
+\subsubsection{Passo 2: Separare cinetica e potenziale (Formula BCH)}
+
+Guardiamo un singolo saltino elementare $\langle q_{j+1} | e^{-iH\Delta} | q_j \rangle$ 12. Ricordiamo la formula di Baker–Campbell–Hausdorff (BCH) 13: \[e^{\hat{A} + \hat{B}} = e^{\hat{A}} e^{\hat{B}} e^{-\hat{A}, \hat{B}/2} \cdots \quad 13\] Qui $\hat{A} = -i\frac{\hat{P}^2}{2m}\Delta$ e $\hat{B} = -iV(\hat{q})\Delta$, quindi il loro commutatore è di ordine $\Delta^2$ 13. Poiché $\Delta \to 0$, possiamo trascurarlo e scrivere 13: \[\langle q_{j+1} | e^{-iH\Delta} | q_j \rangle \simeq \langle q_{j+1} | e^{-i\hat{P}^2\Delta/2m} e^{-iV(\hat{q})\Delta} | q_j \rangle \quad 13\]
+
+\subsubsection{Passo 3: Inserimento degli impulsi}
+
+Inseriamo la completezza degli autostati dell'impulso $\int dp |p\rangle\langle p| = 1$ in mezzo ai due esponenziali 13, 14: \[\langle q_{j+1} | e^{-iH\Delta} | q_j \rangle = \int dp \, \langle q_{j+1} | e^{-i\hat{P}^2\Delta/2m} | p \rangle \langle p | e^{-iV(\hat{q})\Delta} | q_j \rangle \quad 14\] Adesso ogni operatore agisce sul proprio autostato (diventando un semplice numero!) e, usando $\langle q | p \rangle = \frac{1}{\sqrt{2\pi}} e^{iqp}$, otteniamo 14: \[\langle q_{j+1} | e^{-iH\Delta} | q_j \rangle = \int \frac{dp}{2\pi} \exp\left[ ip(q_{j+1} - q_j) - \frac{ip^2}{2m}\Delta - iV(q_j)\Delta \right] \quad 14\]
+
+\subsubsection{Passo 4: Integrazione gaussiana sull'impulso $p$ Poiché l'esponente è quadratico in $p$, possiamo integrare subito completando il quadrato con la variabile traslata $\tilde{p} = p - m\frac{q_{j+1} - q_j}{\Delta}$ 15. L'integrale gaussiano su $\tilde{p}$ ci dà un prefattore $\sqrt{\frac{m}{2\pi i\Delta}}$ 8, 15: \[\langle q_{j+1} | e^{-iH\Delta} | q_j \rangle = \sqrt{\frac{m}{2\pi i\Delta}} \exp\left[ i\Delta \left( \frac{m}{2}\left(\frac{q_{j+1} - q_j}{\Delta}\right)^2 - V(q_j) \right) \right] \quad 8\] Guarda cosa c'è dentro l'esponenziale: $\frac{m}{2}\left(\frac{q_{j+1} - q_j}{\Delta}\right)^2 - V(q_j)$ è esattamente la \textbf{Lagrangiana} $L = \frac{1}{2}m\dot{q}^2 - V(q)$ discretizzata su un intervallino $\Delta$ 8!}
+
+\subsubsection{Passo 5: Limite del continuo ($\Delta \to 0$)}
+
+Mettiamo insieme tutti gli $N$ segmenti 8. Nel limite $N \to \infty$ ($\Delta \to 0$), la somma all'esponente diventa l'integrale dell'azione classica $Sq = \int_0^T dt\, L$ 8. Definendo la misura funzionale 8: \[\int \mathcal{D}q \equiv \lim_{N\to\infty} \left(\frac{m}{2\pi i\Delta}\right)^{N/2} \prod_{j=1}^{N-1} \int dq_j \quad 8\] otteniamo la formula fondamentale dell'integrale sui cammini 8: \[\langle q_F | e^{-iHT} | q_I \rangle = \int_{q(0)=q_I}^{q(T)=q_F} \mathcal{D}q \, e^{iSq} \quad 8, 16\] \textbf{Significato fisico:} Ogni possibile traiettoria $q(t)$ che parte da $q_I$ e arriva a $q_F$ contribuisce con lo stesso "peso" in modulo, ma con una \textbf{fase complessa} data dall'azione classica $Sq$ calcolata su quella traiettoria 16.
+\par\noindent\rule{\textwidth}{0.4pt}\par
+
+\subsection{3. Limite Classico e Particella Libera (Sez. III.1)}
+
+\begin{itemize}
+  \item \textbf{Come emerge la fisica classica ($\hbar \to 0$)?} Ripristinando $\hbar$, la fase diventa $e^{iSq/\hbar}$ 16. Quando $\hbar \to 0$, per qualunque cammino lontano dal minimo dell'azione la fase $Sq/\hbar$ varia rapidissimamente e i cammini vicini interferiscono distruttivamente cancellandosi a vicenda 17. Sopravvive solo il cammino in cui l'azione è stazionaria ($\delta S = 0$), che dà proprio l'equazione di Eulero–Lagrange 17, 18: \[\frac{\partial L}{\partial q} - \frac{d}{dt}\frac{\partial L}{\partial \dot{q}} = 0 \quad 17, 18\]
+  \item \textbf{Esempio della particella libera ($V=0$, $L = \frac{1}{2}m\dot{q}^2$):} Eseguendo una dopo l'altra le $N-1$ integrazioni gaussiane in $q_1, q_2, \dots, q_{N-1}$, il risultato è 18, 19: \[\psi(q_F, T; q_I, 0) = \sqrt{\frac{m}{2\pi i T}} \, e^{\frac{im(q_F - q_I)^2}{2T}} \quad 19\] che è esattamente il propagatore (soluzione dell'equazione di Schrödinger con condizione iniziale $\delta(q_F - q_I)$) 19, 20.
+\end{itemize}
+\par\noindent\rule{\textwidth}{0.4pt}\par
+
+\subsection{4. Proprietà Fondamentali del Path Integral (Sez. III.2)}
+
+1. \textbf{La prescrizione $+i\epsilon$:} L'integrale gaussiano oscillante $\int_{-\infty}^\infty dq\, e^{imq^2/\Delta}$ a rigore non converge 21. Per renderlo rigorosamente convergente, il professore aggiunge una piccola parte immaginaria alla Lagrangiana 21: \[L \to L + \frac{1}{2}i\epsilon q^2 \quad (\epsilon > 0, \text{ poi } \epsilon \to 0^+) \quad 21\] Questo piccolo smorzamento rende l'integrale ben definito e, in QFT, è \textbf{esattamente l'origine della prescrizione $+i\epsilon$ nei propagatori di Feynman\textbf{ 22. 2. }Proprietà di decomposizione:} Per qualsiasi istante intermedio $t \in 0, T$, si può spezzare l'ampiezza integrando su tutte le posizioni intermedie 22: \[\psi(q_F, T; q_I, 0) = \int_{-\infty}^\infty dq \, \psi(q_F, T; q, t) \psi(q, t; q_I, 0) \quad 22\] 3.
+
+\textbf{Potenziali quadratici ($V = aq^2 + bq$):} Espandendo attorno alla soluzione classica $q(t) = q_{\text{cl}}(t) + x(t)$ (con $x(0)=x(T)=0$, perché gli estremi sono fissi), i termini lineari in $x$ spariscono grazie alle equazioni del moto di $q_{\text{cl}}$ 23: \[\psi(q_F, T; q_I, 0) = e^{iS[q_{\text{cl}}]} \int_{x(0)=0}^{x(T)=0} \mathcal{D}x \exp\left[ i\int_0^T dt \left(\frac{1}{2}m\dot{x}^2 - ax^2\right) \right] \quad 23\] Tutta la dipendenza dalle posizioni $q_I, q_F$ sta solo in $e^{iS[q_{\text{cl}}]}$, mentre l'integrale sulle fluttuazioni quantistiche $\mathcal{D}x$ dipende solo da $T$ 23. 4.
+
+\textbf{Tempo immaginario (Euclideo):} Inserendo gli autostati dell'energia $|n\rangle$ nell'ampiezza e facendo la sostituzione $T = -i\tau$ ($\tau \to \infty$), tutti gli stati eccitati decadono esponenzialmente e sopravvive solo lo stato fondamentale 24: \[\psi(q_F, -i\tau; q_I, 0) = \sum_n \psi_n(q_F)\psi_n^*(q_I)e^{-E_n\tau} \xrightarrow{\tau \to \infty} \psi_0(q_F)\psi_0^*(q_I)e^{-E_0\tau} \quad 24\]
+\par\noindent\rule{\textwidth}{0.4pt}\par
+
+\subsection{5. Prodotti Ordinati nel Tempo ($T$-prodotti) e Funzionale Generatore (Sez. III.3)}
+
+Cosa succede se inseriamo un operatore posizione $\hat{q}$ a un tempo intermedio $t_1 \in (0, T)$ 5? Inserendo la completezza in $q$ accanto a $\hat{q}$, l'operatore diventa il numero $q(t_1)$ dentro l'integrale 25: \[\langle q_F | e^{-iH(T-t_1)} \hat{q} e^{-iHt_1} | q_I \rangle = \int_{q(0)=q_I}^{q(T)=q_F} \mathcal{D}q \, q(t_1) e^{iSq} \quad 25\] Ora il punto chiave: passiamo alla rappresentazione di Heisenberg ($\hat{q}(t) = e^{iHt}\hat{q}e^{-iHt}$) e inseriamo due operatori a tempi $t_1, t_2$ 25, 26.
+\begin{itemize}
+  \item Se $t_2 > t_1$, otteniamo $\int \mathcal{D}q \, q(t_1)q(t_2) e^{iSq}$ 26.
+  \item Se $t_1 > t_2$, poiché nel path integral $q(t_1)$ e $q(t_2)$ sono \textbf{semplici numeri che commutano}, l'integrale è identico 26! Quindi l'integrale sui cammini calcola \textbf{automaticamente il prodotto ordinato nel tempo ($T$-prodotto)} 26, 27: \[\langle q_F, T | T \hat{q}(t_1)\hat{q}(t_2) | q_I, 0 \rangle = \int_{q(0)=q_I}^{q(T)=q_F} \mathcal{D}q \, q(t_1)q(t_2) e^{iSq} \quad 27\] Per calcolare tutti i $T$-prodotti a $n$ punti in un colpo solo, si introduce una sorgente esterna arbitraria $J(t)$ e si definisce il \textbf{Funzionale Generatore} $Z_{FI}J$ 27: \[Z_{FI}J = \langle q_F, T | T \exp\left( i \int_0^T dt \, J(t)\hat{q}(t) \right) | q_I, 0 \rangle = \int_{q(0)=q_I}^{q(T)=q_F} \mathcal{D}q \exp\left( iSq + i\int_0^T dt \, J(t)q(t) \right) \quad 27\] Derivando funzionalmente $n$ volte rispetto a $J(t)$ e ponendo alla fine $J=0$, si estraggono tutte le funzioni di correlazione 9: \[\langle q_F, T | T \hat{q}(t_1)\cdots \hat{q}(t_n) | q_I, 0 \rangle = \left. (-i)^n \frac{\delta^n Z_{FI}J}{\delta J(t_1)\cdots \delta J(t_n)} \right|_{J=0} \quad 9\]
+\end{itemize}
+\par\noindent\rule{\textwidth}{0.4pt}\par
+
+\subsection{6. Ampiezze Vuoto-Vuoto $ZJ$ (Sez. III.4)}
+
+In QFT non vogliamo transizioni tra autostati della posizione $|q_I\rangle$ e $\langle q_F|$, ma\textit{ }\textbf{ampiezze vuoto-vuoto}\textit{ }$\langle \Omega | T \hat{q}(t_1)\cdots \hat{q}(t_n) | \Omega \rangle$, racchiuse nel funzionale generatore 9: \[ZJ = \langle \Omega | T \exp\left( i\int_{T_I}^{T_F} dt \, J(t)\hat{q}(t) \right) | \Omega \rangle \quad 9\] Come si passa da $|q_I, T_I\rangle$ al vuoto $|\Omega\rangle$ 9? 1. Espandiamo $|q_I, T_I\rangle = e^{iHT_I}|q_I\rangle$ sugli autostati dell'energia $|n\rangle$: \[|q_I, T_I\rangle = \sum_{n=0}^{\infty} \psi_n^*(q_I) e^{iE_n T_I} |n\rangle \quad 28\] 2. Modifichiamo il potenziale secondo $V \to V(1 - i\epsilon)$ ($\epsilon \to 0^+$), così le energie diventano $E_n \to E_n(1 - i\epsilon)$ e l'esponenziale diventa $e^{iE_n T_I + \epsilon E_n T_I}$ 28. 3.
+
+Mandiamo $T_I \to -\infty$ (e poniamo $E_0 = 0$) 29: tutti gli stati eccitati $n \ge 1$ hanno $\epsilon E_n T_I \to -\infty$, quindi spariscono esponenzialmente e rimane solo il vuoto $|\Omega\rangle$ 29: \[\lim_{T_I \to -\infty} |q_I, T_I\rangle = \psi_0^*(q_I) |\Omega\rangle \quad 29\] 4. Integrando su $q_I$ (con una funzione non ortogonale al vuoto, ad es. $1$) e facendo lo stesso per $\langle q_F, T_F|$ con $T_F \to +\infty$, arriviamo al funzionale generatore vuoto-vuoto definitivo 29, 30: \[ZJ = \int \mathcal{D}q \exp\left[ i\int_{-\infty}^{\infty} dt \left( \frac{1}{2}m\dot{q}^2 - (1 - i\epsilon)V(q) + J(t)q(t) \right) \right] \quad 30\] Le condizioni al contorno a $\pm\infty$ non contano più, e l'eventuale costante moltiplicativa davanti all'integrale si fissa semplicemente richiedendo la normalizzazione $Z = 1$ 30.
+\par\noindent\rule{\textwidth}{0.4pt}\par
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{verbatim}
+======================================================================================== INTEGRALE SUI CAMMINI IN MECCANICA QUANTISTICA (SEZ. III.1 - III.4) ======================================================================================== 1. FORMULA FONDAMENTALE (TIME-SLICING) = ∫ Dq e^{iS[q]} (con q(0)=q\_I, q(T)=q\_F) - S[q] = ∫ dt [ (1/2) m q-dot² - V(q) ] - Per ħ -> 0 domina il cammino stazionario (δS = 0 ===> Eulero-Lagrange). 2. PROPRIETÀ CHIAVE - Prescrizione +iε: L -> L + (1/2)iε q² rende convergenti gli integrali gaussiani. - Numeri commutanti: q(t) è un c-number, quindi ∫ Dq q(t₁)q(t₂) e^{iS} calcola automaticamente il T-prodotto . 3. FUNZIONALE GENERATORE VUOTO-VUOTO Z[J] - Proiezione sul vuoto: V -> V(1 - iε) con T\_I -> -∞, T\_F -> +∞. - Z[J] = ∫ Dq exp[ i ∫\_{-∞}^{+∞} dt ( (1/2)m q-dot² - (1-iε)V(q) + J(t)q(t) ) ], Z = 1. - Correlazioni: <Ω| T q-hat(t₁)...q-hat(t\_n) |Ω> = (-i)^n δ^n Z[J] / (δJ(t₁)...δJ(t\_n)) |\_{J=0}. ========================================================================================
+\end{verbatim}
+
+\par\noindent\rule{\textwidth}{0.4pt}\par
+Adesso che abbiamo costruito l'integrale sui cammini e visto come funziona sulla particella libera, possiamo passare al \textbf{Punto 4.2}: calcolare il propagatore dell'\textbf{oscillatore armonico} e risolvere passo-passo il \textbf{PROBLEMA 10}!

@@ -1,0 +1,287 @@
+\section{2.2 Sezione d'Urto}
+
+\subsection{Quadro Concettuale: Che cos'è la Sezione d'Urto?}
+
+Negli esperimenti di fisica delle alte energie (come al CERN), non possiamo "vedere" direttamente i campi quantistici: quello che misuriamo sono collisioni tra particelle.
+
+La quantità sperimentale per eccellenza è la \textbf{sezione d'urto} $\sigma$ (cross section). Dal punto di vista intuitivo, la sezione d'urto rappresenta l'\textbf{area efficace} con cui una particella bersaglio si presenta al fascio incidente: più grande è $\sigma$, maggiore è la probabilità che avvenga l'interazione 1, 2. Ha infatti le dimensioni fisiche di un'area ($\text{GeV}^{-2}$, storicamente misurata in \textit{barn}, $1 \text{ barn} = 10^{-24} \text{ cm}^2$) 2.
+
+La formula generale di una sezione d'urto differenziale si ottiene dividendo la probabilità di transizione quantistica per unità di tempo per il \textbf{flusso di particelle incidenti} 1, 3:
+
+$d\sigma = \frac{1}{\Phi} \, \frac{dP}{T}$ 1
+
+dove:
+
+1.  $|\mathcal{M}|^2$ contiene la \textbf{dinamica quantistica} dell'interazione (calcolata con i diagrammi di Feynman) 2.
+2.  $\Phi$ è il \textbf{flusso iniziale}, che tiene conto della velocità relativa e della densità dei fasci che collidono 1, 3.
+3.  $d\Pi_n$ è lo \textbf{spazio delle fasi a $n$ corpi\textbf{ (phase space), che racchiude tutta la }cinematica relativistica} degli stati finali compatibili con la conservazione del quadrimpulso 2.
+
+\subsection{1. Definizione Generale del Flusso e dello Spazio delle Fasi a $n$ Corpi}
+
+Consideriamo un processo di scattering tra due particelle iniziali che produce $n$ particelle finali ($2 \to n$):
+
+$1 + 2 \longrightarrow 3 + 4 + \dots + n+2$ 1, 2
+
+Nelle dispense del corso, gli stati asintotici ad una particella sono normalizzati in modo covariante 1:
+
+$\langle p | p' \rangle = (2\pi)^3 2E_p \delta^{(3)}(\vec{p} - \vec{p}')$ 1
+
+Se racchiudiamo formalmente il sistema in una scatola di volume spaziale $V$ per un tempo $T$, la densità di probabilità differenziale per unità di tempo porta alla celebre formula generale della sezione d'urto 1-3:
+
+$d\sigma = \frac{|\mathcal{M}|^2}{2E_1 2E_2 |\vec{v}_1 - \vec{v}_2|} \, d\Pi_n$ 2
+
+Analizziamo i due mattoni al denominatore e al differenziale:
+
+\subsubsection{A. Il Fattore di Flusso Iniziale}
+
+Il flusso incidente per due particelle che collidono frontalmente è determinato dalla loro velocità relativa:
+
+$\Phi = \frac{|\vec{v}_1 - \vec{v}_2|}{V}$ 3
+
+Il denominatore $2E_1 2E_2 |\vec{v}_1 - \vec{v}_2|$ è relativisticamente invariante sotto boost lungo la linea di collisione (asse $z$) 2, 4.
+
+\subsubsection{B. Lo Spazio delle Fasi Invariante di Lorentz ($d\Pi_n$)}
+
+Per $n$ particelle nello stato finale con quadrimpulsi on-shell $p_j = (E_j, \vec{p}_j)$ (con $E_j = \sqrt{|\vec{p}j|^2 + m_j^2}$), lo spazio delle fasi relativisticamente invariante (LIPS, Lorentz Invariant Phase Space) è 2:*
+
+*$d\Pi_n = (2\pi)^4 \delta^{(4)}\left( P{in} - \sum_{j=1}^n p_j \right) \prod_{j=1}^n \frac{d^3p_j}{(2\pi)^3 2E_j}$ 2
+
+\begin{itemize}
+  \item Ogni misura $\frac{d^3p_j}{(2\pi)^3 2E_j}$ è \textbf{manifestamente invariante di Lorentz} (corrisponde all'integrale quadridimensionale $\int \frac{d^4p_j}{(2\pi)^3} \theta(p_j^0)\delta(p_j^2 - m_j^2)$ ristretto al guscio di massa positivo).
+  \item La funzione $\delta^{(4)}\left( P_{in} - \sum p_j \right)$ garantisce la \textbf{conservazione esatta dell'energia totale e dell'impulso totale}.
+\end{itemize}
+
+Nel caso a \textbf{due corpi nello stato finale ($n=2$)}, cioè $1 + 2 \to 3 + 4$, lo spazio delle fasi si riduce a:
+
+$d\Pi_2 = (2\pi)^4 \delta^{(4)}(p_1 + p_2 - p_3 - p_4) \frac{d^3p_3}{(2\pi)^3 2E_3} \frac{d^3p_4}{(2\pi)^3 2E_4}$ 2, 5
+
+\subsection{2. Risoluzione Guidata del PROBLEMA 4}
+
+\textbf{Testo del Problema 4 (dal foglio "Problems and Topics"):}
+
+*Starting from the general formula for the differential cross section $d\sigma(2 \to n)$ in terms of the $n$-body final phase space as derived in class, show that the differential cross section for the elastic two-to-two particles scattering ($1 \, 2 \to 3 \, 4$) in the center of mass frame reads:*
+
+$\frac{d\sigma}{d\Omega} = \frac{|\mathcal{M}|^2}{64\pi^2 s} \frac{|\vec{p}_f|}{|\vec{p}_i|} \Theta(\sqrt{s} - m_3 - m_4)$ 6
+
+*where, as usual, $s = (p_1 + p_2)^2$ is the center of mass energy squared, $|\vec{p}_i|$ and $|\vec{p}_f|$ are the magnitudes of the corresponding initial and final 3-momenta and $m_i$ are the masses of the particles.* 6
+
+\subsubsection{Passo 1: Cinematica nel Sistema del Centro di Massa (COM)}
+
+Lavoriamo nel sistema di riferimento del centro di massa, definito dalla condizione che l'impulso spaziale totale sia nullo:
+
+$\vec{P}_{tot} = \vec{p}_1 + \vec{p}_2 = \vec{0}$
+
+Indichiamo con $\vec{p}_i$ l'impulso spaziale della particella 1 incidente 6:
+
+$\vec{p}_1 = \vec{p}_i, \qquad \vec{p}_2 = -\vec{p}_i \implies |\vec{p}_1| = |\vec{p}_2| = |\vec{p}_i|$
+
+Le energie delle due particelle iniziali valgono:
+
+$E_1 = \sqrt{|\vec{p}_i|^2 + m_1^2}, \qquad E_2 = \sqrt{|\vec{p}_i|^2 + m_2^2}$*
+
+\textit{L'energia totale del centro di massa è:}
+
+*$E_{tot} = E_1 + E_2 \equiv \sqrt{s}$ 6
+
+dove $s$ è la variabile invariante di Mandelstam:
+
+$s \equiv (p_1 + p_2)^2 = (E_1 + E_2)^2 - (\vec{p}_1 + \vec{p}2)^2 = E{tot}^2$ 6*
+
+\textit{Quindi il quadrimpulso totale iniziale nel COM ha la forma semplice:}
+
+*$P_{in}^\mu = p_1^\mu + p_2^\mu = (\sqrt{s}, \vec{0})$
+
+\subsubsection{Passo 2: Semplificazione del Fattore di Flusso nel COM}
+
+Calcoliamo il denominatore del flusso $4 E_1 E_2 |\vec{v}_1 - \vec{v}_2|$ nel sistema del centro di massa 2, 4:
+
+Ricordiamo che per una particella relativistica la velocità è $\vec{v} = \frac{\vec{p}}{E}$.
+
+Poiché le due particelle viaggiano in versi opposti lungo la stessa retta ($\vec{v}_1 = \frac{\vec{p}_i}{E_1}$ e $\vec{v}_2 = -\frac{\vec{p}_i}{E_2}$):
+
+$|\vec{v}_1 - \vec{v}_2| = \left| \frac{\vec{p}_i}{E_1} - \left(-\frac{\vec{p}_i}{E_2}\right) \right| = |\vec{p}_i| \left( \frac{1}{E_1} + \frac{1}{E_2} \right) = |\vec{p}_i| \left( \frac{E_1 + E_2}{E_1 E_2} \right)$
+
+Moltiplicando per $2E_1 2E_2 = 4E_1 E_2$ 2:
+
+$2E_1 2E_2 |\vec{v}_1 - \vec{v}_2| = 4 E_1 E_2 \cdot |\vec{p}_i| \frac{E_1 + E_2}{E_1 E_2} = 4 |\vec{p}_i| (E_1 + E_2)$
+
+Poiché $E_1 + E_2 = \sqrt{s}$, otteniamo il risultato compatto per il \textbf{flusso nel centro di massa}:
+
+$\text{Flusso} = 4 |\vec{p}_i| \sqrt{s}$
+
+\subsubsection{Passo 3: Integrazione dello Spazio delle Fasi a 2 Corpi ($d\Pi_2$)}
+
+Scriviamo esplicitamente la delta quadridimensionale separando la componente temporale e le tre componenti spaziali:
+
+$\delta^{(4)}(p_1 + p_2 - p_3 - p_4) = \delta(\sqrt{s} - E_3 - E_4) \, \delta^{(3)}(\vec{0} - \vec{p}_3 - \vec{p}_4)$
+
+Lo spazio delle fasi diventa:
+
+$d\Pi_2 = \frac{1}{(2\pi)^2} \int \frac{d^3p_3}{2E_3} \frac{d^3p_4}{2E_4} \, \delta(\sqrt{s} - E_3 - E_4) \, \delta^{(3)}(\vec{p}_3 + \vec{p}_4)$
+
+1.  \textbf{Integrazione su $d^3p_4$}:La delta tridimensionale $\delta^{(3)}(\vec{p}_3 + \vec{p}_4)$ fissa in modo univoco l'impulso della particella 4:
+2.  $\vec{p}_4 = -\vec{p}_3$
+3.  Chiamiamo $\vec{p}_f \equiv \vec{p}_3$ l'impulso finale 6. Allora $|\vec{p}_4| = |-\vec{p}_3| = |\vec{p}_f|$: le particelle prodotte nello stato finale escono in direzioni diametralmente opposte con lo \textbf{stesso modulo dell'impulso $|\vec{p}_f|$}.
+4.  Le loro energie on-shell dipendono solo dal modulo $|\vec{p}_f|$:
+5.  $E_3 = \sqrt{|\vec{p}_f|^2 + m_3^2}, \qquad E_4 = \sqrt{|\vec{p}_f|^2 + m_4^2}$
+6.  \textbf{Scrittura in coordinate sferiche per $d^3p_3$}:Scriviamo la misura tridimensionale dell'impulso $\vec{p}_3$ in coordinate polari sferiche:
+7.  $d^3p_3 = |\vec{p}_f|^2 d|\vec{p}_f| \, d\Omega$ 5
+8.  dove $d\Omega = d\cos\theta \, d\phi$ è l'elemento differenziale di angolo solido nel COM.
+9.  Sostituendo nell'integrale:
+10. $d\Pi_2 = \frac{d\Omega}{16\pi^2} \int_0^\infty d|\vec{p}_f| \frac{|\vec{p}_f|^2}{E_3 E_4} \, \delta(\sqrt{s} - E_3 - E_4)$
+
+\subsubsection{Passo 4: Cambio di Variabile e Jacobiano della Delta di Dirac}
+
+Definiamo l'energia totale finale in funzione del modulo dell'impulso $p_f \equiv |\vec{p}_f|$:
+
+$E(p_f) \equiv E_3(p_f) + E_4(p_f) = \sqrt{p_f^2 + m_3^2} + \sqrt{p_f^2 + m_4^2}$
+
+Calcoliamo la derivata di $E$ rispetto a $p_f$:
+
+$\frac{dE}{dp_f} = \frac{d}{dp_f}\left(\sqrt{p_f^2 + m_3^2}\right) + \frac{d}{dp_f}\left(\sqrt{p_f^2 + m_4^2}\right) = \frac{p_f}{\sqrt{p_f^2 + m_3^2}} + \frac{p_f}{\sqrt{p_f^2 + m_4^2}} = \frac{p_f}{E_3} + \frac{p_f}{E_4}$
+
+Raccogliendo $p_f$ e sommando le frazioni a denominatore comune:
+
+$\frac{dE}{dp_f} = p_f \left( \frac{E_3 + E_4}{E_3 E_4} \right) = \frac{p_f E}{E_3 E_4}$
+
+Ribaltando la relazione differenziale:
+
+$dp_f = \frac{E_3 E_4}{p_f E} \, dE$
+
+Sostituiamo questa espressione dentro l'integrale dello spazio delle fasi:
+
+$\int_0^\infty dp_f \frac{p_f^2}{E_3 E_4} \delta(\sqrt{s} - E) = \int_{m_3+m_4}^\infty dE \left( \frac{E_3 E_4}{p_f E} \right) \frac{p_f^2}{E_3 E_4} \delta(\sqrt{s} - E)$
+
+I fattori $E_3 E_4$ si semplificano in modo esatto, e un fattore $p_f$ si elide:
+
+$= \int_{m_3+m_4}^\infty dE \, \frac{p_f}{E} \, \delta(\sqrt{s} - E)$
+
+La delta di Dirac fissa l'energia $E$ al valore disponibile del centro di massa:
+
+$E = \sqrt{s}$
+
+L'integrale produce quindi:
+
+$\frac{|\vec{p}_f|}{\sqrt{s}} \, \Theta(\sqrt{s} - m_3 - m_4)$ 6
+
+dove la \textbf{funzione a gradino di Heaviside $\Theta(\sqrt{s} - m_3 - m_4)$} assicura che il processo sia fisicamente possibile: l'energia totale $\sqrt{s}$ deve superare la somma delle masse a riposo delle particelle prodotte (soglia di produzione cinematica).
+
+Otteniamo così lo \textbf{spazio delle fasi a due corpi differenziale in angolo solido}:
+
+$d\Pi_2 = \frac{d\Omega}{16\pi^2} \frac{|\vec{p}_f|}{\sqrt{s}} \, \Theta(\sqrt{s} - m_3 - m_4)$
+
+\subsubsection{Passo 5: Assemblaggio Finale della Sezione d'Urto Differenziale}
+
+Ora abbiamo tutti i pezzi. Riscriviamo la formula della sezione d'urto 2:
+
+$d\sigma = \frac{|\mathcal{M}|^2}{\text{Flusso}} \, d\Pi_2$
+
+Sostituendo il flusso calcolato al Passo 2 ($\text{Flusso} = 4 |\vec{p}_i| \sqrt{s}$) e lo spazio delle fasi a due corpi $d\Pi_2$:
+
+$d\sigma = \frac{|\mathcal{M}|^2}{4 |\vec{p}_i| \sqrt{s}} \cdot \left[\frac{d\Omega}{16\pi^2} \frac{|\vec{p}_f|}{\sqrt{s}} \, \Theta(\sqrt{s} - m_3 - m_4) \right]$
+
+Riorganizzando i coefficienti numerici e le variabili:
+
+\begin{itemize}
+  \item Al denominatore: $4 \times 16\pi^2 = 64\pi^2$.
+  \item Le radici dell'energia: $\sqrt{s} \times \sqrt{s} = s$.
+  \item Il rapporto tra i moduli degli impulsi: $\frac{|\vec{p}_f|}{|\vec{p}_i|}$.
+\end{itemize}
+
+Dividendo per l'angolo solido $d\Omega$, otteniamo esattamente la formula (6) del Problema 4:
+
+$\frac{d\sigma}{d\Omega} = \frac{|\mathcal{M}|^2}{64\pi^2 s} \frac{|\vec{p}_f|}{|\vec{p}_i|} \, \Theta(\sqrt{s} - m_3 - m_4)$ 6
+
+La dimostrazione è completa e rigorosa in ogni suo passaggio.
+
+\subsection{3. I Casi Limite Fondamentali (Cosa Dire all'Orale)}
+
+All'esame orale il professore potrebbe chiederti di commentare la formula in alcuni casi limite notevoli:
+
+\subsubsection{Caso 1: Scattering Elastico con Particelle di Uguale Massa ($m_1=m_2=m_3=m_4=m$)}
+
+Se le particelle iniziali e finali sono identiche (ad esempio $e^- e^- \to e^- e^-$ o $e^+ e^- \to e^+ e^-$):
+
+$E_1 = E_2 = E_3 = E_4 = \frac{\sqrt{s}}{2}$
+
+Di conseguenza:
+
+$|\vec{p}_i| = \sqrt{E_1^2 - m^2} = \sqrt{\frac{s}{4} - m^2} = |\vec{p}_f|$
+
+Il rapporto degli impulsi diventa banale:
+
+$\frac{|\vec{p}_f|}{|\vec{p}_i|} = 1$
+
+E la formula si semplifica nella forma simmetrica:
+
+$\frac{d\sigma}{d\Omega} = \frac{|\mathcal{M}|^2}{64\pi^2 s}$
+
+\subsubsection{Caso 2: Limite Ultrarelativistico ad Altissima Energia ($s \gg m_i^2$)}
+
+Quando l'energia supera enormemente le masse a riposo (o per particelle a massa nulla come fotoni e gluoni):
+
+$|\vec{p}_i| \approx \frac{\sqrt{s}}{2}, \qquad |\vec{p}_f| \approx \frac{\sqrt{s}}{2} \implies \frac{|\vec{p}_f|}{|\vec{p}_i|} \to 1$
+
+La sezione d'urto differenziale scala come l'inverso dell'energia al quadrato:
+
+$\frac{d\sigma}{d\Omega} \sim \frac{|\mathcal{M}|^2}{s}$ 7
+
+che riflette l'analisi dimensionale: poiché $\mathcal{M}$ per un processo $2 \to 2$ è adimensionale 1, $\frac{d\sigma}{d\Omega}$ acquista le dimensioni fisiche di un'area ($\text{energia}^{-2}$).
+
+\subsubsection{Caso 3: Alla Soglia di Produzione ($\sqrt{s} \to m_3 + m_4$)}
+
+Se l'energia è appena sufficiente a creare le particelle finali a riposo, l'impulso finale si annulla ($|\vec{p}_f| \to 0$), mentre $|\vec{p}_i| > 0$.
+
+La sezione d'urto va a zero come $|\vec{p}_f| \propto \sqrt{\sqrt{s} - (m_3+m_4)}$: è la soppressione dovuta al volume finito dello spazio delle fasi alla soglia.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{verbatim}
+========================================================================================
+
+                     SPAZIO DELLE FASI A 2 CORPI E SEZIONE D'URTO (COM)
+
+========================================================================================
+
+
+
+1\. FORMULA GENERALE DI PARTENZA
+
+   dσ = [ |M|² / (2E₁ 2E₂ |v₁ - v₂|) ] * dΠ₂
+
+
+
+2\. FLUSSO NEL CENTRO DI MASSA
+
+   p_vec₁ = p_vec_i ,  p_vec₂ = -p_vec_i  ===>  |v₁ - v₂| = |p_vec_i| (E₁ + E₂) / (E₁ E₂)
+
+   Flusso = 4 E₁ E₂ |v₁ - v₂| = 4 |p_vec_i| √s
+
+
+
+3\. SPAZIO DELLE FASI dΠ₂
+
+   dΠ₂ = (2π)⁴ δ⁴(P_in - p₃ - p₄) [ d³p₃ / ((2π)³ 2E₃) ] [ d³p₄ / ((2π)³ 2E₄) ]
+
+   - δ³(p_vec₃ + p_vec₄) impone:  p_vec₄ = -p_vec₃  ===>  |p_vec₃| = |p_vec₄| = |p_vec_f|
+
+   - Misura sferica:  d³p₃ = |p_vec_f|² d|p_vec_f| dΩ
+
+   - Jacobiano energia:  dE/d|p_vec_f| = |p_vec_f| E / (E₃ E₄)  ===>  d|p_vec_f| = (E₃ E₄ / (|p_vec_f| E)) dE
+
+   - Risultato dΠ₂:  dΠ₂ = [ dΩ / (16π²) ] * ( |p_vec_f| / √s ) * Θ(√s - m₃ - m₄)
+
+
+
+4\. FORMULA FINALE (PROBLEMA 4)
+
+   dσ / dΩ = [ |M|² / (64π² s) ] * ( |p_vec_f| / |p_vec_i| ) * Θ(√s - m₃ - m₄)
+
+
+
+   * Particelle identiche / limite massless (s >> m²): |p_vec_f| / |p_vec_i| = 1
+
+========================================================================================
+\end{verbatim}
+
+Se tutti i passaggi ti sono chiari, possiamo procedere con la \textbf{Domanda 2.3: Teorema di Wick, tracce di matrici gamma e identità cinematiche utili nei calcoli}.

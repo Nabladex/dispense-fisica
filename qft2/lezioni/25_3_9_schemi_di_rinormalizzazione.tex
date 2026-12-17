@@ -1,0 +1,262 @@
+\section{3.9 Schemi di Rinormalizzazione}
+
+\subsection{1. Il Quadro Concettuale: Perché Non Usare Sempre lo Schema On-Shell?}
+
+Fino a questo momento abbiamo utilizzato lo \textbf{schema di rinormalizzazione On-Shell (OS)} 1. L'idea sembrava la più naturale e intuitiva del mondo: definiamo i parametri della teoria direttamente nei punti in cui le particelle sono "fisiche" e reali 1:
+
+\begin{itemize}
+  \item Il polo del propagatore del fotone è a $q^2 = 0$ con residuo $-ig^{\mu\nu}$ 2.
+  \item Il polo del propagatore dell'elettrone è a $\not{p} = m$ con residuo $i$ 3.
+  \item La carica elettrica $e$ è misurata a momento trasferito nullo $q \to 0$ 4.
+\end{itemize}
+
+Tuttavia, come spiegano le dispense (\textit{Sezione II.16, pagg. 93–94}), \textbf{lo schema On-Shell non è sempre la scelta migliore}, e presenta quattro gravi problemi intrinseci 1, 5, 6:
+
+1.  \textbf{Diventa ingestibile a ordini superiori a 1-loop}: calcolare le derivate sul guscio di massa a 2, 3 o 4 loop è tecnicamente mostruoso 5.
+2.  \textbf{Lascia non controllati i "grandi logaritmi" ad alte energie}: quando calcoliamo una sezione d'urto $\sigma$ ad altissime energie nel centro di massa $p^2 \gg m^2$, compaiono termini del tipo 5:
+3.  \[\sigma = \frac{1}{p^2} \left[\alpha^2 c_0 + \alpha^3 c_1 \ln\left(\frac{p^2}{m^2}\right) + \dots \right]\]
+4.  Se $p^2$ è enorme, il logaritmo $\ln(p^2/m^2)$ diventa gigantesco 5! Il termine correttivo d'ordine $\alpha^3$ rischia di diventare grande quanto o più del termine d'ordine $\alpha^2$, \textbf{distruggendo l'affidabilità della serie perturbativa} 5. (In QED questo avverrebbe a energie astronomiche perché $\alpha \approx 1/137$, ma in QCD, dove l'accoppiamento è molto più grande, questo problema è reale ed esplode immediatamente) 5.
+5.  \textbf{Problemi con le particelle a massa nulla (divergenze IR)}: poiché il fotone ha massa nulla, il punto fisico $p^2 = m^2$ coincide esattamente con la soglia cinematica di creazione reale 6, 7. Per non far esplodere le derivate On-Shell siamo stati costretti a introdurre una massa fittizia del fotone $m_\gamma$ 6-8.
+6.  \textbf{È inapplicabile in QCD}: in Cromodinamica Quantistica i quark e i gluoni sono confinati all'interno degli adroni, \textbf{non esistono come particelle libere asintotiche sul loro guscio di massa}! Non ha alcun senso fisico definire una massa "on-shell" per un quark confinato 6.
+
+Da qui nasce l'idea moderna: invece di legare i controtermini ai punti fisici On-Shell, usiamo una prescrizione puramente matematica e universale che si limiti a rimuovere le divergenze ultraviolette 6, 9.
+
+\subsection{2. Gli Schemi di Sottrazione Minima: MS e $\overline{\text{MS}}$}
+
+Quando calcoliamo un integrale di Feynman a 1-loop in Regolarizzazione Dimensionale ($d = 4 - 2\epsilon$), la divergenza ultravioletta si manifesta sempre sotto forma di \textbf{polo semplice $\frac{1}{\epsilon}$} 9, 10.
+
+Inoltre, a causa dello sviluppo della funzione Gamma e dei fattori $(4\pi)^\epsilon$, il polo $\frac{1}{\epsilon}$ compare sistematicamente accompagnato da una precisa combinazione di costanti finite 9, 11:
+
+$$
+\frac{1}{\epsilon} + \ln 4\pi - \gamma_E
+$$
+
+dove $\gamma_E \approx 0.5772$ è la costante di Eulero-Mascheroni 11.
+
+\subsubsection{Lo Schema MS (Minimal Subtraction)}
+
+È la scelta più minimalista ed economica possibile: \textbf{i controtermini sottraggono esclusivamente il polo divergente $\frac{1}{\epsilon}$}, ignorando del tutto qualsiasi parte finita 9:
+
+$$
+\delta_{\text{MS}} \propto \frac{1}{\epsilon}
+$$
+
+\subsubsection{Lo Schema $\overline{\text{MS}}$ (Modified Minimal Subtraction)}
+
+Poiché il blocco $(\ln 4\pi - \gamma_E)$ è un puro artefatto matematico della regolarizzazione dimensionale che si ripresenta identico in ogni diagramma, è molto più comodo sottrarre insieme al polo anche queste costanti 9.
+
+Ricordando la definizione della scala standard 11:
+
+$$
+\tilde{\mu}^2 \equiv 4\pi e^{-\gamma_E} \mu^2 \implies \ln\left(\frac{\tilde{\mu}^2}{m^2}\right) = \ln\left(\frac{\mu^2}{m^2}\right) + \ln 4\pi - \gamma_E
+$$
+
+nello schema $\overline{\text{MS}}$ si definiscono i controtermini in modo da \textbf{assorbire esattamente il pezzo $\frac{1}{\epsilon} + \ln 4\pi - \gamma_E$} 9, 12.
+
+In QED, i controtermini a 1-loop nello schema $\overline{\text{MS}}$ valgono semplicemente 9, 12:
+
+$$
+Z_1^{\overline{\text{MS}}} = Z_2^{\overline{\text{MS}}} = 1 - \frac{\alpha}{4\pi} \left( \frac{1}{\epsilon} + \ln 4\pi - \gamma_E \right)
+$$
+
+$$
+Z_3^{\overline{\text{MS}}} = 1 - \frac{\alpha}{3\pi} \left( \frac{1}{\epsilon} + \ln 4\pi - \gamma_E \right)
+$$
+
+$$
+\delta m_{\overline{\text{MS}}} = -\frac{\alpha m}{\pi} \left( \frac{1}{\epsilon} + \ln 4\pi - \gamma_E \right)
+$$
+
+\begin{itemize}
+  \item \textbf{Vantaggio enorme}: questi controtermini sono semplicissimi, non dipendono dalla cinematica dei processi e non contengono masse fittizie del fotone né logaritmi infrarossi!
+  \item \textbf{Prezzo da pagare}: la massa $m$ e la carica $e$ che compaiono nella Lagrangiana $\overline{\text{MS}}$ \textbf{non sono più la massa e la carica on-shell misurate a riposo}, ma parametri che dipendono esplicitamente dalla scala ausiliaria $\mu$ (diventano \textit{running parameters}, come vedremo al punto successivo) 13-15!
+\end{itemize}
+
+\subsection{3. La Conseguenza Sulle Linee Esterne: Il Residuo $R$}
+
+Ora arriviamo alla Sezione II.17 delle dispense, che all'esame è una classica domanda trabocchetto:
+
+*"Se usi lo schema $\overline{\text{MS}}$, cosa cambia quando applichi la formula di riduzione LSZ per calcolare un'ampiezza di scattering?"*
+
+\subsubsection{Il Caso On-Shell: Residuo Pari a 1}
+
+Nello schema On-Shell abbiamo imposto per definizione che il propagatore rinormalizzato completo $S(p)$ avesse residuo \textbf{esattamente pari a $i$} sul polo fisico $\not{p} = m$ 3, 16:
+
+$$
+S_{\text{OS}}(p) \simeq \frac{i}{\not{p} - m} \quad \text{per } \not{p} \to m
+$$
+
+Di conseguenza, nella formula LSZ il fattore di rinormalizzazione della linea esterna valeva $Z = 1$, e \textbf{non c'era bisogno di inserire correzioni di auto-energia sulle gambe esterne} (erano automaticamente già normalizzate a 1) 12.
+
+\subsubsection{Il Caso MS e $\overline{\text{MS}}$: Il Residuo $R \neq 1$}
+
+Nello schema $\overline{\text{MS}}$, i controtermini $Z_2$ e $\delta m$ hanno rimosso solo l'infinito $1/\epsilon$, senza toccare i termini finiti 9!
+
+Quindi, in prossimità del polo, il propagatore fermionico rinormalizzato assume la forma 12:
+
+$$
+S(p) \simeq \frac{i R}{\not{p} - m}
+$$
+
+dove \textbf{$R$ è il residuo del propagatore, ed è diverso da 1} 12!
+
+Calcoliamo l'inverso del propagatore 12:
+
+$$
+iS^{-1}(p) \simeq \frac{\not{p} - m}{R}
+$$
+
+Derivando rispetto a $\not{p}$ e valutando sul polo 12:
+
+$$
+\left. \frac{d(iS^{-1}(p))}{d\not{p}} \right|*{\not{p}=m} = \frac{1}{R} \implies R^{-1} = \left. \frac{d(iS^{-1}(p))}{d\not{p}} \right|*{\not{p}=m}
+$$
+
+Poiché per definizione di auto-energia rinormalizzata vale 3, 13:
+
+$$
+iS^{-1}(p) = \not{p} - m - \Sigma_R(p)
+$$
+
+derivando rispetto a $\not{p}$ otteniamo 13:
+
+$$
+\left. \frac{d(iS^{-1}(p))}{d\not{p}} \right|*{\not{p}=m} = 1 - \left. \frac{d\Sigma_R(p)}{d\not{p}} \right|*{\not{p}=m} \equiv 1 - \Sigma_R'(\not{p} = m)
+$$
+
+Quindi il residuo $R$ è dato esattamente da 13:
+
+$$
+R = \left[1 - \Sigma_R'(\not{p} = m) \right]^{-1}
+$$
+
+\subsection{4. Calcolo Esplicito del Residuo $R$ a 1-Loop}
+
+A 1-loop possiamo espandere $1 - x^{-1} \simeq 1 + x$ 13, 16:
+
+$$
+R \simeq 1 + \Sigma_{R2}'(\not{p} = m)
+$$
+
+Ricordiamo che l'auto-energia rinormalizzata a 1-loop contiene l'auto-energia nuda più il controtermine fermionico 3, 13:
+
+$$
+\Sigma_{R2}(p) = \Sigma_2(p) + \delta m - \not{p}(Z_2 - 1)
+$$
+
+Derivando rispetto a $\not{p}$ 3, 13:
+
+$$
+\Sigma_{R2}'(\not{p} = m) = \Sigma_2'(\not{p} = m) - (Z_2 - 1)
+$$
+
+Dunque il residuo a 1-loop è 13:
+
+$$
+R \simeq 1 + \Sigma_2'(\not{p} = m) - (Z_2^{\overline{\text{MS}}} - 1)
+$$
+
+Sostituamo i due pezzi calcolati in Regolarizzazione Dimensionale:
+
+1.  Dalle derivate dell'auto-energia $\Sigma_2$ (con massa fittizia del fotone $m_\gamma$ per regolarizzare l'infrarosso) abbiamo ricavato 17:
+2.  $$\Sigma_2'(\not{p} = m) = A_* + 2m^2(A_*' + B_*') = -\frac{\alpha}{4\pi} \left( \frac{1}{\epsilon} + 2 + \ln\frac{\tilde{\mu}^2}{m^2} \right) + \frac{\alpha}{2\pi} \left( \ln\frac{m^2}{m_\gamma^2} - 1 \right)$$
+3.  Esplicitando $\ln(\tilde{\mu}^2/m^2) = \ln(\mu^2/m^2) + \ln 4\pi - \gamma_E$ 11, 17:
+4.  $$\Sigma_2'(\not{p} = m) = -\frac{\alpha}{4\pi} \left( \frac{1}{\epsilon} + \ln 4\pi - \gamma_E \right) - \frac{\alpha}{4\pi} \left( \ln\frac{\mu^2}{m^2} + 2 \right) + \frac{\alpha}{2\pi} \left( \ln\frac{m^2}{m_\gamma^2} - 1 \right)$$
+5.  Il controtermine nello schema $\overline{\text{MS}}$ è per definizione 9, 17:
+6.  $$Z_2^{\overline{\text{MS}}} - 1 = -\frac{\alpha}{4\pi} \left( \frac{1}{\epsilon} + \ln 4\pi - \gamma_E \right)$$
+
+Sottraendo i due termini, \textbf{il polo $\frac{1}{\epsilon}$ e le costanti $(\ln 4\pi - \gamma_E)$ si cancellano in modo esatto} 17!
+
+Raccogliendo i termini finiti rimasti:
+
+$$
+R \simeq 1 - \frac{\alpha}{4\pi} \left( \ln\frac{\mu^2}{m^2} + 2 \right) + \frac{\alpha}{2\pi} \left( \ln\frac{m^2}{m_\gamma^2} - 1 \right)
+$$
+
+$$
+R \simeq 1 - \frac{\alpha}{4\pi} \left[\ln\left(\frac{\mu^2}{m^2}\right) + 4 - 2\ln\left(\frac{m^2}{m_\gamma^2}\right) \right]
+$$
+
+\subsubsection{Due Osservazioni Fondamentali sul Residuo $R$:}
+
+1.  \textbf{$R$ è ultraviolettamente FINITO}: non contiene alcun polo $1/\epsilon$ 17. A questo ordine perturbativo vale la relazione immediata 17:
+2.  $$R = \frac{Z_2^{\text{OS}}}{Z_2^{\overline{\text{MS}}}}$$
+3.  Il residuo non è altro che il rapporto di conversione tra la costante di rinormalizzazione On-Shell e quella $\overline{\text{MS}}$ 17.
+4.  \textbf{$R$ contiene una divergenza infrarossa ($\ln m_\gamma^2$)}: questo è inevitabile perché abbiamo valutato il propagatore sul guscio di massa fisico, dove il fotone a massa zero si fa sentire 7, 17.
+
+\subsection{5. Come si Usa $R$ nelle Ampiezze Fisiche (Formula di Riduzione LSZ)}
+
+Dalla formula di riduzione LSZ, per ottenere l'elemento di matrice $\mathcal{M}$ di un processo fisico a partire dalle funzioni di Green amputate, \textbf{ogni linea esterna deve essere moltiplicata per la radice quadrata del residuo del proprio propagatore} 12, 17, 18:
+
+$$
+\mathcal{M} = (\sqrt{R})^{N_{\text{est}}} \mathcal{M}_{\text{amputata}}
+$$
+
+Ad esempio, se calcoliamo il \textbf{Compton scattering a NLO} ($e^-\gamma \to e^-\gamma$ a 1-loop) nello schema $\overline{\text{MS}}$, per avere l'ampiezza fisica completa dobbiamo sommare 17:
+
+1.  I diagrammi 1PI interni (auto-energia nel propagatore interno, correzioni ai vertici $\Lambda_\mu$, diagrammi a scatola "box") 17.
+2.  I fattori di correzione delle linee esterne: per ciascuno dei due elettroni esterni moltiplichiamo per $\sqrt{R} \simeq 1 + \frac{1}{2}(R - 1)$ 12, 17.
+
+\subsubsection{E la Divergenza Infrarossa?}
+
+Quando sommi tutti questi contributi, l'ampiezza virtuale contiene ancora la divergenza infrarossa $\ln(m^2/m_\gamma^2)$ 17.Come sottolineano le dispense (\textit{pag. 95}), \textbf{questa divergenza IR non è un errore della teoria}: in qualsiasi esperimento reale, un rivelatore ha una risoluzione finita in energia 17. Non potrà mai distinguere un elettrone finale singolo da un elettrone accompagnato dall'emissione di uno o più \textbf{fotoni reali "soffici" (soft bremsstrahlung, $e^-\gamma \to e^-\gamma\gamma$)} con energia inferiore alla soglia di rilevamento 17!
+
+Quando sommiamo la probabilità del processo virtuale con la probabilità di emissione di fotoni reali soffici, \textbf{i logaritmi $\ln(m_\gamma)$ si cancellano al 100\%}, restituendo una sezione d'urto fisica finita e misurabile 17.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{verbatim}
+========================================================================================
+
+             SCHEMI MINIMALI (MS, MS-bar) E CORREZIONI ALLE LINEE ESTERNE
+
+========================================================================================
+
+
+
+1\. MOTIVAZIONI PER ABBANDONARE LO SCHEMA ON-SHELL (OS)
+
+   - L'On-Shell genera grandi logaritmi ln(p²/m²) ad alte energie p² >> m².
+
+   - Richiede una massa fittizia del fotone m_γ per evitare tagli di ramo IR a p² = m².
+
+   - In QCD è inservibile perché quark e gluoni non sono particelle asintotiche libere.
+
+
+
+2\. DEFINIZIONE DEGLI SCHEMI MINIMALI
+
+   - MS:        I controtermini sottraggono SOLO il polo divergente 1/ε.
+
+   - MS-bar:    Sottrae il polo 1/ε E la combinazione finita universale (ln 4π - γ_E).
+
+   - In QED:    Z₁ = Z₂ = 1 - (α/4π)[1/ε + ln 4π - γ_E]
+
+                Z₃ = 1 - (α/3π)[1/ε + ln 4π - γ_E]
+
+                δm = - (αm/π)[1/ε + ln 4π - γ_E]
+
+
+
+3\. IL RESIDUO DEL PROPAGATORE FERMIONICO (R ≠ 1)
+
+   - Vicino al polo:  S(p) ≃ i R / (p/ - m)
+
+   - Definizione:      R⁻¹ = d(iS⁻¹)/dp/ |_{p/=m} = 1 - Σ_R'(p/ = m)
+
+   - A 1-loop:         R ≃ 1 + Σ₂'(m) - (Z₂^MSbar - 1) = Z₂^OS / Z₂^MSbar
+
+   - Risultato finito: R ≃ 1 - (α/4π) [ ln(μ²/m²) + 4 - 2 ln(m²/m_γ²) ]
+
+
+
+4\. REGOLA PER LE AMPIEZZE FISICHE (LSZ)
+
+   - Nello schema MS-bar ogni gamba esterna porta un fattore moltiplicativo √R.
+
+   - La divergenza IR ln(m_γ) si cancella sommando la radiazione di fotoni reali soffici
+
+     (soft bremsstrahlung nello stato finale).
+
+========================================================================================
+\end{verbatim}

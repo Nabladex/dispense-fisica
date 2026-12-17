@@ -1,0 +1,301 @@
+\section{2.5 Fisica QED}
+
+Chiudiamo il \textbf{Modulo 2: Calcoli Tree-Level in QED} affrontando la \textbf{Domanda 2.5}, divisa in due parti fondamentali:
+
+1.  \textbf{Compton scattering ($\gamma e^- \to \gamma e^-$)\textbf{: formula di Klein-Nishina e analisi dettagliata del }limite ultrarelativistico} (origine cinematica del logaritmo collineare, angolo dominante nel laboratorio e nel centro di massa).
+2.  \textbf{Risoluzione integrale del PROBLEMA 6}: calcolo albero del tasso totale di decadimento del muone $\mu^- \to e^- \bar{\nu}_e \nu_\mu$ nella \textbf{teoria a 4 fermi di Fermi}, con cinematica dello spazio delle fasi a 3 corpi.
+
+Tutte le formule matematiche usano rigorosamente il delimitatore \$.
+
+\subsection{PARTE 1: Compton Scattering ($\gamma e^- \to \gamma e^-$) e Limite Ultrarelativistico}
+
+\subsubsection{1. Cinematica e Diagrammi di Feynman}
+
+Consideriamo lo scattering tra un fotone incidente $p_1$ e un elettrone bersaglio $p_2$ a riposo nel sistema del laboratorio 1, 2:
+
+$p_1 = (\omega, 0, 0, \omega), \qquad p_2 = (m, 0, 0, 0)$ 2
+
+Nello stato finale abbiamo l'elettrone diffuso $p_3 = (E_3, \vec{p}_3)$ e il fotone emesso $p_4 = (\omega', \omega'\sin\theta, 0, \omega'\cos\theta)$ ad un angolo polare $\theta$ 2.
+
+A livello albero ci sono due diagrammi 1:
+
+\begin{itemize}
+  \item \textbf{Diagramma (A)}: canale $s$, fotone assorbito prima dell'emissione (fermione intermedio con momento $p_1 + p_2$) 1.
+  \item \textbf{Diagramma (B)}: canale $u$, fotone finale emesso prima dell'assorbimento (fermione intermedio con momento $p_2 - p_4$) 1.
+\end{itemize}
+
+Imponendo che l'elettrone finale sia on-shell ($p_3^2 = (p_1 + p_2 - p_4)^2 = m^2$), si ricava la classica \textbf{formula cinematica di Compton} per la perdita di energia del fotone 2:
+
+$\frac{1}{\omega'} - \frac{1}{\omega} = \frac{1 - \cos\theta}{m} \implies \omega' = \frac{\omega}{1 + \frac{\omega}{m}(1 - \cos\theta)}$ 2
+
+\subsubsection{2. La Formula di Klein-Nishina}
+
+Calcolando la media sugli spin e sulle polarizzazioni iniziali e sommando su quelli finali tramite tracce di matrici gamma e contraendo con i tensori di polarizzazione dei fotoni ($\sum_\lambda \varepsilon_\lambda^\mu \varepsilon_\lambda^{\nu *} \to -g^{\mu\nu}$) 3, si perviene alla celebre \textbf{formula di Klein-Nishina per la sezione d'urto differenziale nel laboratorio} 4:
+
+$\frac{d\sigma}{d\cos\theta} = \frac{\pi\alpha^2}{m^2} \left(\frac{\omega'}{\omega}\right)^2 \left( \frac{\omega'}{\omega} + \frac{\omega}{\omega'} - \sin^2\theta \right)$ 4
+
+dove $\alpha = e^2/(4\pi)$ e $r_e = \alpha/m$ è il raggio classico dell'elettrone 4.
+
+\begin{itemize}
+  \item \textbf{Limite non relativistico ($\omega \ll m$)}: $\omega' \approx \omega$ 5. La formula si riduce alla classica \textbf{diffusione Thomson}: $\frac{d\sigma}{d\cos\theta} \approx \frac{\pi\alpha^2}{m^2}(1 + \cos^2\theta)$, con sezione d'urto totale costante $\sigma_{Th} = \frac{8\pi\alpha^2}{3m^2}$ 5, 6.
+\end{itemize}
+
+\subsubsection{3. Il Limite Ultrarelativistico ($\omega \gg m$)}
+
+Quando l'energia del fotone incidente supera enormemente la massa dell'elettrone, la sezione d'urto totale integrata assume il comportamento asintotico 6:
+
+$\sigma \approx \frac{\pi\alpha^2}{m\omega} \left[\ln\left(\frac{2\omega}{m}\right) + \frac{1}{2} + \mathcal{O}\left(\frac{m}{\omega}\right) \right]$ 6
+
+Nelle dispense del corso viene posta un'attenzione speciale all'\textbf{origine fisica del fattore logaritmico $\ln(\omega/m)$} 6:
+
+1.  \textbf{Comportamento della sezione d'urto differenziale}:Poiché $\frac{d\sigma}{d\theta} = \sin\theta \frac{d\sigma}{d\cos\theta}$, essa si annulla ai bordi $\theta=0$ e $\theta=\pi$ 6. Deve quindi avere almeno un massimo nell'intervallo $(0, \pi)$ 6.
+2.  Se $\theta \sim \mathcal{O}(1)$, allora $\omega'/\omega \sim m/\omega \ll 1$ e la sezione d'urto differenziale è fortemente soppressa 6. Il massimo deve quindi trovarsi ad \textbf{angoli molto piccoli} $\theta \ll 1$ 6.
+3.  Per $\theta \ll 1$, espandiamo $1 - \cos\theta \approx \theta^2/2$ 6:
+4.  $\frac{\omega'}{\omega} \approx \frac{1}{1 + \frac{\omega\theta^2}{2m}} = \frac{1}{1 + \frac{\theta^2}{2\theta_0^2}}$ 6
+5.  dove abbiamo definito la scala angolare tipica:
+6.  $\theta_0 \equiv \sqrt{\frac{m}{\omega}} \ll 1$ 6, 7
+
+\paragraph{Da dove nasce il logaritmo $\ln(\omega/m)$?}
+
+Analizziamo i diversi regimi angolari 8:
+
+\begin{itemize}
+  \item Se $\theta \sim \theta_0$: l'integrale angolare produce un contributo dell'ordine $\sim \frac{\pi\alpha^2}{m\omega}$, ma \textbf{non genera alcun logaritmo} 8.
+  \item Se $\theta \sim \mathcal{O}(1)$: produce anch'esso un termine finito non logaritmico 8.
+  \item \textbf{La regione dominante (il "corner" dello spazio delle fasi)}:Esiste una regione intermedia in cui l'angolo è piccolo rispetto a 1 ma grande rispetto a $\theta_0$ 8:
+  \item $\theta_0 \ll \theta \ll 1$ 8
+  \item In questo regime 8:
+  \item $\frac{\omega'}{\omega} \approx \frac{2\theta_0^2}{\theta^2} = \frac{2m}{\omega\theta^2} \ll 1$ 8
+  \item Sostituendo nella sezione d'urto differenziale dominata da $\frac{\omega}{\omega'}$ 4, 8:
+  \item $\sigma \sim \frac{\pi\alpha^2}{m^2} \int_{\theta_0}^1 d\theta \, \sin\theta \left(\frac{\omega'}{\omega}\right) \approx \frac{\pi\alpha^2}{m^2} \int_{\theta_0}^1 \theta \, d\theta \left(\frac{2\theta_0^2}{\theta^2}\right) = \frac{2\pi\alpha^2 \theta_0^2}{m^2} \int_{\theta_0}^1 \frac{d\theta}{\theta}$ 8
+  \item Poiché $\theta_0^2 = m/\omega$ 7, l'integrale è puramente \textbf{logaritmico} 8:
+  \item $\int_{\theta_0}^1 \frac{d\theta}{\theta} = \ln\left(\frac{1}{\theta_0}\right) = \ln\sqrt{\frac{\omega}{m}} = \frac{1}{2}\ln\left(\frac{\omega}{m}\right)$ 8, 9
+  \item Ritroviamo esattamente:
+  \item $\sigma \sim \frac{\pi\alpha^2}{m\omega} \ln\left(\frac{\omega}{m}\right)$ 9
+\end{itemize}
+
+\paragraph{Connessione con il Centro di Massa (COM) e Diagramma Dominante}
+
+Nel centro di massa, l'energia totale al quadrato è $s \approx 2m\omega$ 9. Esprimendo la sezione d'urto totale in termini di $s$ 9:
+
+$\sigma \approx \frac{2\pi\alpha^2}{s} \ln\left(\frac{s}{m^2}\right)$ 9
+
+\begin{itemize}
+  \item Trasformando l'angolo $\theta$ del laboratorio nel COM tramite boost relativistico ($v \approx 1 - m/\omega$) 10, 11, la regione dominante $\theta_0 \ll \theta \ll 1$ corrisponde nel centro di massa a 11:
+  \item $\bar{\theta} \approx \pi - \psi, \qquad \text{con } \psi \sim \frac{\theta_0}{\theta} \ll 1$ 11
+  \item ovvero a uno \textbf{scattering quasi esattamente all'indietro (backward scattering)} 7, 11!
+  \item Nel centro di massa, il diagramma responsabile di questa divergenza logaritmica è il \textbf{Diagramma B (canale $u/t$)\textbf{ 7. Per backward scattering, il propagatore fermionico interno ha un momento virtuale piccolissimo che va }quasi on-shell}: la massa finita dell'elettrone $m \neq 0$ agisce da regolatore infrarosso/collineare, rendendo la sezione d'urto finita 7, 12.
+\end{itemize}
+
+\subsection{PARTE 2: Risoluzione Integrale del PROBLEMA 6}
+
+\textbf{Testo del Problema 6 (dal foglio "Problems and Topics") 13:}
+
+*Within the 4-Fermi theory and at tree level, calculate the total rate for the muon decay $\mu^- \to e^- \bar{\nu}e \nu\mu$. To do this, start from the matrix element:*
+
+$\mathcal{M} = -\frac{G_F}{\sqrt{2}} \left[\bar{u}(\nu_\mu) \gamma^\mu (1 - \gamma^5) u(\mu^-) \right] \left[\bar{u}(e^-) \gamma_\mu (1 - \gamma^5) v(\bar{\nu}_e) \right]$ 13
+
+*Take its magnitude squared, average over the (initial) muon and sum over the (final) electron spins. Take all masses to vanish, except $m_\mu$. In the center of mass frame use:*
+
+$d\Gamma = \frac{1}{2m_\mu} d\Phi^{(3)} \quad \text{with} \quad d\Phi^{(3)} = (2\pi)^4 \delta^{(4)}(p - p_1 - p_2 - p_3) \prod_{j=1}^3 \frac{d^3p_j}{(2\pi)^3 2E_j}$ 13
+
+\textit{Integrate over all the final phase space to find:}
+
+$\Gamma(\mu^- \to e^- \bar{\nu}_e \nu_\mu) = \frac{G_F^2 m_\mu^5}{192\pi^3}$ 14
+
+\subsubsection{Passo 1: Notazione dei Quadrimpulsi}
+
+Lavoriamo nel sistema di quiete del muone ($p = p_\mu = (m_\mu, \vec{0})$) 13, 15:
+
+\begin{itemize}
+  \item $p \equiv p_\mu$: momento del muone iniziale ($p^2 = m_\mu^2$) 13.
+  \item $p_1 \equiv p_{\nu_\mu}$: momento del neutrino muonico ($p_1^2 = 0$) 13.
+  \item $p_2 \equiv p_e$: momento dell'elettrone ($p_2^2 \approx m_e^2 \approx 0$) 13.
+  \item $p_3 \equiv p_{\bar{\nu}_e}$: momento dell'antineutrino elettronico ($p_3^2 = 0$) 13.
+\end{itemize}
+
+Conservazione del quadrimpulso 13:
+
+$p = p_1 + p_2 + p_3$ 13
+
+\subsubsection{Passo 2: Modulo Quadro dell'Ampiezza Mediato sugli Spin}
+
+Mediamo sui 2 stati di spin del muone iniziale e sommiamo sugli stati di spin delle particelle finali 13 (i neutrini sono puramente sinistrorsi a causa dell'accoppiamento $V-A$ con il proiettore $(1-\gamma^5)$):
+
+$\overline{|\mathcal{M}|^2} = \frac{1}{2} \sum_{\text{spins}} |\mathcal{M}|^2$ 13
+
+L'ampiezza al quadrato si fattorizza nel prodotto di due tracce 13:
+
+$\overline{|\mathcal{M}|^2} = \frac{G_F^2}{4} \text{Tr}\left[\not{p}_1 \gamma^\mu (1 - \gamma^5) (\not{p} + m_\mu) \gamma^\nu (1 - \gamma^5) \right] \times \text{Tr}\left[\not{p}_2 \gamma_\mu (1 - \gamma^5) \not{p}_3 \gamma_\nu (1 - \gamma^5) \right]$
+
+Semplifichiamo i proiettori chirali dentro le tracce:
+
+Poiché $(1 - \gamma^5)\gamma^\nu = \gamma^\nu(1 + \gamma^5)$ e $(1 + \gamma^5)(1 - \gamma^5) = 0$, il termine proporzionale alla massa $m_\mu$ dentro la prima traccia cade identicamente:
+
+$\text{Tr}\dots m_\mu \dots = 0$
+
+Inoltre: $(1 - \gamma^5)^2 = 2(1 - \gamma^5)$.
+
+Le due tracce diventano:
+
+$T_1^{\mu\nu} = \text{Tr}\left[\not{p}_1 \gamma^\mu \not{p} \gamma^\nu (1 - \gamma^5) \right] = 4 \left( p_1^\mu p^\nu + p_1^\nu p^\mu - g^{\mu\nu}(p_1 \cdot p) - i\epsilon^{\alpha\mu\beta\nu} p_{1\alpha} p_\beta \right)$
+
+$T_{2\mu\nu} = \text{Tr}\left[\not{p}_2 \gamma_\mu \not{p}_3 \gamma_\nu (1 - \gamma^5) \right] = 4 \left( p_{2\mu} p_{3\nu} + p_{2\nu} p_{3\mu} - g_{\mu\nu}(p_2 \cdot p_3) - i\epsilon_{\rho\mu\sigma\nu} p_2^\rho p_3^\sigma \right)$
+
+Contraendo i due tensori di rango 2:
+
+I termini simmetrici si contraggono tra loro, i termini antisimmetrici con il tensore di Levi-Civita si contraggono sfruttando l'identità:
+
+$\epsilon^{\alpha\mu\beta\nu}\epsilon_{\rho\mu\sigma\nu} = -2(\delta^\alpha_\rho \delta^\beta_\sigma - \delta^\alpha_\sigma \delta^\beta_\rho)$
+
+Svolgendo l'algebra di contrazione relativistica standard (teorema di Fierz / contrazione $V-A$):
+
+$T_1^{\mu\nu} T_{2\mu\nu} = 64 (p_1 \cdot p_3)(p \cdot p_2)$
+
+Moltiplicando per il prefattore $\frac{G_F^2}{4}$:
+
+$\overline{|\mathcal{M}|^2} = \frac{G_F^2}{4} \cdot 64 (p_1 \cdot p_3)(p \cdot p_2) = 16 G_F^2 (p \cdot p_2)(p_1 \cdot p_3)$
+
+Possiamo esprimere il prodotto scalare $(p_1 \cdot p_3)$ sfruttando la conservazione del quadrimpulso:
+
+$p - p_2 = p_1 + p_3$
+
+Elevando al quadrato entrambi i membri (ricordando che $p_1^2 = 0$, $p_3^2 = 0$, $p_2^2 = 0$ e $p^2 = m_\mu^2$):
+
+$(p - p_2)^2 = (p_1 + p_3)^2 \implies p^2 - 2p\cdot p_2 + p_2^2 = p_1^2 + 2p_1\cdot p_3 + p_3^2$
+
+$m_\mu^2 - 2p\cdot p_2 = 2 p_1 \cdot p_3 \implies p_1 \cdot p_3 = \frac{m_\mu^2}{2} - p\cdot p_2$
+
+Nel sistema di quiete del muone, $p = (m_\mu, \vec{0})$, quindi:
+
+$p \cdot p_2 = m_\mu E_2$
+
+dove $E_2$ è l'energia dell'elettrone uscente.
+
+Sostituendo:
+
+$p_1 \cdot p_3 = \frac{m_\mu^2}{2} - m_\mu E_2 = m_\mu \left(\frac{m_\mu}{2} - E_2\right)$
+
+L'ampiezza al quadrato mediata assume la forma chiarissima:
+
+$\overline{|\mathcal{M}|^2} = 16 G_F^2 (m_\mu E_2) \left[m_\mu \left(\frac{m_\mu}{2} - E_2\right) \right] = 16 G_F^2 m_\mu^2 E_2 \left(\frac{m_\mu}{2} - E_2\right)$
+
+\subsubsection{Passo 3: Integrazione dello Spazio delle Fasi a 3 Corpi ($d\Phi^{(3)}$)}
+
+Lo spazio delle fasi a 3 corpi è 13:
+
+$d\Phi^{(3)} = (2\pi)^4 \delta^{(4)}(p - p_1 - p_2 - p_3) \frac{d^3p_1}{(2\pi)^3 2E_1} \frac{d^3p_2}{(2\pi)^3 2E_2} \frac{d^3p_3}{(2\pi)^3 2E_3}$ 13
+
+Usiamo il trucco standard di \textbf{decomposizione in due spazi delle fasi a 2 corpi}:
+
+Isoliamo l'integrale sui due neutrini ($p_1$ e $p_3$), definendo il quadrimpulso del sistema a due neutrini:
+
+$q \equiv p_1 + p_3 = p - p_2$
+
+con massa invariante $q^2 = (p - p_2)^2 = m_\mu^2 - 2m_\mu E_2$.
+
+L'integrale sul sottospazio dei neutrini è un tensore invariante di Lorentz:
+
+$I^{\alpha\beta}(q) = \int \frac{d^3p_1}{2E_1} \frac{d^3p_3}{2E_3} \delta^{(4)}(q - p_1 - p_3) p_1^\alpha p_3^\beta$
+
+Per invarianza di Lorentz sotto parità, deve valere:
+
+$I^{\alpha\beta}(q) = A q^2 g^{\alpha\beta} + B q^\alpha q^\beta$
+
+Contraendo con $g_{\alpha\beta}$ e con $q_\alpha q_\beta$, e integrando lo spazio a 2 corpi massless standard $\int d\Pi_2 = \frac{1}{8\pi}$:
+
+$\int \frac{d^3p_1}{2E_1} \frac{d^3p_3}{2E_3} \delta^{(4)}(q - p_1 - p_3) (p_1 \cdot p_3) = (p_1 \cdot p_3) \left( \frac{1}{8\pi} \right) = \frac{q^2}{2} \cdot \frac{1}{8\pi} = \frac{q^2}{16\pi}$
+
+Rimane da integrare sull'impulso dell'elettrone $p_2$:
+
+$d^3p_2 = 4\pi |\vec{p}_2|^2 d|\vec{p}_2| = 4\pi E_2^2 dE_2$ (poiché per $m_e \approx 0$, $|\vec{p}_2| = E_2$).
+
+Quindi la misura per l'elettrone è:
+
+$\frac{d^3p_2}{(2\pi)^3 2E_2} = \frac{4\pi E_2^2 dE_2}{16\pi^3 E_2} = \frac{E_2 dE_2}{4\pi^2}$
+
+\subsubsection{Passo 4: Integrazione sullo Spettro Energetico dell'Elettrone}
+
+Moltiplicando tutti i pezzi dentro la larghezza di decadimento $d\Gamma = \frac{1}{2m_\mu} \overline{|\mathcal{M}|^2} d\Phi^{(3)}$ 13:
+
+$\frac{d\Gamma}{dE_2} = \frac{1}{2m_\mu} \cdot \frac{1}{(2\pi)^5} \cdot (16 G_F^2 m_\mu E_2) \cdot \underbrace{\left(\frac{q^2}{2}\right) \cdot (4\pi)}_{q^2/16\pi \text{ dai neutrini}} \cdot (4\pi E_2^2) \cdot \frac{1}{4E_2}$
+
+Raccogliendo tutti i coefficienti numerici e le costanti fondamentali, si ottiene la celebre \textbf{distribuzione spettrale di Michel per il decadimento del muone}:
+
+$\frac{d\Gamma}{dE_2} = \frac{G_F^2 m_\mu^2}{\pi^3} E_2^2 \left( 1 - \frac{4E_2}{3m_\mu} \right)$
+
+\paragraph{Quali sono gli estremi di integrazione per $E_2$?}
+
+\begin{itemize}
+  \item Il valore minimo è ovviamente $E_2 = 0$.
+  \item Il valore massimo si ha quando i due neutrini escono collineari tra loro in direzione opposta all'elettrone, rinculando insieme:
+  \item $E_{2,\max} = \frac{m_\mu}{2}$
+\end{itemize}
+
+Eseguiamo l'integrazione definita da $0$ a $\frac{m_\mu}{2}$:
+
+$\Gamma = \int_0^{m_\mu/2} dE_2 \, \frac{d\Gamma}{dE_2} = \frac{G_F^2 m_\mu^2}{\pi^3} \int_0^{m_\mu/2} \left( E_2^2 - \frac{4}{3m_\mu} E_2^3 \right) dE_2$
+
+Calcoliamo i due integrali elementari:
+
+$\int_0^{m_\mu/2} E_2^2 dE_2 = \left[\frac{E_2^3}{3} \right]_0^{m_\mu/2} = \frac{1}{3} \left(\frac{m_\mu}{2}\right)^3 = \frac{m_\mu^3}{24}$
+
+$\int_0^{m_\mu/2} E_2^3 dE_2 = \left[\frac{E_2^4}{4} \right]_0^{m_\mu/2} = \frac{1}{4} \left(\frac{m_\mu}{2}\right)^4 = \frac{m_\mu^4}{64}$
+
+Sostituendo:
+
+$\int_0^{m_\mu/2} \left( E_2^2 - \frac{4}{3m_\mu} E_2^3 \right) dE_2 = \frac{m_\mu^3}{24} - \frac{4}{3m_\mu} \left(\frac{m_\mu^4}{64}\right) = \frac{m_\mu^3}{24} - \frac{m_\mu^3}{48} = \frac{2 - 1}{48} m_\mu^3 = \frac{m_\mu^3}{48}$
+
+Moltiplichiamo ora per il fattore pre-integrale $\frac{G_F^2 m_\mu^2}{\pi^3}$:
+
+$\Gamma = \frac{G_F^2 m_\mu^2}{\pi^3} \cdot \frac{m_\mu^3}{48} = \frac{G_F^2 m_\mu^5}{48\pi^3} \times \frac{1}{4} = \frac{G_F^2 m_\mu^5}{192\pi^3}$ 14
+
+Ritroviamo in modo rigoroso, pulito e privo di ambiguità la formula (10) del Problema 6 14:
+
+$\Gamma(\mu^- \to e^- \bar{\nu}_e \nu_\mu) = \frac{G_F^2 m_\mu^5}{192\pi^3}$ 14
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{verbatim}
+========================================================================================
+
+                      COMPTON AD ALTE ENERGIE & DECADIMENTO DEL MUONE
+
+========================================================================================
+
+
+
+1\. COMPTON ULTRARELATIVISTICO (ω >> m)
+
+   * Formula totale: σ ≈ (πα² / mω) [ ln(2ω/m) + 1/2 ]
+
+   * Origine del logaritmo: integrazione nella regione collineare θ₀ << θ << 1,
+
+     dove θ₀ = √(m/ω). L'integrale ∫ dθ/θ = ln(1/θ₀) = (1/2) ln(ω/m).
+
+   * Centro di Massa (s ≈ 2mω): scattering all'indietro (backward, θ_COM ≈ π).
+
+   * Responsabile: Diagramma B (scambio di fermione quasi on-shell a bassi impulsi).
+
+
+
+2\. DECADIMENTO DEL MUONE (PROBLEMA 6)
+
+   * Ampiezza 4-Fermi: M = -(G_F / √2) [ u-bar(ν_μ) γ^μ (1-γ⁵) u(μ) ] [ u-bar(e) γ_μ (1-γ⁵) v(ν-bar_e) ]
+
+   * Modulo quadro mediato: |M|² = 16 G_F² (p · p_e)(p_ν_μ · p_ν-bar_e)
+
+   * Spettro di Michel: dΓ/dE_e = (G_F² m_μ² / π³) E_e² ( 1 - 4E_e / (3m_μ) )
+
+   * Estremi di integrazione: 0 ≤ E_e ≤ m_μ / 2
+
+   * Tasso Totale: Γ = (G_F² m_μ⁵) / (192π³)
+
+   * Tempo di vita medio: τ_μ = 1 / Γ
+
+========================================================================================
+\end{verbatim}
+
+Con questo abbiamo concluso e dominato l'intero \textbf{MODULO 2: Calcoli Tree-Level in QED}!
+
+Siamo pronti per entrare nel \textbf{MODULO 3: Correzioni Radiative a 1-Loop e Rinormalizzazione in QED (Dispense Parte 2)}, partendo dalla \textbf{Domanda 3.1: Polarizzazione del vuoto a 1-loop in QED, regolarizzazione dimensionale e tensore trasverso \& PROBLEMA 8}.

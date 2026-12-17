@@ -1,0 +1,146 @@
+\section{5.4.1 Gauge Assiale e Cono di Luce}
+
+Rifacciamo tutto il \textbf{Punto 5.4 (Sezioni III.14 e III.15)} da capo, con molta calma e usando la formattazione con \$ così riesci a leggere tutte le formule senza problemi.
+
+\subsection{L'idea di base: perché cambiamo gauge?}
+
+Nella lezione precedente abbiamo usato la \textbf{gauge covariante} (come la gauge di Lorentz $\partial_\mu A^{a\mu} = 0$). È comodissima per i conti ai loop, ma ha due difetti concettuali 1, 2:
+
+1.  Ci costringe a introdurre i \textbf{ghost} 2, 3.
+2.  Il propagatore del gluone contiene $g_{\mu\nu}$, quindi \textbf{propaga anche polarizzazioni non fisiche} 2, 4.
+
+Qui il professore si chiede: \textit{possiamo scegliere una gauge diversa in cui i ghost spariscono del tutto e si propagano solo le 2 polarizzazioni fisiche del gluone?}La risposta è sì: è la \textbf{gauge assiale} (Sez. III.14), e in particolare la \textbf{gauge di cono di luce} (Sez. III.15) 5, 6.
+
+\subsection{1. La Gauge Assiale (Sez. III.14)}
+
+\subsubsection{La condizione di gauge e il propagatore}
+
+Invece di imporre una condizione con la derivata $\partial^\mu$, scegliamo un \textbf{quadrivettore costante} $n^\mu$ nello spaziotempo e imponiamo la condizione di \textbf{gauge assiale} 5:
+
+$$
+G^a(A) = n^\mu A_\mu^a - \omega^a(x)
+$$
+
+Con lo stesso procedimento visto per la gauge covariante (moltiplicando per il peso gaussiano e integrando su $\omega^a$), otteniamo la Lagrangiana di \textit{gauge-fixing} 5:
+
+$$
+\mathcal{L}_{\text{gf}} = -\frac{1}{2\xi}(n^\mu A_\mu^a)^2
+$$
+
+Invertendo la parte quadratica in $A_\mu^a$ della Lagrangiana, troviamo il \textbf{propagatore del gluone in gauge assiale} 5:
+
+$$
+D_{\mu\nu}^{ab}(k) = -\frac{i\delta^{ab}}{k^2 + i\epsilon} \left( g_{\mu\nu} - \frac{n_\mu k_\nu + n_\nu k_\mu}{n\cdot k} + \frac{(n^2 + \xi k^2)k_\mu k_\nu}{(n\cdot k)^2} \right)
+$$
+
+Per i ghost, invece, basta sostituire $\partial_\mu \to n_\mu$ nelle regole viste in gauge covariante 5:
+
+\begin{itemize}
+  \item \textbf{Propagatore del ghost:} $-\frac{\delta^{ab}}{p\cdot n + i\epsilon}$ 5
+  \item \textbf{Vertice ghost–antighost–gluone:} $ig f^{abc} n^\mu$ 5
+\end{itemize}
+
+\subsubsection{Perché per $\xi = 0$ i ghost si disaccoppiano e spariscono?}
+
+Prendiamo il caso particolare $\xi = 0$. Ci sono \textbf{due modi equivalenti} per vedere che i ghost spariscono:
+
+1.  \textbf{Dal propagatore del gluone:}Se mettiamo $\xi = 0$ nella formula di $D_{\mu\nu}^{ab}(k)$ e contraiamo con $n^\mu$, tutti i termini dentro la parentesi si cancellano a vicenda e otteniamo 5:
+2.  $$n^\mu D_{\mu\nu}^{ab} = 0$$
+3.  Ma guarda il vertice ghost–gluone: ha proprio un fattore $n^\mu$ attaccato all'indice $\mu$ del gluone 5! Quindi ogni volta che un gluone prova a collegarsi a un ghost, la contrazione fa zero: \textbf{il ghost non interagisce con i gluoni, si disaccoppia e può essere integrato via} 5.
+4.  \textbf{Dal determinante di Faddeev-Popov:}Nella gauge assiale il determinante funzionale (ottenuto sostituendo $\partial^\mu \to n^\mu$ in quello covariante) è 5, 7:
+5.  \[\Delta[A] = \det\left( \frac{1}{g} n^\mu D_\mu^{ac} \right) = \det\left( \frac{1}{g} n^\mu \partial_\mu \delta^{ac} + f^{abc} n^\mu A_\mu^b \right)_{\text{AXIAL}}\]
+6.  *Quando mandiamo $\xi \to 0$, il termine di gauge-fixing $-\frac{1}{2\xi}(n^\mu A_\mu^a)^2$ pesa tantissimo e sopprime nell'integrale tutte le configurazioni di campo tranne quelle che soddisfano $n^\mu A_\mu^b = 0$ 7.Di conseguenza il secondo pezzo dentro il determinante si annulla e resta solo 7:
+7.  \[\Delta[A] = \det\left( \frac{1}{g} n^\mu \partial_\mu \delta^{ac} \right)_{\text{AXIAL}, \xi\to 0}\]
+8.  *Siccome \textbf{non dipende più dal campo $A_\mu^b$}, è solo una costante che possiamo buttare via: non serve introdurre i ghost 5, 7.
+
+\subsubsection{Domanda classica d'esame: perché questo trucco NON funziona in gauge covariante per $\xi \to 0$?}
+
+In gauge covariante, per $\xi \to 0$ abbiamo $\partial^\mu A_\mu^b = 0$, eppure \textbf{i ghost restano} 1, 7. Perché?
+
+\begin{itemize}
+  \item In gauge assiale $n^\mu$ è un semplice \textbf{numero/vettore costante}, quindi se $n^\mu A_\mu^b = 0$ quel pezzo muore subito 7.
+  \item In gauge covariante invece $\partial^\mu$ è un \textbf{operatore differenziale} che non agisce solo su $A_\mu^b$, ma su tutto quello che sta alla sua destra 7. Imporre $\partial^\mu A_\mu^b = 0$ permette solo alla derivata di "scavalcare" $A_\mu^b$ andando a destra 7:
+  \item \[\Delta[A] = \det\left( \frac{1}{g} \square \delta^{ac} + f^{abc} A_\mu^b \partial^\mu \right)_{\text{COV}, \xi\to 0}\]
+  \item *Il determinante \textbf{continua a dipendere da $A_\mu^b$} 1. Allo stesso modo, se integri per parti la Lagrangiana dei ghost, $-g f^{abc}\bar{c}^a \partial_\mu(A^{b\mu} c^c) \to g f^{abc}(\partial_\mu \bar{c}^a) A^{b\mu} c^c$, vedi subito che l'interazione sopravvive indipendentemente dal fatto che $\partial_\mu A^{b\mu}$ faccia zero o no 1.
+\end{itemize}
+
+\subsection{2. Propagatore Covariante vs Assiale e Cono di Luce (Sez. III.15)}
+
+Adesso guardiamo \textbf{quali polarizzazioni} del gluone viaggiano davvero nei due propagatori.
+
+\subsubsection{Cosa si propaga in gauge covariante?}
+
+Scegliamo per semplicità la gauge di Feynman ($\xi = 1$), dove il propagatore è 8:
+
+$$
+D_{\mu\nu}^{ab}(k) = -\frac{i\delta^{ab} g_{\mu\nu}}{k^2 + i\epsilon} \quad (\text{COV})
+$$
+
+Prendiamo un gluone \textit{on-shell} ($k^2 \to 0$) 8. Possiamo scomporre la metrica $g^{\mu\nu}$ usando 4 vettori di polarizzazione 8:
+
+$$
+g^{\mu\nu} = -\sum_{\lambda=T} \varepsilon_\lambda^\mu(k) \varepsilon_\lambda^{\nu *}(k) + \varepsilon_+^\mu(k) \varepsilon_-^{\nu *}(k) + \varepsilon_-^\mu(k) \varepsilon_+^{\nu *}(k)
+$$
+
+\begin{itemize}
+  \item I primi due vettori ($\lambda = T$) sono le \textbf{2 polarizzazioni trasverse fisiche} ($\varepsilon_\lambda(k)\cdot \varepsilon_{\lambda'}^*(k) = -\delta_{\lambda\lambda'}$ e $k\cdot \varepsilon_\lambda(k) = 0$) 8.
+  \item Gli altri due sono \textbf{2 polarizzazioni non fisiche}, ortogonali a quelle trasverse, che possiamo scegliere così 4, 8:
+  \item $$
+\varepsilon_+^\mu(k) = \frac{1}{\sqrt{2}k^0}(k^0, \mathbf{k}), \qquad \varepsilon_-^\mu(k) = \frac{1}{\sqrt{2}k^0}(k^0, -\mathbf{k})
+$$
+  \item Esse soddisfano $\varepsilon_+^2 = \varepsilon_-^2 = 0$ e $\varepsilon_+ \cdot \varepsilon_- = 1$ 4. In particolare, se il gluone si muove lungo $+\hat{z}$ con $k^\mu = (k^0, 0, 0, k^0)$, diventano 4:
+  \item $$
+\varepsilon_+^\mu(k) = \frac{1}{\sqrt{2}}(1, 0, 0, 1), \qquad \varepsilon_-^\mu(k) = \frac{1}{\sqrt{2}}(1, 0, 0, -1)
+$$
+\end{itemize}
+
+Siccome il propagatore covariante è proporzionale a $g_{\mu\nu}$, esso \textbf{propaga anche questi 2 gradi di libertà non fisici} 4 (ed è proprio per questo che servono i ghost per cancellarli nei loop).
+
+\subsubsection{Cosa si propaga nella gauge assiale / di cono di luce?}
+
+Prendiamo ora il propagatore in gauge assiale con $\xi \to 0$ e scegliamo un vettore $n^\mu$ di tipo luce ($n^2 = 0$) 9:
+
+$$
+D_{\mu\nu}^{ab}(k) = -\frac{i\delta^{ab}}{k^2 + i\epsilon} \left( g_{\mu\nu} - \frac{n_\mu k_\nu + n_\nu k_\mu}{n\cdot k} \right) \quad (\text{AXIAL})
+$$
+
+Chiamiamo $d_{\mu\nu}$ la parentesi tra tonda. Se la contraiamo con $n^\mu$ e con $k^\mu$, otteniamo 9:
+
+$$
+n^\mu d_{\mu\nu} = 0, \qquad k^\mu d_{\mu\nu} = -\frac{n_\nu k^2}{n\cdot k} \xrightarrow{\text{on-shell } (k^2=0)} 0
+$$
+
+Queste due condizioni ci dicono già che sopravvivono \textbf{solo 2 modi} (quelli fisici) 9.
+
+Per vederlo esplicitamente, fissiamo la \textbf{gauge di cono di luce} (\textit{light-cone gauge}), scegliendo 6, 9:
+
+$$
+n^\mu = \frac{1}{\sqrt{2}}(1, 0, 0, -1)
+$$
+
+che corrisponde alla condizione $A^0 - A^3 = A_0 + A_3 = 0$ 9.Se il gluone si muove lungo $+\hat{z}$, guarda cosa succede: abbiamo esattamente $n^\mu = \varepsilon_-^\mu(k)$ e $k^\mu = \sqrt{2}k^0 \varepsilon_+^\mu(k)$ 6. Sostituendo in $d^{\mu\nu}$, troviamo 6:
+
+$$
+d^{\mu\nu} = g^{\mu\nu} - \varepsilon_+^\mu(k)\varepsilon_-^{\nu *}(k) - \varepsilon_-^\mu(k)\varepsilon_+^{\nu *}(k)
+$$
+
+Gli ultimi due pezzi \textbf{cancellano esattamente} le due polarizzazioni non fisiche che erano dentro $g^{\mu\nu}$, e rimane soltanto 6:
+
+$$
+d^{\mu\nu} = -\sum_{\lambda=T} \varepsilon_\lambda^\mu(k) \varepsilon_\lambda^{\nu *}(k)
+$$
+
+\textbf{Risultato:} nella gauge di cono di luce \textbf{non ci sono ghost e si propagano esclusivamente i 2 modi fisici trasversi} 6!
+
+\subsubsection{Allora perché non usiamo sempre questa gauge?}
+
+Perché la gauge di cono di luce è utilissima per argomenti fisici quando c'è una direzione privilegiata (ad esempio nel sistema a momento infinito usato nel DIS), ma il suo propagatore è molto più complicato e rompe la covarianza di Lorentz manifesta 1, 2, 6. Per i conti ad alti ordini e ai loop, quindi, si preferiscono comunque le \textbf{gauge covarianti} (nonostante i ghost e i modi non fisici) perché mantengono la covarianza di Lorentz e rendono i calcoli molto più sistematici 1, 2.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{Gauge assiale:} $G^a(A) = n^\mu A_\mu^a - \omega^a(x) \implies \mathcal{L}_{\text{gf}} = -\frac{1}{2\xi}(n^\mu A_\mu^a)^2$ 5.
+  \item \textbf{Disaccoppiamento dei ghost ($\xi \to 0$):} $n^\mu D_{\mu\nu}^{ab} = 0$ e $\Delta[A] \to \det\left(\frac{1}{g}n^\mu \partial_\mu \delta^{ac}\right)$ (indipendente da $A_\mu^a$, quindi niente ghost) 5, 7.
+  \item \textbf{Confronto con gauge covariante ($\xi \to 0$):} $\partial^\mu$ è una derivata, quindi $\Delta[A] = \det\left(\frac{1}{g}\square \delta^{ac} + f^{abc}A_\mu^b\partial^\mu\right)$ dipende ancora da $A_\mu^b$ e i ghost \textbf{restano} 1, 7.
+  \item \textbf{Gauge di cono di luce ($\xi \to 0$, $n^2 = 0$, $A^0 - A^3 = 0$):} il numeratore diventa $d^{\mu\nu} = -\sum_{\lambda=T} \varepsilon_\lambda^\mu(k)\varepsilon_\lambda^{\nu *}(k)$; si propagano \textbf{solo le 2 polarizzazioni trasverse fisiche} e non ci sono ghost 6, 9.
+\end{itemize}

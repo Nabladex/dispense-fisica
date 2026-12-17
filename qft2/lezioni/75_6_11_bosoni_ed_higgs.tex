@@ -1,0 +1,200 @@
+\section{6.11 Bosoni ed Higgs}
+
+Con il \textbf{Punto 6.11} (\textbf{Sezione IV.13} delle dispense) arriviamo al culmine di tutto il Capitolo IV: applichiamo esattamente gli stessi concetti visti finora (doppietti, potenziale a cappello messicano, gauge unitaria) per costruire il \textbf{settore bosoni + Higgs della teoria elettrodebole} 1, 2.
+
+L'obiettivo è ottenere, tramite rottura spontanea di simmetria (SSB), \textbf{tre bosoni di gauge massivi} ($W^+, W^-, Z^0$) e \textbf{un bosone di gauge a massa nulla} (il fotone $\gamma$), partendo dal gruppo di simmetria:
+
+$$SU(2) \otimes U(1)_Y \longrightarrow U(1)_{\text{EM}}$$ 1
+
+La carica $Y$ del gruppo $U(1)_Y$ iniziale si chiama\textit{ }\textbf{ipercarica}\textit{ }(hypercharge) 1. Fai subito attenzione a una cosa fondamentale: il gruppo $U(1)_{\text{EM}}$ che sopravvive \textbf{non} è lo stesso $U(1)_Y$ di partenza, perché il fotone nascerà come una \textbf{combinazione lineare} del bosone di $U(1)_Y$ e di uno dei bosoni di $SU(2)$ 1.
+
+\subsection{1. I campi di partenza e la Lagrangiana}
+
+Mettiamo insieme i campi di gauge e il campo di Higgs 2:
+
+\begin{itemize}
+  \item \textbf{Settore di gauge:} abbiamo $3$ bosoni di gauge $W_\mu^a$ ($a=1,2,3$) associati a $SU(2)$ (con costante di accoppiamento $g$) e $1$ bosone di gauge $B_\mu$ associato a $U(1)_Y$ (con costante di accoppiamento $g'$) 2.
+  \item \textbf{Settore scalare (il doppietto di Higgs $H$):} $H$ è un doppietto di campi scalari complessi nella rappresentazione fondamentale di $SU(2)$ 2, 3. Siccome è un vettore a $2$ componenti complesse, contiene \textbf{$4$ gradi di libertà reali} 2, 3.
+\end{itemize}
+
+La Lagrangiana del settore gauge + scalare è 2:
+
+$$
+\mathcal{L} = -\frac{1}{4} W_{\mu\nu}^a W^{a\mu\nu} - \frac{1}{4} B_{\mu\nu} B^{\mu\nu} + (D_\mu H)^\dagger (D^\mu H) - V(H)
+$$
+
+dove 2:
+
+\begin{itemize}
+  \item $W_{\mu\nu}^a$ e $B_{\mu\nu}$ sono i tensori di campo (non abeliano per $W_\mu^a$, abeliano per $B_\mu$);
+  \item la derivata covariante che accoppia $H$ a entrambi i gruppi è:
+  \item $$
+D_\mu H = \partial_\mu H - \frac{ig\tau^b}{2} W_\mu^b H - \frac{ig'}{2} B_\mu H
+$$
+  \item con $g$ e $g'$ due costanti di accoppiamento indipendenti e $\tau^b$ le matrici di Pauli;
+  \item il potenziale è il classico cappello messicano (con $m^2 > 0$):
+  \item $$
+V(H) = -m^2 H^\dagger H + \frac{\lambda}{4}(H^\dagger H)^2
+$$
+\end{itemize}
+
+In totale la teoria ha \textbf{quattro parametri indipendenti}: $g, g', m^2, \lambda$ 2.
+
+\subsection{2. Il vuoto e la Gauge Unitaria}
+
+Derivando $V(H)$ rispetto a $H^\dagger H$, vediamo che il minimo del potenziale si trova sulla ipersfera 4:
+
+$$
+|H|^2 = \frac{2m^2}{\lambda} \equiv \frac{v^2}{2}
+$$
+
+Attorno a questo minimo possiamo parametrizzare il doppietto $H$ separando i $3$ gradi di libertà angolari $\theta^a(x)$ (i futuri Goldstone) dall'unico grado di libertà radiale reale $h(x)$ (il \textbf{campo di Higgs}). Sfruttando poi la libertà di gauge locale $SU(2)$ scegliamo la \textbf{gauge unitaria}, ponendo $\theta^a = 0$ fin dall'inizio 4:
+
+$$
+H = \frac{1}{\sqrt{2}} \exp\left(\frac{i\theta^a \tau^a}{v}\right) \begin{pmatrix} 0 \\ v + h \end{pmatrix} \xrightarrow{\text{U-gauge}} \frac{1}{\sqrt{2}} \begin{pmatrix} 0 \\ v + h \end{pmatrix}
+$$
+
+In gauge unitaria, sostituendo $H^\dagger H = \frac{1}{2}(v+h)^2$ nel potenziale (e usando $v^2 = \frac{4m^2}{\lambda}$), i termini lineari in $h$ si cancellano e resta 4:
+
+$$
+V(h) = m^2 h^2 + \text{interazioni}
+$$
+
+Da qui leggiamo subito la massa del bosone di Higgs $h$: confrontando $m^2 h^2$ con $\frac{1}{2}m_h^2 h^2$, abbiamo $m_h = \sqrt{2}m$ 3.
+
+\subsection{3. La derivata covariante, l'angolo di Weinberg $\theta_W$ e i campi $W^\pm$}
+
+Adesso vediamo come si generano le masse dei bosoni di gauge dentro $(D_\mu H)^\dagger (D^\mu H)$. Per fare ordine, il professore introduce due definizioni comodissime 4:
+
+1.  Definiamo \textbf{l'angolo di Weinberg} $\theta_W$ tramite il rapporto tra i due accoppiamenti:
+2.  $$g' = g \tan\theta_W$$
+3.  Combiniamo $W_\mu^1$ e $W_\mu^2$ nei due bosoni carichi complessi:
+4.  $$W_\mu^\pm = \frac{1}{\sqrt{2}}\big(W_\mu^1 \mp i W_\mu^2\big) \qquad \Big(\text{nota che } (W_\mu^+)^* = W_\mu^-\Big)$$
+
+Scriviamo ora esplicitamente la matrice $2 \times 2$ della derivata covariante $D_\mu = \partial_\mu - \frac{ig}{2}\left(\tau^b W_\mu^b + \frac{g'}{g} B_\mu\right)$ usando le tre matrici di Pauli ($\tau^1, \tau^2, \tau^3$) e $g'/g = \tan\theta_W$ 5:
+
+\begin{itemize}
+  \item sulla diagonale abbiamo $\pm W_\mu^3 + \tan\theta_W B_\mu$;
+  \item fuori diagonale abbiamo $W_\mu^1 - iW_\mu^2 = \sqrt{2}W_\mu^+$ in alto a destra e $W_\mu^1 + iW_\mu^2 = \sqrt{2}W_\mu^-$ in basso a sinistra.
+\end{itemize}
+
+Quindi 5:
+
+$$
+D_\mu = \partial_\mu - \frac{ig}{2} \begin{pmatrix} W_\mu^3 + \tan\theta_W B_\mu & \sqrt{2}W_\mu^+ \\ \sqrt{2}W_\mu^- & -W_\mu^3 + \tan\theta_W B_\mu \end{pmatrix}
+$$
+
+Per ricavare i \textbf{termini quadratici (di massa)} nella Lagrangiana, ci basta far agire questa matrice sul vuoto $\frac{1}{\sqrt{2}}\begin{pmatrix} 0 \\ v \end{pmatrix}$ (la parte con $h$ dà le interazioni cubiche e quartiche) 5:
+
+$$
+D_\mu H = \frac{1}{\sqrt{2}} \begin{pmatrix} 0 \\ \partial_\mu h \end{pmatrix} - \frac{igv}{2\sqrt{2}} \begin{pmatrix} \sqrt{2}W_\mu^+ \\ -W_\mu^3 + \tan\theta_W B_\mu \end{pmatrix} + \dots
+$$
+
+Ora facciamo il modulo quadro $|D_\mu H|^2 = (D_\mu H)^\dagger (D^\mu H)$ 5:
+
+\begin{itemize}
+  \item dalla componente in alto esce $\frac{g^2 v^2}{8} \cdot 2 W_\mu^+ W^{\mu -} = \frac{g^2 v^2}{4} W_\mu^+ W^{\mu -}$;
+  \item dalla componente in basso esce $\frac{1}{2}\partial_\mu h \partial^\mu h + \frac{g^2 v^2}{8}(W_\mu^3 - \tan\theta_W B_\mu)^2$.
+\end{itemize}
+
+Mettendo insieme otteniamo 5:
+
+$$
+|D_\mu H|^2 = \frac{1}{2}\partial_\mu h \partial^\mu h + \frac{g^2 v^2}{4} \left[W_\mu^+ W^{\mu -} + \frac{1}{2}(W_\mu^3 - \tan\theta_W B_\mu)^2 \right] + \dots
+$$
+
+\subsection{4. Diagonalizzazione del settore neutro: nascono $Z_\mu$ e il fotone $A_\mu$}
+
+Guarda l'ultimo termine dentro la parentesi quadra: contiene una combinazione lineare di $W_\mu^3$ e $B_\mu$ 5. Questo vuol dire che $W_\mu^3$ e $B_\mu$ \textbf{non sono autostati di massa} (sono mescolati tra loro)!
+
+Per diagonalizzare la matrice di massa senza rovinare la normalizzazione dei termini cinetici ($-\frac{1}{4}W_{\mu\nu}^3 W^{3\mu\nu} - \frac{1}{4}B_{\mu\nu} B^{\mu\nu}$), facciamo una \textbf{rotazione ortogonale} di angolo $\theta_W$ definendo i due nuovi campi fisici $Z_\mu$ e $A_\mu$ 5:
+
+$$
+W_\mu^3 = \cos\theta_W Z_\mu + \sin\theta_W A_\mu
+$$
+
+$$
+B_\mu = -\sin\theta_W Z_\mu + \cos\theta_W A_\mu
+$$
+
+Sostituiamo subito queste due espressioni nella combinazione lineare che compariva in $|D_\mu H|^2$ 3, 5:
+
+$$
+W_\mu^3 - \tan\theta_W B_\mu = \cos\theta_W Z_\mu + \sin\theta_W A_\mu - \frac{\sin\theta_W}{\cos\theta_W}\big(-\sin\theta_W Z_\mu + \cos\theta_W A_\mu\big)
+$$
+
+$$
+= \left(\cos\theta_W + \frac{\sin^2\theta_W}{\cos\theta_W}\right) Z_\mu + \big(\sin\theta_W - \sin\theta_W\big) A_\mu = \frac{Z_\mu}{\cos\theta_W}
+$$
+
+Guarda che magia: \textbf{$A_\mu$ si cancella completamente}! Questo significa che il campo $A_\mu$ non compare nel termine di massa ed è esattamente il nostro bosone di gauge a massa nulla (il \textbf{fotone}), mentre tutta la massa va su $Z_\mu$ 3, 6.
+
+\subsection{5. Lagrangiana quadratica, spettro di massa e gradi di libertà}
+
+Raccogliendo tutti i termini quadratici, la Lagrangiana in gauge unitaria diventa 3:
+
+$$
+\mathcal{L} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{1}{4}Z_{\mu\nu}Z^{\mu\nu} - \frac{1}{2}(\partial_\mu W_\nu^+ - \partial_\nu W_\mu^+)(\partial^\mu W^{\nu -} - \partial^\nu W^{\mu -}) - \frac{1}{2}h\square h
+$$
+
+$$
++ \frac{g^2 v^2}{4\cos^2\theta_W} \frac{1}{2} Z_\mu Z^\mu + \frac{g^2 v^2}{4} W_\mu^+ W^{\mu -} - m^2 h^2 + \dots
+$$
+
+con $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ e $Z_{\mu\nu} = \partial_\mu Z_\nu - \partial_\nu Z_\mu$ 3.
+
+Da qui leggiamo tutto lo \textbf{spettro delle masse} 3:
+
+\begin{itemize}
+  \item \textbf{Fotone $A_\mu$:} $m_A = 0$ (1 bosone vettore a massa nulla) 3, 6.
+  \item \textbf{Bosoni carichi $W_\mu^\pm$:} il termine di massa per un campo vettoriale complesso è $+m_W^2 W_\mu^+ W^{\mu -}$, quindi:
+  \item $$
+m_W = \frac{gv}{2}
+$$
+  \item \textbf{Bosone neutro $Z_\mu$:} il termine di massa è $+\frac{1}{2}m_Z^2 Z_\mu Z^\mu$, quindi:
+  \item $$
+m_Z = \frac{gv}{2\cos\theta_W} = \frac{m_W}{\cos\theta_W}
+$$
+  \item \textbf{Bosone di Higgs $h$:}
+  \item $$
+m_h = \sqrt{2}m
+$$
+\end{itemize}
+
+\textbf{Controllo dei gradi di libertà:}
+
+\begin{itemize}
+  \item \textbf{Prima della SSB:} $4$ bosoni di gauge a massa nulla ($W^1, W^2, W^3, B$, ciascuno con $2$ polarizzazioni) $+$ $2$ scalari complessi ($4$ reali) $= 4 \times 2 + 2 \times 2 = \mathbf{12}$ 3.
+  \item \textbf{Dopo la SSB:} $1$ bosone di gauge a massa nulla ($A_\mu$, $2$ pol.) $+$ $3$ bosoni di gauge massivi ($W^+, W^-, Z$, ciascuno con $3$ pol.) $+$ $1$ scalare reale ($h$) $= 1 \times 2 + 3 \times 3 + 1 = \mathbf{12}$ 3.
+\end{itemize}
+
+I tre scalari $\theta^a$ del doppietto di Higgs sono stati "mangiati" da $W^+$, $W^-$ e $Z^0$ per fornire le loro tre polarizzazioni longitudinali fisiche!
+
+\subsection{6. I 4 parametri fisici e il legame con la carica elettrica $e$}
+
+Siccome $W_\mu^3 = \sin\theta_W A_\mu + \dots$, l'accoppiamento elettromagnetico standard $e$ (che moltiplica $A_\mu$) è legato a $g$ e a $\theta_W$ dalla relazione 6:
+
+$$
+g \sin\theta_W = e
+$$
+
+Al posto dei quattro parametri teorici iniziali $(g, g', m^2, \lambda)$, in fenomenologia si scelgono di solito quattro parametri direttamente misurabili: \textbf{$e$, $\theta_W$, $m_W$ e $m_h$} 6. I loro valori sperimentali sono 6:
+
+$$
+e \simeq 0.303, \qquad \sin^2\theta_W = 0.223, \qquad m_W \simeq 80.4\text{ GeV}, \qquad m_h \simeq 125\text{ GeV}
+$$
+
+da cui la relazione teorica $m_Z = m_W / \cos\theta_W$ predice $m_Z \simeq 91.2\text{ GeV} > m_W$, in pieno accordo con gli esperimenti 6.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{Rottura elettrodebole (Sez. IV.13):} $SU(2) \otimes U(1)_Y \to U(1)_{\text{EM}}$, con doppietto scalare complesso $H$ nella fondamentale di $SU(2)$ ($4$ gradi di libertà) 1, 2.
+  \item \textbf{Derivata covariante e vuoto:} $D_\mu H = \left(\partial_\mu - \frac{ig\tau^b}{2}W_\mu^b - \frac{ig'}{2}B_\mu\right)H$; in gauge unitaria $H = \frac{1}{\sqrt{2}}(0, v+h)^T$ con $v^2 = \frac{4m^2}{\lambda}$ 2, 4.
+  \item \textbf{Definizioni chiave:} $g' = g\tan\theta_W$, $W_\mu^\pm = \frac{1}{\sqrt{2}}(W_\mu^1 \mp iW_\mu^2)$ 4, e rotazione neutra:
+  \item $$W_\mu^3 = \cos\theta_W Z_\mu + \sin\theta_W A_\mu, \qquad B_\mu = -\sin\theta_W Z_\mu + \cos\theta_W A_\mu$$ 5
+  \item che trasforma $W_\mu^3 - \tan\theta_W B_\mu = \frac{Z_\mu}{\cos\theta_W}$ (cancellando $A_\mu$ dal termine di massa) 3.
+  \item \textbf{Spettro di massa:} $m_A = 0$, $m_W = \frac{gv}{2}$, $m_Z = \frac{m_W}{\cos\theta_W}$, $m_h = \sqrt{2}m$ 3.
+  \item \textbf{Gradi di libertà:} $4 \times 2 + 4 = 12 \longrightarrow 2 + 3 \times 3 + 1 = 12$ 3.
+  \item \textbf{Parametri fisici:} $g\sin\theta_W = e \simeq 0.303$, $\sin^2\theta_W = 0.223$, $m_W \simeq 80.4\text{ GeV}$, $m_Z \simeq 91.2\text{ GeV}$, $m_h \simeq 125\text{ GeV}$ 6.
+\end{itemize}

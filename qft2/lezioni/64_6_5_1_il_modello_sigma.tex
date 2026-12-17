@@ -1,0 +1,134 @@
+\section{6.5.1 Il Modello Sigma}
+
+Rifacciamo il \textbf{Punto 6.5 (Sezioni IV.6, IV.7 e IV.8)} da capo, con calma, senza saltare passaggi e usando solo \$ e \$\$ per le formule così le leggi senza problemi.
+
+\subsection{1. Qual è il problema fisico che vogliamo risolvere?}
+
+Vogliamo costruire un modello a bassa energia per descrivere i \textbf{nucleoni} (rappresentati da un doppietto di fermioni $q$, come protone e neutrone oppure quark $u$ e $d$) che interagiscono con i \textbf{pioni} ($\vec{\phi}$, cioè tre campi scalari reali $\phi_1, \phi_2, \phi_3$) e con un quarto campo scalare reale $\sigma$ 1, 2.
+
+Qui nasce subito un problema:
+
+\begin{itemize}
+  \item Vogliamo che la Lagrangiana abbia la \textbf{simmetria chirale} $SU(2)_L \otimes SU(2)_R$ (che è equivalente a $SO(4)$) 1, 3.
+  \item Se scrivessimo a mano nella Lagrangiana una massa per i fermioni del tipo $-m_q \bar{q}q$, \textbf{romperemmo subito la simmetria chirale assiale} (perché un termine di massa mescola le componenti destra e sinistra) 4.
+  \item Ma nella realtà i nucleoni hanno una massa grande! Come facciamo a far nascere la massa dei nucleoni \textbf{partendo da una Lagrangiana perfettamente simmetrica e con fermioni a massa nulla}?
+\end{itemize}
+
+La risposta è la \textbf{generazione dinamica della massa} tramite \textbf{Rottura Spontanea di Simmetria (SSB)}: nella Lagrangiana i fermioni partono con \textbf{massa zero} e si accoppiano al campo $\sigma$ tramite un'interazione simmetrica; quando poi $\sigma$ acquisisce un valore non nullo sul vuoto, quel valore sul vuoto si trasforma automaticamente in una massa per i fermioni 1, 5, 6.
+
+\subsection{2. La Lagrangiana del modello $\sigma$ con fermioni}
+
+Costruiamo la Lagrangiana mettendo insieme due pezzi 1, 7:
+
+1.  \textbf{Il settore scalare ($\mathcal{L}_{\phi+\sigma}$):}Mettiamo insieme i tre pioni $\phi_i$ ($i=1,2,3$) e $\sigma \equiv \phi_4$ in un vettore a 4 componenti $\phi_\alpha$ ($\alpha = 1,2,3,4$):
+2.  $$\mathcal{L}_{\phi+\sigma} = \frac{1}{2}(\partial_\mu \phi_i \partial^\mu \phi_i + \partial_\mu \sigma \partial^\mu \sigma) - \frac{m^2}{2}(\phi_i \phi_i + \sigma^2) - \frac{\lambda}{4}(\phi_i \phi_i + \sigma^2)^2$$
+3.  dove $\lambda$ è una costante adimensionale 7. Siccome dipende solo dalla lunghezza al quadrato $\phi_\alpha \phi_\alpha = \vec{\phi}^2 + \sigma^2$, questa parte è invariante sotto rotazioni $O(4)$ 7.
+4.  \textbf{Fermioni senza massa + accoppiamento di Yukawa:}Aggiungiamo i due fermioni senza massa $q$ e li accoppiamo agli scalari con una costante adimensionale $g$ 1:
+5.  $$\mathcal{L} = \mathcal{L}_{\phi+\sigma} + \bar{q}i\gamma^\mu\partial_\mu q - g\left(\bar{q}q\sigma + i\bar{q}\gamma^5\vec{\tau}\cdot\vec{\phi}\,q\right)$$
+
+\subsection{3. Perché questa Lagrangiana è invariante sotto $O(4)$?}
+
+Le 6 trasformazioni infinitesime di $O(4)$ si dividono in \textbf{3 rotazioni vettoriali} (con parametri $\vec{\theta}$) e \textbf{3 trasformazioni assiali} (con parametri $\vec{\xi}$) 8. Sui fermioni agiscono così 1:
+
+$$
+q \to \exp\left(-i\vec{\theta}\cdot\frac{\vec{\tau}}{2} - i\vec{\xi}\cdot\frac{\vec{\tau}}{2}\gamma^5\right)q
+$$
+
+Sappiamo già che $\mathcal{L}_{\phi+\sigma}$ e il termine cinetico dei fermioni $\bar{q}i\gamma^\mu\partial_\mu q$ sono invarianti 1. Controlliamo quindi solo i due termini di interazione $-g(\bar{q}q\sigma + i\bar{q}\gamma^5\vec{\tau}\cdot\vec{\phi}\,q)$ 1:
+
+\subsubsection{A. Trasformazioni vettoriali ($\vec{\theta}$)}
+
+In forma infinitesima i campi variano così 1:
+
+$$
+\delta\phi_i = \varepsilon_{ijk}\theta_j\phi_k, \qquad \delta\sigma = 0, \qquad \delta q = -i\theta_j\frac{\tau_j}{2}q, \qquad \delta\bar{q} = +i\theta_j\bar{q}\frac{\tau_j}{2}
+$$
+
+\begin{itemize}
+  \item Il termine $\bar{q}q\sigma$ non cambia, perché $\delta\sigma = 0$ e $\delta(\bar{q}q) = \delta\bar{q}q + \bar{q}\delta q = 0$ 1.
+  \item Nel secondo termine, $i\bar{q}\gamma^5\tau_i\phi_i q$, variando $\bar{q}$, $q$ e $\phi_i$ otteniamo 9:
+  \item $$
+i\delta\bar{q}\gamma^5\tau_i\phi_i q + i\bar{q}\gamma^5\tau_i\phi_i\delta q + i\bar{q}\gamma^5\tau_k\delta\phi_k q = -\frac{\theta_j}{2}\phi_i \bar{q}\gamma^5\tau_j\tau_i q + \frac{\theta_j}{2}\phi_i \bar{q}\gamma^5\tau_i\tau_j q - i\varepsilon_{ijk}\theta_j\phi_i\bar{q}\gamma^5\tau_k q
+$$
+  \item Raccogliendo $\frac{\theta_j}{2}\phi_i\bar{q}\gamma^5$, dentro la parentesi compare proprio il commutatore delle matrici di Pauli $\tau_i, \tau_j = 2i\varepsilon_{ijk}\tau_k$ 9:
+  \item $$
+= \frac{\theta_j}{2}\phi_i\bar{q}\gamma^5\left(\tau_i,\tau_j - 2i\varepsilon_{ijk}\tau_k\right)q = 0
+$$
+\end{itemize}
+
+\subsubsection{B. Trasformazioni assiali ($\vec{\xi}$)}
+
+Qui $\phi_i$ e $\sigma$ si scambiano tra loro, mentre sui fermioni c'è la matrice $\gamma^5$ 9. Fai attenzione a un dettaglio fondamentale: quando passi da $q$ a $\bar{q} = q^\dagger \gamma^0$, devi prendere l'aggiunto di $-i\gamma^5$ (che diventa $+i\gamma^5$), ma poi devi far passare $\gamma^5$ attraverso $\gamma^0$, e siccome $\{\gamma^5, \gamma^0\} = 0$ esce un altro segno meno! Risultato: $\delta\bar{q}$ ha \textbf{lo stesso segno} di $\delta q$ 9:
+
+$$
+\delta\phi_i = \xi_i\sigma, \qquad \delta\sigma = -\xi_i\phi_i, \qquad \delta q = -i\vec{\xi}\cdot\frac{\vec{\tau}}{2}\gamma^5 q, \qquad \delta\bar{q} = -i\bar{q}\gamma^5\vec{\xi}\cdot\frac{\vec{\tau}}{2}
+$$
+
+Calcoliamo separatamente la variazione dei due termini di Yukawa:
+
+\begin{itemize}
+  \item \textbf{Primo termine ($\bar{q}q\sigma$):} poiché $\delta\bar{q}$ e $\delta q$ hanno lo stesso segno, i due pezzi fermionici si sommano 9:
+  \item $$
+\delta(\bar{q}q\sigma) = \delta\bar{q}q\sigma + \bar{q}\delta q\sigma + \bar{q}q\delta\sigma = -i\frac{\xi_i}{2}\bar{q}\gamma^5\tau_i q\sigma - i\frac{\xi_i}{2}\bar{q}\gamma^5\tau_i q\sigma - \xi_i\phi_i\bar{q}q = -i\xi_i\bar{q}\gamma^5\tau_i q\sigma - \xi_i\phi_i\bar{q}q
+$$
+  \item \textbf{Secondo termine ($i\bar{q}\gamma^5\tau_i\phi_i q$):} qui abbiamo due $\gamma^5$ che si moltiplicano e danno $(\gamma^5)^2 = 1$ (e ricordiamo che $\gamma^5$ commuta con $\tau_j$) 9, 10:
+  \item $$
+i\delta\bar{q}\gamma^5\tau_i\phi_i q + i\bar{q}\gamma^5\tau_i\phi_i\delta q + i\bar{q}\gamma^5\tau_i\delta\phi_i q = \frac{\xi_j}{2}\phi_i\bar{q}\gamma^5\tau_j\gamma^5\tau_i q + \frac{\xi_j}{2}\phi_i\bar{q}\gamma^5\tau_i\tau_j\gamma^5 q + i\xi_i\sigma\bar{q}\gamma^5\tau_i q
+$$
+  \item $$
+= \frac{\xi_j}{2}\phi_i\bar{q}\{\tau_i,\tau_j\}q + i\xi_i\sigma\bar{q}\gamma^5\tau_i q = \xi_i\phi_i\bar{q}q + i\xi_i\bar{q}\gamma^5\tau_i q\sigma
+$$
+  \item dove abbiamo usato l'\textbf{anticommutatore} $\{\tau_i, \tau_j\} = 2\delta_{ij}$ 10.
+\end{itemize}
+
+Sommando la variazione del primo termine e quella del secondo, \textbf{tutto si cancella esattamente}: $-i\xi_i\bar{q}\gamma^5\tau_i q\sigma$ cancella $+i\xi_i\bar{q}\gamma^5\tau_i q\sigma$, e $-\xi_i\phi_i\bar{q}q$ cancella $+\xi_i\phi_i\bar{q}q$ 10.Quindi la Lagrangiana è \textbf{esattamente simmetrica}, pur avendo fermioni senza massa 1, 10.
+
+\subsection{4. Come nasce dinamicamente la massa dei nucleoni ($m^2 < 0$)}
+
+Adesso prendiamo il parametro $m^2$ nel potenziale $V = \frac{m^2}{2}(\sigma^2 + \vec{\phi}^2) + \frac{\lambda}{4}(\sigma^2 + \vec{\phi}^2)^2$ \textbf{negativo}, cioè $m^2 = -|m|^2 < 0$ 11.
+
+\begin{itemize}
+  \item \textbf{Scegliamo il vuoto:}Il potenziale non ha più il minimo nell'origine, ma su tutta la sfera $\sigma^2 + \vec{\phi}^2 = \frac{|m|^2}{\lambda} \equiv v^2$ 11, 12. Scegliamo per comodità il vuoto puntato lungo $\sigma$ 12:
+  \item $$
+\vec{\phi} = \mathbf{0}, \qquad \sigma = v = \frac{|m|}{\sqrt{\lambda}}
+$$
+  \item Su questo vuoto, le 3 simmetrie vettoriali restano intatte ($\delta\phi_i = 0, \delta\sigma = 0$), mentre le 3 simmetrie assiali sono spontaneamente rotte ($\delta\phi_i = \xi_i v \neq 0$) 12.
+  \item \textbf{Espandiamo $\sigma$ attorno al vuoto:}Scriviamo $\sigma = v + \sigma' = \frac{|m|}{\sqrt{\lambda}} + \sigma'$, dove $\sigma'$ è la fluttuazione fisica attorno al minimo 13.
+  \item Nel potenziale scalare, i termini lineari in $\sigma'$ e i termini quadratici in $\vec{\phi}^2$ spariscono 13:
+  \item $$
+-V = \frac{|m|^4}{4\lambda} - \frac{(\sqrt{2}|m|)^2}{2}\sigma'^2 - \lambda|m|\sigma'(\vec{\phi}^2 + \sigma'^2) - \frac{\lambda}{4}(\vec{\phi}^2 + \sigma'^2)^2
+$$
+  \item Nel termine di Yukawa con i fermioni, l'unico pezzo che cambia è $-g\bar{q}q\sigma$ 5:
+  \item $$
+-g\bar{q}q\sigma = -g\bar{q}q\left(\frac{|m|}{\sqrt{\lambda}} + \sigma'\right) = -g\frac{|m|}{\sqrt{\lambda}}\bar{q}q - g\bar{q}q\sigma'
+$$
+  \item Guarda quel primo pezzo: \textbf{$-g\frac{|m|}{\sqrt{\lambda}}\bar{q}q$ è un vero termine di massa di Dirac $-m_q\bar{q}q$!} 5, 6
+  \item \textbf{La Lagrangiana finale e tutte le masse dello spettro:}Trascurando la costante additiva $\frac{|m|^4}{4\lambda}$, la Lagrangiana attorno al vuoto diventa 5:
+  \item \begin{multline*}
+\mathcal{L} = \frac{1}{2}(\partial_\mu\phi_i\partial^\mu\phi_i + \partial_\mu\sigma'\partial^\mu\sigma') - \frac{(\sqrt{2}|m|)^2}{2}\sigma'^2 + \bar{q}\left(i\gamma^\mu\partial_\mu - \frac{g|m|}{\sqrt{\lambda}}\right)q \\
+- \lambda|m|\sigma'(\vec{\phi}^2 + \sigma'^2) - \frac{\lambda}{4}(\vec{\phi}^2 + \sigma'^2)^2 - g\bar{q}q\sigma' - ig\bar{q}\gamma^5\vec{\tau}\cdot\vec{\phi}\,q
+\end{multline*}
+  \item Da qui leggiamo subito lo spettro delle masse dopo la SSB 6:
+  \item \textbf{I 3 pioni $\phi_i$:} $m_\phi = 0$ — sono i \textbf{3 bosoni di Nambu–Goldstone (NGB)}, uno per ciascuna delle 3 simmetrie assiali rotte 6.
+  \item \textbf{Lo scalare $\sigma'$:} $m_{\sigma'} = \sqrt{2}|m|$ 6.
+  \item \textbf{I fermioni (nucleoni) $q$:} hanno acquisito dinamicamente la massa 6:
+  \item $$
+m_q = gv = \frac{g|m|}{\sqrt{\lambda}}
+$$
+  \item (Nota che se $\lambda \sim g^2$, allora $m_{\sigma'} \sim m_q \sim |m|$ 6.)
+\end{itemize}
+
+*(Se infine si aggiunge anche un piccolo termine di rottura esplicita $-\varepsilon\sigma$, il minimo si sposta di poco a $v_1 \simeq \frac{|m|}{\sqrt{\lambda}} + \frac{\varepsilon}{2|m|^2}$, i fermioni hanno massa $m_q = gv_1$, e i tre pioni diventano\textit{ }\textbf{pseudo-NGB}\textit{ }con una piccola massa quadrata $m_\phi^2 = \frac{\varepsilon}{v_1} \simeq \frac{\varepsilon\sqrt{\lambda}}{|m|} \ll m_{\sigma'}^2, m_q^2$ 14-16.)*
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{Lagrangiana simmetrica ($O(4) \simeq SU(2)_L \otimes SU(2)_R$):} fermioni senza massa accoppiati a $(\vec{\phi}, \sigma)$ con $-g(\bar{q}q\sigma + i\bar{q}\gamma^5\vec{\tau}\cdot\vec{\phi}\,q)$ 1, 3.
+  \item \textbf{Verifica assiale:} $\delta\bar{q}$ e $\delta q$ hanno lo \textbf{stesso segno} (perché $\{\gamma^5, \gamma^0\} = 0$), e nel secondo termine $(\gamma^5)^2 = 1$ fa uscire $\{\tau_i, \tau_j\} = 2\delta_{ij}$, cancellando tutto 9, 10.
+  \item \textbf{SSB ($m^2 = -|m|^2 < 0$):} si sceglie $\vec{\phi} = \mathbf{0}, \sigma = v = \frac{|m|}{\sqrt{\lambda}}$ e si espande $\sigma = v + \sigma'$ 11-13.
+  \item \textbf{\textbf{Risultato:}}
+  \item $-g\bar{q}q\sigma \to -gv\bar{q}q - g\bar{q}q\sigma'$ 5;
+  \item \textbf{3 NGB ($\phi_i$):} $m_\phi = 0$ 6;
+  \item \textbf{Scalare $\sigma'$:} $m_{\sigma'} = \sqrt{2}|m|$ 6;
+  \item \textbf{Nucleoni $q$:} $m_q = gv = \frac{g|m|}{\sqrt{\lambda}}$ 6.
+\end{itemize}

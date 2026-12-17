@@ -1,0 +1,320 @@
+\section{1.1 Campi Quantistici}
+
+\subsection{Quadro Concettuale: Perché la Teoria Quantistica dei Campi?}
+
+Nella meccanica quantistica relativistica a singola particella (l'equazione di Klein-Gordon pensata per una funzione d'onda $\psi$), emergono due vicoli ciechi: la densità di probabilità non è sempre positiva e compaiono stati a energia negativa illimitati verso il basso.
+
+La \textbf{teoria quantistica dei campi (QFT)} supera questi problemi cambiando prospettiva: la posizione $\vec{x}$ cessa di essere un operatore e torna a essere una semplice coordinata continua, esattamente come il tempo $t$. A diventare un operatore è il campo stesso, $\phi(\vec{x},t)$.
+
+Fisicamente, puoi visualizzare lo spazio come un reticolo continuo in cui \textbf{a ogni punto dello spazio è attaccato un oscillatore armonico}. Il campo quantizzato descrive un sistema a infiniti gradi di libertà con un numero variabile di particelle: le frequenze positive corrispondono all'annichilazione di quanti, mentre le frequenze negative corrispondono alla creazione di particelle con energia strettamente positiva.
+
+\subsection{1. Il Campo Scalare Reale}
+
+\subsubsection{A. Lagrangiana Classica ed Equazione di Klein-Gordon}
+
+Lavoriamo nello spazio-tempo di Minkowski con coordinate $x^\mu = (t, \vec{x})$ e metrica:
+
+$$
+g_{\mu\nu} = \text{diag}(1, -1, -1, -1)
+$$
+
+Un campo scalare reale $\phi(x)$ è a una sola componente e sotto trasformazioni di Lorentz $x \to x' = \Lambda x$ trasforma come scalare puro:
+
+$$
+\phi'(\Lambda x) = \phi(x)
+$$
+
+La densità Lagrangiana per un campo scalare reale libero di massa $m$ è:
+
+$$
+\mathcal{L} = \frac{1}{2}\partial^\mu\phi\partial_\mu\phi - \frac{1}{2}m^2\phi^2 = \frac{1}{2}\dot{\phi}^2 - \frac{1}{2}(\vec{\nabla}\phi)^2 - \frac{1}{2}m^2\phi^2
+$$
+
+dove l'azione classica è $S = \int d^4x \, \mathcal{L}$.
+
+Variando l'azione rispetto a $\phi(x)$ con variazioni $\delta\phi(x)$ nulle ai bordi:
+
+$$
+\delta S = \int d^4x \left[\frac{\partial\mathcal{L}}{\partial\phi}\delta\phi + \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\partial_\mu(\delta\phi) \right] = \int d^4x \left[-m^2\phi\delta\phi + \partial^\mu\phi \, \partial_\mu(\delta\phi) \right]
+$$
+
+Integrando per parti il termine con le derivate:
+
+$$
+\int d^4x \, \partial^\mu\phi \, \partial_\mu(\delta\phi) = -\int d^4x \, (\partial_\mu\partial^\mu\phi)\delta\phi = -\int d^4x \, (\square\phi)\delta\phi
+$$
+
+dove il d'Alembertiano è $\square \equiv \partial_\mu\partial^\mu = \partial_0^2 - \vec{\nabla}^2$.
+
+Imponendo il principio di minima azione $\delta S = 0$, otteniamo l'equazione di moto classica, l'\textbf{equazione di Klein-Gordon}:
+
+$$(\square + m^2)\phi(x) = 0$$
+
+\subsubsection{B. Momento Coniugato ed Hamiltoniana}
+
+Il momento canonico coniugato al campo $\phi(x)$ è:
+
+$$
+\pi(x) \equiv \frac{\partial\mathcal{L}}{\partial\dot{\phi}} = \dot{\phi}(x)
+$$
+
+La densità Hamiltoniana $\mathcal{H}$ si ottiene tramite la trasformata di Legendre:
+
+$$
+\mathcal{H} = \pi\dot{\phi} - \mathcal{L} = \pi^2 - \left[\frac{1}{2}\pi^2 - \frac{1}{2}(\vec{\nabla}\phi)^2 - \frac{1}{2}m^2\phi^2 \right] = \frac{1}{2}\pi^2 + \frac{1}{2}(\vec{\nabla}\phi)^2 + \frac{1}{2}m^2\phi^2
+$$
+
+L'\textbf{Hamiltoniana totale} del sistema è l'integrale sullo spazio:
+
+$$
+H = \int d^3x \left[\frac{1}{2}\pi^2 + \frac{1}{2}(\vec{\nabla}\phi)^2 + \frac{1}{2}m^2\phi^2 \right]
+$$
+
+\subsubsection{C. Quantizzazione Canonica ed ETCR}
+
+Si promuovono il campo $\phi(\vec{x},t)$ e il momento $\pi(\vec{x},t)$ a operatori imponendo le \textbf{relazioni di commutazione canoniche a tempi uguali} (ETCR):
+
+$$
+\phi(\vec{x},t), \pi(\vec{y},t) = i\delta^{(3)}(\vec{x}-\vec{y})
+$$
+
+$$
+\phi(\vec{x},t), \phi(\vec{y},t) = 0, \qquad \pi(\vec{x},t), \pi(\vec{y},t) = 0
+$$
+
+Nella rappresentazione di Heisenberg, l'evoluzione temporale è data da:
+
+$$
+i\frac{\partial \mathcal{O}}{\partial t} = \mathcal{O}, H
+$$
+
+Calcolando il commutatore del campo con l'Hamiltoniana:
+
+$$
+i\dot{\phi}(\vec{x},t) = \phi(\vec{x},t), H = \frac{1}{2}\int d^3y \, \phi(\vec{x},t), \pi^2(\vec{y},t)
+$$
+
+Usando $A, B^2 = A,BB + BA,B = 2i\delta^{(3)}(\vec{x}-\vec{y})\pi(\vec{y})$, si ritrova:
+
+$$
+i\dot{\phi}(\vec{x},t) = i\pi(\vec{x},t) \implies \dot{\phi}(\vec{x},t) = \pi(\vec{x},t)
+$$
+
+Allo stesso modo, calcolando $\pi(\vec{x},t), H$ si ottiene $\dot{\pi} = (\vec{\nabla}^2 - m^2)\phi$, che riproduce l'equazione di Klein-Gordon a livello di operatori.
+
+\subsubsection{D. Espansione in Modi e Algebra degli Operatori}
+
+Definendo l'energia on-shell $E_k \equiv \sqrt{\vec{k}^2 + m^2}$, espandiamo il campo in onde piane:
+
+$$
+\phi(\vec{x},t) = \int \frac{d^3k}{\sqrt{(2\pi)^3 2E_k}} \left[a(\vec{k}) e^{-i k\cdot x} + a^\dagger(\vec{k}) e^{i k\cdot x} \right]_{k^0=E_k}
+$$
+
+dove $k\cdot x = E_k t - \vec{k}\cdot\vec{x}$. Il momento coniugato $\pi = \dot{\phi}$ diventa:
+
+$$
+\pi(\vec{x},t) = \int \frac{d^3k \, (-iE_k)}{\sqrt{(2\pi)^3 2E_k}} \left[a(\vec{k}) e^{-i k\cdot x} - a^\dagger(\vec{k}) e^{i k\cdot x} \right]
+$$
+
+Invertendo le relazioni per isolare $a(\vec{k})$ e $a^\dagger(\vec{k})$ e inserendo le ETCR, si trova l'algebra degli \textbf{oscillatori armonici quantistici}:
+
+$$
+a(\vec{k}), a^\dagger(\vec{k}') = \delta^{(3)}(\vec{k}-\vec{k}')
+$$
+
+$$
+a(\vec{k}), a(\vec{k}') = 0, \qquad a^\dagger(\vec{k}), a^\dagger(\vec{k}') = 0
+$$
+
+\subsubsection{E. Hamiltoniana, Ordinamento Normale e Spazio di Fock}
+
+Sostituendo le espansioni di Fourier nell'Hamiltoniana $H$, si ottiene:
+
+$$
+H = \int d^3k \, E_k \, a^\dagger(\vec{k})a(\vec{k}) + \frac{1}{2}\int d^3k \, E_k \, \delta^{(3)}(0)
+$$
+
+La costante infinita di punto zero viene eliminata prescrivendo l'\textbf{ordinamento normale} ($: \dots :$), che sposta gli operatori di annichilazione a destra:
+
+$$
+H = \int d^3x : \mathcal{H} : = \int d^3k \, E_k \, a^\dagger(\vec{k})a(\vec{k})
+$$
+
+$$
+\vec{P} = -\int d^3x : \pi \vec{\nabla}\phi : = \int d^3k \, \vec{k} \, a^\dagger(\vec{k})a(\vec{k})
+$$
+
+Nello \textbf{spazio di Fock}:
+
+\begin{itemize}
+  \item Lo stato di \textbf{vuoto} $|0\rangle$ non contiene particelle: $a(\vec{k})|0\rangle = 0$ per ogni $\vec{k}$.
+  \item Uno \textbf{stato a una particella} è dato da $|\vec{p}\rangle = a^\dagger(\vec{p})|0\rangle$, con energia $E_p$ e impulso $\vec{p}$.
+  \item Poiché $a^\dagger(\vec{p}_1), a^\dagger(\vec{p}_2) = 0$, gli stati a più particelle sono simmetrici per scambio: il campo descrive \textbf{bosoni} (spin 0, statistica di Bose-Einstein).
+\end{itemize}
+
+\subsection{2. Teorema di Noether e Tensore Energia-Impulso}
+
+\subsubsection{A. Derivazione Generale del Teorema di Noether}
+
+Per una variazione generica infinitesima $\phi \to \phi + \delta\phi$:
+
+$$
+\delta\mathcal{L} = \frac{\partial\mathcal{L}}{\partial\phi}\delta\phi + \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\partial_\mu(\delta\phi)
+$$
+
+Dall'identità $\frac{\partial\mathcal{L}}{\partial\phi} = \partial_\mu\left(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\right) + \frac{\delta S}{\delta\phi}$, possiamo riscrivere:
+
+$$
+\delta\mathcal{L} = \partial_\mu\left( \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\delta\phi \right) + \frac{\delta S}{\delta\phi}\delta\phi
+$$
+
+Se la trasformazione è una simmetria, la Lagrangiana varia al più per una divergenza totale: $\delta\mathcal{L} = \partial_\mu K^\mu$. Uguagliando:
+
+$$
+\partial_\mu \left[\frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\delta\phi - K^\mu \right] = -\frac{\delta S}{\delta\phi}\delta\phi
+$$
+
+Sulle equazioni del moto classiche (\textbf{on-shell}, $\frac{\delta S}{\delta\phi} = 0$), la quantità tra parentesi ha quadridivergenza nulla. Definiamo la \textbf{corrente di Noether}:
+
+$$
+J^\mu \equiv \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\delta\phi - K^\mu \implies \partial_\mu J^\mu = 0
+$$
+
+Integrando su tutto lo spazio e assumendo campi nulli all'infinito:
+
+$$
+\frac{dQ}{dt} = \frac{d}{dt}\int d^3x \, J^0(x) = -\int d^3x \, \vec{\nabla}\cdot\vec{J} = 0
+$$
+
+La \textbf{carica di Noether} $Q = \int d^3x \, J^0$ è una costante del moto.
+
+\subsubsection{B. Invarianza per Traslazioni e Tensore $T^{\mu\nu}$}
+
+Per una traslazione rigida infinitesima $x^\mu \to x^\mu + a^\mu$, la variazione del campo è:
+
+$$
+\delta\phi(x) = a^\nu\partial_\nu\phi(x)
+$$
+
+La Lagrangiana non dipende esplicitamente da $x$, quindi varia come $\delta\mathcal{L} = a^\nu\partial_\nu\mathcal{L} = \partial_\mu(a_\nu g^{\mu\nu}\mathcal{L})$, da cui $K^\mu = a_\nu g^{\mu\nu}\mathcal{L}$.
+
+Sostituendo nella corrente di Noether otteniamo $J^\mu = a_\nu T^{\mu\nu}$, dove il \textbf{tensore energia-impulso} conservato ($\partial_\mu T^{\mu\nu} = 0$) è:
+
+$$
+T^{\mu\nu} = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\partial^\nu\phi - g^{\mu\nu}\mathcal{L}
+$$
+
+\begin{itemize}
+  \item \textbf{Densità di energia ($T^{00}$)}:
+  \item $$
+T^{00} = \dot{\phi}^2 - \mathcal{L} = \frac{1}{2}\dot{\phi}^2 + \frac{1}{2}(\vec{\nabla}\phi)^2 + \frac{1}{2}m^2\phi^2 = \mathcal{H} \implies H = \int d^3x \, T^{00}
+$$
+  \item \textbf{Densità di quantità di moto ($T^{0i}$)}:
+  \item $$
+T^{0i} = \dot{\phi}\partial^i\phi = -\pi\nabla^i\phi \implies P^i = \int d^3x \, T^{0i}
+$$
+\end{itemize}
+
+\subsection{3. Il Campo Scalare Complesso e la Carica Conservata}
+
+\subsubsection{A. Motivazione Fisica e Simmetria $U(1)$}
+
+Un campo scalare reale descrive particelle prive di cariche conservative (che coincidono con la propria antiparticella, es. $\pi^0$). Per descrivere particelle dotate di una \textbf{carica conservata} e distinte dalla propria \textbf{antiparticella} (es. $\pi^+$ e $\pi^-$), servono \textbf{due campi scalari reali indipendenti} con la stessa massa, raggruppati in un campo complesso:
+
+$$
+\phi(x) = \frac{\phi_1(x) + i\phi_2(x)}{\sqrt{2}}
+$$
+
+La densità Lagrangiana è:
+
+$$
+\mathcal{L} = \partial^\mu\phi^* \partial_\mu\phi - m^2\phi^*\phi
+$$
+
+con equazioni del moto disaccoppiate: $(\square + m^2)\phi = 0$ e $(\square + m^2)\phi^* = 0$.
+
+Questa Lagrangiana è invariante sotto trasformazioni globali di fase $U(1)$:
+
+$$
+\phi \to e^{i\alpha}\phi, \qquad \phi^* \to e^{-i\alpha}\phi^*
+$$
+
+Per $\alpha \ll 1$, $\delta\phi = i\alpha\phi$ e $\delta\phi^* = -i\alpha\phi^*$ (con $\delta\mathcal{L} = 0 \implies K^\mu = 0$). Applicando il teorema di Noether sommando sui campi indipendenti $\phi$ e $\phi^*$:
+
+$$
+J^\mu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\delta\phi + \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi^*)}\delta\phi^* = i\alpha(\phi\partial^\mu\phi^* - \phi^*\partial^\mu\phi)
+$$
+
+Estraendo il parametro $\alpha$, la \textbf{corrente conservata} è:
+
+$$
+J^\mu = i(\phi\partial^\mu\phi^* - \phi^*\partial^\mu\phi)
+$$
+
+\subsubsection{B. Quantizzazione e Modi $a$ e $b$}
+
+I momenti coniugati sono $\pi = \dot{\phi}^\dagger$ e $\pi^\dagger = \dot{\phi}$. Promuovendo a operatori con le consuete ETCR, l'espansione in onde piane richiede \textbf{due tipi indipendenti di oscillatori} ($a$ e $b$):
+
+$$
+\phi(x) = \int \frac{d^3k}{\sqrt{(2\pi)^3 2E_k}} \left[a(\vec{k}) e^{-i k\cdot x} + b^\dagger(\vec{k}) e^{i k\cdot x} \right]
+$$
+
+$$
+\phi^\dagger(x) = \int \frac{d^3k}{\sqrt{(2\pi)^3 2E_k}} \left[b(\vec{k}) e^{-i k\cdot x} + a^\dagger(\vec{k}) e^{i k\cdot x} \right]
+$$
+
+con l'algebra:
+
+$$
+a(\vec{k}), a^\dagger(\vec{k}') = \delta^{(3)}(\vec{k}-\vec{k}'), \qquad b(\vec{k}), b^\dagger(\vec{k}') = \delta^{(3)}(\vec{k}-\vec{k}')
+$$
+
+e tutti gli altri commutatori nulli.
+
+\subsubsection{C. Operatore di Carica $Q$ e Interpretazione Fisica}
+
+La carica conservata ordinata normalmente è:
+
+$$
+Q = \int d^3x : J^0 : \, = \int d^3x : i(\phi\pi - \phi^\dagger\pi^\dagger) : \, = \int d^3k \left( a^\dagger(\vec{k})a(\vec{k}) - b^\dagger(\vec{k})b(\vec{k}) \right) = N_a - N_b
+$$
+
+mentre l'Hamiltoniana è:
+
+$$
+H = \int d^3k \, E_k \left( a^\dagger(\vec{k})a(\vec{k}) + b^\dagger(\vec{k})b(\vec{k}) \right)
+$$
+
+Calcolando i commutatori con gli operatori di creazione:
+
+$$
+Q, a^\dagger(\vec{p}) = +1 \, a^\dagger(\vec{p}) \implies Q \big( a^\dagger(\vec{p})|0\rangle \big) = +1 \big( a^\dagger(\vec{p})|0\rangle \big)
+$$
+
+$$
+Q, b^\dagger(\vec{p}) = -1 \, b^\dagger(\vec{p}) \implies Q \big( b^\dagger(\vec{p})|0\rangle \big) = -1 \big( b^\dagger(\vec{p})|0\rangle \big)
+$$
+
+\begin{itemize}
+  \item \textbf{$a^\dagger$ crea particelle} di massa $m$, impulso $\vec{p}$, energia $E_p > 0$ e \textbf{carica $+1$}.
+  \item \textbf{$b^\dagger$ crea antiparticelle} di identica massa $m$, impulso $\vec{p}$, energia $E_p > 0$ e \textbf{carica $-1$}.
+  \item L'operatore di campo $\phi(x)$ distrugge una particella (tramite $a$) o crea un'antiparticella (tramite $b^\dagger$): entrambe le operazioni \textbf{riducono la carica totale di 1 unità}.
+\end{itemize}
+
+\subsection{Schema di Sintesi Rapido per l'Orale}
+
+Concetto,Campo Scalare Reale,Campo Scalare Complesso
+
+Gradi di libertà,1 campo reale $\phi = \phi^\dagger$,2 campi reali $\phi = \frac{\phi_1 + i\phi_2}{\sqrt{2}}$
+
+Simmetria fondamentale,Traslazioni spazio-tempo ($T^{\mu\nu}$),Traslazioni + Simmetria interna $U(1)$
+
+Operatori di creazione,Solo $a^\dagger(\vec{k})$,Due famiglie: $a^\dagger(\vec{k})$ e $b^\dagger(\vec{k})$
+
+Carica conservata,Nessuna carica interna continua,$Q = N_a - N_b$
+
+Hamiltoniana $H$,"$\int d^3k \, E_k \, a^\dagger_k a_k$","$\int d^3k \, E_k (a^\dagger_k a_k + b^\dagger_k b_k)$"
+
+Particelle descritte,Particella coincide con l'antiparticella (es. $\pi^0$),Particella carica ($a^\dagger$) e antiparticella opposta ($b^\dagger$) (es. $\pi^\pm$)
+
+Quando vuoi, possiamo passare alla \textbf{Domanda 1.2: Campo fotonico in gauge di Coulomb e risoluzione guidata del Problema 1}.

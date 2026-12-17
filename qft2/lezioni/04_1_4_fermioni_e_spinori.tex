@@ -1,0 +1,335 @@
+\section{1.4 Fermioni e Spinori}
+
+\subsection{Quadro Concettuale: Da dove nascono i Fermioni? (Il Gruppo di Lorentz)}
+
+In meccanica quantistica non relativistica, lo spin 1/2 viene aggiunto "a mano" sopra l'equazione di Schrödinger tramite le matrici di Pauli. In Teoria Quantistica dei Campi relativistica, invece, \textbf{lo spin emerge necessariamente dalla geometria dello spazio-tempo}, ovvero dallo studio delle rappresentazioni proiettive del gruppo di Lorentz ristretto $SO(1,3)^+$ 1.
+
+I generatori del gruppo di Lorentz sono i tre generatori delle rotazioni spaziali $\vec{J} = (J_1, J_2, J_3)$ e i tre generatori dei boost relativistici $\vec{K} = (K_1, K_2, K_3)$ 1. Le loro relazioni di commutazione sono:
+
+$J_i, J_j = i\epsilon_{ijk}J_k, \qquad J_i, K_j = i\epsilon_{ijk}K_k, \qquad K_i, K_j = -i\epsilon_{ijk}J_k$ 1
+
+A prima vista quest'algebra sembra complicata perché rotazioni e boost si mescolano. Ma definendo due combinazioni lineari disaccoppiate:
+
+$\vec{J}^\pm \equiv \frac{\vec{J} \pm i\vec{K}}{2}$ 1
+
+calcolando i commutatori si scopre che i due nuovi insiemi commutano tra loro e formano ciascuno una classica algebra di momento angolare $SU(2)$:
+
+$J^{\pm}_i, J^{\pm}_j = i\epsilon_{ijk}J^{\pm}_k, \qquad J^+_i, J^-_j = 0$ 1
+
+Questo risultato è fondamentale: \textbf{l'algebra di Lie di Lorentz a 4 dimensioni è isomorfa al prodotto diretto di due algebre di momento angolare indipendenti}, $SU(2)*+ \otimes SU(2)*-$ 1.
+
+Di conseguenza, tutte le rappresentazioni irriducibili di Lorentz possono essere etichettate da una coppia di numeri semi-interi o interi $(j_-, j_+)$ 1:
+
+\begin{itemize}
+  \item $(0, 0)$: campo \textbf{scalare} (spin 0, dimensione 1) 1.
+  \item $(1/2, 0)$ e $(0, 1/2)$: \textbf{spinori di Weyl} a due componenti (spin 1/2, dimensione 2) 1.
+  \item $(1/2, 0) \oplus (0, 1/2)$: \textbf{spinore di Dirac} a quattro componenti (spin 1/2, dimensione 4) 2, 3.
+  \item $(1/2, 1/2)$: campo \textbf{vettoriale} $A^\mu$ (spin 1, dimensione 4) 1.
+\end{itemize}
+
+\subsection{1. Gli Spinori di Weyl (Chiralità e Fermioni a Massa Nulla)}
+
+Gli spinori di Weyl sono i mattoni irriducibili fondamentali a due componenti complesse con spin 1/2 1. Ne esistono di due tipi distinti a seconda di quale dei due $SU(2)$ è non banale:
+
+\subsubsection{A. Spinore di Weyl Sinistro (Left-handed, $\psi_L$)}
+
+Appartiene alla rappresentazione $(1/2, 0)$ 1. Qui si ha $\vec{J}^+ = 0$, il che implica $\vec{J} = \vec{J}^- = \frac{\vec{\sigma}}{2}$ e $\vec{K} = -i\frac{\vec{\sigma}}{2}$, dove $\sigma^i$ sono le consuete tre matrici di Pauli 1:
+
+$\sigma^1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad \sigma^2 = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad \sigma^3 = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ 1
+
+Sotto una rotazione spaziale di angolo $\vec{\theta}$ e un boost di rapidità $\vec{\eta}$ (con $\vec{v} = \tanh\vec{\eta}$), lo spinore sinistro trasforma come:
+
+$\psi_L \to \Lambda_L \psi_L = \exp\left[\left(-i\vec{\theta} - \vec{\eta}\right)\cdot \frac{\vec{\sigma}}{2} \right] \psi_L$ 2
+
+\subsubsection{B. Spinore di Weyl Destro (Right-handed, $\psi_R$)}
+
+Appartiene alla rappresentazione $(0, 1/2)$ 1. Qui $\vec{J}^- = 0$, quindi $\vec{J} = \vec{J}^+ = \frac{\vec{\sigma}}{2}$ e $\vec{K} = +i\frac{\vec{\sigma}}{2}$ 1. La sua legge di trasformazione differisce solo per il segno del boost:
+
+$\psi_R \to \Lambda_R \psi_R = \exp\left[\left(-i\vec{\theta} + \vec{\eta}\right)\cdot \frac{\vec{\sigma}}{2} \right] \psi_R$ 2
+
+\begin{itemize}
+  \item \textbf{Intuizione fisica}: nota che sotto pure rotazioni spaziali ($\vec{\eta} = 0$), $\psi_L$ e $\psi_R$ trasformano esattamente nello stesso modo con la matrice unitaria $\exp(-i\vec{\theta}\cdot\vec{\sigma}/2)$ 2. La differenza tra "sinistro" e "destro" si manifesta unicamente sotto i boost relativistici ($\vec{\eta} \neq 0$): $\Lambda_L$ e $\Lambda_R$ non sono matrici unitarie ma soddisfano $\Lambda_L^\dagger = \Lambda_R^{-1}$ 2, 4.
+\end{itemize}
+
+\subsubsection{C. Equazioni del Moto e Lagrangiana di Weyl}
+
+Definendo i quadrivettori di matrici $2 \times 2$:
+
+$\sigma^\mu \equiv (1, \vec{\sigma}), \qquad \bar{\sigma}^\mu \equiv (1, -\vec{\sigma})$ 3, 5
+
+le densità Lagrangiane invarianti di Lorentz per fermioni liberi a massa nulla sono:
+
+$\mathcal{L}_L = i \psi_L^\dagger \bar{\sigma}^\mu \partial_\mu \psi_L$ 4
+
+$\mathcal{L}_R = i \psi_R^\dagger \sigma^\mu \partial_\mu \psi_R$ 5
+
+Le relative equazioni di Eulero-Lagrange (chiamate \textbf{equazioni di Weyl}) sono:
+
+$i\bar{\sigma}^\mu \partial_\mu \psi_L = 0 \implies (\partial_0 - \vec{\sigma}\cdot\vec{\nabla})\psi_L = 0$ 3, 6
+
+$i\sigma^\mu \partial_\mu \psi_R = 0 \implies (\partial_0 + \vec{\sigma}\cdot\vec{\nabla})\psi_R = 0$ 3, 5
+
+Inserendo onde piane a energia positiva $e^{-iEt + i\vec{p}\cdot\vec{x}}$ (con $E = |\vec{p}|$ poiché $m=0$), le equazioni diventano 5, 6:
+
+$\frac{\vec{\sigma}\cdot\vec{p}}{E} u_L = -u_L \implies \left(\hat{p}\cdot\vec{J}\right) u_L = -\frac{1}{2} u_L$ 6
+
+$\frac{\vec{\sigma}\cdot\vec{p}}{E} u_R = +u_R \implies \left(\hat{p}\cdot\vec{J}\right) u_R = +\frac{1}{2} u_R$ 5
+
+L'operatore $\hat{p}\cdot\vec{J}$ è l'\textbf{elicità} (la proiezione dello spin lungo la direzione del moto) 5, 6:
+
+\begin{itemize}
+  \item Lo spinore di Weyl sinistro $\psi_L$ ha \textbf{elicità definita $-1/2$} (spin antiparallelo al moto) 6.
+  \item Lo spinore di Weyl destro $\psi_R$ ha \textbf{elicità definita $+1/2$} (spin parallelo al moto) 5.
+\end{itemize}
+
+\subsubsection{D. Coniugazione di Carica per Weyl}
+
+Dato uno spinore sinistro $\psi_L$, possiamo costruire uno spinore che trasforma a tutti gli effetti come uno spinore destro prendendone il complesso coniugato e moltiplicando per la matrice metrica spinoriale $i\sigma^2$ 2:
+
+$\psi_L^c \equiv i\sigma^2 \psi_L^* \quad \text{trasforma come uno spinore di Weyl destro}$ 2
+
+$\psi_R^c \equiv -i\sigma^2 \psi_R^* \quad \text{trasforma come uno spinore di Weyl sinistro}$ 2
+
+\subsubsection{E. Perché uno spinore di Weyl da solo non basta per QED o QCD? (La Parità)}
+
+Sotto la trasformazione discreta di \textbf{parità spaziale} $P$, il tempo rimane invariato ma le coordinate spaziali si invertono: $t \to t$, $\vec{x} \to -\vec{x}$ 2. Di conseguenza, l'impulso inverte il segno ($\vec{p} \to -\vec{p}$), mentre il momento angolare (pseudovettore) rimane inalterato ($\vec{J} \to \vec{J}$) 2.
+
+I generatori di boost cambiano segno: $\vec{K} \to -\vec{K}$ 2.
+
+Ne segue che:
+
+$\vec{J}^\pm = \frac{\vec{J} \pm i\vec{K}}{2} \ \xrightarrow{P} \ \frac{\vec{J} \mp i\vec{K}}{2} = \vec{J}^\mp$ 2
+
+La parità scambia le due algebre $SU(2)*+ \leftrightarrow SU(2)*-$: \textbf{sotto parità uno spinore nella rappresentazione $(1/2, 0)$ viene trasformato in uno spinore nella rappresentazione $(0, 1/2)$} 2!
+
+$P: \psi_L \longleftrightarrow \psi_R$ 2
+
+Poiché l'interazione elettromagnetica (QED) e l'interazione forte (QCD) conservano la parità, le loro Lagrangiane non possono contenere soltanto $\psi_L$ o $\psi_R$, ma \textbf{devono necessariamente contenere entrambi} 2.
+
+\subsection{2. Gli Spinori di Dirac (Fermioni Carichi e Massivi)}
+
+Per costruire una teoria invariante per parità che possa descrivere particelle massive dotate di carica elettrica conservata (come l'elettrone), combiniamo uno spinore di Weyl sinistro e uno destro in un unico \textbf{spinore di Dirac a 4 componenti} 2, 3:
+
+$\Psi(x) \equiv \begin{pmatrix} \psi_L(x) \\ \psi_R(x) \end{pmatrix}$ 3
+
+Questa formulazione è nota come \textbf{base chirale} (o base di Weyl) 3.
+
+\subsubsection{A. Il Termine di Massa di Dirac}
+
+Perché una particella massiva richiede sia $\psi_L$ sia $\psi_R$?
+
+Proviamo a scrivere un termine di massa invariante di Lorentz accoppiando uno spinore con se stesso:
+
+Sotto un boost puro, $\psi_L^\dagger \psi_L \to \psi_L^\dagger \Lambda_L^\dagger \Lambda_L \psi_L$. Ma $\Lambda_L^\dagger \neq \Lambda_L^{-1}$, quindi $\psi_L^\dagger \psi_L$ non è uno scalare di Lorentz 2, 4!
+
+Al contrario, ricordando che $\Lambda_R^\dagger \Lambda_L = 1$ e $\Lambda_L^\dagger \Lambda_R = 1$, la combinazione mista incrociata è un perfetto scalare di Lorentz 4:
+
+$\psi_L^\dagger \psi_R \to \psi_L^\dagger (\Lambda_L^\dagger \Lambda_R) \psi_R = \psi_L^\dagger \psi_R$ 4
+
+La \textbf{densità Lagrangiana di Dirac} libera per un campo di massa $m$ è 4:
+
+$\mathcal{L}_{Dirac} = i\psi_L^\dagger \bar{\sigma}^\mu \partial_\mu \psi_L + i\psi_R^\dagger \sigma^\mu \partial_\mu \psi_R - m \left( \psi_L^\dagger \psi_R + \psi_R^\dagger \psi_L \right)$ 4
+
+Le equazioni del moto accoppiate risultano 3:
+
+$i\bar{\sigma}^\mu \partial_\mu \psi_L = m \psi_R$ 3
+
+$i\sigma^\mu \partial_\mu \psi_R = m \psi_L$ 3
+
+\begin{itemize}
+  \item \textbf{Intuizione fisica fondamentale}: la massa $m$ agisce come un ponte cinematico che \textbf{converte continuamente uno stato sinistro in uno destro e viceversa} 3. Se una particella ha massa, non viaggia alla velocità della luce: puoi sempre fare un boost relativistico e sorpassarla, vedendo il suo momento invertirsi mentre lo spin rimane immutato, trasformando la sua elicità da sinistra a destra 7. Per questo particelle massive non possono essere descritte da un solo spinore di Weyl 3.
+\end{itemize}
+
+\subsubsection{B. Matrici Gamma e Algebra di Clifford}
+
+Riscriviamo la Lagrangiana in forma compatta e manifestamente covariante introducendo le matrici $4 \times 4$ di Dirac $\gamma^\mu$ nella base chirale 3:
+
+$\gamma^\mu \equiv \begin{pmatrix} 0 & \sigma^\mu \\ \bar{\sigma}^\mu & 0 \end{pmatrix} \implies \gamma^0 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad \gamma^i = \begin{pmatrix} 0 & \sigma^i \\ -\sigma^i & 0 \end{pmatrix}$ 3
+
+Esse soddisfano l'\textbf{algebra di Clifford}:
+
+$\{\gamma^\mu, \gamma^\nu\} \equiv \gamma^\mu \gamma^\nu + \gamma^\nu \gamma^\mu = 2g^{\mu\nu}\mathbb{I}_{4\times 4}$ 3
+
+Definendo lo spinore aggiunto di Dirac $\bar{\Psi} \equiv \Psi^\dagger \gamma^0 = (\psi_R^\dagger, \psi_L^\dagger)$, la Lagrangiana diventa 3:
+
+$\mathcal{L}_{Dirac} = \bar{\Psi} (i\gamma^\mu \partial_\mu - m) \Psi$ 3
+
+da cui discende la celebre \textbf{equazione di Dirac}:
+
+$(i\gamma^\mu \partial_\mu - m)\Psi(x) = 0$ 3
+
+Applicando l'operatore $(i\gamma^\nu \partial_\nu + m)$ a sinistra e usando l'algebra di Clifford, si dimostra immediatamente che ogni singola componente di $\Psi$ soddisfa l'equazione di Klein-Gordon: $(\square + m^2)\Psi(x) = 0$ 3.
+
+\subsubsection{C. La Matrice $\gamma^5$ e i Proiettori Chirali}
+
+Definiamo la quinta matrice gamma (invariante di Lorentz) 3, 8:
+
+$\gamma^5 \equiv i\gamma^0\gamma^1\gamma^2\gamma^3 = \begin{pmatrix} -\mathbb{I}_{2\times 2} & 0 \\ 0 & \mathbb{I}_{2\times 2} \end{pmatrix}$ 3
+
+Proprietà fondamentali di $\gamma^5$ 8:
+
+$(\gamma^5)^\dagger = \gamma^5, \qquad (\gamma^5)^2 = \mathbb{I}_{4\times 4}, \qquad \{\gamma^5, \gamma^\mu\} = 0$ 8
+
+Gli operatori di proiezione chirale sono definiti da 9, 10:
+
+$P_L \equiv \frac{1 - \gamma^5}{2} = \begin{pmatrix} \mathbb{I} & 0 \\ 0 & 0 \end{pmatrix}, \qquad P_R \equiv \frac{1 + \gamma^5}{2} = \begin{pmatrix} 0 & 0 \\ 0 & \mathbb{I} \end{pmatrix}$ 9, 10
+
+Essi soddisfano $P_L^2 = P_L$, $P_R^2 = P_R$, $P_L P_R = 0$ e $P_L + P_R = \mathbb{I}$ 10. Quando agiscono sullo spinore di Dirac a 4 componenti, proiettano esattamente le due metà di Weyl 9:
+
+$P_L \Psi = \begin{pmatrix} \psi_L \\ 0 \end{pmatrix}, \qquad P_R \Psi = \begin{pmatrix} 0 \\ \psi_R \end{pmatrix}$ 9
+
+\subsection{3. Gli Spinori di Majorana (Fermioni Autoconiugati)}
+
+Un elettrone possiede una carica elettrica conservata e differisce dal positrone 11. Ma cosa succede se un fermione di spin 1/2 è elettricamente neutro (come potrebbe essere il neutrino nel Modello Standard esteso o il neutralino nella supersimmetria)?
+
+Ettore Majorana dimostrò nel 1937 che è possibile dare massa a un fermione di spin 1/2 \textbf{utilizzando un solo spinore di Weyl a due componenti $\psi_L$} 8!
+
+L'idea chiave è identificare la componente destra necessaria per la massa con la coniugata di carica della componente sinistra 8:
+
+$\psi_R \equiv \psi_L^c = i\sigma^2 \psi_L^*$ 2, 8
+
+Sostituendo nell'equazione di moto accoppiata $i\bar{\sigma}^\mu \partial_\mu \psi_L = m\psi_R$, otteniamo l'\textbf{equazione di Majorana} a due componenti 8:
+
+$i\bar{\sigma}^\mu \partial_\mu \psi_L = i m \sigma^2 \psi_L^*$ 8
+
+Se costruiamo lo spinore a 4 componenti associato:
+
+$\Psi_M \equiv \begin{pmatrix} \psi_L \\ i\sigma^2 \psi_L^* \end{pmatrix}$
+
+notiamo che soddisfa identicamente la condizione di realtà di Majorana 8:
+
+$\Psi_M = \Psi_M^c \equiv C \bar{\Psi}_M^T$
+
+dove $C = i\gamma^2\gamma^0$ è la matrice di coniugazione di carica. \textbf{Uno spinore di Majorana coincide con la propria antiparticella} 8!
+
+\begin{itemize}
+  \item \textbf{Conseguenza cruciale per l'esame}: la Lagrangiana di Majorana non è invariante sotto la trasformazione di fase globale $U(1)$ $\psi_L \to e^{i\alpha}\psi_L$ (poiché il termine di massa contiene $\psi_L \psi_L$ anziché $\psi_L^\dagger \psi_L$) 8. I fermioni di Majorana \textbf{non possono avere alcuna carica elettrica o numero quantico conservato} ($Q=0$) 8.
+\end{itemize}
+
+\subsection{4. Soluzioni a Onde Piane: Gli Spinori $u(p)$ e $v(p)$}
+
+Quantizzando il campo di Dirac tramite relazioni di anticommutazione a tempi uguali (ETACR) $\{\Psi_\alpha(\vec{x},t), \Psi_\beta^\dagger(\vec{y},t)\} = \delta_{\alpha\beta}\delta^{(3)}(\vec{x}-\vec{y})$, espandiamo il campo in onde piane 12, 13:
+
+$\Psi(x) = \int \frac{d^3p}{(2\pi)^3 \sqrt{2E_p}} \sum_{r=1,2} \left[a_r(\vec{p}) u_r(p) e^{-ip\cdot x} + b_r^\dagger(\vec{p}) v_r(p) e^{ip\cdot x} \right]_{p^0=E_p}$ 12, 14
+
+dove:
+
+\begin{itemize}
+  \item $a_r(\vec{p})$ distrugge un fermione con momento $\vec{p}$, spin $r$ e carica $+1$ 11, 12.
+  \item $b_r^\dagger(\vec{p})$ crea un antifermione con momento $\vec{p}$, spin $r$ e carica $-1$ 11, 12.
+  \item $u_r(p)$ sono gli spinori a \textbf{energia positiva} (descrivono particelle) 9, 14.
+  \item $v_r(p)$ sono gli spinori a \textbf{energia negativa} (descrivono antiparticelle) 9, 14.
+\end{itemize}
+
+Sostituendo l'espansione nell'equazione di Dirac $(i\gamma^\mu \partial_\mu - m)\Psi = 0$, le derivate $\partial_\mu$ applicate agli esponenziali producono 3, 9:
+
+\begin{itemize}
+  \item Per $u_r(p) e^{-ip\cdot x}$: $\partial_\mu \to -ip_\mu \implies (\gamma^\mu p_\mu - m)u_r(p) = 0$ 9.
+  \item Per $v_r(p) e^{ip\cdot x}$: $\partial_\mu \to +ip_\mu \implies (-\gamma^\mu p_\mu - m)v_r(p) = 0 \implies (\gamma^\mu p_\mu + m)v_r(p) = 0$ 9.
+\end{itemize}
+
+Usando la notazione di Feynman $\not{p} \equiv \gamma^\mu p_\mu$, le equazioni algebriche dello spazio dei momenti sono:
+
+$(\not{p} - m)u_r(p) = 0$ 9
+
+$(\not{p} + m)v_r(p) = 0$ 9
+
+e prendendo l'aggiunto di Dirac ($\bar{u} \equiv u^\dagger \gamma^0$):
+
+$\bar{u}_r(p)(\not{p} - m) = 0, \qquad \bar{v}_r(p)(\not{p} + m) = 0$
+
+\subsubsection{Forma Esplicita degli Spinori nella Base Standard (di Dirac-Pauli)}
+
+Nella base standard (comoda per il limite non relativistico), le matrici gamma sono 9:
+
+$\gamma^0 = \begin{pmatrix} \mathbb{I} & 0 \\ 0 & -\mathbb{I} \end{pmatrix}, \qquad \gamma^i = \begin{pmatrix} 0 & \sigma^i \\ -\sigma^i & 0 \end{pmatrix}$ 9
+
+Risolvendo l'equazione algebrica $(\gamma^0 E_p - \vec{\gamma}\cdot\vec{p} - m)u = 0$, gli spinori a 4 componenti normalizzati valgono 9, 14:
+
+$u_r(p) = \sqrt{E_p + m} \begin{pmatrix} \chi_r \\ \frac{\vec{\sigma}\cdot\vec{p}}{E_p + m} \chi_r \end{pmatrix}, \qquad v_r(p) = \sqrt{E_p + m} \begin{pmatrix} \frac{\vec{\sigma}\cdot\vec{p}}{E_p + m} \chi_r \\ \chi_r \end{pmatrix}$ 14
+
+dove $\chi_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ (spin up) e $\chi_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ (spin down) formano una base ortonormale a due componenti $\chi_r^\dagger \chi_s = \delta_{rs}$ 14, 15.
+
+\subsubsection{Condizioni di Ortonormalizzazione Covariante}
+
+Moltiplicando esplicitamente le componenti:
+
+$\bar{u}_r(p) u_s(p) = 2m \delta_{rs}$
+
+$\bar{v}_r(p) v_s(p) = -2m \delta_{rs}$
+
+$\bar{u}_r(p) v_s(p) = 0, \qquad \bar{v}r(p) u_s(p) = 0$*
+
+\textit{mentre per i prodotti hermitiani (densità di probabilità):}
+
+*$u_r^\dagger(p) u_s(p) = 2E_p \delta{rs}, \qquad v_r^\dagger(p) v_s(p) = 2E_p \delta_{rs}$
+
+\subsection{5. Relazioni di Completezza per $u(p)$ e $v(p)$}
+
+Quando negli esperimenti di collisione (come $e^- e^+ \to \mu^- \mu^+$ in QED) i fasci non sono polarizzati, non possiamo misurare lo spin delle singole particelle iniziali e finali. Dobbiamo mediare sugli spin iniziali e \textbf{sommare su tutti i possibili stati di spin finali $r=1,2$} 16, 17.
+
+A questo scopo servono le \textbf{relazioni di completezza (o di somma sugli spin)}, che trasformano prodotti tensoriali di spinori in matrici $4 \times 4$:
+
+$\sum_{r=1,2} u_r(p) \bar{u}_r(p) = \not{p} + m$ 13*
+
+*$\sum_{r=1,2} v_r(p) \bar{v}_r(p) = \not{p} - m$
+
+\subsubsection{Dimostrazione Semplice e Rigorosa (Ideale per l'Orale)}
+
+Dimostriamo la prima relazione; la seconda si ottiene analogamente.
+
+1.  \textbf{Passo 1: Verifichiamo la formula nel sistema di quiete del fermione ($\vec{p} = 0$)} 15.
+2.  Nel sistema a riposo, l'energia coincide con la massa: $E_p = m$ e $\not{p} = \gamma^0 m$.
+3.  Gli spinori si riducono a 14, 15:
+4.  $u_1(\vec{0}) = \sqrt{2m} \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}, \qquad u_2(\vec{0}) = \sqrt{2m} \begin{pmatrix} 0 \\ 1 \\ 0 \\ 0 \end{pmatrix}$ 14, 15
+5.  Ricordando che $\bar{u} = u^\dagger \gamma^0$ e che nella base standard $\gamma^0 = \text{diag}(1, 1, -1, -1)$, abbiamo $\bar{u}_r(\vec{0}) = u_r^\dagger(\vec{0})$ (poiché le componenti basse sono zero) 9:
+6.  $\bar{u}_1(\vec{0}) = \sqrt{2m} (1, 0, 0, 0), \qquad \bar{u}_2(\vec{0}) = \sqrt{2m} (0, 1, 0, 0)$
+7.  Calcoliamo la matrice $4 \times 4$ data dalla somma diadica:
+8.  $\sum_{r=1,2} u_r(\vec{0}) \bar{u}_r(\vec{0}) = 2m \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix} + 2m \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix} = 2m \begin{pmatrix} \mathbb{I}_{2\times 2} & 0 \\ 0 & 0 \end{pmatrix}$
+9.  D'altra parte, calcoliamo la matrice $\not{p} + m$ a riposo:
+10. $\not{p} + m = m\gamma^0 + m\mathbb{I} = m \begin{pmatrix} \mathbb{I} & 0 \\ 0 & -\mathbb{I} \end{pmatrix} + m \begin{pmatrix} \mathbb{I} & 0 \\ 0 & \mathbb{I} \end{pmatrix} = \begin{pmatrix} 2m\mathbb{I} & 0 \\ 0 & 0 \end{pmatrix} = 2m \begin{pmatrix} \mathbb{I}_{2\times 2} & 0 \\ 0 & 0 \end{pmatrix}$
+11. Nel sistema di quiete l'identità $\sum_r u_r \bar{u}_r = \not{p} + m$ è \textbf{esattamente verificata}.
+12. \textbf{Passo 2: Estensione per invarianza di Lorentz a un generico impulso $\vec{p}$} 7.
+13. Poiché sia il membro di sinistra $\sum_r u_r(p)\bar{u}_r(p)$ sia il membro di destra $\not{p} + m$ trasformano nello stesso modo sotto trasformazioni di Lorentz ($M \to \Lambda_{1/2} M \Lambda_{1/2}^{-1}$), un'uguaglianza tensoriale valida nel sistema a riposo \textbf{è valida in qualsiasi sistema di riferimento inerziale} ottenuto tramite un boost arbitrario!
+14. \textbf{Verifica algebrica immediata (Metodo dei Proiettori)}:
+15. Notiamo che l'operatore proiettore $\frac{\not{p} + m}{2m}$ ha proprietà notevoli:
+16. $\left(\frac{\not{p} + m}{2m}\right)^2 = \frac{\not{p}^2 + 2m\not{p} + m^2}{4m^2} = \frac{m^2 + 2m\not{p} + m^2}{4m^2} = \frac{2m(\not{p} + m)}{4m^2} = \frac{\not{p} + m}{2m}$
+17. (poiché $\not{p}^2 = p^2 = m^2$).
+18. Inoltre:
+19. $\left(\frac{\not{p} + m}{2m}\right) u_r(p) = \frac{m + m}{2m} u_r(p) = u_r(p)$
+20. $\left(\frac{\not{p} + m}{2m}\right) v_r(p) = \frac{-m + m}{2m} v_r(p) = 0$
+21. Dunque $\frac{\not{p} + m}{2m}$ è il \textbf{proiettore sullo spazio degli stati a energia positiva}. Moltiplicato per la normalizzazione $2m$, restituisce esattamente $\sum_r u_r(p)\bar{u}_r(p) = \not{p} + m$.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+Caratteristica,Spinore di Weyl,Spinore di Dirac,Spinore di Majorana
+
+Componenti complesse,2 componenti,4 componenti,4 componenti (ma solo 2 gradi di libertà reali indipendenti)
+
+Rappresentazione di Lorentz,"Irriducibile: $(1/2, 0)$ oppure $(0, 1/2)$ 1","Riducibile: $(1/2, 0) \oplus (0, 1/2)$ 2, 3",Riducibile vincolata: $\Psi_M = \Psi_M^c$ 8
+
+Invarianza di Parità ($P$),Violata (la parità scambia Left con Right) 2,Conservata (include sia Left sia Right) 2,Può conservare la parità
+
+Massa,"Solo massless ($m=0$) 3, 6","Massivo o massless ($m \neq 0$) 3, 4",Massivo con termine di Majorana ($m \neq 0$) 8
+
+Carica $U(1)$ conservata,Può trasportare cariche,"Sì ($Q = \pm 1$, particella $\neq$ antiparticella) 11",No ($Q = 0$): la particella coincide con l'antiparticella 8
+
+Esempio fisico,"Neutrini nel MS originale (approx), frazioni chirali","Elettrone, muone, quark 11, 18","Neutrini massivi (ipotesi see-saw), neutralini SUSY"
+
+\subsubsection{Tavola Rapida delle Relazioni di Completezza e Proprietà degli Spinori}
+
+Formula,Risultato Matematico,Significato Fisico
+
+Equazione per $u(p)$,$(\not{p} - m)u_r(p) = 0$ 9,"Stati a energia positiva (particelle on-shell) 9, 12"
+
+Equazione per $v(p)$,$(\not{p} + m)v_r(p) = 0$ 9,"Stati a energia negativa (antiparticelle on-shell) 9, 12"
+
+Normalizzazione di $u$,$\bar{u}r(p)u_s(p) = 2m\delta{rs}$,Densità scalare invariante di Lorentz
+
+Normalizzazione di $v$,$\bar{v}r(p)v_s(p) = -2m\delta{rs}$,Il segno meno riflette il mare di Dirac
+
+Completezza particelle,"$\sum_{r=1,2} u_r(p)\bar{u}_r(p) = \not{p} + m$ 13","Proiettore a energia positiva per sezioni d'urto 16, 17"
+
+Completezza antiparticelle,"$\sum_{r=1,2} v_r(p)\bar{v}_r(p) = \not{p} - m$",Proiettore a energia negativa per sezioni d'urto
+
+Quando vuoi, possiamo concludere il Modulo 1 con la \textbf{Domanda 1.5: Propagatori nello spazio delle coordinate $\Delta_F(x)$ e $S_F(x)$ \& PROBLEMA 7}.

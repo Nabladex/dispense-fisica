@@ -1,0 +1,345 @@
+\section{3.6 Teorema di Furry}
+
+\subsection{Quadro Concettuale: Che cos'è il Teorema di Furry e da dove nasce?}
+
+Prima di sporcarci le mani con l'algebra delle matrici gamma, capiamo il \textbf{principio fisico generale}.
+
+In elettrodinamica quantistica esiste una simmetria discreta fondamentale: la \textbf{coniugazione di carica} ($C$), che trasforma ogni particella nella sua antiparticella (l'elettrone nel positrone e viceversa) invertendo il segno della carica elettrica:
+
+$e \longrightarrow -e$
+
+Cosa succede al campo del fotone $A_\mu(x)$ sotto coniugazione di carica?
+
+Poiché il fotone è accoppiato alla corrente elettromagnetica dei fermioni $j^\mu = e \bar{\psi}\gamma^\mu\psi$, e la corrente inverte il proprio segno sotto scambio materia-antimateria ($C j^\mu C^{-1} = -j^\mu$), anche il campo del fotone deve essere \textbf{dispari} sotto parità di carica 1, 2:
+
+$C A_\mu(x) C^{-1} = - A_\mu(x)$
+
+Diciamo quindi che il fotone ha \textbf{parità di carica negativa}: $C = -1$.
+
+Il vuoto quantistico della QED $|\Omega\rangle$ è uno stato puro privo di cariche, ed è simmetrico sotto coniugazione di carica:
+
+$C |\Omega\rangle = |\Omega\rangle$
+
+Ora prendiamo un processo qualunque in cui un certo numero $n$ di fotoni interagisce con un loop chiuso di fermioni nel vuoto (ampiezza a $n$ fotoni):
+
+$\langle \Omega | TA_{\mu_1}(x_1) \dots A_{\mu_n}(x_n) | \Omega \rangle$
+
+Inseriamo l'operatore unitario $C^\dagger C = \mathbb{I}$:
+
+$\langle \Omega | C^\dagger C \, TA_{\mu_1} \dots A_{\mu_n} \, C^\dagger C | \Omega \rangle = \langle \Omega | T(C A_{\mu_1} C^\dagger) \dots (C A_{\mu_n} C^\dagger) | \Omega \rangle$
+
+Poiché ogni singolo fotone cambia segno ($C A_{\mu_i} C^\dagger = - A_{\mu_i}$), estraiamo un segno meno per ogni fotone presente:
+
+$= (-1)^n \langle \Omega | TA_{\mu_1}(x_1) \dots A_{\mu_n}(x_n) | \Omega \rangle$
+
+Uguagliando il primo e l'ultimo membro:
+
+$\mathcal{M}^{(n)} = (-1)^n \mathcal{M}^{(n)}$
+
+\begin{itemize}
+  \item Se $n$ è \textbf{pari} ($n = 2, 4, \dots$): $(-1)^n = +1$, l'ampiezza può essere diversa da zero (è il caso della polarizzazione del vuoto a 2 fotoni che abbiamo calcolato nel Problema 8, o del photon-photon scattering a 4 fotoni).
+  \item Se $n$ è \textbf{dispari} ($n = 1, 3, 5, \dots$): $(-1)^n = -1 \implies \mathcal{M}^{(n)} = -\mathcal{M}^{(n)} \implies \mathbf{\mathcal{M}^{(n)} = 0}$!
+\end{itemize}
+
+Questo è il \textbf{Teorema di Furry}:
+
+\textit{Qualsiasi diagramma di Feynman (o somma di diagrammi) in QED contenente un loop chiuso di fermioni a cui è attaccato un numero DISPARI di fotoni esterni si annulla identicamente.}
+
+Una conseguenza sperimentale nota: il pione neutro può decadere in due fotoni ($\pi^0 \to \gamma\gamma$), ma il decadimento in tre fotoni ($\pi^0 \to 3\gamma$) è rigorosamente proibito per parità di carica!
+
+\subsection{Risoluzione Integrale del PROBLEMA 9}
+
+Il \textbf{Problema 9} (dal foglio d'esame \textit{Problems and Topics}) chiede di verificare questo teorema \textbf{non} con considerazioni astratte di teoria dei gruppi, ma \textbf{tramite l'uso esplicito delle regole di Feynman di QED} 3.
+
+\textbf{Testo del Problema 9:}
+
+\textit{By explicit use of the Feynman rules in QED, show:}
+
+\textit{(i) that the diagram in Fig. 2a vanishes;}
+
+\textit{(ii) that the sum of the two diagrams in Figs. 2b and Fig. 2c vanishes.}
+
+\textit{Do not assign any polarization vectors or propagators to the photon lines, that is, consider the "amputated diagrams". The photon lines can be off-shell.}
+
+\subsection{PARTE (i): Il Diagramma Tadpole a 1 Fotone (Fig. 2a)}
+
+Il diagramma in Fig. 2a (chiamato graficamente \textit{tadpole}, o "girino") è costituito da una singola linea fotonica esterna con quadrimpulso $k$ e indice di Lorentz $\mu$ che si innesta su un loop fermionico chiuso con impulso interno $\ell$ 3.
+
+\subsubsection{1. Cinematica e Regole di Feynman}
+
+Per la conservazione del quadrimpulso al vertice, il momento del fotone deve essere pari al momento che entra nel vertice meno quello che esce 4:
+
+$\ell - \ell = 0 \implies k = 0$
+
+Quindi il fotone può portare solo momento trasferito nullo: $k=0$.
+
+Scriviamo l'ampiezza amputata $i\Gamma^\mu$ applicando le regole di Feynman di QED 4:
+
+1.  Un vertice di interazione fotone-fermione: $-ie\gamma^\mu$ 4.
+2.  Un propagatore fermionico interno con impulso $\ell$: $S_F(\ell) = \frac{i}{\not{\ell} - m + i\epsilon} = \frac{i(\not{\ell} + m)}{\ell^2 - m^2 + i\epsilon}$ 4.
+3.  Un fattore $(-1)$ globale dovuto al loop chiuso di fermioni 4.
+4.  La traccia sulle matrici di Dirac $\text{Tr}\dots$, poiché il loop si richiude su se stesso 5-7.
+5.  L'integrazione sull'impulso non vincolato del loop $\int \frac{d^4\ell}{(2\pi)^4}$ 4.
+
+L'espressione analitica è:
+
+$i\Gamma^\mu = - (-1) \int \frac{d^4\ell}{(2\pi)^4} \text{Tr}\left[(-ie\gamma^\mu) \frac{i(\not{\ell} + m)}{\ell^2 - m^2 + i\epsilon} \right]$
+
+$= -e \int \frac{d^4\ell}{(2\pi)^4} \frac{\text{Tr}\gamma^\mu (\not{\ell} + m)}{\ell^2 - m^2 + i\epsilon}$
+
+\subsubsection{2. Calcolo della Traccia}
+
+Sviluppiamo la traccia a numeratore 7:
+
+$\text{Tr}\gamma^\mu (\not{\ell} + m) = \text{Tr}\gamma^\mu \not{\ell} + m \text{Tr}\gamma^\mu$
+
+Ricordiamo le proprietà elementari delle matrici di Dirac:
+
+\begin{itemize}
+  \item La traccia di una singola matrice gamma è identicamente nulla: $\text{Tr}\gamma^\mu = 0$.
+  \item La traccia del prodotto di due matrici gamma vale: $\text{Tr}\gamma^\mu \not{\ell} = \ell_\nu \text{Tr}\gamma^\mu \gamma^\nu = 4 \ell^\mu$ 7, 8.
+\end{itemize}
+
+Quindi la traccia si riduce semplicemente a:
+
+$\text{Tr}\gamma^\mu (\not{\ell} + m) = 4\ell^\mu$
+
+\subsubsection{3. Integrazione sull'Impulso: Simmetria Sferica}
+
+Sostituendo il risultato della traccia nell'integrale:
+
+$i\Gamma^\mu = -4e \int \frac{d^4\ell}{(2\pi)^4} \frac{\ell^\mu}{\ell^2 - m^2 + i\epsilon}$
+
+Guardiamo con attenzione la funzione integranda:
+
+\begin{itemize}
+  \item Il denominatore dipende solo da $\ell^2 = (\ell^0)^2 - |\vec{\ell}|^2$, quindi è una funzione \textbf{pari} sotto inversione del quadrimpulso: $\ell \to -\ell$.
+  \item Il numeratore è $\ell^\mu$, che è manifestamente una funzione \textbf{dispari}: $(-\ell)^\mu = -\ell^\mu$.
+\end{itemize}
+
+L'integrale di una funzione dispari esteso su tutto lo spaziotempo simmetrico da $-\infty$ a $+\infty$ si annulla identicamente per simmetria:
+
+$\int \frac{d^4\ell}{(2\pi)^4} \frac{\ell^\mu}{\ell^2 - m^2 + i\epsilon} = 0$
+
+Dunque:
+
+$\mathbf{i\Gamma^\mu = 0}$
+
+Il diagramma tadpole di Fig. 2a \textbf{svanisce identicamente}, dimostrando il punto (i) 3.
+
+\begin{itemize}
+  \item \textbf{Significato Fisico Intuitivo}: Un fotone non può "scaturire dal nulla" nel vuoto o essere assorbito dal vuoto. Se il tadpole fosse non nullo, significherebbe che il vuoto ha un valore di aspettazione $\langle \Omega | A_\mu | \Omega \rangle \neq 0$, ovvero che esiste un campo elettrico o magnetico costante e spontaneo sparso in tutto l'universo, violando sia l'invarianza di Lorentz sia l'invarianza di gauge!
+\end{itemize}
+
+\subsection{PARTE (ii): Il Triangolo a 3 Fotoni (Fig. 2b e Fig. 2c)}
+
+Consideriamo ora una funzione a 3 fotoni (amputata) con tre linee fotoniche esterne off-shell aventi quadrimpulsi entranti $k_1, k_2, k_3$ e indici di Lorentz $\mu, \nu, \rho$ 3:
+
+$k_1 + k_2 + k_3 = 0$
+
+A livello di 1-loop ci sono \textbf{due diagrammi distinti}, mostrati in Fig. 2b e Fig. 2c 3:
+
+\begin{itemize}
+  \item \textbf{Diagramma (b)}: i fermioni circolano lungo il loop in senso \textbf{antiorario}.
+  \item \textbf{Diagramma (c)}: i fermioni circolano lungo il loop in senso \textbf{orario}.
+\end{itemize}
+
+Il testo del problema ci chiede di dimostrare che, mentre ciascun singolo triangolo può essere diverso da zero, \textbf{la loro somma si annulla esattamente} 3:
+
+$\mathcal{M}^{\mu\nu\rho}_{(b)} + \mathcal{M}^{\mu\nu\rho}_{(c)} = 0$
+
+\subsubsection{1. Scrittura delle Regole di Feynman per i Due Diagrammi}
+
+Fissiamo la convenzione dei momenti lungo il loop seguendo la direzione delle frecce fermioniche 4:
+
+1.  \textbf{Nel Diagramma 2b (senso antiorario)} 3:
+2.  Partiamo dal vertice $\mu$ (momento $k_1$ entrante):
+3.  Il fermione esce dal vertice $\mu$ con impulso $\ell$, entra nel vertice $\nu$ (momento $k_2$ entrante).
+4.  Esce dal vertice $\nu$ con impulso $\ell + k_2$, entra nel vertice $\rho$ (momento $k_3$ entrante).
+5.  Esce dal vertice $\rho$ con impulso $\ell + k_2 + k_3 = \ell - k_1$, e si richiude tornando al vertice $\mu$.
+
+L'ampiezza amputata vale (leggendo la linea fermionica a ritroso come imposto dalle regole di Feynman) 4:
+
+$\mathcal{M}^{\mu\nu\rho}_{(b)} = - (-ie)^3 \int \frac{d^4\ell}{(2\pi)^4} \text{Tr}\left[\gamma^\mu S_F(\ell - k_1) \gamma^\rho S_F(\ell + k_2) \gamma^\nu S_F(\ell) \right]$
+
+dove $S_F(p) = \frac{i}{\not{p} - m + i\epsilon}$ è il propagatore fermionico 4.
+
+\begin{itemize}
+  \item \textbf{Nel Diagramma 2c (senso orario)} 3:
+  \item La freccia del loop è invertita 3. I vertici vengono incontrati nell'ordine inverso ($\mu \to \nu \to \rho$ scambiati):
+  \item $\mathcal{M}^{\mu\nu\rho}_{(c)} = - (-ie)^3 \int \frac{d^4\ell}{(2\pi)^4} \text{Tr}\left[\gamma^\mu S_F(\ell) \gamma^\nu S_F(\ell + k_2) \gamma^\rho S_F(\ell - k_1) \right]$
+\end{itemize}
+
+\subsubsection{2. Lo Strumento Chiave: La Matrice di Coniugazione di Carica $C$}
+
+Come facciamo a collegare la traccia di matrici in ordine inverso alla traccia in ordine diretto?
+
+Usiamo la \textbf{matrice di Dirac di coniugazione di carica} $C$.
+
+Ricordiamo le proprietà fondamentali di $C$ nello spazio degli spinori:
+
+1.  $C$ è una matrice unitaria antisimmetrica: $C^\dagger = C^{-1} = -C^T$.
+2.  Quando $C$ agisce su una matrice gamma, la \textbf{traspone} e le cambia segno:
+3.  $C \gamma^\mu C^{-1} = - (\gamma^\mu)^T$
+
+Cosa succede se applichiamo questa trasformazione al \textbf{propagatore fermionico} $S_F(p) = \frac{i}{\not{p} - m}$?
+
+Calcoliamo:
+
+$C S_F(p) C^{-1} = C \frac{i}{p_\mu \gamma^\mu - m} C^{-1} = \frac{i}{p_\mu (C \gamma^\mu C^{-1}) - m} = \frac{i}{- p_\mu (\gamma^\mu)^T - m}$
+
+Raccogliendo la trasposizione:
+
+$= \left( \frac{i}{- \not{p} - m} \right)^T = S_F(-p)^T$
+
+Abbiamo scoperto l'identità algebrica:
+
+$\mathbf{C S_F(p) C^{-1} = S_F(-p)^T}$
+
+\subsubsection{3. Manipolazione della Traccia del Diagramma (c)}
+
+Prendiamo la traccia dentro l'integrale del diagramma 2c 3:
+
+$T_{(c)} = \text{Tr}\left[\gamma^\mu S_F(\ell) \gamma^\nu S_F(\ell + k_2) \gamma^\rho S_F(\ell - k_1) \right]$
+
+Ricordiamo che per qualsiasi matrice $M$, la traccia è invariante per similitudine: $\text{Tr}M = \text{Tr}C M C^{-1}$.
+
+Inseriamo $C^{-1} C = \mathbb{I}$ tra ogni coppia di matrici dentro la traccia:
+
+$T_{(c)} = \text{Tr}\left[(C \gamma^\mu C^{-1}) (C S_F(\ell) C^{-1}) (C \gamma^\nu C^{-1}) (C S_F(\ell + k_2) C^{-1}) (C \gamma^\rho C^{-1}) (C S_F(\ell - k_1) C^{-1}) \right]$
+
+Sostituamo le relazioni trovate:
+
+\begin{itemize}
+  \item Ogni vertice dà: $C \gamma^\alpha C^{-1} = - (\gamma^\alpha)^T$.
+  \item Poiché ci sono 3 vertici ($\mu, \nu, \rho$), otteniamo un fattore $(-1)^3 = -1$.
+  \item Ogni propagatore dà: $C S_F(p) C^{-1} = S_F(-p)^T$.
+\end{itemize}
+
+Raccogliendo il segno meno:
+
+$T_{(c)} = - \text{Tr}\left[ (\gamma^\mu)^T S_F(-\ell)^T (\gamma^\nu)^T S_F(-\ell - k_2)^T (\gamma^\rho)^T S_F(-\ell + k_1)^T \right]$
+
+Ora usiamo una proprietà dell'algebra lineare: \textbf{la traccia di una matrice è uguale alla traccia della sua trasposta}, e la trasposta di un prodotto inverte l'ordine dei fattori:
+
+$(A B C D E F)^T = F^T E^T D^T C^T B^T A^T$
+
+Poiché $[(M)^{T}]^{T} = M$, trasponendo l'intero argomento dentro la traccia \textbf{l'ordine dei fattori si inverte tornando esattamente a quello del diagramma (b)}!
+
+$T_{(c)} = - \text{Tr}\left[S_F(-\ell + k_1) \gamma^\rho S_F(-\ell - k_2) \gamma^\nu S_F(-\ell) \gamma^\mu \right]$
+
+Grazie alla \textbf{proprietà ciclica della traccia} ($\text{Tr}A B C \dots = \text{Tr}B C \dots A$), possiamo spostare l'ultima matrice $\gamma^\mu$ all'inizio:
+
+$T_{(c)} = - \text{Tr}\left[\gamma^\mu S_F(-\ell + k_1) \gamma^\rho S_F(-\ell - k_2) \gamma^\nu S_F(-\ell) \right]$
+
+\subsubsection{4. Cambio di Variabile nell'Integrale di Loop}
+
+Ora rimettiamo questo risultato dentro l'integrale dell'ampiezza $\mathcal{M}_{(c)}$:*
+
+*$\mathcal{M}^{\mu\nu\rho}_{(c)} = - (-ie)^3 \int \frac{d^4\ell}{(2\pi)^4} \left( - \text{Tr}\left[\gamma^\mu S_F(-\ell + k_1) \gamma^\rho S_F(-\ell - k_2) \gamma^\nu S_F(-\ell) \right] \right)$
+
+Eseguiamo il cambio di variabile di integrazione:
+
+$\ell \longrightarrow -\ell'$
+
+La misura di integrazione in uno spazio a 4 dimensioni (o a $d$ dimensioni in regolarizzazione dimensionale) è invariante sotto parità:
+
+$d^4(-\ell') = d^4\ell'$
+
+Sostituendo $\ell = -\ell'$:
+
+\begin{itemize}
+  \item $-\ell \longrightarrow \ell'$
+  \item $-\ell + k_1 \longrightarrow \ell' + k_1 = \ell' - k_2 - k_3$
+  \item $-\ell - k_2 \longrightarrow \ell' - k_2$
+\end{itemize}
+
+Eseguendo infine un banale shift dell'impulso di integrazione $\ell' \to \ell' - k_1$, la sequenza degli impulsi nei propagatori diventa identica a quella del diagramma (b), lasciando intatto il segno meno globale estratto dai tre vertici:
+
+$\mathcal{M}^{\mu\nu\rho}_{(c)} = - \mathcal{M}^{\mu\nu\rho}_{(b)}$
+
+Sommando i due diagrammi di Fig. 2b e Fig. 2c 3:
+
+$\mathbf{\mathcal{M}^{\mu\nu\rho}_{(b)} + \mathcal{M}^{\mu\nu\rho}_{(c)} = 0}$
+
+La somma dei due triangoli a 3 fotoni si annulla identicamente! Questo completa la dimostrazione del punto (ii) del Problema 9 3.
+
+\subsection{Generalizzazione: Il Teorema di Furry a Qualsiasi Ordine $n$}
+
+Questo procedimento vale per \textbf{qualunque} loop fermionico chiuso con $n$ fotoni esterni:
+
+1.  Invertire il verso di circolazione del loop corrisponde ad applicare la matrice di coniugazione di carica $C$ lungo tutto l'anello.
+2.  Ogni vertice con un fotone $\gamma^\mu$ introduce un fattore $-1$: con $n$ vertici, otteniamo $(-1)^n$.
+3.  La trasposizione inverte l'ordine dei propagatori riportandoli nell'ordine originario.
+4.  L'inversione dell'impulso di loop $\ell \to -\ell$ riallinea i quadrimpulsi dei propagatori.
+
+La relazione tra il diagramma con verso orario e quello con verso antiorario è:
+
+$\mathcal{M}_{(anti-orario)} = (-1)^n \mathcal{M}_{(orario)}$
+
+Sommando i due orientamenti:
+
+$\mathcal{M}_{\text{totale}} = \mathcal{M}_{(orario)} + \mathcal{M}_{(anti-orario)} = 1 + (-1)^n \mathcal{M}_{(orario)}$
+
+\begin{itemize}
+  \item Se $n$ è \textbf{pari} (es. $n=2$ per la polarizzazione del vuoto 9):
+  \item $1 + (-1)^n = 1 + 1 = 2 \implies$ i due orientamenti sono uguali e si sommano (questo raddoppia l'ampiezza, motivo per cui nel calcolo di $\Pi^{\mu\nu}$ c'è un solo diagramma moltiplicato per 2 o calcolato direttamente) 5, 9.
+  \item Se $n$ è \textbf{dispari} (es. $n=1$ tadpole, $n=3$ triangolo, $n=5$ pentagono):
+  \item $1 + (-1)^n = 1 - 1 = 0 \implies$ \textbf{i due orientamenti si cancellano a vicenda in modo esatto}!
+\end{itemize}
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{verbatim}
+========================================================================================
+
+                      TEOREMA DI FURRY & RISOLUZIONE PROBLEMA 9
+
+========================================================================================
+
+
+
+1\. ORIGINE FISICA (CONIUGAZIONE DI CARICA C)
+
+   - Corrente elettromagnetica: j^μ = e ψ-bar γ^μ ψ   ===>   C j^μ C⁻¹ = - j^μ
+
+   - Campo fotonico:            C A_μ C⁻¹ = - A_μ  (Parità di carica C = -1)
+
+   - Vuoto invariante:          C |Ω⟩ = |Ω⟩
+
+   - Risultato: I processi con un numero DISPARI di fotoni attaccati a un loop
+
+     chiuso di fermioni sono proibiti: M^(n) = (-1)^n M^(n) = 0 per n dispari.
+
+
+
+2\. PARTE (i): TADPOLE A 1 FOTONE (FIG. 2a)
+
+   - Regola di Feynman:  iΓ^μ ∝ ∫ d⁴ℓ Tr[ γ^μ (ℓ/ + m) ] / (ℓ² - m² + iε)
+
+   - Traccia di Dirac:   Tr[γ^μ ℓ/ + m γ^μ] = 4 ℓ^μ
+
+   - Integrale su ℓ:     ∫ d⁴ℓ [ ℓ^μ / (ℓ² - m²) ] = 0  (integrando dispari su spazio pari).
+
+   - Conclusione:        Il tadpole si annulla identicamente (nessun campo spontaneo nel vuoto).
+
+
+
+3\. PARTE (ii): TRIANGOLO A 3 FOTONI (FIG. 2b + FIG. 2c)
+
+   - Due diagrammi con freccia fermionica opposta (antiorario vs orario).
+
+   - Matrice di coniugazione di carica C:
+
+     * C γ^μ C⁻¹ = - (γ^μ)^T               (3 vertici generano (-1)³ = -1)
+
+     * C S_F(p) C⁻¹ = [ S_F(-p) ]^T
+
+   - Trasponendo la traccia (Tr[M] = Tr[M^T]) si inverte l'ordine dei fattori.
+
+   - Sotto cambio di variabile ℓ ---> -ℓ si ottiene:
+
+     M_(c) = (-1)³ M_(b) = - M_(b)   ===>   M_(b) + M_(c) = 0.
+
+========================================================================================
+\end{verbatim}

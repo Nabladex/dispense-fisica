@@ -1,0 +1,65 @@
+\section{1.5.2 Fisica Quantistica}
+
+Tutte le formule usano esclusivamente il delimitatore \$.
+
+\subsection{1. Rotazione di Wick: Trasformare Oscillazioni in Smorzamenti}
+
+\begin{itemize}
+  \item \textbf{Qual è il problema a monte?} In meccanica quantistica e in QFT lavoriamo con lo spaziotempo di Minkowski, dove i segni tra tempo e spazio sono opposti: $k^2 = k_0^2 - \vec{k}^2$. Gli integrali contengono esponenziali oscillanti del tipo $e^{-ik\cdot x} = e^{-ik_0 t + i\vec{k}\cdot\vec{x}}$ e denominatori con poli reali $k_0 = \pm \sqrt{\vec{k}^2 + m^2}$. Calcolare integrali multivariati a $d$ dimensioni con oscillazioni e poli sull'asse reale è un incubo matematico.
+  \item \textbf{L'idea intuitiva della rotazione di Wick}: Nel piano complesso della variabile $k_0$, la prescrizione $+i\epsilon$ di Feynman sposta leggermente i poli: uno sta appena sotto l'asse reale positivo e l'altro appena sopra l'asse reale negativo. Se ruotiamo l'asse di integrazione del tempo/energia di 90 gradi in senso antiorario ($k_0 = i k_E^0$), non attraversiamo nessun polo!
+  \item \textbf{Cosa cambia matematicamente?} La metrica diventa euclidea (tutti segni positivi): $k^2 = (ik_E^0)^2 - \vec{k}^2 = -( (k_E^0)^2 + \vec{k}^2 ) = -k_E^2$. Il denominatore diventa definito positivo per ogni momento reale: $\frac{1}{k^2 - m^2} \to \frac{1}{-k_E^2 - m^2} = -\frac{1}{k_E^2 + m^2}$. Non ci sono più poli né zeri reali: l'integrale è diventato regolare e a simmetria sferica in $d$ dimensioni.
+\end{itemize}
+
+\subsection{2. Parametrizzazione di Schwinger (Proper-Time): Riconvertire Frazioni in Gaussiane}
+
+\begin{itemize}
+  \item \textbf{Perché si fa?} Nel calcolo di integrali di Feynman hai quasi sempre frazioni con polinomi al denominatore, tipo $\frac{1}{k_E^2 + m^2}$. Gli integrali di frazioni razionali sono difficili, mentre \textbf{gli integrali di esponenziali gaussiani sono i più facili del mondo}, perché si calcolano completando il quadrato.
+  \item \textbf{L'identità di Schwinger}: Prendi il semplice integrale definito: $\int_0^\infty d\alpha \, e^{-\alpha A} = \left[-\frac{e^{-\alpha A}}{A} \right]_0^\infty = \frac{1}{A} \quad (\text{per } A > 0)$. Se poni $A = k_E^2 + m^2$, hai trasformato magicamente un denominatore scomodo in un esponenziale: $\frac{1}{k_E^2 + m^2} = \int_0^\infty d\alpha \, e^{-\alpha(k_E^2 + m^2)}$.
+  \item \textbf{Interpretazione fisica}: Il parametro $\alpha$ ha le dimensioni di un tempo (o di una lunghezza al quadrato). In fisica teorica viene chiamato \textbf{tempo proprio di Schwinger} (proper-time): è come immaginare la particella virtuale che viaggia lungo la sua linea di universo per un "tempo fittizio" $\alpha$.
+\end{itemize}
+
+\subsection{3. Integrale Gaussiano a $d$ dimensioni: Completamento del Quadrato}
+
+\begin{itemize}
+  \item \textbf{Cosa accade inserendo Schwinger?} L'integrale sui momenti euclidei ha all'esponente sia un termine quadratico in $k_E$ sia un termine lineare dato dall'onda piana: $-\alpha k_E^2 + i k_E \cdot x_E$.
+  \item \textbf{Il trucco matematico}: È lo stesso completamento del quadrato che si fa al liceo per le parabole: $a y^2 + b y = a(y + \frac{b}{2a})^2 - \frac{b^2}{4a}$. Qui $a = \alpha$ e $b = -i x_E$, quindi: $-\alpha k_E^2 + i k_E \cdot x_E = -\alpha \left( k_E - \frac{i x_E}{2\alpha} \right)^2 - \frac{x_E^2}{4\alpha}$.
+  \item \textbf{L'integrazione}: Facendo una traslazione della variabile di integrazione $k'_E = k_E - \frac{i x_E}{2\alpha}$ (che non cambia la misura), il pezzo $-\frac{x_E^2}{4\alpha}$ non dipende più da $k_E$ ed esce dall'integrale! Resta solo l'integrale gaussiano standard $\int_{-\infty}^\infty dk \, e^{-\alpha k^2} = \sqrt{\frac{\pi}{\alpha}}$. Essendo lo spazio a $d$ dimensioni, moltiplichi questo fattore $d$ volte: $\left(\sqrt{\frac{\pi}{\alpha}}\right)^d = \pi^{d/2} \alpha^{-d/2}$. In un colpo solo, tutti i vettori di momento $k_E$ sono stati integrati via.
+\end{itemize}
+
+\subsection{4. La Funzione di Bessel Modificata $K_\nu$: Perché Compare Proprio Lei?}
+
+\begin{itemize}
+  \item \textbf{Da dove salta fuori?} Dopo aver integrato su $k_E$, ti rimane un solo integrale nella variabile di Schwinger $\alpha$: $\int_0^\infty d\alpha \, \alpha^{-d/2} \exp\left( -\alpha m^2 - \frac{x_E^2}{4\alpha} \right)$. Guarda l'esponente: c'è un pezzo proporzionale ad $\alpha$ ($-\alpha m^2$) e un pezzo proporzionale a $1/\alpha$ ($-\frac{x_E^2}{4\alpha}$).
+  \item \textbf{Il legame con le funzioni speciali}: Questo integrale non è esprimibile con polinomi o funzioni trigonometriche elementari. I matematici dell'Ottocento hanno battezzato questo specifico integrale con il nome di \textbf{funzione di Bessel modificata di seconda specie} (o funzione di Macdonald, $K_\nu$): $K_\nu(z) \propto \int_0^\infty \frac{dt}{t^{\nu+1}} \exp\left( -t - \frac{z^2}{4t} \right)$ dove l'argomento è la combinazione adimensionale $z = m \sqrt{x_E^2}$ e l'ordine è $\nu = \frac{d}{2} - 1$.
+  \item \textbf{Cosa devi dire all'orale?} Basta spiegare: *"Riconoscendo che la forma integrale presenta all'esponente la somma di una variabile lineare e del suo inverso, l'integrale coincide per definizione con la rappresentazione integrale di una funzione di Bessel modificata $K_\nu$ con ordine $\nu = d/2 - 1$."* Nessun professore si aspetta che tu ridimostri la teoria delle funzioni di Bessel da zero.
+\end{itemize}
+
+\subsection{5. I Limiti Asintotici: La Fisica Dietro la Matematica}
+
+Questo è il punto concettualmente più bello e amato dai docenti, perché qui la matematica rivela la fisica profonda:
+
+\subsubsection{A. Limite di piccole distanze ($m\sqrt{|x^2|} \ll 1$): Regime Ultravioletto}
+
+\begin{itemize}
+  \item \textbf{Cosa significa fisicamente?} Stai guardando la propagazione a distanze microscopiche piccolissime, molto più corte della lunghezza d'onda Compton della particella ($|x| \ll 1/m$), il che equivale per Heisenberg a energie altissime ($E \gg m$).
+  \item \textbf{Cosa succede alla massa?} A energie enormi, l'energia cinetica domina completamente sulla massa a riposo ($E \approx p$, la massa diventa irrilevante).
+  \item \textbf{Il comportamento matematico}: La funzione $K_1(z) \approx 1/z$. Sostituendo, il propagatore va come: $\Delta_F(x) \approx \frac{1}{4\pi^2 x_E^2}$. Questa è esattamente la legge dell'inverso del quadrato della distanza nello spaziotempo a 4 dimensioni (il propagatore a massa nulla $m=0$). La teoria "dimentica" la scala di massa e si comporta in modo conforme/scalare puro.
+\end{itemize}
+
+\subsubsection{B. Limite di grandi distanze ($m\sqrt{|x^2|} \gg 1$): Regime Infrarosso e Microcausalità}
+
+\begin{itemize}
+  \item \textbf{Cosa significa fisicamente?} Stai osservando cosa succede se la particella prova a propagarsi a distanze molto più grandi della sua lunghezza Compton ($|x| \gg 1/m$), ad esempio a distanze macroscopiche al di fuori del cono di luce (intervalli di tipo spazio, spacelike).
+  \item \textbf{Il comportamento matematico}: $K_1(z) \sim \frac{e^{-z}}{\sqrt{z}}$, quindi: $\Delta_F(x) \sim \exp\left(-m\sqrt{x_E^2}\right)$.
+  \item \textbf{Il significato fisico}: L'ampiezza di propagazione subisce una \textbf{soppressione esponenziale fortissima} (lo stesso andamento del potenziale di Yukawa $e^{-mr}/r$). Sebbene l'ampiezza quantistica individuale $\Delta_F(x)$ sia matematicamente diversa da zero fuori dal cono di luce, quando calcoli il commutatore di due campi osservabili $\phi(x), \phi(y)$, l'ampiezza della particella che va da $x$ a $y$ e quella dell'antiparticella che va da $y$ a $x$ \textbf{interferiscono distruttivamente e si cancellano in modo identico a zero}. Questo garantisce che nessun segnale superluminale possa essere trasmesso: la causalità relativistica di Einstein è salva!
+\end{itemize}
+
+\subsection{6. Il Ponte Bosone $\to$ Fermione: Perché $(i\partial\!\!/ + m)$?}
+
+\begin{itemize}
+  \item \textbf{L'idea unificante}: Un campo di Dirac obbedisce all'equazione del primo ordine $(i\partial\!\!/ - m)\psi = 0$, mentre un campo di Klein-Gordon obbedisce all'equazione del secondo ordine $(\square + m^2)\phi = 0$.
+  \item \textbf{La relazione algebrica}: Basta ricordare l'algebra di Clifford: $(i\partial\!\!/ - m)(i\partial\!\!/ + m) = -\square - m^2 = -(\square + m^2)$.
+  \item \textbf{Cosa significa per i propagatori?} Poiché il propagatore scalare $\Delta_F(x)$ è l'inversa dell'operatore di Klein-Gordon: $(\square + m^2)\Delta_F(x) = -i\delta^{(d)}(x)$, se applichiamo davanti l'operatore "fratello" $(i\partial\!\!/ + m)$, otteniamo automaticamente l'inversa dell'operatore di Dirac: $(i\partial\!\!/ - m) \underbrace{\left[(i\partial\!\!/ + m)\Delta_F(x) \right]}_{S_F(x)} = -(\square + m^2)\Delta_F(x) = -(-i\delta^{(d)}(x)) = i\delta^{(d)}(x)$. Quindi non serve ricalcolare da zero tutti gli integrali per i fermioni: \textbf{basta applicare le derivate parziali $\gamma^\mu \partial_\mu$ al risultato scalare già calcolato}.
+\end{itemize}
+
+Con questo quadro concettuale hai sia la mappa mentale per ricordare la logica dei passaggi, sia le parole giuste per giustificarli all'orale senza sembrare che tu stia solo recitando formule a memoria.

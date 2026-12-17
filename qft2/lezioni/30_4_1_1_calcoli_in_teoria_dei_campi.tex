@@ -1,0 +1,176 @@
+\section{4.1.1 Calcoli in Teoria dei Campi}
+
+Nessun problema, rivediamo questi quattro punti con molta calma. È normalissimo bloccarsi qui, perché è esattamente il momento in cui il professore passa dal "disegnino intuitivo dei cammini" ai trucchi matematici che poi serviranno per fare i conti veri in teoria dei campi.
+
+Mettiamo da parte la fretta e capiamo \textbf{a cosa serve} e \textbf{come funziona} ciascuno di questi quattro passaggi, seguendo esattamente le notazioni del professore.
+
+\subsection{Punto 4.3: Potenziali quadratici ($V = aq^2 + bq$)}
+
+\textbf{A cosa serve questo punto?}
+
+Calcolare un integrale sui cammini integrando su \textit{tutte} le infinite traiettorie possibili è quasi sempre impossibile a mano. Questo paragrafo mostra un trucco potentissimo che funziona ogni volta che il potenziale è al massimo quadratico in $q$, cioè $V = aq^2 + bq$ (come la particella libera o l'oscillatore armonico) 1.
+
+\textbf{Il trucco, passo dopo passo:}
+
+\begin{itemize}
+  \item Tra tutte le infinite traiettorie $q(t)$ che vanno da $q_I$ (a $t=0$) a $q_F$ (a $t=T$), ce n'è una speciale: la \textbf{soluzione classica} $q_{\text{cl}}(t)$, cioè quella che soddisfa le equazioni del moto classiche con gli stessi estremi $q_{\text{cl}}(0) = q_I$ e $q_{\text{cl}}(T) = q_F$ 1.
+  \item Riscriviamo una qualsiasi traiettoria quantistica $q(t)$ come la somma della traiettoria classica più una deviazione (fluttuazione) $x(t)$ attorno ad essa 1:
+  \item $$
+q(t) = q_{\text{cl}}(t) + x(t)
+$$
+  \item Siccome \textit{tutte} le traiettorie devono partire da $q_I$ e arrivare a $q_F$, e $q_{\text{cl}}$ ci arriva già da sola, la fluttuazione $x(t)$ deve essere nulla agli estremi: $x(0) = x(T) = 0$ 1.
+  \item Ora sostituiamo $q = q_{\text{cl}} + x$ dentro la Lagrangiana $L = \frac{1}{2}m\dot{q}^2 - aq^2 - bq$ e calcoliamo l'azione $Sq$ 1. Se sviluppi i quadrati, trovi tre tipi di pezzi:
+  \item I pezzi con solo $q_{\text{cl}}$: formano esattamente l'azione classica $Sq_{\text{cl}}$ 1.
+  \item I pezzi \textbf{lineari} in $x$ (cioè i doppi prodotti $m\dot{q}_{\text{cl}}\dot{x} - 2aq_{\text{cl}}x - bx$): \textbf{questi spariscono tutti!} Perché? Perché la variazione lineare dell'azione attorno a $q_{\text{cl}}$ è proprio $\delta S$, che per definizione vale zero sulle soluzioni delle equazioni di Eulero-Lagrange 1, 2.
+  \item I pezzi \textbf{quadratici} in $x$: resta solo $\int_0^T dt \left(\frac{1}{2}m\dot{x}^2 - ax^2\right)$ 1.
+  \item Quindi l'azione si spezza in modo netto 1:
+  \item $$
+Sq = Sq_{\text{cl}} + \int_0^T dt \left(\frac{1}{2}m\dot{x}^2 - ax^2\right)
+$$
+  \item Quando metti questo nell'esponenziale $e^{iSq}$ dentro l'integrale sui cammini, il pezzo $e^{iSq_{\text{cl}}}$ non dipende da $x(t)$, quindi \textbf{esce fuori dall'integrale} 1:
+  \item $$
+\psi(q_F, T; q_I, 0) = e^{iSq_{\text{cl}}} \int_{x(0)=0}^{x(T)=0} \mathcal{D}x \exp\left[i\int_0^T dt \left(\frac{1}{2}m\dot{x}^2 - ax^2\right) \right]
+$$
+\end{itemize}
+
+\textbf{Qual è la cosa straordinaria?}
+
+Che \textbf{tutta la dipendenza dalle posizioni $q_I$ e $q_F$ è finita fuori dall'integrale}, dentro $e^{iSq_{\text{cl}}}$ 1! L'integrale sulle fluttuazioni $\mathcal{D}x$ va da $x=0$ a $x=0$, quindi non sa nemmeno quali fossero $q_I$ e $q_F$: è soltanto una funzione del tempo $T$ (che il professore chiama $f(T)$) 1, 3. *(Nota: se ci fosse un termine $q^4$, sviluppando $(q_{\text{cl}}+x)^4$ uscirebbe $q_{\text{cl}}^2 x^2$, quindi $q_I$ e $q_F$ resterebbero incastrati dentro l'integrale in $\mathcal{D}x$ 1).*
+
+\subsection{Punto 4.4: Tempo immaginario (Euclideo)}
+
+\textbf{A cosa serve questo punto?}
+
+È una breve osservazione generale che tornerà utilissima in fisica statistica e nei calcoli numerici (come la QCD su reticolo) 4. L'idea è: come facciamo a estrarre lo stato fondamentale (il vuoto, o l'energia più bassa $E_0$) da un'ampiezza di transizione 4?
+
+\textbf{Il trucco, passo dopo passo:}
+
+1.  Partiamo dall'ampiezza normale $\psi(q_F, T; q_I, 0) = \langle q_F | e^{-iHT} | q_I \rangle$ 4, 5.
+2.  Inseriamo in mezzo l'identità scritta usando tutti gli autostati dell'energia $|n\rangle$ dell'Hamiltoniana (per cui $H|n\rangle = E_n |n\rangle$): $\sum_n |n\rangle\langle n| = 1$ 4. Otteniamo 4:
+3.  $$\psi(q_F, T; q_I, 0) = \sum_n \langle q_F | e^{-iHT} | n \rangle \langle n | q_I \rangle = \sum_n \psi_n(q_F) \psi_n^*(q_I) e^{-iE_n T}$$
+4.  dove $\psi_n(q) \equiv \langle q | n \rangle$ è la funzione d'onda dell'$n$-esimo livello energetico 4.
+5.  Qui ogni termine oscilla nel tempo ($e^{-iE_n T}$), quindi sommandoli si mescolano tutti. Ora facciamo una sostituzione matematica: invece di un tempo reale $T$, usiamo un \textbf{tempo immaginario} $T = -i\tau$ (con $\tau$ reale e positivo) 4.
+6.  L'esponenziale complesso $e^{-i E_n (-i\tau)}$ diventa $e^{i^2 E_n \tau} = e^{-E_n \tau}$ (ricorda che $i^2 = -1$, e col meno davanti diventa $+$, ma col meno di $-i\tau$ hai $-i(-i) = i^2 = -1$!) 4:
+7.  $$\psi(q_F, -i\tau; q_I, 0) = \sum_n \psi_n(q_F)\psi_n^*(q_I) e^{-E_n \tau}$$
+8.  Adesso mandiamo $\tau \to \infty$ 4. Siccome $E_0 < E_1 < E_2 < \dots$, tutti gli stati eccitati ($n \ge 1$) hanno un esponente più negativo di $E_0$, quindi si spengono esponenzialmente molto più in fretta rispetto allo stato fondamentale $n=0$ 4! Resta solo il primo termine 4:
+9.  $$\psi(q_F, -i\tau; q_I, 0) \xrightarrow{\tau \to \infty} \psi_0(q_F)\psi_0^*(q_I) e^{-E_0 \tau}$$
+
+In questo modo, mandando il tempo immaginario a infinito, l'integrale sui cammini isola automaticamente l'energia $E_0$ e la funzione d'onda $\psi_0$ dello stato fondamentale 4.
+
+\subsection{Punto 5: Prodotti Ordinati nel Tempo ($T$-prodotti) e Funzionale Generatore (Sez. III.3)}
+
+\textbf{A cosa serve questo punto?}
+
+Finora abbiamo calcolato solo l'ampiezza "vuota" $\langle q_F | e^{-iHT} | q_I \rangle$. Ma in QFT a noi servono i valori di aspettazione di prodotti di campi a tempi diversi, cioè i \textbf{$T$-prodotti} (da cui poi costruiamo propagatori e diagrammi di Feynman!). Qui vediamo come il path integral li calcola da solo, e come costruiamo la "macchinetta" ($Z_{FI}J$) per generarli tutti 6, 7.
+
+\textbf{1. Mettere un operatore dentro al path integral:}
+
+Immagina di partire da $|q_I\rangle$ a $t=0$, far evolvere il sistema fino a un istante intermedio $t_1$, applicare lì l'operatore posizione $\hat{q}$, e poi continuare a evolvere da $t_1$ a $T$ fino a $\langle q_F|$ 6:
+
+$$
+\langle q_F | e^{-iH(T-t_1)} \hat{q} e^{-iHt_1} | q_I \rangle
+$$
+
+Come lo traduciamo in integrale sui cammini? Basta inserire la completezza $\int dq |q\rangle\langle q| = 1$ proprio accanto a $\hat{q}$ 6, 8:
+
+$$
+\int dq \langle q_F | e^{-iH(T-t_1)} | q \rangle \, q \, \langle q | e^{-iHt_1} | q_I \rangle
+$$
+
+Siccome $|q\rangle$ è autostato di $\hat{q}$, l'operatore $\hat{q}$ è diventato il semplice numero $q$ 8! Quando riscrivi i due pezzetti $\langle q_F | \dots | q \rangle$ e $\langle q | \dots | q_I \rangle$ come integrali sui cammini e li incolli insieme, quell'integrale su $dq$ al tempo $t_1$ completa il path integral da $0$ a $T$, lasciando dentro un semplice fattore $q(t_1)$ davanti a $e^{iSq}$ 8:
+
+$$
+\langle q_F | e^{-iH(T-t_1)} \hat{q} e^{-iHt_1} | q_I \rangle = \int_{q(0)=q_I}^{q(T)=q_F} \mathcal{D}q \, q(t_1) e^{iSq}
+$$
+
+\textbf{2. Perché esce proprio il $T$-prodotto?}
+
+Prendiamo \textbf{due} istanti $t_1$ e $t_2$ tra $0$ e $T$, e supponiamo $t_2 > t_1$ 8. L'evoluzione temporale ci costringe a scrivere prima $t_1$ (a destra, vicino a $|q_I\rangle$) e poi $t_2$ (a sinistra, vicino a $\langle q_F|$) 8:
+
+$$
+\langle q_F | e^{-iH(T-t_2)} \hat{q} e^{-iH(t_2-t_1)} \hat{q} e^{-iHt_1} | q_I \rangle
+$$
+
+Passiamo alla \textbf{rappresentazione di Heisenberg}, dove gli operatori evolvono nel tempo ($\hat{q}(t) = e^{iHt}\hat{q}e^{-iHt}$) e gli stati sono $|q, t\rangle = e^{iHt}|q\rangle$ 9. Quell'espressione si compatta subito in 9:
+
+$$
+\langle q_F, T | \hat{q}(t_2)\hat{q}(t_1) | q_I, 0 \rangle = \int \mathcal{D}q \, q(t_1)q(t_2) e^{iSq} \qquad (\text{se } t_2 > t_1)
+$$
+
+Ora chiediti: e se invece fosse stato $t_1 > t_2$? Allora nell'elemento di matrice a sinistra avremmo dovuto mettere $\hat{q}(t_1)$ a sinistra di $\hat{q}(t_2)$, cioè $\langle q_F, T | \hat{q}(t_1)\hat{q}(t_2) | q_I, 0 \rangle$ 9. Ma a destra, dentro l'integrale sui cammini, $q(t_1)$ e $q(t_2)$ \textbf{sono numeri normali (c-number) che commutano} ($q(t_1)q(t_2) = q(t_2)q(t_1)$)! L'integrale a destra è esattamente lo stesso 9!
+
+Conclusione: l'integrale $\int \mathcal{D}q \, q(t_1)q(t_2) e^{iSq}$ restituisce \textbf{sempre} l'elemento di matrice con i tempi ordinati da destra a sinistra, cioè il $T$-prodotto 7, 9:
+
+$$
+\langle q_F, T | T \hat{q}(t_1)\hat{q}(t_2) | q_I, 0 \rangle = \int_{q(0)=q_I}^{q(T)=q_F} \mathcal{D}q \, q(t_1)q(t_2) e^{iSq}
+$$
+
+\textbf{3. Il Funzionale Generatore $Z_{FI}J$ (la "macchinetta delle derivate"):}
+
+Invece di fare un integrale apposta per $q(t_1)q(t_2)$, poi un altro per $q(t_1)q(t_2)q(t_3)$, ecc., definiamo una funzione matematica ausiliaria $J(t)$ (detta \textbf{sorgente}) e aggiungiamo $J(t)q(t)$ alla Lagrangiana dentro l'esponenziale 7:
+
+$$
+Z_{FI}J = \langle q_F, T | T \exp\left( i\int_0^T dt \, J(t)\hat{q}(t) \right) | q_I, 0 \rangle = \int_{q(0)=q_I}^{q(T)=q_F} \mathcal{D}q \exp\left( iSq + i\int_0^T dt \, J(t)q(t) \right)
+$$
+
+Perché si chiama "funzionale generatore"? Perché funziona come una funzione generatrice di derivate!
+
+Ricorda che derivare rispetto a $J(t_1)$ tira giù il fattore che moltiplica $J(t_1)$ all'esponente, cioè $i\, q(t_1)$. Se moltiplichiamo per $(-i)$ (perché $(-i)(i) = 1$), derivando $n$ volte rispetto a $J(t_1), \dots, J(t_n)$ tiriamo giù $q(t_1)\cdots q(t_n)$ davanti a $e^{iSq}$ 7, 10. Alla fine poniamo $J=0$ così il termine artificiale $i\int Jq$ sparisce dall'esponente, e otteniamo esattamente il $T$-prodotto a $n$ punti 7, 10:
+
+$$
+\langle q_F, T | T \hat{q}(t_1)\cdots \hat{q}(t_n) | q_I, 0 \rangle = \left. (-i)^n \frac{\delta^n Z_{FI}J}{\delta J(t_1)\cdots \delta J(t_n)} \right|_{J=0}
+$$
+
+\subsection{Punto 6: Ampiezze Vuoto-Vuoto $ZJ$ (Sez. III.4)}
+
+\textbf{A cosa serve questo punto?}
+
+In QFT (pensa al teorema di Wick o alla formula LSZ) non vogliamo calcolare transizioni tra due posizioni fisse $|q_I, 0\rangle$ e $\langle q_F, T|$ 7, 10. Noi vogliamo il \textbf{funzionale generatore sul vuoto $|\Omega\rangle$} 10:
+
+$$
+ZJ = \langle \Omega | T \exp\left( i\int_{T_I}^{T_F} dt \, J(t)\hat{q}(t) \right) | \Omega \rangle
+$$
+
+Il problema è: come passiamo dagli stati di posizione $|q_I, T_I\rangle$ al vuoto $|\Omega\rangle$ 10?
+
+\textbf{Il trucco, passo dopo passo:}
+
+\begin{itemize}
+  \item Spostiamo l'intervallo di tempo da $0, T$ a $T_I, T_F$, perché poi vorremo mandare $T_I \to -\infty$ e $T_F \to +\infty$ 10.
+  \item Prendiamo lo stato $|q_I, T_I\rangle = e^{iHT_I}|q_I\rangle$ e lo espandiamo sugli autostati dell'energia $|n\rangle$ (esattamente come nel punto 4.4) 11:
+  \item $$
+|q_I, T_I\rangle = \sum_{n=0}^\infty \psi_n^*(q_I) e^{iE_n T_I} |n\rangle
+$$
+  \item Qui $|n=0\rangle$ è lo stato fondamentale, cioè il \textbf{vuoto} $|\Omega\rangle$, mentre $n \ge 1$ sono tutti gli stati eccitati 11, 12.
+  \item Noi vogliamo liberarci di tutti gli stati eccitati ($n \ge 1$) e far rimanere solo $|\Omega\rangle$. Per farlo, modifichiamo leggermente il potenziale aggiungendo una piccolissima parte immaginaria 11:
+  \item $$
+V \longrightarrow V(1 - i\epsilon) \qquad (\text{con } \epsilon \to 0^+)
+$$
+  \item Questo fa sì che tutte le energie si spostino leggermente nel piano complesso: $E_n \to E_n(1 - i\epsilon)$ 11. (Possiamo anche fissare a zero l'energia del vuoto, $E_0 = 0$, tanto è un riferimento arbitrario 12).
+  \item Guardiamo cosa succede all'esponenziale $e^{i E_n T_I}$ quando sostituiamo $E_n \to E_n(1 - i\epsilon)$ 11:
+  \item $$
+e^{i E_n (1 - i\epsilon) T_I} = e^{i E_n T_I + \epsilon E_n T_I}
+$$
+  \item Adesso mandiamo $T_I \to -\infty$ 12.
+  \item Per $n = 0$ (il vuoto): $E_0 = 0$, quindi l'esponenziale fa $e^0 = 1$ 12.
+  \item Per tutti gli stati eccitati ($n \ge 1$): siccome $E_n > 0$, $\epsilon > 0$ e $T_I \to -\infty$, l'esponente reale $\epsilon E_n T_I$ va a \textbf{$-\infty$}! Quindi $e^{\epsilon E_n T_I} \to 0$ 11, 12.
+  \item Tutti gli stati eccitati muoiono esponenzialmente e resta \textbf{solo il vuoto} 12:
+  \item $$
+\lim_{T_I \to -\infty} |q_I, T_I\rangle = \psi_0^*(q_I) |\Omega\rangle
+$$
+  \item Per toglierci dai piedi anche il fattore numerico $\psi_0^*(q_I)$, possiamo integrare su $q_I$ (moltiplicando per una funzione qualunque non ortogonale al vuoto, es. $1$) e ottenere semplicemente $\text{costante} \cdot |\Omega\rangle$ 12. Lo stesso identico ragionamento vale per $\langle q_F, T_F |$ quando mandiamo $T_F \to +\infty$ 12.
+  \item Mettendo tutto insieme, otteniamo il funzionale generatore vuoto-vuoto definitivo 13:
+  \item $$
+ZJ = \int \mathcal{D}q \exp\left[i\int_{-\infty}^{+\infty} dt \left( \frac{1}{2}m\dot{q}^2 - (1 - i\epsilon)V(q) + J(t)q(t) \right) \right]
+$$
+  \item Le condizioni al contorno ai tempi $\pm\infty$ non contano più, e tutte le costanti moltiplicative rimaste davanti all'integrale spariscono automaticamente imponendo la normalizzazione $Z = 1$ (perché per $J=0$ stai calcolando $\langle\Omega|\Omega\rangle = 1$) 10, 13.
+\end{itemize}
+
+\subsection{In sintesi: il filo logico tra i 4 punti}
+
+\begin{itemize}
+  \item \textbf{4.3}: Se il potenziale è quadratico, la fisica delle posizioni agli estremi ($q_I, q_F$) esce tutta nell'azione classica $Sq_{\text{cl}}$.
+  \item \textbf{4.4}: Se mandi il tempo a $\infty$ lungo l'asse immaginario ($T = -i\tau$), sopravvive solo lo stato fondamentale $E_0$.
+  \item \textbf{5}: Mettendo una sorgente $J(t)q(t)$ nella Lagrangiana, puoi ottenere tutti i $T$-prodotti semplicemente facendo derivate rispetto a $J(t)$.
+  \item \textbf{6}: Modificando $V \to V(1 - i\epsilon)$ e mandando i tempi a $\pm\infty$, proietti gli stati sugli estremi direttamente sul vuoto $|\Omega\rangle$, ottenendo $ZJ$.
+\end{itemize}

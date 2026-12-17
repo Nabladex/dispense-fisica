@@ -1,0 +1,249 @@
+\section{4.4.1 Variabili Grassmanniane}
+
+Rifacciamo tutto il \textbf{Punto 4.4} da zero, con calma e con la formattazione giusta a \$, partendo dal \textit{perché} esistono questi oggetti fino a risolvere il Problema 12 passo per passo.
+
+\subsection{L'idea di base: perché ci servono le variabili di Grassmann?}
+
+Negli integrali sui cammini visti finora (meccanica quantistica e campo scalare), le variabili di integrazione $q(t)$ e $\phi(x)$ erano \textbf{numeri normali che commutano} ($a \cdot b = b \cdot a$) 1.
+
+Questo va benissimo per i \textbf{bosoni}, ma \textbf{non funziona per i fermioni} 1: nella quantizzazione canonica i campi fermionici obbediscono a relazioni di \textbf{anticommutazione}, quindi anche dentro l'integrale sui cammini abbiamo bisogno di "numeri" che \textbf{anticommutino} tra loro 2.
+
+Questi nuovi oggetti matematici si chiamano \textbf{variabili di Grassmann} $\theta_1, \theta_2, \dots, \theta_N$ 2.
+
+\subsection{1. La regola fondamentale e le funzioni di $\theta$}
+
+La definizione è una sola: due variabili di Grassmann qualunque \textbf{anticommutano} 2:
+
+$$
+\{\theta_i, \theta_j\} = \theta_i \theta_j + \theta_j \theta_i = 0 \quad \Longleftrightarrow \quad \theta_i \theta_j = -\theta_j \theta_i
+$$
+
+Da questa sola regola discende subito una proprietà straordinaria: se prendi $i = j$, ottieni $\theta_i \theta_i = -\theta_i \theta_i$, cioè 2:
+
+$$
+\theta_i^2 = 0
+$$
+
+\textbf{Cosa significa questo nella pratica?}
+
+Che qualunque sviluppo di Taylor di una funzione $f(\theta)$ si ferma subito, perché appena compare $\theta^2, \theta^3, \dots$ fa tutto zero 2!
+
+Quindi, per una singola variabile $\theta$, la funzione più generale possibile ha \textbf{solo due termini} 3:
+
+$$
+f(\theta) = a + \theta b
+$$
+
+Qui il professore fa una precisazione importante sull'ordine 3:
+
+\begin{itemize}
+  \item Se $f(\theta)$ è una funzione \textbf{commutante} (come sarà la Lagrangiana o il propagatore, perché sono fatti di prodotti di due fermioni), allora $a$ è un numero normale (commutante), mentre $b$ deve essere \textbf{anticommutante} (così il prodotto $\theta b$ di due oggetti anticommutanti torna a essere commutante) 3, 4. In questo caso $\theta b = -b\theta$, quindi l'ordine conta 3, 5.
+  \item Se $f(\theta)$ è \textbf{anticommutante}, allora $a$ è anticommutante e $b$ è commutante (e $\theta b = b\theta$) 3, 5.
+\end{itemize}
+
+\subsection{2. Come si fa la derivata (Derivata sinistra)}
+
+Nel corso si usa la \textbf{derivata sinistra} $\partial_\theta$ 5: significa che per derivare rispetto a $\theta$, prima devi spostare $\theta$ tutto a sinistra davanti all'espressione (pagando un segno meno ogni volta che scavalchi un oggetto anticommutante) e poi toglierlo.
+
+Su $f(\theta) = a + \theta b$ (con $f$ commutante), $\theta$ è già a sinistra di $b$, quindi 5:
+
+$$
+\partial_\theta f(\theta) = b
+$$
+
+*(Se invece derivassi da destra dovresti portare $\theta$ a destra di $b$, prendendo un segno meno perché $\theta b = -b\theta$, quindi $f(\theta)\overleftarrow{\partial}_\theta = -b$ 5.)*
+
+Inoltre, valgono due proprietà identiche a quelle delle variabili che anticommutano 4-6:
+
+1.  Derivare due volte di fila rispetto alla stessa variabile fa zero: $\partial_\theta^2 = 0$, cioè $\{\partial_{\theta_i}, \partial_{\theta_j}\} = 0$ 4, 5.
+2.  Vale l'anticommutatore $\{\partial_{\theta_i}, \theta_j\} = \delta_{ij}$ 4, 6.
+3.  \textit{Verifica veloce per una variabile:} applichiamo $(\partial_\theta \theta + \theta \partial_\theta)$ a $f(\theta) = a + \theta b$ 6:
+4.  $$(\partial_\theta \theta + \theta \partial_\theta)(a + \theta b) = \partial_\theta(\theta a + \underbrace{\theta^2}_{0} b) + \theta b = a + \theta b = f(\theta)$$
+
+\subsection{3. L'integrazione di Berezin (perché integrare = derivare!)}
+
+Le variabili di Grassmann non sono numeri reali, quindi l'integrale $\int d\theta \, f(\theta)$ non è un'area sotto una curva, ma un'operazione algebrica definita per analogia con gli integrali ordinari da $-\infty$ a $+\infty$ 6.
+
+Qual è la proprietà chiave di $\int_{-\infty}^{+\infty} dx \, f(x)$? Che \textbf{non cambia se trasli la variabile}: $\int d\theta \, f(\theta + \theta_0) = \int d\theta \, f(\theta)$ 6, 7.
+
+Proviamo a traslare $f(\theta) = a + \theta b$ di una quantità anticommutante $\theta_0$ 6:
+
+$$
+\int d\theta \, f(\theta + \theta_0) = \int d\theta \, (a + \theta b + \theta_0 b) = \int d\theta \, (a + \theta b) + \int d\theta \, \theta_0 b
+$$
+
+Quando portiamo fuori dall'integrale $\theta_0 b$ scavalcando $d\theta$ (che è anch'esso anticommutante), si prende un segno meno in entrambi i casi (sia che $b$ sia commutante o anticommutante) 7:
+
+$$
+\int d\theta \, f(\theta + \theta_0) = \int d\theta \, f(\theta) - b\theta_0 \int d\theta
+$$
+
+*(Perché il meno vale sempre? Se $b$ è commutante, $\theta_0 b = b\theta_0$ e $\theta_0$ scavalcando $d\theta$ dà un meno; se $b$ è anticommutante, $\theta_0 b$ insieme è commutante quindi scavalca $d\theta$ senza segni, ma per scrivere $b\theta_0$ devi scambiare $\theta_0$ e $b$, che dà comunque un meno!)*
+
+Affinché l'integrale sia invariante per traslazione, il secondo pezzo deve fare zero, quindi siamo obbligati a porre 7:
+
+$$
+\int d\theta = 0
+$$
+
+Resta così $\int d\theta \, f(\theta) = b \int d\theta \, \theta$ 7. Poiché $\int d\theta \, \theta$ è un numero ordinario, lo fissiamo per convenzione uguale a $1$ 4.
+
+Ecco le \textbf{due regole d'oro dell'integrale di Berezin} per $N$ variabili 4:
+
+$$
+\int d\theta_i = 0, \qquad \int d\theta_i \, \theta_j = \delta_{ij}
+$$
+
+Da qui vedi subito che $\int d\theta \, f(\theta) = b$: \textbf{nelle variabili di Grassmann integrare è identico a fare la derivata sinistra} 4!
+
+\textbf{Trucco pratico per tutti gli esercizi:}Quando hai un integrale multiplo $\int d\theta_1 \cdots d\theta_N \, (\text{qualcosa})$, un termine dà risultato diverso da zero \textbf{se e solo se} dentro ci sono \textbf{tutte} le variabili $\theta_1, \dots, \theta_N$, ciascuna presente \textbf{esattamente una volta}.
+
+\begin{itemize}
+  \item Se una $\theta_i$ manca: $\int d\theta_i = 0$ annulla tutto.
+  \item Se una $\theta_i$ compare due o più volte: $\theta_i^2 = 0$ annulla tutto.
+\end{itemize}
+
+\subsection{4. Integrali gaussiani di Grassmann (senza e con sorgenti)}
+
+In fisica dei campi le variabili di Grassmann arrivano sempre a coppie indipendenti $\theta_i$ e $\bar{\theta}_i$ (che poi diventeranno $\psi$ e $\bar{\psi}$), moltiplicate da una matrice $A$ di numeri normali (commutanti) 4.
+
+\subsubsection{Caso $N = 1$ (una sola coppia $\theta, \bar{\theta}$)}
+
+Calcoliamo $\int d\bar{\theta} d\theta \, e^{-\bar{\theta} A \theta}$ 4, 8.
+
+Sviluppiamo l'esponenziale: siccome $\theta^2 = \bar{\theta}^2 = 0$, restano solo i primi due termini 8:
+
+$$
+e^{-\bar{\theta} A \theta} = 1 - \bar{\theta} A \theta
+$$
+
+Nell'integrale il termine $1$ fa zero (mancano le variabili). Resta 8:
+
+$$
+\int d\bar{\theta} d\theta \, (1 - \bar{\theta} A \theta) = -\int d\bar{\theta} d\theta \, \bar{\theta} A \theta
+$$
+
+Portiamo fuori $A$ (è un numero normale, quindi non dà segni) e scambiamo $d\bar{\theta} d\theta = -d\theta d\bar{\theta}$ per mettere ogni variabile accanto alla sua misura 8:
+
+$$
+= +A \int d\theta d\bar{\theta} \, \bar{\theta} \theta = A \int d\theta \, \underbrace{\left(\int d\bar{\theta} \, \bar{\theta}\right)}_{1} \theta = A \int d\theta \, \theta = A
+$$
+
+E allo stesso modo, se dentro l'integrale c'è anche $\theta\bar{\theta}$, sopravvive solo il termine $1$ dello sviluppo dell'esponenziale (perché gli altri hanno troppe $\theta$), dando 8:
+
+$$
+\int d\bar{\theta} d\theta \, \theta \bar{\theta} \, e^{-\bar{\theta} A \theta} = 1
+$$
+
+\subsubsection{Caso $N = 2$ (due coppie $\theta_1, \bar{\theta}_1$ e $\theta_2, \bar{\theta}_2$)}
+
+Calcoliamo $\int d\bar{\theta}_1 d\theta_1 d\bar{\theta}_2 d\theta_2 \, e^{-\bar{\theta}_i A_{ij} \theta_j}$ 8.
+
+Sviluppando $e^{-X} = 1 - X + \frac{1}{2}X^2 - \dots$, per il nostro trucco pratico:
+
+\begin{itemize}
+  \item $1$ e $-X$ fanno zero (hanno meno di 4 variabili) 8.
+  \item $X^3, X^4, \dots$ fanno zero (almeno una variabile si ripete) 8.
+  \item Sopravvive \textbf{solo} il termine quadratico $\frac{1}{2}(\bar{\theta}_i A_{ij} \theta_j)(\bar{\theta}_k A_{k\ell} \theta_\ell)$ 8, 9.
+\end{itemize}
+
+Tra tutti gli indici possibili, sopravvivono solo i termini in cui compaiono $\bar{\theta}_1, \theta_1, \bar{\theta}_2, \theta_2$ una volta ciascuno 9:
+
+1.  $i=j=1, k=\ell=2$ oppure $i=j=2, k=\ell=1$: sono due termini uguali che cancellano $\frac{1}{2}$ e danno $+A_{11}A_{22}$ 9.
+2.  $i=1, j=2, k=2, \ell=1$ oppure $i=2, j=1, k=1, \ell=2$: portando $\theta_2$ e $\theta_1$ ciascuna al proprio posto si fa uno scambio dispari, quindi esce un segno meno e danno $-A_{12}A_{21}$ 9.
+
+Il risultato è esattamente il \textbf{determinante} di $A$ 9:
+
+$$
+\int d\bar{\theta}_1 d\theta_1 d\bar{\theta}2 d\theta_2 \, e^{-\bar{\theta}i A{ij} \theta_j} = A{11}A_{22} - A_{12}A_{21} = \det A
+$$
+
+\subsubsection{Caso generale per $N$ coppie}
+
+Per $N$ coppie qualunque, scrivendo $\theta$ come vettore colonna e $\bar{\theta}^T$ come vettore riga 9, 10:
+
+$$
+\int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, e^{-\bar{\theta}^T A \theta} = \det A
+$$
+
+\textbf{Nota fondamentale per il seguito (Bosoni vs Fermioni):}Con variabili complesse ordinarie $z_i, z_i^*$ (bosoni), la stessa gaussiana dà $\frac{(2\pi)^N}{\det A}$, con $\det A$ \textbf{al denominatore} 10. Con variabili di Grassmann (fermioni), $\det A$ esce \textbf{al numeratore} 9, 10!
+
+Infine, se aggiungiamo sorgenti anticommutanti $\eta$ e $\bar{\eta}$, grazie all'invarianza per traslazione facciamo il cambio di variabili $\theta \to \theta + A^{-1}\eta$ e $\bar{\theta}^T \to \bar{\theta}^T + \bar{\eta}^T A^{-1}$ per completare il quadrato (proprio come nelle gaussiane normali) e otteniamo 11, 12:
+
+$$
+\int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, e^{-\bar{\theta}^T A \theta + \bar{\eta}^T \theta + \bar{\theta}^T \eta} = \det A \, e^{\bar{\eta}^T A^{-1} \eta}
+$$
+
+\subsection{5. Risoluzione del PROBLEMA 12}
+
+\textbf{Testo del problema:}Calcolare l'integrale 13:
+
+$$
+I = \int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \ln\left( b - \bar{\theta}^T A \theta \right)
+$$
+
+dove $\theta$ contiene $N$ variabili di Grassmann $\theta_1, \dots, \theta_N$, mentre gli elementi della matrice $N \times N$ $A$ e il numero $b$ sono variabili ordinarie (commutanti) 13.
+
+Vediamo i 5 passaggi semplicissimi per risolverlo:
+
+\textbf{Passo 1: Raccogli $b$ dentro il logaritmo}Scriviamo $b - \bar{\theta}^T A \theta = b\left(1 - \frac{\bar{\theta}^T A \theta}{b}\right)$ e usiamo la proprietà $\ln(xy) = \ln x + \ln y$:
+
+$$
+\ln\left( b - \bar{\theta}^T A \theta \right) = \ln b + \ln\left( 1 - \frac{\bar{\theta}^T A \theta}{b} \right)
+$$
+
+Quando integriamo su $\prod_{i=1}^N d\bar{\theta}_i d\theta_i$, il primo pezzo $\ln b$ è una costante (non ha nessuna $\theta$), quindi il suo integrale di Berezin fa \textbf{zero}.
+
+\textbf{Passo 2: Sviluppa in serie il logaritmo}Ricordiamo lo sviluppo di Taylor $\ln(1 - x) = -\sum_{n=1}^\infty \frac{x^n}{n}$:
+
+$$
+\ln\left( 1 - \frac{\bar{\theta}^T A \theta}{b} \right) = -\sum_{n=1}^\infty \frac{1}{n} \left( \frac{\bar{\theta}^T A \theta}{b} \right)^n
+$$
+
+\textbf{Passo 3: Quale termine $n$ della somma sopravvive all'integrale?}Applichiamo la nostra regola d'oro! Stiamo integrando su tutte e $N$ le coppie $(\bar{\theta}_i, \theta_i)$. Ogni fattore $(\bar{\theta}^T A \theta)$ porta con sé $1$ coppia $(\bar{\theta}, \theta)$.
+
+\begin{itemize}
+  \item Se $n < N$: hai meno di $N$ coppie di variabili, quindi ne manca sicuramente almeno una $\implies$ l'integrale fa $0$.
+  \item Se $n > N$: hai più di $N$ coppie di variabili, quindi almeno una variabile si ripete due volte e $\theta_i^2 = 0 \implies$ fa $0$.
+  \item Sopravvive \textbf{solo} il termine con \textbf{$n = N$}!
+\end{itemize}
+
+Quindi l'integrale si riduce a un solo termine:
+
+$$
+I = -\frac{1}{N b^N} \int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \left(\bar{\theta}^T A \theta\right)^N
+$$
+
+\textbf{Passo 4: Come calcoliamo $\int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, (\bar{\theta}^T A \theta)^N$ senza fare conti a mano?}Usiamo la formula dell'integrale gaussiano che abbiamo appena dimostrato nella teoria 9:
+
+$$
+\int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, e^{-\bar{\theta}^T A \theta} = \det A
+$$
+
+Sviluppiamo in serie l'esponenziale a sinistra: $e^{-\bar{\theta}^T A \theta} = \sum_{n=0}^\infty \frac{(-1)^n}{n\!} (\bar{\theta}^T A \theta)^n$.
+
+Per lo \textbf{stesso identico ragionamento} del Passo 3, in questa somma sopravvive all'integrale \textbf{solo il termine $n = N$}:
+
+$$
+\frac{(-1)^N}{N\!} \int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \left(\bar{\theta}^T A \theta\right)^N = \det A
+$$
+
+Moltiplicando entrambi i lati per $(-1)^N N\!$, troviamo subito l'integrale che ci mancava:
+
+$$
+\int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \left(\bar{\theta}^T A \theta\right)^N = (-1)^N N\! \det A
+$$
+
+\textbf{Passo 5: Sostituisci e concludi}Mettendo questo risultato dentro l'espressione di $I$ del Passo 3:
+
+$$
+I = -\frac{1}{N b^N} \left[(-1)^N N\! \det A \right]
+$$
+
+Semplificando $\frac{N\!}{N} = (N-1)\!$ e assorbendo il segno meno davanti dentro $(-1)^N \cdot (-1) = (-1)^{N+1}$:
+
+$$
+I = (-1)^{N+1} \frac{(N-1)\!}{b^N} \det A
+$$
+
+*(Controllo veloce per $N=1$:* $\int d\bar{\theta} d\theta \ln(b - \bar{\theta} A \theta) = -\frac{1}{b} \int d\bar{\theta} d\theta \, \bar{\theta} A \theta = +\frac{A}{b}$, che coincide esattamente con $(-1)^{1+1} \frac{0\!}{b^1} \det A = \frac{A}{b}$.)*

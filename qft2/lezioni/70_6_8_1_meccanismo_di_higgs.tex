@@ -1,0 +1,152 @@
+\section{6.8.1 Meccanismo di Higgs}
+
+Rifacciamo tutto il \textbf{Punto 6.8 (Sezione IV.10)} da zero, al rallentatore e usando \textbf{solo \$ e \$\$} per le formule così riesci a leggerle bene.
+
+\subsection{L'idea di fondo: che differenza c'è con prima?}
+
+Finora (Parte A) abbiamo rotto spontaneamente delle simmetrie \textbf{globali} (uguali in tutto lo spaziotempo) e ogni volta è nata una particella a \textbf{massa nulla} (il bosone di Nambu–Goldstone, NGB) 1.
+
+Adesso ci chiediamo: \textbf{cosa succede se la simmetria che si rompe è una simmetria locale (di gauge)?} 1La risposta è il \textbf{Meccanismo di Higgs}: invece di ritrovarci con un NGB a massa nulla, \textbf{il bosone di gauge (qui il "fotone") assorbe quel grado di libertà e diventa massivo} 2.
+
+\subsection{1. Il modello di Higgs abeliano (elettrodinamica scalare)}
+
+Prendiamo il caso più semplice possibile di teoria di gauge: un campo di gauge abeliano $A_\mu$ accoppiato a un campo scalare complesso carico $\phi$ 3. La Lagrangiana è 3:
+
+$$
+\mathcal{L} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + (D_\mu\phi)^*(D^\mu\phi) - V(\phi)
+$$
+
+dove 3:
+
+\begin{itemize}
+  \item $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$,
+  \item $D_\mu = \partial_\mu - igA_\mu$ è la derivata covariante,
+  \item il potenziale ha la solita forma a "cappello messicano":
+  \item $$
+V(\phi) = -m^2 \phi^*\phi + \frac{\lambda}{4}(\phi^*\phi)^2
+$$
+  \item con $m^2 > 0$ (il professore mette già il segno meno davanti a $m^2$ così da non dover scrivere $|m|$ ovunque) 3.
+\end{itemize}
+
+La teoria ha \textbf{tre parametri indipendenti}, che possiamo scegliere tra $g$, $\lambda$, $m$ e $v$ 4.
+
+\textbf{Dov'è il minimo del potenziale?}Siccome davanti a $\phi^*\phi$ c'è il segno meno, $\phi = 0$ è un massimo instabile. Derivando $V$ rispetto a $\phi^*\phi$ e ponendo uguale a zero ($-m^2 + \frac{\lambda}{2}\phi^*\phi = 0$), troviamo che il minimo sta sulla circonferenza 3:
+
+$$
+\phi^*\phi = \frac{2m^2}{\lambda} \equiv \frac{v^2}{2} \qquad \text{con} \qquad v \equiv \frac{2m}{\sqrt{\lambda}}
+$$
+
+\subsection{2. Espansione polare attorno al vuoto}
+
+Per espandere $\phi(x)$ attorno al minimo $v$, invece di usare parte reale e immaginaria, qui conviene usare \textbf{modulo e fase} (coordinate polari) 4:
+
+$$
+\phi(x) = \frac{1}{\sqrt{2}}\big(v + \rho(x)\big)e^{i\theta(x)/v}
+$$
+
+Qui $\rho(x)$ (oscillazione radiale, su e giù lungo le pareti del potenziale) e $\theta(x)$ (oscillazione angolare lungo la valle piatta dei minimi) sono i \textbf{due campi reali indipendenti} 4.
+
+Vediamo cosa succede ai due pezzi della Lagrangiana che contengono $\phi$:
+
+1.  \textbf{Nel potenziale $V(\phi)$:}Quando calcoliamo $\phi^*\phi$, la fase $e^{i\theta/v}$ si moltiplica per $e^{-i\theta/v}$ e sparisce! Resta $\phi^*\phi = \frac{1}{2}(v+\rho)^2$, quindi $V$ dipende \textbf{solo da $\rho$} 4:
+2.  $$V = -\frac{m^2}{2}(v+\rho)^2 + \frac{\lambda}{16}(v+\rho)^4 = m^2\rho^2 + \frac{\lambda v}{4}\rho^3 + \frac{\lambda}{16}\rho^4$$
+3.  (dove abbiamo buttato la costante $-\frac{m^4}{\lambda}$ che non cambia le equazioni del moto) 4.
+4.  \textbf{Nel termine cinetico $(D_\mu\phi)^*(D^\mu\phi)$:}Calcoliamo la derivata covariante $D_\mu\phi = (\partial_\mu - igA_\mu)\phi$ 4:
+5.  \[D_\mu\phi = \frac{1}{\sqrt{2}}\partial_\mu\big[(v+\rho)e^{i\theta/v}\big] - \frac{i}{\sqrt{2}}gA_\mu(v+\rho)e^{i\theta/v}\]
+6.  Quando $\partial_\mu$ deriva l'esponenziale $e^{i\theta/v}$, tira giù $\frac{i}{v}\partial_\mu\theta$; raccogliendo $\frac{e^{i\theta/v}}{\sqrt{2}}$ otteniamo 4:
+7.  \[D_\mu\phi = \frac{e^{i\theta/v}}{\sqrt{2}}\left[\partial_\mu\rho - ig(v+\rho)\left(A_\mu - \frac{1}{gv}\partial_\mu\theta\right)\right]\]
+8.  Facendo ora il modulo quadro $(D_\mu\phi)^*(D^\mu\phi)$, l'esponenziale sparisce e i due termini dentro la parentesi quadra (uno reale e uno immaginario puro) si sommano in quadratura 5:
+9.  $$(D_\mu\phi)^*(D^\mu\phi) = \frac{1}{2}\partial_\mu\rho\partial^\mu\rho + \frac{g^2}{2}(v+\rho)^2\left(A_\mu - \frac{1}{gv}\partial_\mu\theta\right)^2$$
+
+\subsection{3. La Gauge Unitaria: il fotone "mangia" il NGB e diventa massivo}
+
+Guarda l'ultima formula: a prima vista, $\theta(x)$ non compare nel potenziale $V$, quindi sembrerebbe un bosone di Nambu–Goldstone a massa nulla 5.
+
+\textbf{Ma attenzione:} la nostra Lagrangiana è invariante sotto \textbf{trasformazioni di gauge locali} 5:
+
+$$
+\phi(x) \to e^{i\Lambda(x)}\phi(x), \qquad A_\mu(x) \to A_\mu(x) + \frac{1}{g}\partial_\mu\Lambda(x)
+$$
+
+Poiché $\Lambda(x)$ è una funzione libera che possiamo scegliere punto per punto nello spaziotempo, scegliamo proprio $\Lambda(x) = -\frac{\theta(x)}{v}$ 5. Così facendo \textbf{cancelliamo completamente la fase $\theta(x)$} fin dall'inizio (poniamo $\theta = 0$): questa scelta si chiama \textbf{gauge unitaria} (\textit{unitary gauge}) 5.
+
+Con $\theta = 0$, il termine cinetico scalare diventa semplicissimo 5:
+
+$$(D_\mu\phi)^*(D^\mu\phi) = \frac{1}{2}\partial_\mu\rho\partial^\mu\rho + \frac{g^2}{2}(v+\rho)^2 A_\mu A^\mu = \frac{1}{2}\partial_\mu\rho\partial^\mu\rho + \frac{g^2 v^2}{2}A_\mu A^\mu + g^2 v\rho A_\mu A^\mu + \frac{g^2}{2}\rho^2 A_\mu A^\mu$$
+
+E l'intera Lagrangiana in gauge unitaria diventa 2:
+
+$$
+\mathcal{L} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \frac{g^2 v^2}{2}A_\mu A^\mu + \frac{1}{2}\partial_\mu\rho\partial^\mu\rho - m^2\rho^2 + g^2 v\rho A_\mu A^\mu + \frac{g^2}{2}\rho^2 A_\mu A^\mu - \frac{\lambda v}{4}\rho^3 - \frac{\lambda}{16}\rho^4
+$$
+
+\subsubsection{Leggiamo le masse e contiamo i gradi di libertà!}
+
+\begin{itemize}
+  \item \textbf{Massa del bosone di gauge $A_\mu$:} guarda il termine $+\frac{g^2 v^2}{2}A_\mu A^\mu$ (che ha forma $+\frac{1}{2}M^2 A_\mu A^\mu$). Il fotone ha acquisito una massa 6:
+  \item $$
+M^2 = g^2 v^2 = \frac{4g^2 m^2}{\lambda}
+$$
+  \item \textbf{Massa dello scalare $\rho$ (il bosone di Higgs abeliano):} confrontando $-m^2\rho^2$ con $-\frac{1}{2}m_\rho^2\rho^2$, troviamo 6:
+  \item $$
+m_\rho^2 = 2m^2 = \frac{\lambda v^2}{2}
+$$
+  \item \textbf{\textbf{Conteggio dei gradi di libertà (niente si crea e niente si distrugge):}}
+  \item \textbf{Prima della SSB:} avevamo $2$ scalari reali ($\phi$ e $\phi^*$) + $2$ polarizzazioni trasverse del fotone a massa nulla = \textbf{$4$ gradi di libertà} 2.
+  \item \textbf{Dopo la SSB:} è rimasto $1$ solo scalare ($\rho$), ma un bosone vettore massivo ha \textbf{$3$ polarizzazioni fisiche} (due trasverse + una longitudinale) = $1 + 3 =$ \textbf{$4$ gradi di libertà} 2.
+  \item In gergo si dice che \textbf{il bosone di gauge "ha mangiato" il bosone di Nambu–Goldstone $\theta$}, trasformandolo nella sua terza polarizzazione longitudinale fisica 2.
+\end{itemize}
+
+\subsection{4. Il propagatore del bosone vettore massivo (in gauge unitaria)}
+
+Vediamo ora com'è fatto il propagatore di $A_\mu$ 6. Dopo un'integrazione per parti, la parte quadratica in $A_\mu$ nell'azione è 6:
+
+$$
+\frac{1}{2}\int d^4x\, A_\mu\left[(\square + M^2)g^{\mu\nu} - \partial^\mu\partial^\nu\right]A_\nu
+$$
+
+Nota una cosa importante: quando $M = 0$ non potevamo invertire questo operatore senza fissare la gauge; qui invece c'è $M^2 g^{\mu\nu}$, quindi \textbf{l'operatore è invertibile direttamente} 6! Passando nello spazio dei momenti, il propagatore $D_{\mu\nu}(k)$ soddisfa 7:
+
+$$
+\left[(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu\right]D_{\mu\nu}(k) = i\delta^\rho_\nu
+$$
+
+La soluzione è il \textbf{propagatore del bosone vettore massivo} 7:
+
+$$
+D_{\mu\nu}(k) = -\frac{i}{k^2 - M^2}\left(g_{\mu\nu} - \frac{k_\mu k_\nu}{M^2}\right) \equiv -\frac{i}{k^2 - M^2}d_{\mu\nu}(k)
+$$
+
+\textbf{Verifica delle 3 polarizzazioni fisiche:}Quando la particella è on-shell ($k^2 = M^2$), il numeratore $d_{\mu\nu}(k)$ è ortogonale al quadrimpulso: $k^\mu d_{\mu\nu}(k) = k_\nu - \frac{k^2}{M^2}k_\nu = 0$ 7. Se il bosone si muove lungo $\hat{z}$ con $k^\mu = (\omega, 0, 0, k)$, $d_{\mu\nu}(k)$ si scrive esattamente come somma sulle \textbf{3 polarizzazioni fisiche} 7, 8:
+
+$$
+d_{\mu\nu}(k) = -\sum_{\lambda=1}^3 \varepsilon_{\lambda\mu}(k)\varepsilon_{\lambda\nu}^*(k)
+$$
+
+dove $\varepsilon_{1,2}^\mu = \frac{1}{\sqrt{2}}(0, 1, \pm i, 0)$ sono le due trasverse e $\varepsilon_3^\mu = \frac{1}{M}(k, 0, 0, \omega)$ è la terza polarizzazione fisica (ortogonale a $k^\mu/M$) 7, 8.
+
+\subsection{5. Comportamento a bassa e ad alta energia}
+
+Questo propagatore si comporta in modo opposto ai due estremi di energia:
+
+1.  \textbf{Limite a bassa energia ($k \ll M$):}Possiamo trascurare $k$ rispetto a $M$, quindi 8:
+2.  $$D_{\mu\nu}(k) \simeq \frac{ig_{\mu\nu}}{M^2}$$
+3.  È una costante! In spazio delle coordinate è una delta di Dirac, cioè un'\textbf{interazione locale a contatto} 8. Se accoppiamo dei fermioni tramite $g\bar{\psi}\not{A}\psi$, a basse energie lo scambio di questo bosone pesante si riduce a un'interazione efficace a 4 fermioni con costante $G \sim \frac{g^2}{M^2}$ (come la teoria di Fermi per il decadimento $\beta$, dove i vertici coinvolgono due campi fermionici distinti) 8, 9.
+4.  \textbf{Limite ad alta energia ($k \gg M$):}Qui il termine $\frac{k_\mu k_\nu}{M^2}$ domina e cancella il $k^2$ al denominatore 10:
+5.  $$D_{\mu\nu}(k) \simeq i\frac{k_\mu k_\nu}{k^2 M^2}$$
+6.  \textbf{Questo è un guaio per i loop:} ad alti momenti il propagatore non scende come $1/k^2$, ma \textbf{diventa costante} 10! Quindi gli integrali di loop divergono pesantemente ed è difficilissimo rinormalizzare la teoria in questa gauge (inoltre c'è comunque un campo ghost che interagisce con $\rho$ con propagatore indipendente dal momento) 10. Per i calcoli a livello albero e l'intuizione fisica la gauge unitaria è ottima, ma per i loop serve una gauge migliore: la \textbf{gauge $R_\xi$} 10.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{Modello di Higgs abeliano (Sez. IV.10):} $\mathcal{L} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + |D_\mu\phi|^2 - V(\phi)$, con $V(\phi) = -m^2\phi^*\phi + \frac{\lambda}{4}(\phi^*\phi)^2$ ($m^2 > 0$) 3.
+  \item \textbf{Minimo e forma polare:} $\phi^*\phi = \frac{v^2}{2} = \frac{2m^2}{\lambda}$ ($v = \frac{2m}{\sqrt{\lambda}}$) 3 e $\phi = \frac{1}{\sqrt{2}}(v+\rho)e^{i\theta/v}$ 4.
+  \item \textbf{Gauge unitaria ($\theta = 0$):} sfruttiamo la simmetria locale per eliminare $\theta$ 5.
+  \item \textbf{\textbf{Spettro e gradi di libertà:}}
+  \item $M_A^2 = g^2 v^2 = \frac{4g^2 m^2}{\lambda}$ ($3$ polarizzazioni fisiche) 2, 6;
+  \item $m_\rho^2 = 2m^2 = \frac{\lambda v^2}{2}$ ($1$ scalare reale) 2, 6;
+  \item $2 + 2 = 4 \longrightarrow 3 + 1 = 4$ gradi di libertà 2.
+  \item \textbf{Propagatore in gauge unitaria:} $D_{\mu\nu}(k) = -\frac{i}{k^2 - M^2}\left(g_{\mu\nu} - \frac{k_\mu k_\nu}{M^2}\right)$ 7:
+  \item per $k \ll M$: $D_{\mu\nu} \simeq \frac{ig_{\mu\nu}}{M^2}$ (interazione efficace a 4 fermioni, $G \sim g^2/M^2$) 8, 9;
+  \item per $k \gg M$: $D_{\mu\nu} \simeq i\frac{k_\mu k_\nu}{k^2 M^2} \sim \text{costante}$ (cattivo comportamento UV nei loop) 10.
+\end{itemize}

@@ -1,0 +1,302 @@
+\section{3.4 Auto-Energia Elettrone}
+
+\subsection{Quadro Concettuale: Che cos'è l'Auto-Energia dell'Elettrone $\Sigma_2(p)$?}
+
+Nel punto precedente abbiamo visto come il fotone interagisca con il vuoto quantistico creando una coppia virtuale $e^+ e^-$ (polarizzazione del vuoto). Ora studiamo il processo speculare per l'elettrone 1, 2: un elettrone che viaggia nello spaziotempo emette un \textbf{fotone virtuale} e successivamente lo riassorbe 3, 4.
+
+Questo diagramma a 1-loop (rappresentato da una linea fermionica con un arco fotonico sopra) è l'ampiezza 1PI a due punti del fermione, denotata con $-i\Sigma_2(p)$ 4.
+
+L'auto-energia $\Sigma_2(p)$ è di fondamentale importanza perché:
+
+\begin{itemize}
+  \item \textbf{Modifica la massa dell'elettrone}: l'interazione con il proprio campo elettromagnetico "appesantisce" l'elettrone 5, 6.
+  \item \textbf{Presenta due tipi distinti di divergenze}:
+  \item \textbf{Divergenza Ultravioletta (UV)}: per grandi impulsi nel loop ($k \to \infty$), l'integrale diverge logaritmicamente 7.
+  \item \textbf{Divergenza Infrarossa (IR)}: poiché il fotone è privo di massa ($m_\gamma = 0$), le derivate di $\Sigma_2(p)$ divergono quando l'elettrone va sul suo guscio di massa fisico ($p^2 \to m^2$) 8.
+\end{itemize}
+
+In questa lezione confrontiamo in modo dettagliato i due metodi principali per gestire la divergenza UV previsti dal corso: la \textbf{Regolarizzazione di Pauli-Villars} e la \textbf{Regolarizzazione Dimensionale} 9, 10.
+
+\subsection{1. Definizione dell'Integrale di Loop e Decomposizione di Lorentz}
+
+Applicando le regole di Feynman di QED in gauge di Feynman ($\xi = 1$) 3, 4, 11:
+
+\[-i\Sigma_2(p) = (-ie)^2 \int \frac{d^4k}{(2\pi)^4} \gamma^\rho \frac{i(\not{p} - \not{k} + m)}{(p - k)^2 - m^2 + i\epsilon} \gamma_\rho \frac{-i}{k^2 + i\epsilon}\] 1, 4
+
+Semplifichiamo le matrici gamma a numeratore usando le identità standard in 4 dimensioni 1:
+
+\begin{itemize}
+  \item $\gamma^\rho \gamma_\rho = 4$ 1
+  \item $\gamma^\rho \not{a} \gamma_\rho = -2\not{a}$ 1
+\end{itemize}
+
+Il numeratore diventa 1:
+
+$$\gamma^\rho (\not{p} - \not{k} + m) \gamma_\rho = 4m - 2(\not{p} - \not{k})$$ 1
+
+Quindi:
+
+\[\Sigma_2(p) = -ie^2 \int \frac{d^4k}{(2\pi)^4} \frac{4m - 2(\not{p} - \not{k})}{(p - k)^2 - m^2 + i\epsilon(k^2 + i\epsilon)}\] 1
+
+Poiché $\Sigma_2(p)$ è una matrice $4 \times 4$ nello spazio degli spinori e dipende solo dal quadrimpulso $p^\mu$, per invarianza di Lorentz sotto trasformazioni proprie e parità può essere decomposta in due sole strutture indipendenti 1, 12:
+
+$$\Sigma_2(p) = A(p^2)\not{p} + B(p^2)m$$ 1, 12
+
+dove $A(p^2)$ e $B(p^2)$ sono funzioni scalari adimensionali chiamate \textbf{fattori di forma} 1, 12.
+
+Prendendo le tracce per isolare $A$ e $B$ 1:
+
+\begin{itemize}
+  \item \textbf{Fattore $B(p^2)$} (moltiplicato per $m$):
+  \item \[B(p^2) = -4ie^2 \int \frac{d^4k}{(2\pi)^4} \frac{1}{(p - k)^2 - m^2 + i\epsilon(k^2 + i\epsilon)}\] 1
+  \item \textbf{Fattore $A(p^2)$} (proporzionale a $\not{p}$):
+  \item \[A(p^2) = \frac{2ie^2}{p^2} \int \frac{d^4k}{(2\pi)^4} \frac{p \cdot (p - k)}{(p - k)^2 - m^2 + i\epsilon(k^2 + i\epsilon)}\] 1
+\end{itemize}
+
+Per grandi impulsi di loop ($|k| \to \infty$), entrambi gli integrali si comportano asintoticamente come 7:
+
+$$\int \frac{d^4k}{k^4} \sim \int^\Lambda \frac{k^3 dk}{k^4} \sim \ln \Lambda$$ 7
+
+Presentano dunque una \textbf{divergenza ultravioletta logaritmica} 7.
+
+\subsection{2. Metodo 1: Regolarizzazione di Pauli-Villars (Dispense Sezione II.13)}
+
+L'idea fisica di Pauli-Villars (PV) consiste nell'introdurre una particella bosonica ausiliaria fittizia molto pesante, con massa $\Lambda \gg m, |p|$, associata a un segno negativo 9.
+
+Nel propagatore del fotone si effettua la sostituzione 9:
+
+$$\frac{1}{k^2 + i\epsilon} \longrightarrow \frac{1}{k^2 + i\epsilon} - \frac{1}{k^2 - \Lambda^2 + i\epsilon} = \frac{-\Lambda^2}{(k^2 + i\epsilon)(k^2 - \Lambda^2 + i\epsilon)}$$ 9
+
+A grandi impulsi $k^2 \gg \Lambda^2$, il propagatore fotonico decade ora come $1/k^4$ invece di $1/k^2$, rendendo tutti gli integrali a loop assolutamente convergenti 9, 13. Alla fine del calcolo fisico, prenderemo il limite $\Lambda \to \infty$ 9, 14.
+
+\subsubsection{Calcolo di $B(p^2)$ con Pauli-Villars}
+
+Inserendo il propagatore regolarizzato 13:
+
+\[B(p^2) = 4ie^2\Lambda^2 \int \frac{d^4k}{(2\pi)^4} \frac{1}{(k^2 + i\epsilon)(k^2 - \Lambda^2 + i\epsilon)(p - k)^2 - m^2 + i\epsilon}\] 13
+
+1.  \textbf{Parametrizzazione di Feynman a 3 denominatori} 13, 15:
+2.  Usando $\frac{1}{A_1 A_2 A_3} = 2\! \int_0^1 dx_1 dx_2 dx_3 \, \frac{\delta(1 - x_1 - x_2 - x_3)}{x_1 A_1 + x_2 A_2 + x_3 A_3^3}$ 13, 15:
+3.  Assegniamo $x_1$ al propagatore fermionico, $x_2$ al regolatore con massa $\Lambda$, e $x_3 = 1 - x_1 - x_2$ al fotone 15.
+4.  Il denominatore combinato diventa 15:
+5.  $$k^2 - 2x_1 p\cdot k + x_1 p^2 - x_1 m^2 - x_2 \Lambda^2 + i\epsilon$$
+6.  Completando il quadrato con il cambio di variabile $k \to k + x_1 p$ 15:
+7.  $$(k - x_1 p)^2 - \Delta_\Lambda + i\epsilon \longrightarrow k^2 - \Delta_\Lambda + i\epsilon$$ 15
+8.  dove 15:
+9.  $$\Delta_\Lambda \equiv x_2 \Lambda^2 + x_1 m^2 - x_1(1 - x_1)p^2$$ 15
+10. \textbf{Rotazione di Wick e integrazione su $k$} 16, 17:
+11. Ruotando nel piano euclideo ($k^0 = i k_4$, $k^2 = -k_E^2$) 16:
+12. $$\int \frac{d^4k}{(2\pi)^4} \frac{1}{(k^2 - \Delta_\Lambda + i\epsilon)^3} = -i \int \frac{d^4k_E}{(2\pi)^4} \frac{1}{(k_E^2 + \Delta_\Lambda)^3} = -\frac{i}{32\pi^2 \Delta_\Lambda}$$ 17
+13. \textbf{Integrazione sui parametri di Feynman} 17:
+14. Sostituendo e integrando prima su $x_2$ da $0$ a $1 - x_1$, e poi rinominando $x_1 \to x$ 17:
+15. \[B(p^2) \simeq \frac{\alpha}{\pi} \int_0^1 dx \ln\left[\frac{(1 - x)\Lambda^2}{x m^2 - x(1 - x)p^2 - i\epsilon} \right]\] 17, 18
+16. dove abbiamo trascurato termini soppressi come $m^2/\Lambda^2$ o $p^2/\Lambda^2$ nel limite $\Lambda \to \infty$ 17.
+
+Eseguendo l'integrale su $x$ per $p^2 < m^2$ 18:
+
+\[B(p^2) \simeq \frac{\alpha}{\pi} \left[\ln\left(\frac{\Lambda^2}{m^2}\right) + 1 - \frac{m^2 - p^2}{p^2} \ln\left(\frac{m^2}{m^2 - p^2 - i\epsilon}\right) \right]\] 18
+
+\subsubsection{Calcolo di $A(p^2)$ con Pauli-Villars}
+
+Con lo stesso procedimento, il numeratore $p \cdot (p - k)$ dopo lo shift $k \to k + x_1 p$ diventa $(1 - x_1)p^2$ (il termine lineare in $k$ cade per simmetria sferica) 18. L'integrale produce semplicemente un fattore aggiuntivo $-(1 - x)/2$ rispetto a $B$ 18:
+
+\[A(p^2) \simeq -\frac{\alpha}{2\pi} \int_0^1 dx (1 - x) \ln\left[\frac{(1 - x)\Lambda^2}{x m^2 - x(1 - x)p^2 - i\epsilon} \right]\] 18
+
+Integrando su $x$ 19:
+
+\[A(p^2) \simeq -\frac{\alpha}{4\pi} \left[\ln\left(\frac{\Lambda^2}{m^2}\right) + \frac{3}{2} + \frac{m^2}{p^2} - \frac{m^4 - p^4}{p^4} \ln\left(\frac{m^2}{m^2 - p^2 - i\epsilon}\right) \right]\] 19
+
+\subsection{3. La Divergenza Infrarossa (IR) e la Massa Fittizia del Fotone $m_\gamma$}
+
+Valutiamo i fattori di forma sul guscio di massa fisico $p^2 = m^2$ per applicare le condizioni on-shell 19-21:
+
+\[B_* \equiv B(m^2) = \frac{\alpha}{\pi} \left[\ln\left(\frac{\Lambda^2}{m^2}\right) + 1 \right]\] 21
+
+\[A_* \equiv A(m^2) = -\frac{\alpha}{4\pi} \left[\ln\left(\frac{\Lambda^2}{m^2}\right) + \frac{5}{2} \right]\] 21
+
+Notiamo che \textbf{sul guscio di massa ($p^2 = m^2$), sia $A_*****$ sia $B_*****$ sono perfettamente finiti} (contengono solo la divergenza UV $\ln \Lambda$) 8, 21!
+
+\subsubsection{Dov'è allora il problema infrarosso?}
+
+Il problema sorge quando calcoliamo le \textbf{derivate} $A'_* \equiv \left. \frac{dA}{dp^2} \right|_{p^2=m^2}$ e $B'_* \equiv \left. \frac{dB}{dp^2} \right|_{p^2=m^2}$, che servono per determinare $Z_2 - 1$ 8, 20, 22:
+
+\begin{itemize}
+  \item Il taglio di ramo (branch cut) di Källén-Lehmann per l'elettrone inizia non appena l'elettrone virtuale può decadere in un elettrone reale più un fotone reale 23, 24:
+  \item $$p_{\text{soglia}}^2 = (m + m_\gamma)^2$$ 8, 25
+  \item Poiché nella realtà il fotone ha massa rigorosamente nulla ($m_\gamma = 0$), la soglia del taglio parte \textbf{esattamente da $p^2 = m^2$} 8, 24!
+  \item Di conseguenza, calcolare la derivata della funzione proprio nel punto di diramazione genera una divergenza:
+  \item $$\frac{d}{dp^2} \ln(m^2 - p^2) \propto \frac{1}{m^2 - p^2} \xrightarrow{p^2 \to m^2} \infty$$ 8
+\end{itemize}
+
+Questa è una \textbf{divergenza infrarossa (IR)} dovuta al fatto che il fotone ha massa zero 8.
+
+\subsubsection{La Soluzione: Introdurre una Massa Fittizia al Fotone $m_\gamma$}
+
+Per isolare e controllare questa divergenza, assegniamo provvisoriamente al fotone una massa piccolissima $m_\gamma \ll m$ 8, 25:
+
+$$\frac{1}{k^2 + i\epsilon} \longrightarrow \frac{1}{k^2 - m_\gamma^2 + i\epsilon}$$ 25
+
+Questo sposta la soglia cinematica a $p^2 = (m + m_\gamma)^2 > m^2$, rendendo il punto fisico $p^2 = m^2$ esterno al taglio e quindi le derivate ben definite 25!
+
+Calcolando le derivate a $p^2 = m^2$ con $m_\gamma \neq 0$ (dispense pagg. 66–67) 26, 27:
+
+\[B'_* = \frac{\alpha}{2\pi m^2} \left[\ln\left(\frac{m^2}{m_\gamma^2}\right) - 2 \right]\] 27*
+
+*\[A'_* = -\frac{\alpha}{4\pi m^2} \left[\ln\left(\frac{m^2}{m_\gamma^2}\right) - 3 \right]\] 27
+
+La combinazione che entra nella rinormalizzazione della funzione d'onda è 20, 21:
+
+\[2m^2(A'_* + B'_*) = \frac{\alpha}{2\pi} \left[\ln\left(\frac{m^2}{m_\gamma^2}\right) - 1 \right]\] 21
+
+\subsubsection{Controtermini On-Shell in Pauli-Villars}
+
+Applicando le formule ricavate al Punto 3.2 21, 22, 28:
+
+\begin{itemize}
+  \item \textbf{Costante di rinormalizzazione della funzione d'onda $Z_2 - 1$} 21, 28:
+  \item \[Z_2 - 1 = A_* + 2m^2(A'_* + B'_*) = -\frac{\alpha}{4\pi} \left[\ln\left(\frac{\Lambda^2}{m^2}\right) - 2\ln\left(\frac{m^2}{m_\gamma^2}\right) + \frac{9}{2} \right]\] 21
+  \item \textbf{Controtermine di massa $\delta m$} 28, 29:
+  \item \[\delta m = m(Z_2 - 1) - m(A_* + B_*) = -\frac{\alpha m}{\pi} \left[\ln\left(\frac{\Lambda^2}{m^2}\right) - \frac{1}{2}\ln\left(\frac{m^2}{m_\gamma^2}\right) + \frac{3}{2} \right]\] 29
+\end{itemize}
+
+Costruendo l'auto-energia rinormalizzata $\Sigma_2^R(p) = \Sigma_2(p) + \delta m - \not{p}(Z_2 - 1)$ 28, 29:
+
+I termini divergenti $\ln(\Lambda^2/m^2)$ \textbf{si cancellano in modo esatto} 14!
+
+Prendendo il limite $\Lambda \to \infty$, $\Sigma_2^R(p)$ rimane \textbf{completamente finita e indipendente dal cutoff UV $\Lambda$} 14, 30.
+
+\subsection{4. Metodo 2: Regolarizzazione Dimensionale (Dispense Sezione II.14)}
+
+Sebbene Pauli-Villars funzioni per l'elettrone, esso è complicato da estendere a teorie non abeliane (come la QCD) e viola le identità di gauge se non si introducono molti regolatori.
+
+Il metodo moderno e universale è la \textbf{Regolarizzazione Dimensionale (DR)}: continuiamo analiticamente lo spaziotempo da $4$ a $d = 4 - 2\epsilon$ dimensioni 10.
+
+\subsubsection{Modifiche Fondamentali in $d = 4 - 2\epsilon$ Dimensioni:}
+
+1.  \textbf{La scala di massa $\mu$}:
+2.  Affinché l'azione $\int d^d x \mathcal{L}$ rimanga adimensionale, l'accoppiamento elettrico acquista una dimensione di massa 10, 31:
+3.  $$e \longrightarrow e\mu^\epsilon$$ 31
+4.  \textbf{Algebra di Clifford in $d$ dimensioni} 32:
+5.  $$\gamma^\rho \gamma_\rho = g_{\rho\sigma}g^{\rho\sigma} = d = 4 - 2\epsilon$$ 32
+6.  $$\gamma^\rho \gamma^\mu \gamma_\rho = -(d - 2)\gamma^\mu = -2(1 - \epsilon)\gamma^\mu$$ 32
+7.  $$\text{Tr}(\gamma^\mu \gamma^\nu) = 4g^{\mu\nu}$$ 33
+8.  \textbf{Il Numeratore fermionico in $d$ dimensioni} 33:
+9.  $$\gamma^\rho (\not{p} - \not{k} + m) \gamma_\rho = (4 - 2\epsilon)m - 2(1 - \epsilon)(\not{p} - \not{k})$$ 33
+
+\subsubsection{I Fattori di Forma $A$ e $B$ in Regolarizzazione Dimensionale}
+
+Decomponendo $\Sigma_2(p) = A\not{p} + Bm$ 33:
+
+\[B(p^2) = -ie^2 \mu^{2\epsilon} (4 - 2\epsilon) \int \frac{d^d k}{(2\pi)^d} \frac{1}{(p - k)^2 - m^2 + i\epsilon(k^2 + i\epsilon)}\] 33
+
+Introducendo il parametro di Feynman $x$ e traslando $k \to k + xp$, con $\Delta = xm^2 - x(1-x)p^2$ 33, 34:
+
+$$B(p^2) = -ie^2 \mu^{2\epsilon} (4 - 2\epsilon) \int_0^1 dx \int \frac{d^d k}{(2\pi)^d} \frac{1}{(k^2 - \Delta + i\epsilon)^2}$$ 34
+
+L'integrale di loop fondamentale in $d = 4 - 2\epsilon$ dimensioni vale 35:
+
+$$\int \frac{d^d k}{(2\pi)^d} \frac{1}{(k^2 - \Delta + i\epsilon)^2} = \frac{i}{(4\pi)^{d/2}} \frac{\Gamma(2 - d/2)}{(\Delta - i\epsilon)^{2 - d/2}} = \frac{i}{(4\pi)^{2-\epsilon}} \frac{\Gamma(\epsilon)}{(\Delta - i\epsilon)^\epsilon}$$ 35, 36
+
+Sviluppando per piccoli $\epsilon \to 0$ 35:
+
+\begin{itemize}
+  \item $\Gamma(\epsilon) = \frac{1}{\epsilon} - \gamma_E + \mathcal{O}(\epsilon)$ 35
+  \item $\left( \frac{4\pi\mu^2}{\Delta - i\epsilon} \right)^\epsilon = 1 + \epsilon \ln\left(\frac{4\pi\mu^2}{\Delta - i\epsilon}\right) + \mathcal{O}(\epsilon^2)$ 35
+  \item Definiamo la scala standard $\tilde{\mu}^2 \equiv 4\pi e^{-\gamma_E}\mu^2$ 35.
+\end{itemize}
+
+Otteniamo 35, 37:
+
+\[B(p^2) = \frac{\alpha}{\pi} \left[\frac{1}{\epsilon} + \frac{3}{2} - \frac{m^2 - p^2}{p^2} \ln\left(\frac{m^2}{m^2 - p^2 - i\epsilon}\right) + \ln\left(\frac{\tilde{\mu}^2}{m^2}\right) \right]\] 37
+
+\[A(p^2) = -\frac{\alpha}{4\pi} \left[\frac{1}{\epsilon} + 1 + \frac{m^2}{p^2} - \frac{m^4 - p^4}{p^4} \ln\left(\frac{m^2}{m^2 - p^2 - i\epsilon}\right) + \ln\left(\frac{\tilde{\mu}^2}{m^2}\right) \right]\] 37
+
+\subsection{5. Il Confronto: Pauli-Villars vs Regolarizzazione Dimensionale}
+
+Confrontiamo i risultati ottenuti per i fattori di forma $A(p^2)$ e $B(p^2)$:
+
+Proprietà,"Pauli-Villars (PV) 9, 18, 19","Regolarizzazione Dimensionale (DR) 10, 37"
+
+Regolatore UV,Massa pesante del fotone $\Lambda \to \infty$ 9,Dimensione spaziotempo $\epsilon \to 0$ ($d = 4-2\epsilon$) 10
+
+Manifestazione Divergenza UV,"Logaritmo $\ln\left(\frac{\Lambda^2}{m^2}\right)$ 18, 19",Polo semplice $\frac{1}{\epsilon}$ 37
+
+Scala di massa,"Cutoff fisico $\Lambda$ 9, 37","Scala di rinormalizzazione $\tilde{\mu}^2 = 4\pi e^{-\gamma_E}\mu^2$ 35, 37"
+
+Regolatore IR per $p^2 \to m^2$,"Massa fittizia del fotone $m_\gamma$ 8, 25",Massa fittizia del fotone $m_\gamma$ 38
+
+\subsubsection{La Corrispondenza Formale UV}
+
+Guardando le formule analitiche, scopriamo la \textbf{regola di corrispondenza esatta} tra i due metodi 37:
+
+$$\Lambda^2 \longleftrightarrow \tilde{\mu}^2 e^{1/\epsilon}$$ 37
+
+Poiché il fattore $e^{1/\epsilon} \to \infty$ per $\epsilon \to 0$, la scala $\tilde{\mu}$ rimane a un'energia ordinaria (dell'ordine di $m$ o $p$), mentre l'infinito viene interamente assorbito dal polo $1/\epsilon$ 37.
+
+\subsubsection{Perché le Derivate e i Risultati Fisici Coincidono?}
+
+Le derivate a $p^2 = m^2$ ($A'_*$ e $B'$)\textit{ }\textbf{sono identiche nei due metodi}\textit{ }38:*
+
+\[2m^2(A'_* + B'_*) = \frac{\alpha}{2\pi} \left[\ln\left(\frac{m^2}{m_\gamma^2}\right) - 1 \right]\] 21, 39
+
+Questo accade perché la derivata rispetto a $p^2$ elimina completamente la dipendenza dalla scala UV ($\Lambda$ o $1/\epsilon$), dipendendo unicamente dalla fisica infrarossa a basse energie 38!
+
+I controtermini on-shell in Regolarizzazione Dimensionale assumono la forma 39:
+
+\[Z_2 - 1 = -\frac{\alpha}{4\pi} \left[\frac{1}{\epsilon} + 4 + \ln\left(\frac{\tilde{\mu}^2}{m^2}\right) - 2\ln\left(\frac{m^2}{m_\gamma^2}\right) \right]\] 39
+
+\[\delta m = -\frac{\alpha m}{\pi} \left[\frac{1}{\epsilon} + 2 + \ln\left(\frac{\tilde{\mu}^2}{m^2}\right) - \frac{1}{2}\ln\left(\frac{m^2}{m_\gamma^2}\right) \right]\] 39
+
+Quando calcoliamo il propagatore fermionico rinormalizzato $\Sigma_2^R(p) = \Sigma_2(p) + \delta m - \not{p}(Z_2 - 1)$, la dipendenza da $1/\epsilon$ e da $\tilde{\mu}$ si cancella completamente, restituendo \textbf{lo stesso identico risultato fisico finito ottenuto con Pauli-Villars} 29, 39!
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{verbatim}
+========================================================================================
+
+            AUTO-ENERGIA DELL'ELETTRONE Σ₂(p): PAULI-VILLARS vs DIM-REG
+
+========================================================================================
+
+
+
+1\. STRUTTURA DI LORENTZ
+
+   Σ₂(p) = A(p²) p/ + B(p²) m
+
+
+
+2\. DIVERGENZE A CONFRONTO
+
+   - Ultravioletta (UV, k ---> ∞):
+
+     * Pauli-Villars:         ln(Λ² / m²)
+
+     * Dim. Reg. (d = 4-2ε):  1/ε + ln(μ-tilde² / m²)
+
+     * Mappatura:             Λ² <---> μ-tilde² e^(1/ε)
+
+   - Infrarossa (IR, p² ---> m²):
+
+     * Generata dal fotone massless (la soglia di Källén-Lehmann parte da p² = m²).
+
+     * Risolta introducendo una massa fittizia al fotone: m_γ << m.
+
+
+
+3\. CONDIZIONI ON-SHELL (p/ = m)
+
+   - Σ₂^R(p/ = m) = 0   ===> fissa δm (massa fisica m)
+
+   - dΣ₂^R/dp/ |_{m} = 0 ===> fissa Z₂ (residuo del polo = i)
+
+
+
+4\. INDIPENDENZA DAL REGOLATORE
+
+   L'auto-energia rinormalizzata Σ₂^R(p) è IDENTICA in entrambi i metodi:
+
+   i poli 1/ε e i logaritmi ln(Λ²) sono interamente assorbiti dai controtermini.
+
+========================================================================================
+\end{verbatim}

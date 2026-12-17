@@ -1,0 +1,216 @@
+\section{6.1 Simmetrie Chirali}
+
+Con il \textbf{Capitolo IV} cambiamo prospettiva: finora abbiamo studiato soprattutto le simmetrie \textit{locali} (di gauge) in QED e QCD; ora partiamo invece dalle \textbf{simmetrie globali} (cioè trasformazioni con parametri costanti nello spaziotempo) per capire come nascono le degenerazioni nello spettro delle particelle, cosa succede quando una simmetria si rompe spontaneamente e, infine, come tutto questo porta al meccanismo di Higgs 1-4.
+
+In questo \textbf{Punto 6.1} (Sezioni \textbf{IV.1, IV.2 e IV.3} delle dispense) studiamo la \textbf{simmetria chirale} e le \textbf{simmetrie di sapore} $SU(2)$ e $SU(3)$ dei quark leggeri 2, 5-7.
+
+\subsection{1. Simmetria chirale per un singolo fermione (Sez. IV.1)}
+
+Partiamo dal caso più semplice possibile: un \textbf{fermione di Dirac libero a massa nulla} ($m = 0$) 6. Come abbiamo visto nel Capitolo I, in questo caso la Lagrangiana di Dirac si spezza esattamente nella somma di due pezzi indipendenti, uno per lo spinore di Weyl sinistro $\psi_L$ e uno per quello destro $\psi_R$ 6, 8:
+
+$$
+\mathcal{L}_D = i\psi_L^\dagger \bar{\sigma}^\mu \partial_\mu \psi_L + i\psi_R^\dagger \sigma^\mu \partial_\mu \psi_R
+$$
+
+*(Ricorda che quando $m \neq 0$ c'è il termine di massa $-m(\psi_L^\dagger \psi_R + \psi_R^\dagger \psi_L)$ che "mescola" $\psi_L$ e $\psi_R$; togliendo la massa, $\psi_L$ e $\psi_R$ non si parlano più 6, 8.)*
+
+Proprio perché non c'è alcun mescolamento tra parte sinistra e parte destra, invece di una sola simmetria di fase $U(1)$ abbiamo \textbf{due simmetrie $U(1)$ indipendenti} 6:
+
+$$
+\psi_L \to e^{i\alpha_L}\psi_L, \qquad \psi_R \to e^{i\alpha_R}\psi_R
+$$
+
+Nella \textbf{rappresentazione chirale}, in cui lo spinore di Dirac si scrive $\psi_D = \begin{pmatrix} \psi_L \\ \psi_R \end{pmatrix}$ e la matrice $\gamma^5$ è diagonale ($\gamma^5 \psi_{L,R} = \mp \psi_{L,R}$) 9, 10, possiamo combinare queste due fasi in due modi fisicamente molto chiari 6, 10:
+
+\begin{itemize}
+  \item \textbf{Simmetria vettoriale $U(1)_V$ (stessa fase: $\alpha_L = \alpha_R = \alpha$):}Lo spinore di Dirac ruota tutto insieme 10:
+  \item $$
+\psi_D \to e^{i\alpha}\psi_D
+$$
+  \item Questa è la normale simmetria di carica, che per il teorema di Noether dà la \textbf{corrente vettoriale} standard 6, 10:
+  \item $$
+J^\mu = \bar{\psi}_D \gamma^\mu \psi_D, \qquad \partial_\mu J^\mu = 0
+$$
+  \item \textbf{Simmetria assiale $U(1)_A$ (fasi opposte: $\alpha_L = -\alpha_R = -\beta$):}Poiché $\gamma^5 \psi_L = -\psi_L$ e $\gamma^5 \psi_R = +\psi_R$, moltiplicare $\psi_L$ per $e^{-i\beta}$ e $\psi_R$ per $e^{+i\beta}$ equivale a scrivere 10:
+  \item $$
+\psi_D = \begin{pmatrix} \psi_L \\ \psi_R \end{pmatrix} \to \begin{pmatrix} e^{-i\beta}\psi_L \\ e^{i\beta}\psi_R \end{pmatrix} = e^{i\beta\gamma^5}\psi_D
+$$
+  \item Passando alla forma infinitesima ($\beta \ll 1$), questa simmetria genera la \textbf{corrente assiale} (spesso indicata anche con $J_5^\mu$, e la sua carica integrata con $Q_5$) 10:
+  \item $$
+J_A^\mu = \bar{\psi}_D \gamma^\mu \gamma^5 \psi_D
+$$
+  \item Quando $m = 0$, è conservata: $\partial_\mu J_A^\mu = 0$ 10.
+  \item Quando $m \neq 0$, usando l'equazione di Dirac si vede subito che la simmetria assiale è rotta dalla massa 10:
+  \item $$
+\partial_\mu J_A^\mu = 2im\,\bar{\psi}_D \gamma^5 \psi_D
+$$
+\end{itemize}
+
+\subsection{2. Simmetria di sapore $SU(2)$: Isospin e $SU(2)_L \otimes SU(2)_R$ (Sez. IV.2)}
+
+Passiamo ora alla QCD e ai \textbf{due quark più leggeri}, up ($u$) e down ($d$) 2. Le loro masse sono piccolissime rispetto alla scala tipica degli adroni (come la massa del protone) e sono molto vicine tra loro ($m_u \simeq 2.2\text{ MeV}$, $m_d \simeq 4.7\text{ MeV}$ nello schema $\overline{\text{MS}}$ a $2\text{ GeV}$) 2.
+
+Raggruppiamo i due campi in un doppietto nello spazio di sapore 2:
+
+$$
+q = \begin{pmatrix} u \\ d \end{pmatrix}
+$$
+
+\subsubsection{Caso A: $m_u = m_d \equiv m \neq 0$ (Isospin)}
+
+Se approssimiamo $m_u = m_d \equiv m$, la parte fermionica della Lagrangiana diventa 2:
+
+$$
+\mathcal{L} = \bar{u}(i\gamma^\mu\partial_\mu - m_u)u + \bar{d}(i\gamma^\mu\partial_\mu - m_d)d = \bar{q}(i\gamma^\mu\partial_\mu - m)q
+$$
+
+Siccome $u$ e $d$ hanno la stessa massa (e gli stessi accoppiamenti forti con i gluoni), non possiamo distinguerli: la Lagrangiana è invariante sotto una rotazione interna \textbf{$SU(2)$ di sapore\textbf{, chiamata }simmetria di isospin} 2, 11:
+
+$$
+q(x) \to q'(x) = M(\vec{\alpha}) q(x), \qquad M(\vec{\alpha}) = e^{i\vec{\alpha}\cdot\vec{\tau}/2}
+$$
+
+*(Nota di notazione: il professore chiama $\vec{\tau}$ le tre matrici di Pauli nello spazio di sapore per non confonderle con le $\vec{\sigma}$ dello spin! Poiché $M$ agisce solo sullo spazio di sapore, commuta con le matrici $\gamma$ 11.)*
+
+In aggiunta possiamo sempre moltiplicare entrambi i quark per una fase comune $q \to e^{i\alpha}q$ 12. Quindi, per $m \neq 0$, il gruppo di simmetria è 12:
+
+$$
+SU(2) \otimes U(1)_V \qquad (m \neq 0)
+$$
+
+\subsubsection{Caso B: $m = 0$ (Simmetria chirale $SU(2)_L \otimes SU(2)_R$)}
+
+Se trascuriamo del tutto le masse dei quark ($m = 0$), possiamo scomporre $q$ nelle sue componenti sinistra $q_L$ e destra $q_R$ 11. Proprio come prima non c'è mescolamento tra $L$ e $R$, quindi possiamo fare trasformazioni di isospin \textbf{indipendenti} su $q_L$ e su $q_R$, e anche trasformazioni di fase $U(1)$ indipendenti 12:
+
+$$
+q_L \to e^{i\vec{\alpha}_L\cdot\vec{\tau}/2} e^{i\alpha_L} q_L, \qquad q_R \to e^{i\vec{\alpha}_R\cdot\vec{\tau}/2} e^{i\alpha_R} q_R
+$$
+
+A livello classico, per $m = 0$, la simmetria si allarga enormemente diventando 12:
+
+$$
+SU(2)_L \otimes SU(2)_R \otimes U(1)_L \otimes U(1)_R \qquad (m = 0)
+$$
+
+\subsubsection{Quali di queste simmetrie sopravvivono davvero in natura?}
+
+Anche nel limite ideale $m = 0$, non tutte queste simmetrie sopravvivono nella teoria quantistica completa 12:
+
+\begin{itemize}
+  \item \textbf{Settore $U(1)_L \otimes U(1)_R = U(1)_V \otimes U(1)_A$:}
+  \item \textbf{$U(1)_V$} (stessa fase per $L$ e $R$) vale sempre: la sua carica conservata è $Q_V = (\#\text{ di } q) - (\#\text{ di } \bar{q}) = 3B$, cioè il \textbf{numero barionico} $B$ 12, 13.
+  \item \textbf{$U(1)_A$\textbf{ (fasi opposte) invece }si rompe a livello quantistico\textbf{ a causa di un'}anomalia} 12, 13:
+  \item $$
+\partial_\mu J_A^\mu = \frac{g^2 n_f}{32\pi^2}\varepsilon^{\mu\nu\rho\sigma} F_{\mu\nu}^a F_{\rho\sigma}^a \qquad (n_f = 2)
+$$
+  \item \textbf{Settore $SU(2)_L \otimes SU(2)_R$ (correnti vettoriale e assiale):}
+  \item Dalle trasformazioni indipendenti di $q_L$ e $q_R$ abbiamo le due correnti chirali 13:
+  \item $$
+J_L^{\mu i} = \bar{q}_L \gamma^\mu \frac{\tau^i}{2} q_L, \qquad J_R^{\mu i} = \bar{q}_R \gamma^\mu \frac{\tau^i}{2} q_R
+$$
+  \item Proprio come nel caso $U(1)$, conviene sommarle e sottrarle per ottenere due combinazioni con significato fisico distinto 14:
+  \item \textbf{Corrente di isospin ($SU(2)_V$, stessa rotazione $\vec{\alpha}_L = \vec{\alpha}_R$):}
+  \item $$
+J^{\mu i} = J_L^{\mu i} + J_R^{\mu i} = \bar{q}\gamma^\mu \frac{\tau^i}{2} q
+$$
+  \item È conservata (trascurando $m_u \neq m_d$ e l'elettromagnetismo) 14. Le sue cariche $Q^i = \int d^3x\, J^{0i}$ generano l'isospin 14: per esempio la terza componente è
+  \item $$
+Q_3 = \int d^3x\, q^\dagger \frac{\tau_3}{2} q = \frac{1}{2}(N_u - N_d) - \frac{1}{2}(N_{\bar{u}} - N_{\bar{d}})
+$$
+  \item La conservazione dell'isospin spiega perché particelle nello stesso multipletto abbiano masse quasi identiche, come $m_p \simeq m_n$ e $m_{\pi^\pm} \simeq m_{\pi^0}$ 15.
+  \item \textbf{Corrente assiale ($SU(2)_A$, rotazioni opposte $\vec{\alpha}_L = -\vec{\alpha}_R$):}
+  \item $$
+J_A^{\mu i} = J_R^{\mu i} - J_L^{\mu i} = \bar{q}\gamma^\mu \gamma^5 \frac{\tau^i}{2} q
+$$
+  \item Questa simmetria \textbf{non} si manifesta come degenerazione nello spettro perché vedremo che \textbf{$SU(2)_A$ è rotta spontaneamente} dalla formazione di un condensato di quark nel vuoto $\langle \Omega | \bar{q}q | \Omega \rangle \neq 0$ (e per $m \neq 0$ è anche rotta esplicitamente dalle masse dei quark) 15-17.
+  \item Di conseguenza, le simmetrie esatte (o quasi esatte) che sopravvivono sullo stato di vuoto sono sempre \textbf{$SU(2)_V \otimes U(1)_V$} 15.
+\end{itemize}
+
+\subsubsection{La corrente elettromagnetica e la formula di Gell-Mann–Nishijima}
+
+È molto utile notare come la corrente elettromagnetica si costruisca combinando l'isospin $J_3^\mu$ e la corrente $U(1)_V$ 7. Infatti, la matrice delle cariche elettriche dei quark $u$ ($+2/3$) e $d$ ($-1/3$) si può scomporre così 7:
+
+$$
+\text{diag}(e_u, e_d) = \text{diag}\left(\frac{2}{3}, -\frac{1}{3}\right) = \frac{\tau_3}{2} + \frac{1}{6}\mathbf{1}
+$$
+
+Quindi la corrente e la carica elettrica valgono 7:
+
+$$
+J_{\text{em}}^\mu = \bar{q}\gamma^\mu\,\text{diag}(e_u, e_d)\,q = J_3^\mu + \frac{1}{6}\bar{q}\gamma^\mu q \implies Q_{\text{em}} = I_3 + \frac{B}{2}
+$$
+
+(con $I_3 \equiv Q_3$) 7. Questa è la \textbf{relazione di Gell-Mann–Nishijima} 7. A differenza dell'isospin (che è leggermente rotto da $m_u \neq m_d$ e dall'elettromagnetismo), la carica $Q_{\text{em}}$ è \textbf{esattamente conservata} 7.
+
+\subsection{3. Simmetria di sapore $SU(3)$ e multipletti di Gell-Mann (Sez. IV.3)}
+
+Estendiamo ora lo stesso ragionamento includendo anche il terzo quark leggero, lo strange ($s$) 7. Qui l'approssimazione di massa nulla (o uguale) è meno precisa rispetto a $SU(2)$, perché $m_s \simeq 93\text{ MeV}$, ma resta comunque molto utile per classificare gli adroni 7.
+
+Formiamo il tripletto di sapore 18:
+
+$$
+q = \begin{pmatrix} u(x) \\ d(x) \\ s(x) \end{pmatrix}, \qquad \mathcal{L} = i\bar{q}\gamma^\mu \partial_\mu q
+$$
+
+Questa Lagrangiana è invariante sotto trasformazioni unitarie $3 \times 3$ a determinante $1$, cioè il gruppo \textbf{$SU(3)$ di sapore} 18:
+
+$$
+q(x) \to q'(x) = M(\alpha) q(x), \qquad M(\alpha) = \exp\left(i \sum_{i=1}^{8} \alpha_i \frac{\lambda_i}{2}\right)
+$$
+
+\subsubsection{Perché ci sono esattamente $8$ generatori?}
+
+Una generica matrice $3 \times 3$ complessa ha $18$ parametri reali 19:
+
+\begin{itemize}
+  \item La condizione di unitarietà $M M^\dagger = 1$ impone $3$ equazioni reali sulla diagonale e $3$ equazioni complesse ($= 6$ reali) fuori diagonale, per un totale di $9$ vincoli (che già implicano $|\det M| = 1$) 19, 20.
+  \item La condizione $\det M = 1$ fissa la fase del determinante aggiungendo $1$ ultimo vincolo 20.
+  \item Restano quindi $18 - 10 = 8$ parametri liberi 20.
+\end{itemize}
+
+I generatori sono $\frac{\lambda_i}{2}$, dove le $\lambda_i$ ($i=1,\dots,8$) sono le \textbf{matrici di Gell-Mann} (hermitiane e a traccia nulla) 18, che soddisfano 19:
+
+$$
+\left[\frac{\lambda_i}{2}, \frac{\lambda_j}{2}\right] = i f_{ijk}\frac{\lambda_k}{2}, \qquad \text{Tr}\left(\frac{\lambda_i}{2}\frac{\lambda_j}{2}\right) = \frac{1}{2}\delta_{ij}
+$$
+
+*(Le prime tre matrici $\lambda_1, \lambda_2, \lambda_3$ contengono esattamente le matrici di Pauli $\tau_1, \tau_2, \tau_3$ nel blocco $2 \times 2$ in alto a sinistra corrispondente a $(u, d)$, mentre $\lambda_8 = \frac{1}{\sqrt{3}}\text{diag}(1, 1, -2)$ è diagonale e distingue $s$ da $u, d$ 18, 19.)*
+
+\subsubsection{Correnti e carica elettromagnetica in $SU(3)$}
+
+Anche qui, per $m = 0$, tutto vale separatamente per $q_L$ e $q_R$, generando la simmetria chirale \textbf{$SU(3)_L \otimes SU(3)_R$} con correnti vettoriali e assiali identiche a quelle di $SU(2)$ ma con $\tau_i \to \lambda_i$ 20.
+
+La matrice delle cariche elettriche dei tre quark $(u, d, s)$ si esprime come combinazione di $\lambda_3$ e $\lambda_8$ 20:
+
+$$
+\text{diag}(e_u, e_d, e_s) = \text{diag}\left(\frac{2}{3}, -\frac{1}{3}, -\frac{1}{3}\right) = \frac{\lambda_3}{2} + \frac{\lambda_8}{2\sqrt{3}}
+$$
+
+da cui segue subito la corrente elettromagnetica 21:
+
+$$
+J_{\text{em}}^\mu = \bar{q}\gamma^\mu\,\text{diag}(e_u, e_d, e_s)\,q = J_3^\mu + \frac{1}{\sqrt{3}}J_8^\mu
+$$
+
+\subsubsection{I multipletti di sapore $SU(3)$}
+
+Sotto $SU(3)$ di sapore, gli adroni composti da quark $(u, d, s)$ si organizzano nei multipletti delle rappresentazioni irriducibili di $SU(3)$:
+
+\begin{itemize}
+  \item \textbf{Barioni ($qqq$):} dalla decomposizione $\mathbf{3} \otimes \mathbf{3} \otimes \mathbf{3}$ nasce ad esempio il \textbf{decupletto $\mathbf{10}$} (visto nel Capitolo III per il problema dello spin della $\Delta^{++}$: $\Delta^-, \Delta^0, \Delta^+, \Delta^{++}, \Sigma^-, \Sigma^0, \Sigma^+, \Xi^-, \Xi^0, \Omega^-$) 22, 23.
+  \item \textbf{Mesoni pseudoscalari ($q\bar{q}$):} dalla rottura spontanea della simmetria chirale $SU(3)_L \otimes SU(3)_R \to SU(3)_V$ compaiono \textbf{8 bosoni di Nambu–Goldstone} (tanti quanti i generatori assiali rotti), che formano l'\textbf{ottetto} di mesoni leggeri $\pi^\pm, \pi^0, K^\pm, K^0, \bar{K}^0, \eta$ 17.
+\end{itemize}
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{Simmetria chirale ($m = 0$):} $\psi_L$ e $\psi_R$ non si mescolano $\implies$ due $U(1)$ indipendenti 6:
+  \item $U(1)_V$ ($\alpha_L = \alpha_R$): $J^\mu = \bar{\psi}_D\gamma^\mu\psi_D$, sempre conservata 6, 10, 13.
+  \item $U(1)_A$ ($\alpha_L = -\alpha_R$): $J_A^\mu = \bar{\psi}_D\gamma^\mu\gamma^5\psi_D$, conservata solo classicamente per $m=0$; rotta esplicitamente da $m \neq 0$ ($\partial_\mu J_A^\mu = 2im\bar{\psi}_D\gamma^5\psi_D$) e quantisticamente dall'anomalia 10, 12, 13.
+  \item \textbf{Isospin e $SU(2)_L \otimes SU(2)_R$:}
+  \item $m_u = m_d \neq 0$: simmetria $SU(2)_V \otimes U(1)_V$ (isospin + numero barionico $3B$) 12, 13.
+  \item $m = 0$: simmetria classica $SU(2)_L \otimes SU(2)_R \otimes U(1)_L \otimes U(1)_R$ 12.
+  \item Correnti: $J^{\mu i} = \bar{q}\gamma^\mu\frac{\tau^i}{2}q$ (vettoriale, conservata) e $J_A^{\mu i} = \bar{q}\gamma^\mu\gamma^5\frac{\tau^i}{2}q$ (assiale, rotta spontaneamente) 14, 15.
+  \item Gell-Mann–Nishijima: $Q_{\text{em}} = I_3 + \frac{B}{2}$ 7.
+  \item \textbf{Sapore $SU(3)$:} $q = (u, d, s)^T$, $8$ generatori $\lambda_i/2$ (matrici di Gell-Mann), corrente EM $J_{\text{em}}^\mu = J_3^\mu + \frac{1}{\sqrt{3}}J_8^\mu$ 18, 19, 21; gli adroni si organizzano in multipletti come il decupletto $\mathbf{10}$ e l'ottetto dei mesoni leggeri 17, 22.
+\end{itemize}
