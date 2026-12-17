@@ -140,3 +140,93 @@ Segnalati ma lasciati invariati per fedeltà al sorgente:
 
 - **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_batch_m1_m3.tex` (con `qft2/preamble.tex` e i 5 file fusi `1.5`, `3.4`, `3.5`, `3.6`, `3.9`).
 - **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_batch_m1_m3.pdf` (35 pagine, 324700 byte).
+
+---
+
+## 5. Merge Modulo 4 (`4.1`--`4.5`)
+
+- **File risultanti**: `29_4_1_path_integrals.tex`, `31_4_2_oscillatore_armonico.tex`, `33_4_3_teoria_dei_campi.tex`, `35_4_4_campi_di_grassmann.tex`, `37_4_5_campi_di_dirac.tex`.
+- **File rimossi**: `30_4_1_1_calcoli_in_teoria_dei_campi.tex`, `32_4_2_1_propulsione_quantistica.tex`, `34_4_3_1_teoria_quantistica_campi.tex`, `36_4_4_1_variabili_grassmanniane.tex`, `38_4_5_1_campi_di_dirac.tex`.
+- **Aggiornamento indice**: rimossi i 5 `\input` dei file `4.x.1` in `qft2/main.tex`.
+
+### Tabella riepilogativa parole (`wc -w`) e box aggiunti
+
+| Coppia | Base (prima) | Rallentato (prima) | Somma iniziale | Risultato (dopo) | Delta vs base | Delta vs somma | Box aggiunti |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `4.1` + `4.1.1` | 1981 | 2023 | 4004 | 2737 | +756 | -1267 | 4 `osservazione`, 0 `esempio` |
+| `4.2` + `4.2.1` | 1721 | 2035 | 3756 | 2146 | +425 | -1610 | 3 `osservazione`, 0 `esempio` |
+| `4.3` + `4.3.1` | 2008 | 1899 | 3907 | 2356 | +348 | -1551 | 3 `osservazione`, 0 `esempio` |
+| `4.4` + `4.4.1` | 2054 | 1917 | 3971 | 2135 | +81 | -1836 | 2 `osservazione`, 0 `esempio` |
+| `4.5` + `4.5.1` | 1243 | 1249 | 2492 | 1440 | +197 | -1052 | 2 `osservazione`, 0 `esempio` |
+
+### Dettaglio per coppia
+
+#### 5.1 `4.1` + `4.1.1` (`29_4_1_path_integrals.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 4 (Potenziali quadratici): sostituzione esplicita $q = q_{\text{cl}} + x$ in $L = \frac{1}{2}m\dot{q}^2 - aq^2 - bq$, separazione dei termini in $q_{\text{cl}}$, lineari in $x$ ($\delta S = 0$) e quadratici in $x$, con $S[q] = S[q_{\text{cl}}] + \int_0^T dt(\frac{1}{2}m\dot{x}^2 - ax^2)$.
+  - Sezione 4 (Tempo immaginario): inserimento esplicito di $\sum_n |n\rangle\langle n| = 1$, sostituzione $T = -i\tau$ con $-iE_n(-i\tau) = -E_n\tau$ e gerarchia $E_0 < E_1 < \dots$.
+  - Sezione 5 ($T$-prodotti e $Z_{FI}[J]$): inserimento di $\int dq\,|q\rangle\langle q| = 1$ accanto a $\hat{q}$, elemento di matrice esplicito in Schrödinger per $t_2 > t_1$ e passaggio a Heisenberg, meccanismo della derivata funzionale con $(-i)(i) = 1$.
+  - Sezione 6 ($Z[J]$): esponente esplicito $e^{iE_n(1-i\epsilon)T_I} = e^{iE_n T_I + \epsilon E_n T_I}$ per $n=0$ vs $n \ge 1$ e normalizzazione $Z[0] = 1$.
+- **Box aggiunti (4 `osservazione`)**:
+  - `[Perché il trucco funziona solo fino ai potenziali quadratici]`
+  - `[Il senso fisico del tempo euclideo]`
+  - `[Il funzionale generatore come ``macchina delle derivate'']`
+  - `[Il filo logico tra i quattro strumenti della teoria]`
+- **Duplicati e residui colloquiali rimossi**: introduzione da chat in `4.1.1`, chiusura di raccordo verso `4.2` in `4.1`, ripetizioni delle formule già presenti in `4.1`. Blocco `verbatim` finale preservato intatto.
+- **Refusi meccanici corretti**: parentesi quadre perse nella vecchia conversione ripristinate in `$S[q]$` (era `$Sq$`), `$Z_{FI}[J]$` (era `$Z_{FI}J$`), `$Z[J]$` (era `$ZJ$`), `$Z[0] = 1$` (era `$Z = 1$`), `$[0, T]$` (era `$0, T$`), `$e^{-[\hat{A}, \hat{B}]/2}$` (era `$e^{-\hat{A}, \hat{B}/2}$`); estratti i corpi di testo inglobati per errore nei titoli `\subsection{1. ...}` e `\subsubsection{Passo 4: ...}`; corretto annidamento rotto di `\textbf{...}` nella Sezione 4.1.
+
+#### 5.2 `4.2` + `4.2.1` (`31_4_2_oscillatore_armonico.tex`)
+- **Passaggi integrati in linea**:
+  - Parte 1 (Problema 10): equazione intermedia $S[q] = S[q_{\text{cl}}] + \int_0^T dt(\frac{1}{2}m\dot{x}^2 - \frac{1}{2}m\omega^2 x^2)$; sviluppo esplicito del numeratore di $\dot{q}_{\text{cl}}(T)$ e fattore $\frac{1}{2}m$ nell'IBP; esplicitazione del lato sinistro $f(T)e^{iS[q_{\text{cl}}(0\to T)]}$ e del parametro $a = \frac{m\omega\sin(\omega T)}{i\sin(\omega t_1)\sin(\omega t_2)}$ nella proprietà di decomposizione.
+  - Parte 2 (Sez. III.5): IBP esplicita sul termine cinetico $\int_{-\infty}^\infty dt\,\frac{1}{2}\dot{q}^2$; confronto esponente 1D vs path integral con $(iJ)^2 = -J^2$; derivazione funzionale esplicita in due passi per estrarre $D_F(t_1 - t_2)$; azione di $\frac{d^2}{dt^2}$ su $e^{-ik_0 t}$.
+- **Box aggiunti (3 `osservazione`)**:
+  - `[Due prospettive complementari sull'oscillatore armonico]`
+  - `[Perché la parità in $\omega$ fissa $g(T) = 1$]`
+  - `[La regola d'oro: il propagatore come inverso del termine quadratico]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat di `4.2.1`, chiusura di raccordo verso `4.3` in `4.2`, duplicazioni integrali dei conti del Problema 10 e della Sez. III.5. Blocco `verbatim` finale preservato intatto.
+- **Refusi meccanici corretti**: ripristinate parentesi quadre in `$Z[J]$` (era `$ZJ$`), `$Z[0] = 1$` (era `$Z = 1$`), `$[0, T]$` (era `$0, T$`); estratto il corpo inglobato nel titolo `\subsubsection{L'Idea del Procedimento ...}`; corretto pedice mancante in `\Big]_0^T` e `q_{\text{cl}}(t)` (erano `\Big]0^T` e `q{\text{cl}}(t)`); corretto annidamento rotto di `\textbf{...}` nell'introduzione; rimosso `*` spurio prima di `Scrivendo` e convertiti i corsivi Markdown `*(...)*` in `\textit{...}`.
+
+#### 5.3 `4.3` + `4.3.1` (`33_4_3_teoria_dei_campi.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 1: richiamo dell'analogia gaussiana 1D $\int dx\, e^{-\frac{1}{2}ax^2 + Jx} \propto e^{\frac{1}{2}Ja^{-1}J}$.
+  - Sezione 2 (Problema 11): passaggio intermedio $\frac{\delta}{\delta J(x)}\exp[i\int J\phi] = i\phi(x)\exp[i\int J\phi]$ prima della moltiplicazione per $-i$.
+  - Sezione 4 ($W[J]$ all'ordine $\lambda$): fattorizzazione esplicita di $e^{W_0}$ nel logaritmo; introduzione della notazione compatta $B(z) \equiv \frac{\delta W_0[J]}{\delta J(z)}$ con $\frac{\delta B(z)}{\delta J(z)} = -\Delta_F(0)$ e passaggi espliciti della regola del prodotto nelle 4 derivate successive.
+- **Box aggiunti (3 `osservazione`)**:
+  - `[Perché serve il trucco della derivata funzionale]`
+  - `[Connessi vs sconnessi: perché il logaritmo isola la fisica]`
+  - `[Immagine grafica di $B(z)$ e $\Delta_F(0)$ nelle derivate funzionali]`
+- **Duplicati e residui colloquiali rimossi**: apertura e chiusura da chat in `4.3.1`, chiusura verso `4.4` in `4.3`, ripetizioni dei conti di $Z_0[J]$, Problema 11 e $W[J]$. Blocco `verbatim` finale preservato intatto.
+- **Refusi meccanici e fattoriali corretti**:
+  - **Fattoriali persi (`\!` interpretato come spazio negativo da LaTeX) ripristinati in 13 occorrenze**: `\frac{\lambda}{4\!}\phi^4 \to \frac{\lambda}{4!}\phi^4` (2 occorrenze), `-\frac{i\lambda}{4\!} \to -\frac{i\lambda}{4!}` (3 occorrenze), `\frac{1}{4\!}, \frac{6}{4\!}, \frac{3}{4\!} \to \frac{1}{4!}, \frac{6}{4!}, \frac{3}{4!}` e `S = 4\! \to S = 4!` (7 occorrenze nei termini e fattori di simmetria), `$2\! = 2$ \to $2! = 2$` e `$4\!$ \to $4!$` (2 occorrenze nell'estrazione delle funzioni connesse a 2 e 4 punti).
+  - Ripristinate parentesi quadre in `$Z_0[J]$`, `$Z[J]$`, `$W_0[J]$`, `$W[J]$`, `$Z_0[0] = 1$`, `$Z[0] = 1$`, `$W[0] = 0$`, `$W[0] \neq 0$`.
+  - Riordinati gli elenchi numerati spezzati (`1..15`, `1..12`, `1..9`, `1..6`), rimossi i doppi `\textbf{\textbf{...}}`, corretto annidamento rotto di `\textbf{...}` sulle bolle di vuoto, convertito corsivo Markdown `*(Nota: ...)*` in `\textit{...}`.
+
+#### 5.4 `4.4` + `4.4.1` (`35_4_4_campi_di_grassmann.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 1: deduzione esplicita $\theta_i\theta_i = -\theta_i\theta_i \implies \theta_i^2 = 0$ e relazioni di ordine $\theta b = \pm b\theta$.
+  - Sezione 2: confronto con la derivata destra $f(\theta)\overleftarrow{\partial}_\theta = -b$ e nota su $\partial_{\theta_i}^2 = 0$.
+  - Sezione 4 (Caso $N=1$): passaggio intermedio $A\int d\theta(\int d\bar{\theta}\,\bar{\theta})\theta = A$ e spiegazione del termine sopravvissuto in $\int d\bar{\theta}d\theta\,\theta\bar{\theta}e^{-\bar{\theta}A\theta} = 1$.
+  - Sezione 5 (Problema 12): esplicitazione di $\frac{N!}{N} = (N-1)!$ e $(-1)^N \cdot (-1) = (-1)^{N+1}$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Il segno nella traslazione e la regola pratica per gli esercizi]`
+  - `[Bosoni vs Fermioni: il determinante al numeratore]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat in `4.4.1`, chiusura verso `4.5` in `4.4`, ripetizioni dell'algebra, di Berezin, dei casi $N=1, 2$ e del Problema 12. Blocco `verbatim` finale preservato intatto.
+- **Refusi meccanici e fattoriali corretti**:
+  - **Fattoriali persi (`\!`) ripristinati in 7 occorrenze nel Problema 12**: `n\! \to n!`, `N\! \to N!` (4 occorrenze), `(N-1)\! \to (N-1)!`, `0\! \to 0!`.
+  - Ripristinati pedici persi nel Caso $N=2$: `\theta*\ell \to \theta_\ell`, `d\bar{\theta}2 \to d\bar{\theta}_2`, `e^{-\bar{\theta}i A{ij} \theta_j} \to e^{-\bar{\theta}_i A_{ij} \theta_j}`, `A{11}A_{22} \to A_{11}A_{22}`.
+  - Ripristinati spazi mancanti dopo `\textbf{...}:` (6 occorrenze) e convertiti i corsivi Markdown `*(...)*` in `\textit{...}`.
+
+#### 5.5 `4.5` + `4.5.1` (`37_4_5_campi_di_dirac.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 3: riscrittura esplicita dell'esponente nella forma $-\bar{\psi}A\psi + \bar{\eta}_{\text{eff}}\psi + \bar{\psi}\eta_{\text{eff}}$ con $A = -i(i\not{\partial}_x - m + i\epsilon)$, $\bar{\eta}_{\text{eff}} = i\bar{\eta}$, $\eta_{\text{eff}} = i\eta$; passaggio esplicito $-i(i\not{\partial}_x - m + i\epsilon)S_F = \delta^{(4)}(x - x')$ moltiplicato per $+i$.
+  - Sezione 4: espressione intermedia esplicita $+i\int d^4x\,\bar{\eta}_\gamma(x) S_F^{\gamma\beta}(x - x_2)\,Z_0[\eta,\bar{\eta}]$ dopo la prima derivata, nota che $S_F$ è una matrice ordinaria (nessun segno nello scambio) e spiegazione dell'annullamento del termine con derivata su $Z_0$ per $\bar{\eta} = 0$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Confronto con il campo scalare: perché manca il fattore $\frac{1}{2}$]`
+  - `[Perché una derivata ha $\frac{1}{i}$ e l'altra ha $+i$]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat e mappa introduttiva ridondante in `4.5.1`, ripetizione del blocco `verbatim` identico a `4.5`. Blocco `verbatim` finale preservato intatto (con commento checkpoint fine Modulo 4).
+- **Refusi meccanici corretti**: ripristinate parentesi quadre in `$Z_0[\eta, \bar{\eta}]$` (era `$Z_0\eta, \bar{\eta}$`, 6 occorrenze) e `$Z_0[0, 0] = 1$` (era `$Z_0 = 1$`); ripristinate parentesi tonde in `\exp(-\bar{\theta}^T A \theta + \bar{\eta}^T \theta + \bar{\theta}^T \eta)` e `\exp(\bar{\eta}^T A^{-1} \eta)`; ripuliti `\textit{ }\textbf{...}\textit{ }` spuri e convertito corsivo Markdown `*(Nota di confronto...)*`.
+
+### Smoke-test `pdflatex` (Modulo 4 completo)
+
+- **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo4.tex` (con `qft2/preamble.tex` e i 5 file fusi `4.1`--`4.5`).
+- **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo4.pdf` (29 pagine, 314473 byte).

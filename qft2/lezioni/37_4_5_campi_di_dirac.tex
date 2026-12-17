@@ -6,110 +6,124 @@ In questa sezione (\textbf{Sezione III.8} delle dispense) applichiamo subito le 
 
 Nella sezione precedente abbiamo dimostrato che, per $N$ coppie di variabili di Grassmann $(\theta_i, \bar{\theta}_i)$ accoppiate a sorgenti anticommutanti $(\eta_i, \bar{\eta}_i)$ tramite una matrice ordinaria $A$, vale l'integrale gaussiano 1, 2:
 
-$$
+\[
 \int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, e^{-\bar{\theta}^T A \theta + \bar{\eta}^T \theta + \bar{\theta}^T \eta} = \det A \, e^{\bar{\eta}^T A^{-1} \eta}
-$$
+\]
 
 La regola è identica a quella dei campi scalari, con due differenze importanti:
 
-1.  Le sorgenti $\eta$ e $\bar{\eta}$ devono essere anch'esse \textbf{variabili anticommutanti} (di Grassmann), altrimenti i prodotti $\bar{\eta}\psi$ e $\bar{\psi}\eta$ non sarebbero oggetti commutanti da poter mettere nella Lagrangiana 1, 2.
-2.  Alla fine dell'integrale spunta l'inverso $A^{-1}$ all'esponente, mentre il determinante $\det A$ finisce al numeratore (ma essendo indipendente dalle sorgenti, lo scarteremo normalizzando il funzionale generatore) 1, 3.
+\begin{enumerate}
+  \item Le sorgenti $\eta$ e $\bar{\eta}$ devono essere anch'esse \textbf{variabili anticommutanti} (di Grassmann), altrimenti i prodotti $\bar{\eta}\psi$ e $\bar{\psi}\eta$ non sarebbero oggetti commutanti da poter mettere nella Lagrangiana 1, 2.
+  \item Alla fine dell'integrale spunta l'inverso $A^{-1}$ all'esponente, mentre il determinante $\det A$ finisce al numeratore (ma essendo indipendente dalle sorgenti, lo scarteremo normalizzando il funzionale generatore) 1, 3.
+\end{enumerate}
 
-\subsection{2. Il Funzionale Generatore Libero $Z_0\eta, \bar{\eta}$}
+\subsection{2. Il Funzionale Generatore Libero $Z_0[\eta, \bar{\eta}]$}
 
 Partiamo dalla Lagrangiana libera di un campo di Dirac di massa $m$ 1:
 
-$$
+\[
 \mathcal{L} = \bar{\psi}(i\not{\partial} - m)\psi
-$$
+\]
 
 Proprio come avevamo fatto per i bosoni, per proiettare gli stati sul vuoto $|\Omega\rangle$ e garantire la convergenza dell'integrale funzionale, applichiamo la prescrizione $+i\epsilon$ sostituendo $m\bar{\psi}\psi \to m\bar{\psi}\psi(1 - i\epsilon)$, cioè aggiungiamo alla Lagrangiana il termine $+i\epsilon\bar{\psi}\psi$ (con $\epsilon \to 0^+$) 1.
 
 Accoppiamo ora i campi $\psi$ e $\bar{\psi}$ a due sorgenti di Grassmann esterne $\bar{\eta}(x)$ ed $\eta(x)$ per costruire il \textbf{funzionale generatore libero} 1:
 
-$$
-Z_0\eta, \bar{\eta} = \int \mathcal{D}\psi \mathcal{D}\bar{\psi} \, \exp\left[i \int d^4x \left( \bar{\psi}(i\not{\partial} - m + i\epsilon)\psi + \bar{\eta}\psi + \bar{\psi}\eta \right) \right]
-$$
+\[
+Z_0[\eta, \bar{\eta}] = \int \mathcal{D}\psi \mathcal{D}\bar{\psi} \, \exp\left[i \int d^4x \left( \bar{\psi}(i\not{\partial} - m + i\epsilon)\psi + \bar{\eta}\psi + \bar{\psi}\eta \right) \right]
+\]
 
 Qui i campi $\psi(x)$ e $\bar{\psi}(x)$ dentro l'integrale non sono più operatori, ma \textbf{campi di Grassmann} indipendenti che anticommutano 1, 4.
 
 \subsection{3. Integrazione Gaussiana e Propagatore di Feynman $S_F$}
 
-Per eseguire l'integrale funzionale su $\mathcal{D}\psi \mathcal{D}\bar{\psi}$, confrontiamo l'esponente di $Z_0\eta, \bar{\eta}$ con la formula di Grassmann vista sopra ($\exp-\bar{\theta}^T A \theta + \bar{\eta}^T \theta + \bar{\theta}^T \eta \to \det A \, \exp\bar{\eta}^T A^{-1} \eta$) 1:
+Per eseguire l'integrale funzionale su $\mathcal{D}\psi \mathcal{D}\bar{\psi}$, confrontiamo l'esponente di $Z_0[\eta, \bar{\eta}]$ con la formula di Grassmann vista sopra ($\exp(-\bar{\theta}^T A \theta + \bar{\eta}^T \theta + \bar{\theta}^T \eta) \to \det A \, \exp(\bar{\eta}^T A^{-1} \eta)$), riscrivendolo esattamente nella forma $-\bar{\psi} A \psi + \bar{\eta}_{\text{eff}} \psi + \bar{\psi} \eta_{\text{eff}}$ 1:
 
 \begin{itemize}
-  \item Il ruolo di $-\bar{\theta}^T A \theta$ è giocato da $i \bar{\psi}(i\not{\partial} - m + i\epsilon)\psi$, quindi la "matrice" $A$ corrisponde a $-i(i\not{\partial} - m + i\epsilon)$ 1, 3.
-  \item Le sorgenti nell'esponente sono $i\bar{\eta}\psi + i\bar{\psi}\eta$, quindi portano ciascuna un fattore $i$ davanti 1.
+  \item Il termine quadratico è $i \bar{\psi}(i\not{\partial} - m + i\epsilon)\psi = -\bar{\psi}\bigl[-i(i\not{\partial} - m + i\epsilon)\bigr]\psi$, quindi la ``matrice'' $A$ corrisponde a 1, 3:
+  \[A = -i(i\not{\partial}_x - m + i\epsilon)\]
+  \item I termini con le sorgenti sono $i\bar{\eta}\psi + \bar{\psi}(i\eta)$, quindi rispetto alla formula della Sez. III.7 ciascuna sorgente porta un fattore $i$: $\bar{\eta}_{\text{eff}} = i\bar{\eta}$ e $\eta_{\text{eff}} = i\eta$ 1.
 \end{itemize}
 
-Quando calcoliamo $\bar{\eta}^T A^{-1} \eta$ nell'esponente finale:
+Quando calcoliamo $\bar{\eta}_{\text{eff}} A^{-1} \eta_{\text{eff}}$ nell'esponente finale:
 
 \begin{itemize}
-  \item I due fattori $i$ delle sorgenti danno $(i)(i) = -1$.
-  \item Il prefattore costante $\det A$ è indipendente dalle sorgenti $\eta, \bar{\eta}$, quindi viene scartato imponendo la normalizzazione $Z_0 = 1$ 3.
+  \item I due fattori $i$ delle sorgenti danno $(i\bar{\eta}) A^{-1} (i\eta) = i^2 \, \bar{\eta} A^{-1} \eta = -\bar{\eta} A^{-1} \eta$.
+  \item Il prefattore costante $\det A$ è indipendente dalle sorgenti $\eta, \bar{\eta}$, quindi viene scartato imponendo la normalizzazione $Z_0[0, 0] = 1$ 3.
 \end{itemize}
 
-Il risultato dell'integrale funzionale è quindi già normalizzato e vale 3:
+Il risultato dell'integrale funzionale (ponendo $S_F = A^{-1}$) è quindi già normalizzato e vale 3:
 
-$$
-Z_0\eta, \bar{\eta} = \exp\left[-\int d^4x \, d^4x' \, \bar{\eta}(x) S_F(x - x') \eta(x') \right]
-$$
+\[
+Z_0[\eta, \bar{\eta}] = \exp\left[-\int d^4x \, d^4x' \, \bar{\eta}(x) S_F(x - x') \eta(x') \right]
+\]
 
-*(Nota di confronto con il caso scalare: qui non c'è il fattore $\frac{1}{2}$ davanti all'integrale doppio, perché $\eta$ e $\bar{\eta}$ sono due sorgenti distinte, proprio come nel campo scalare complesso.)*
+\begin{osservazione}[Confronto con il campo scalare: perché manca il fattore $\frac{1}{2}$]
+A differenza del campo scalare reale $Z_0[J] = \exp\bigl[-\frac{1}{2}\int J\Delta_F J\bigr]$, nell'esponente di $Z_0[\eta, \bar{\eta}]$ non compare alcun fattore $\frac{1}{2}$ davanti all'integrale doppio: $\eta$ e $\bar{\eta}$ sono infatti due sorgenti distinte e indipendenti, esattamente come accade nel caso di un campo scalare complesso.
+\end{osservazione}
 
 \subsubsection{Che cos'è $S_F(x - x')$?}
 
 Esattamente come nel caso scalare, $S_F(x - x')$ è \textbf{l'inversa dell'operatore differenziale quadratico} che compare nella Lagrangiana di Dirac 3. Per trovare l'equazione a cui obbedisce, controlliamo i fattori $i$:
 
 \begin{itemize}
-  \item L'operatore nell'azione è $i(i\not{\partial}_x - m + i\epsilon)$.
-  \item L'inversa di $A = -i(i\not{\partial}_x - m + i\epsilon)$ deve soddisfare $A \, A^{-1} = \delta^{(4)}(x - x')$.
-  \item Definendo $S_F$ in modo che corrisponda esattamente al propagatore di Feynman (cioè assorbendo i fattori $i$ come nel risultato di $Z_0$), otteniamo l'equazione di Green 3:
+  \item L'inversa $S_F$ di $A = -i(i\not{\partial}_x - m + i\epsilon)$ deve soddisfare $A \cdot S_F = \delta^{(4)}(x - x')$, cioè:
+  \[-i(i\not{\partial}_x - m + i\epsilon) S_F(x - x') = \delta^{(4)}(x - x')\]
+  \item Moltiplicando entrambi i lati per $+i$ (ricordando che $i(-i) = +1$), otteniamo l'equazione di Green esatta delle dispense 3:
+  \[(i\not{\partial}_x - m + i\epsilon) S_F(x - x') = i\delta^{(4)}(x - x')\]
 \end{itemize}
-
-$$(i\not{\partial}_x - m + i\epsilon) S_F(x - x') = i\delta^{(4)}(x - x')$$
 
 Per risolverla passiamo nello spazio dei momenti tramite trasformata di Fourier, scrivendo:
 
-$$
+\[
 S_F(x - x') = \int \frac{d^4p}{(2\pi)^4} e^{-ip\cdot(x - x')} \tilde{S}_F(p), \qquad \delta^{(4)}(x - x') = \int \frac{d^4p}{(2\pi)^4} e^{-ip\cdot(x - x')}
-$$
+\]
 
 Quando la derivata $\partial_\mu$ agisce su $e^{-ip\cdot(x - x')}$, tira giù $-ip_\mu$, quindi $i\not{\partial}_x = i\gamma^\mu \partial_\mu \to i\gamma^\mu (-ip_\mu) = \not{p}$. L'equazione differenziale diventa un'equazione algebrica:
 
-$$(\not{p} - m + i\epsilon) \tilde{S}_F(p) = i \quad \Longrightarrow \quad \tilde{S}_F(p) = \frac{i}{\not{p} - m + i\epsilon}$$
+\[
+(\not{p} - m + i\epsilon) \tilde{S}_F(p) = i \quad \Longrightarrow \quad \tilde{S}_F(p) = \frac{i}{\not{p} - m + i\epsilon}
+\]
 
 Tornando nello spazio delle coordinate, ritroviamo esattamente il \textbf{propagatore di Feynman fermionico} 3:
 
-$$
+\[
 S_F(x - x') = \int \frac{d^4p}{(2\pi)^4} \frac{i \, e^{-ip\cdot(x - x')}}{\not{p} - m + i\epsilon}
-$$
+\]
 
 \subsection{4. Verifica dei segni: la funzione a 2 punti $\langle \Omega | T \psi_\alpha(x_1) \bar{\psi}_\beta(x_2) | \Omega \rangle$}
 
 Nella Sezione III.8 il professore si raccomanda di fare molta attenzione ai segni quando si deriva rispetto alle sorgenti di Grassmann per estrarre la funzione di correlazione a 2 punti 3. Vediamo esattamente perché nella formula delle dispense compaiono una volta $\frac{\delta}{i\delta\bar{\eta}}$ e una volta $\frac{i\delta}{\delta\eta}$ 3:
 
-$$
-\langle \Omega | T \psi_\alpha(x_1) \bar{\psi}_\beta(x_2) | \Omega \rangle = \left. \frac{\delta}{i\delta\bar{\eta}_\alpha(x_1)} \frac{i\delta}{\delta\eta_\beta(x_2)} Z_0\eta, \bar{\eta} \right|_{\eta=\bar{\eta}=0} = S_F^{\alpha\beta}(x_1 - x_2)
-$$
+\[
+\langle \Omega | T \psi_\alpha(x_1) \bar{\psi}_\beta(x_2) | \Omega \rangle = \left. \frac{\delta}{i\delta\bar{\eta}_\alpha(x_1)} \frac{i\delta}{\delta\eta_\beta(x_2)} Z_0[\eta, \bar{\eta}] \right|_{\eta=\bar{\eta}=0} = S_F^{\alpha\beta}(x_1 - x_2)
+\]
 
 Controlliamo entrambi i lati con la regola della \textbf{derivata sinistra} vista nella Sezione III.7 5, 6:
 
 \begin{itemize}
-  \item \textbf{Lato sinistro (partendo dalla definizione integrale di $Z_0\eta, \bar{\eta}$)} 1, 6:
-  \item Guardiamo il termine con le sorgenti dentro l'esponenziale: $\exp\left[i\int d^4x (\bar{\eta}\psi + \bar{\psi}\eta) \right]$.
-  \item La derivata $\frac{i\delta}{\delta\eta_\beta(x_2)}$ agisce su $\bar{\psi}\eta$: poiché $\eta$ si trova \textbf{a destra} di $\bar{\psi}$ (e $\bar{\psi}\eta = -\eta\bar{\psi}$), per applicare la derivata sinistra dobbiamo prima scambiare $\eta$ con $\bar{\psi}$ pagando un \textbf{segno meno}! Quindi $\frac{\delta}{\delta\eta_\beta(x_2)}$ tira giù $-i\bar{\psi}_\beta(x_2)$. Moltiplicando per $+i$ davanti, otteniamo $i(-i)\bar{\psi}_\beta(x_2) = +\bar{\psi}_\beta(x_2)$.
-  \item Successivamente, $\frac{\delta}{i\delta\bar{\eta}_\alpha(x_1)}$ agisce su $\bar{\eta}\psi$: qui $\bar{\eta}$ è già\textit{ }\textbf{a sinistra}\textit{ }di $\psi$, quindi nessun segno meno extra! La derivata tira giù $+i\psi_\alpha(x_1)$, e dividendo per $i$ resta $+\psi_\alpha(x_1)$.
-  \item Alla fine, ponendo $\eta = \bar{\eta} = 0$, l'integrale calcola proprio $\langle \Omega | T \psi_\alpha(x_1) \bar{\psi}_\beta(x_2) | \Omega \rangle$ 3.
+  \item \textbf{Lato sinistro (partendo dalla definizione integrale di $Z_0[\eta, \bar{\eta}]$)} 1, 6:
+  Guardiamo il termine con le sorgenti dentro l'esponenziale: $\exp\left[i\int d^4x (\bar{\eta}\psi + \bar{\psi}\eta) \right]$.
+  \begin{itemize}
+    \item La derivata $\frac{i\delta}{\delta\eta_\beta(x_2)}$ agisce su $\bar{\psi}\eta$: poiché $\eta$ si trova \textbf{a destra} di $\bar{\psi}$ (e $\bar{\psi}\eta = -\eta\bar{\psi}$), per applicare la derivata sinistra dobbiamo prima scambiare $\eta$ con $\bar{\psi}$ pagando un \textbf{segno meno}! Quindi $\frac{\delta}{\delta\eta_\beta(x_2)}$ tira giù $-i\bar{\psi}_\beta(x_2)$. Moltiplicando per $+i$ davanti, otteniamo $i(-i)\bar{\psi}_\beta(x_2) = +\bar{\psi}_\beta(x_2)$.
+    \item Successivamente, $\frac{\delta}{i\delta\bar{\eta}_\alpha(x_1)}$ agisce su $\bar{\eta}\psi$: qui $\bar{\eta}$ è già \textbf{a sinistra} di $\psi$, quindi nessun segno meno extra! La derivata tira giù $+i\psi_\alpha(x_1)$, e dividendo per $i$ resta $+\psi_\alpha(x_1)$.
+    \item Alla fine, ponendo $\eta = \bar{\eta} = 0$, l'integrale calcola proprio $\langle \Omega | T \psi_\alpha(x_1) \bar{\psi}_\beta(x_2) | \Omega \rangle$ 3.
+  \end{itemize}
+
   \item \textbf{Lato destro (derivando la soluzione $Z_0 = \exp\left[-\int \bar{\eta} S_F \eta\right]$)} 3, 6:
-  \item Prima applichiamo $\frac{i\delta}{\delta\eta_\beta(x_2)}$ a $-\int d^4x\, d^4x' \, \bar{\eta}_\gamma(x) S_F^{\gamma\delta}(x - x') \eta_\delta(x')$: per arrivare a $\eta_\beta(x_2)$, la derivata sinistra deve scavalcare $\bar{\eta}_\gamma(x)$, prendendo un\textit{ }\textbf{segno meno}\textit{ }che cancella il meno davanti all'integrale! Rimane $+i \int d^4x \, \bar{\eta}_\gamma(x) S_F^{\gamma\beta}(x - x_2)$ moltiplicato per $Z_0$.
-  \item Poi applichiamo $\frac{\delta}{i\delta\bar{\eta}_\alpha(x_1)}$ e poniamo $\eta = \bar{\eta} = 0$ (sopravvive solo il termine in cui la derivata colpisce direttamente $\bar{\eta}_\gamma(x)$, che si trova già a sinistra): il fattore $\frac{1}{i}$ cancella la $+i$ davanti e resta esattamente 3:
-  \item $$
-S_F^{\alpha\beta}(x_1 - x_2)
-$$
+  \begin{itemize}
+    \item Prima applichiamo $\frac{i\delta}{\delta\eta_\beta(x_2)}$ a $-\int d^4x\, d^4x' \, \bar{\eta}_\gamma(x) S_F^{\gamma\delta}(x - x') \eta_\delta(x')$: per arrivare a $\eta_\beta(x_2)$, la derivata sinistra deve scavalcare $\bar{\eta}_\gamma(x)$ (mentre $S_F$ è una matrice di numeri ordinari e non introduce segni), prendendo un \textbf{segno meno} che cancella il meno davanti all'integrale! Scende quindi:
+    \[+i \int d^4x \, \bar{\eta}_\gamma(x) S_F^{\gamma\beta}(x - x_2) \, Z_0[\eta, \bar{\eta}]\]
+    \item Poi applichiamo $\frac{\delta}{i\delta\bar{\eta}_\alpha(x_1)}$ e poniamo $\eta = \bar{\eta} = 0$: se la derivata colpisse $Z_0$, resterebbe un fattore $\bar{\eta}$ davanti che si annullerebbe a $\bar{\eta} = 0$; sopravvive quindi solo il termine in cui la derivata colpisce direttamente $\bar{\eta}_\gamma(x)$ (che si trova già a sinistra, senza segni extra). Il fattore $\frac{1}{i}$ cancella la $+i$ davanti, la delta fissa $x = x_1$, $Z_0[0,0] = 1$ e resta esattamente 3:
+    \[S_F^{\alpha\beta}(x_1 - x_2)\]
+  \end{itemize}
 \end{itemize}
 
 Tutto torna al segno esatto!
+
+\begin{osservazione}[Perché una derivata ha $\frac{1}{i}$ e l'altra ha $+i$]
+La differenza tra $\frac{\delta}{i\delta\bar{\eta}}$ (che equivale a $-i\frac{\delta}{\delta\bar{\eta}}$, come nel caso scalare) e $+i\frac{\delta}{\delta\eta}$ è una conseguenza diretta della \textbf{derivata sinistra}: nell'azione $\bar{\eta}$ compare già a sinistra di $\psi$ (quindi $\frac{\delta}{\delta\bar{\eta}}$ porta giù $+i\psi$), mentre $\eta$ compare a destra di $\bar{\psi}$ e va portata a sinistra con un segno meno (quindi $\frac{\delta}{\delta\eta}$ porta giù $-i\bar{\psi}$, che richiede un $+i$ davanti per restituire $+\bar{\psi}$).
+\end{osservazione}
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}
 
@@ -156,3 +170,5 @@ Tutto torna al segno esatto!
 
 ========================================================================================
 \end{verbatim}
+
+% === CHECKPOINT FINE MODULO 4 (38/76 lezioni) ===

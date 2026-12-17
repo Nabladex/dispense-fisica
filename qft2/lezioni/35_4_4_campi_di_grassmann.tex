@@ -8,15 +8,15 @@ Questi oggetti si chiamano \textbf{variabili di Grassmann} (o numeri anticommuta
 
 Prendiamo $N$ variabili di Grassmann $\theta_i$ ($i = 1, 2, \dots, N$) 2. Per definizione esse anticommutano tra loro 2:
 
-$$
-\{\theta_i, \theta_j\} = \theta_i \theta_j + \theta_j \theta_i = 0
-$$
+\[
+\{\theta_i, \theta_j\} = \theta_i \theta_j + \theta_j \theta_i = 0 \quad \Longleftrightarrow \quad \theta_i \theta_j = -\theta_j \theta_i
+\]
 
-La conseguenza immediata (ponendo $i = j$) è che il quadrato di qualsiasi variabile di Grassmann è \textbf{identicamente nullo} 2:
+La conseguenza immediata (ponendo $i = j$, sicché $\theta_i \theta_i = -\theta_i \theta_i$) è che il quadrato di qualsiasi variabile di Grassmann è \textbf{identicamente nullo} 2:
 
-$$
+\[
 \theta_i^2 = 0
-$$
+\]
 
 Questo rende l'algebra semplicissima: lo sviluppo in serie di Taylor di qualunque funzione $f(\theta_i)$ contiene sempre un \textbf{numero finito di termini} 2.
 
@@ -24,26 +24,26 @@ Questo rende l'algebra semplicissima: lo sviluppo in serie di Taylor di qualunqu
 
 Poiché $\theta^2 = 0$, la funzione più generale possibile di una singola variabile di Grassmann $\theta$ è lineare 2, 3:
 
-$$
+\[
 f(\theta) = a + \theta b
-$$
+\]
 
 Bisogna però fare attenzione alla natura di $a$ e $b$ 3:
 
 \begin{itemize}
-  \item Se $f(\theta)$ è una \textbf{funzione commutante} (come la Lagrangiana o il propagatore), allora $a$ è un numero ordinario (commutante), mentre $b$ deve essere anticommutante (affinché il prodotto $\theta b$ sia commutante), e l'ordine tra $\theta$ e $b$ conta 3, 4.
-  \item Se $f(\theta)$ è una \textbf{funzione anticommutante}, allora $a$ è anticommutante e $b$ è commutante 3.
+  \item Se $f(\theta)$ è una \textbf{funzione commutante} (come la Lagrangiana o il propagatore, costruiti da prodotti di due fermioni), allora $a$ è un numero ordinario (commutante), mentre $b$ deve essere anticommutante (affinché il prodotto $\theta b$ sia commutante), per cui $\theta b = -b\theta$ e l'ordine tra $\theta$ e $b$ conta 3, 4.
+  \item Se $f(\theta)$ è una \textbf{funzione anticommutante}, allora $a$ è anticommutante e $b$ è commutante (e $\theta b = b\theta$) 3.
 \end{itemize}
 
 \subsection{2. Derivate di Grassmann}
 
-Come si deriva rispetto a una variabile di Grassmann? Nel corso si adotta la \textbf{derivata sinistra} (\textit{left derivative}): per derivare rispetto a $\theta$, bisogna prima portare $\theta$ tutto a sinistra (tenendo conto dei segni meno ogni volta che si scambia con un'altra quantità anticommutante) e poi toglierlo 5.
+Come si deriva rispetto a una variabile di Grassmann? Nel corso si adotta la \textbf{derivata sinistra} (\textit{left derivative}): per derivare rispetto a $\theta$, bisogna prima portare $\theta$ tutto a sinistra (tenendo conto dei segni meno ogni volta che si scambia con un'altra quantità anticommutante) e poi toglierlo 5. \textit{(Se invece si derivasse da destra, su $f(\theta) = a + \theta b$ commutante occorrerebbe spostare $\theta$ a destra di $b$, prendendo un segno meno poiché $\theta b = -b\theta$, sicché $f(\theta)\overleftarrow{\partial}_\theta = -b$.)}
 
 Per una variabile $\theta$, l'operatore derivata $\partial_\theta$ soddisfa la relazione di anticommutazione 5:
 
-$$
+\[
 \{\partial_\theta, \theta\} = 1
-$$
+\]
 
 Verifichiamolo subito su $f(\theta) = a + \theta b$ (con $f$ commutante, quindi $a$ commutante e $b$ anticommutante) 3, 5:
 
@@ -55,11 +55,11 @@ Verifichiamolo subito su $f(\theta) = a + \theta b$ (con $f$ commutante, quindi 
   \item Sommando gli ultimi due: $(\partial_\theta \theta + \theta \partial_\theta) f(\theta) = a + \theta b = f(\theta)$, quindi $\{\partial_\theta, \theta\} = 1$ 5.
 \end{itemize}
 
-Per $N$ variabili $\theta_1, \dots, \theta_N$, le derivate stesse anticommutano tra loro 4:
+Per $N$ variabili $\theta_1, \dots, \theta_N$, le derivate stesse anticommutano tra loro (in particolare $\partial_{\theta_i}^2 = 0$) 4:
 
-$$
+\[
 \{\partial_{\theta_i}, \partial_{\theta_j}\} = 0, \qquad \{\partial_{\theta_i}, \theta_j\} = \delta_{ij}
-$$
+\]
 
 \subsection{3. L'Integrazione di Berezin}
 
@@ -67,39 +67,43 @@ Come si definisce un integrale su una variabile che non è un numero reale? L'id
 
 Prendiamo $f(\theta) = a + \theta b$ e trasliamo l'argomento 5:
 
-$$
+\[
 \int d\theta \, f(\theta + \theta_0) = \int d\theta \, (a + \theta b + \theta_0 b)
-$$
+\]
 
 Per linearità separiamo i termini 5, 6:
 
-$$
+\[
 \int d\theta \, f(\theta + \theta_0) = \int d\theta \, (a + \theta b) + \int d\theta \, \theta_0 b = \int d\theta \, f(\theta) - b \theta_0 \int d\theta
-$$
-
-*(Nota il segno meno: sia che $b$ sia commutante o anticommutante, nel portare fuori $\theta_0 b$ dall'integrale il professore scambia $\theta_0$ e $b$ rispetto a $d\theta$, ottenendo $-b\theta_0 \int d\theta$ 6.)*
+\]
 
 Affinché l'integrale sia invariante sotto traslazione (cioè $\int d\theta \, f(\theta + \theta_0) = \int d\theta \, f(\theta)$), il secondo pezzo deve annullarsi 6:
 
-$$
+\[
 \int d\theta = 0
-$$
+\]
 
 Di conseguenza rimane solo $\int d\theta \, f(\theta) = b \int d\theta \, \theta$ 6. L'integrale $\int d\theta \, \theta$ è un numero ordinario e lo fissiamo per convenzione uguale a $1$ 4:
 
-$$
+\[
 \int d\theta \, \theta = 1
-$$
+\]
 
 Per $N$ variabili di Grassmann valgono dunque le regole d'oro 4:
 
-$$
+\[
 \int d\theta_i = 0, \qquad \int d\theta_i \, \theta_j = \delta_{ij}
-$$
+\]
 
 Un risultato sorprendente ma comodissimo: per le variabili di Grassmann, \textbf{integrare è identico a fare la derivata sinistra} ($\int d\theta \, f(\theta) = b$) 4!
 
-*(Regola pratica per i conti: un integrale di Berezin $\int d\theta_1 \cdots d\theta_N (\dots)$ è diverso da zero\textit{ }\textbf{se e solo se}\textit{ }nell'integrando compaiono\textit{ }\textbf{tutte}\textit{ }le variabili $\theta_1, \dots, \theta_N$, ciascuna esattamente\textit{ }\textbf{una volta}\textit{ }4, 7. Se ne manca una, l'integrale su quella variabile fa $0$; se una compare due o più volte, $\theta_i^2 = 0$ annulla il termine 2, 7.)*
+\begin{osservazione}[Il segno nella traslazione e la regola pratica per gli esercizi]
+Due accorgimenti rendono immediati tutti i conti con l'integrale di Berezin:
+\begin{itemize}
+  \item \textbf{Perché compare sempre $-b\theta_0\int d\theta$}: il differenziale $d\theta$ è anticommutante. Se $b$ è commutante, allora $\theta_0 b = b\theta_0$ e il passaggio di $\theta_0$ oltre $d\theta$ introduce un segno meno; se $b$ è anticommutante, il prodotto $\theta_0 b$ è commutante e scavalca $d\theta$ senza segni, ma riscrivendolo come $b\theta_0$ si scambiano $\theta_0$ e $b$, producendo ancora un segno meno.
+  \item \textbf{Regola pratica per integrali multipli}: un integrale $\int d\theta_1 \cdots d\theta_N (\dots)$ è diverso da zero \textbf{se e solo se} nell'integrando compaiono \textbf{tutte} le variabili $\theta_1, \dots, \theta_N$, ciascuna esattamente \textbf{una volta} 4, 7. Se ne manca una, $\int d\theta_i = 0$ annulla il termine; se una compare due o più volte, $\theta_i^2 = 0$ lo annulla comunque 2, 7.
+\end{itemize}
+\end{osservazione}
 
 \subsection{4. Integrali Gaussiani con Variabili di Grassmann}
 
@@ -109,41 +113,41 @@ In teoria dei campi le variabili di Grassmann compaiono a coppie indipendenti $\
 
 Vogliamo calcolare l'integrale gaussiano con $A$ numero ordinario (commutante) 4, 7:
 
-$$
+\[
 \int d\bar{\theta} d\theta \, e^{-\bar{\theta} A \theta}
-$$
+\]
 
 Sviluppiamo l'esponenziale in serie di Taylor: siccome $\theta^2 = \bar{\theta}^2 = 0$, la serie si ferma subito al primo ordine 2, 7:
 
-$$
+\[
 e^{-\bar{\theta} A \theta} = 1 - \bar{\theta} A \theta
-$$
+\]
 
 Nell'integrale, il termine $1$ sparisce perché $\int d\theta = 0$ 6, 7. Resta solo il secondo termine 7:
 
-$$
+\[
 \int d\bar{\theta} d\theta \, (1 - \bar{\theta} A \theta) = -\int d\bar{\theta} d\theta \, \bar{\theta} A \theta
-$$
+\]
 
-Ora facciamo attenzione ai segni per portare $\theta$ vicino a $d\theta$ e $\bar{\theta}$ vicino a $d\bar{\theta}$ ($A$ è commutante quindi esce liberamente) 7:
+Ora portiamo fuori $A$ (commutante) e scambiamo $d\bar{\theta} d\theta = -d\theta d\bar{\theta}$ per portare ciascuna variabile accanto alla propria misura 7:
 
-1.  Scambiamo $d\theta$ con $d\bar{\theta}$? Meglio scambiare $\bar{\theta}$ e $\theta$ dentro l'integrando ($\bar{\theta}\theta = -\theta\bar{\theta}$), oppure scambiare $d\bar{\theta}$ con $d\theta$ ($d\bar{\theta}d\theta = -d\theta d\bar{\theta}$) 7:
-2.  $$-A \int d\bar{\theta} d\theta \, \bar{\theta} \theta = +A \int d\theta d\bar{\theta} \, \bar{\theta} \theta = A \int d\theta \, \theta = A$$
-3.  \textbf{(Infatti $\int d\bar{\theta}\,\bar{\theta} = 1$, e poi $\int d\theta\,\theta = 1$ 4, 7.)}
+\[
+-A \int d\bar{\theta} d\theta \, \bar{\theta} \theta = +A \int d\theta d\bar{\theta} \, \bar{\theta} \theta = A \int d\theta \, \underbrace{\left(\int d\bar{\theta} \, \bar{\theta}\right)}_{1} \theta = A \int d\theta \, \theta = A
+\]
 
-Quindi per $N = 1$ 7:
+Allo stesso modo, se nell'integrando compare anche $\theta\bar{\theta}$, sopravvive solo il termine $1$ dello sviluppo dell'esponenziale (poiché il termine successivo ha troppe variabili e si annulla), dando per $N = 1$ 7:
 
-$$
+\[
 \int d\bar{\theta} d\theta \, e^{-\bar{\theta} A \theta} = A, \qquad \int d\bar{\theta} d\theta \, \theta \bar{\theta} \, e^{-\bar{\theta} A \theta} = 1
-$$
+\]
 
 \subsubsection{Caso $N = 2$ (due coppie $\theta_1, \bar{\theta}_1$ e $\theta_2, \bar{\theta}_2$)}
 
 Consideriamo ora una matrice $A$ di dimensione $2 \times 2$ con elementi ordinari 7, 9:
 
-$$
+\[
 \int d\bar{\theta}_1 d\theta_1 d\bar{\theta}_2 d\theta_2 \, e^{-\bar{\theta}_i A_{ij} \theta_j}
-$$
+\]
 
 Sviluppando l'esponenziale $e^{-X} = 1 - X + \frac{1}{2} X^2 - \dots$ 7:
 
@@ -151,85 +155,82 @@ Sviluppando l'esponenziale $e^{-X} = 1 - X + \frac{1}{2} X^2 - \dots$ 7:
   \item I termini $1$ e $-X$ danno zero perché contengono meno di $4$ variabili (mancano almeno due variabili) 7.
   \item Tutti i termini con $n \ge 3$ danno zero perché almeno una variabile si ripete ($\theta_i^2 = 0$) 2, 7.
   \item Sopravvive \textbf{solo} il termine quadratico $\frac{1}{2} (\bar{\theta}_i A_{ij} \theta_j)(\bar{\theta}_k A_{k\ell} \theta_\ell)$ 7, 9:
-  \item $$
-\frac{1}{2} A_{ij} A_{k\ell} \int d\bar{\theta}_1 d\theta_1 d\bar{\theta}_2 d\theta_2 \, \bar{\theta}_i \theta_j \bar{\theta}_k \theta*\ell
-$$
-  \item Le uniche combinazioni in cui compaiono tutte e quattro le variabili $\bar{\theta}_1, \theta_1, \bar{\theta}_2, \theta_2$ sono:
+  \[
+  \frac{1}{2} A_{ij} A_{k\ell} \int d\bar{\theta}_1 d\theta_1 d\bar{\theta}_2 d\theta_2 \, \bar{\theta}_i \theta_j \bar{\theta}_k \theta_\ell
+  \]
 \end{itemize}
 
-1.  $i=j=1, k=\ell=2$ e l'equivalente $i=j=2, k=\ell=1$ (che insieme cancellano il fattore $\frac{1}{2}$ e danno $+A_{11}A_{22}$) 9.
-2.  $i=1, j=2, k=2, \ell=1$ e l'equivalente $i=2, j=1, k=1, \ell=2$ (che portando ciascuna variabile vicino al suo differenziale producono un segno meno extra, dando $-A_{12}A_{21}$) 9.
+Le uniche combinazioni in cui compaiono tutte e quattro le variabili $\bar{\theta}_1, \theta_1, \bar{\theta}_2, \theta_2$ sono:
+
+\begin{enumerate}
+  \item $i=j=1, k=\ell=2$ e l'equivalente $i=j=2, k=\ell=1$ (che insieme cancellano il fattore $\frac{1}{2}$ e danno $+A_{11}A_{22}$) 9.
+  \item $i=1, j=2, k=2, \ell=1$ e l'equivalente $i=2, j=1, k=1, \ell=2$ (che portando ciascuna variabile vicino al suo differenziale producono un segno meno extra, dando $-A_{12}A_{21}$) 9.
+\end{enumerate}
 
 Il risultato è esattamente il \textbf{determinante} di $A$ 9:
 
-$$
-\int d\bar{\theta}_1 d\theta_1 d\bar{\theta}2 d\theta_2 \, e^{-\bar{\theta}i A{ij} \theta_j} = A{11}A_{22} - A_{12}A_{21} = \det A
-$$
+\[
+\int d\bar{\theta}_1 d\theta_1 d\bar{\theta}_2 d\theta_2 \, e^{-\bar{\theta}_i A_{ij} \theta_j} = A_{11}A_{22} - A_{12}A_{21} = \det A
+\]
 
 \subsubsection{Caso generale con $N$ coppie e con sorgenti}
 
 Per $N$ coppie arbitrarie, dove $\theta$ è un vettore colonna $N \times 1$, $\bar{\theta}^T$ è un vettore riga $1 \times N$ e $A$ è una matrice $N \times N$ di numeri ordinari 9, 10:
 
-$$
+\[
 \int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, e^{-\bar{\theta}^T A \theta} = \det A
-$$
+\]
 
-\textbf{Nota fondamentale per l'esame (Bosoni vs Fermioni):}Con variabili complesse ordinarie $z_i, z_i^*$ (bosoni), l'integrale gaussiano dà il determinante \textbf{al denominatore}: $\frac{(2\pi)^N}{\det A}$ 10. Con variabili di Grassmann (fermioni), invece, $\det A$ finisce \textbf{al numeratore} 9, 10! Questo spiega perché i loop fermionici (e i ghost in QCD) abbiano un comportamento opposto rispetto ai loop bosonici.
+\begin{osservazione}[Bosoni vs Fermioni: il determinante al numeratore]
+Con variabili complesse ordinarie $z_i, z_i^*$ (bosoni), l'integrale gaussiano restituisce il determinante \textbf{al denominatore}: $\frac{(2\pi)^N}{\det A}$ 10. Con variabili di Grassmann (fermioni), invece, $\det A$ finisce \textbf{al numeratore} 9, 10. Questo è il motivo fondamentale per cui i loop fermionici (e i campi ghost in QCD) presentano un segno opposto rispetto ai loop bosonici.
+\end{osservazione}
 
 Infine, aggiungendo sorgenti anticommutanti $\eta, \bar{\eta}$, grazie all'invarianza per traslazione possiamo fare il cambio di variabili $\theta \to \theta + A^{-1}\eta$ e $\bar{\theta}^T \to \bar{\theta}^T + \bar{\eta}^T A^{-1}$ per completare il quadrato e ottenere 8, 11:
 
-$$
+\[
 \int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, e^{-\bar{\theta}^T A \theta + \bar{\eta}^T \theta + \bar{\theta}^T \eta} = \det A \, e^{\bar{\eta}^T A^{-1} \eta}
-$$
+\]
 
 \subsection{5. Risoluzione del PROBLEMA 12}
 
-\textbf{Testo del Problema 12:}Calcolare l'integrale 12:
+\textbf{Testo del Problema 12:} Calcolare l'integrale 12:
 
-$$
+\[
 I = \int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \ln\left( b - \bar{\theta}^T A \theta \right)
-$$
+\]
 
 dove $\theta$ è una matrice $N \times 1$ con elementi le variabili di Grassmann $\theta_1, \dots, \theta_N$, $\bar{\theta}^T$ è la trasposta di $\bar{\theta}$, mentre gli elementi della matrice $N \times N$ $A$ e il parametro $b$ sono variabili ordinarie 12.
 
 \subsubsection{Procedimento Passo-Passo}
 
-\begin{itemize}
+\begin{enumerate}
   \item \textbf{Raccogliamo $b$ dentro il logaritmo} (assumendo $b \neq 0$):
-  \item $$
-\ln\left( b - \bar{\theta}^T A \theta \right) = \ln\left[b \left( 1 - \frac{\bar{\theta}^T A \theta}{b} \right) \right] = \ln b + \ln\left( 1 - \frac{\bar{\theta}^T A \theta}{b} \right)
-$$
-  \item Il termine costante $\ln b$ non contiene variabili di Grassmann, quindi quando integriamo su $\prod_{i=1}^N d\bar{\theta}_i d\theta_i$ dà \textbf{zero} (perché $\int d\theta_i = 0$) 4.
-  \item \textbf{Sviluppiamo in serie il logaritmo}:Ricordiamo lo sviluppo di Taylor $\ln(1 - x) = -\sum_{n=1}^\infty \frac{x^n}{n}$:
-  \item $$
-\ln\left( 1 - \frac{\bar{\theta}^T A \theta}{b} \right) = -\sum_{n=1}^\infty \frac{1}{n} \left( \frac{\bar{\theta}^T A \theta}{b} \right)^n
-$$
-  \item \textbf{Quale termine sopravvive all'integrale di Berezin?}Ogni fattore $(\bar{\theta}^T A \theta)$ contiene esattamente una $\bar{\theta}$ e una $\theta$.
-  \item Se $n < N$, il prodotto $(\bar{\theta}^T A \theta)^n$ ha meno di $N$ coppie di variabili: manca sicuramente almeno una variabile $\theta_i$, quindi l'integrale fa $0$ 4, 7.
-  \item Se $n > N$, ci sono più di $N$ coppie di variabili: almeno una variabile $\theta_i$ (o $\bar{\theta}_i$) compare più di una volta e, poiché $\theta_i^2 = 0$, il termine si annulla identicamente 2, 7.
-  \item Pertanto \textbf{sopravvive esclusivamente il termine con $n = N$}:
-  \item $$
-I = -\frac{1}{N b^N} \int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \left(\bar{\theta}^T A \theta\right)^N
-$$
-  \item \textbf{Usiamo la formula dell'integrale gaussiano di Grassmann}:Sappiamo dalla teoria (Sez. III.7) che 9, 10:
-  \item $$
-\int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, e^{-\bar{\theta}^T A \theta} = \det A
-$$
-  \item Ma se sviluppiamo in serie di Taylor l'esponenziale $e^{-\bar{\theta}^T A \theta} = \sum_{n=0}^\infty \frac{(-1)^n}{n\!} (\bar{\theta}^T A \theta)^n$, per lo stesso identico ragionamento nell'integrale sopravvive \textbf{solo il termine $n = N$} 7, 9:
-  \item $$
-\int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \frac{(-1)^N}{N\!} \left(\bar{\theta}^T A \theta\right)^N = \det A
-$$
-  \item Moltiplicando ambo i membri per $(-1)^N N\!$, ricaviamo il valore esatto dell'integrale che ci serve:
-  \item $$
-\int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \left(\bar{\theta}^T A \theta\right)^N = (-1)^N N\! \det A
-$$
-  \item \textbf{Sostituzione finale}:Inserendo questo risultato in $I$:
-  \item $$
-I = -\frac{1}{N b^N} \left[(-1)^N N\! \det A \right] = (-1)^{N+1} \frac{(N-1)\!}{b^N} \det A
-$$
-\end{itemize}
+  \[\ln\left( b - \bar{\theta}^T A \theta \right) = \ln\left[b \left( 1 - \frac{\bar{\theta}^T A \theta}{b} \right) \right] = \ln b + \ln\left( 1 - \frac{\bar{\theta}^T A \theta}{b} \right)\]
+  Il termine costante $\ln b$ non contiene variabili di Grassmann, quindi quando integriamo su $\prod_{i=1}^N d\bar{\theta}_i d\theta_i$ dà \textbf{zero} (perché $\int d\theta_i = 0$) 4.
 
-*(Controllo rapido per $N=1$: per $N=1$, $\int d\bar{\theta} d\theta \ln(b - \bar{\theta} A \theta) = -\frac{1}{b}\int d\bar{\theta}d\theta\,\bar{\theta}A\theta = +\frac{A}{b}$, che coincide con $(-1)^2 \frac{0\!}{b^1} \det A = \frac{A}{b}$ 7, 12.)*
+  \item \textbf{Sviluppiamo in serie il logaritmo:} Ricordiamo lo sviluppo di Taylor $\ln(1 - x) = -\sum_{n=1}^\infty \frac{x^n}{n}$:
+  \[\ln\left( 1 - \frac{\bar{\theta}^T A \theta}{b} \right) = -\sum_{n=1}^\infty \frac{1}{n} \left( \frac{\bar{\theta}^T A \theta}{b} \right)^n\]
+
+  \item \textbf{Quale termine sopravvive all'integrale di Berezin?} Ogni fattore $(\bar{\theta}^T A \theta)$ contiene esattamente una coppia $(\bar{\theta}, \theta)$:
+  \begin{itemize}
+    \item Se $n < N$, il prodotto $(\bar{\theta}^T A \theta)^n$ ha meno di $N$ coppie di variabili: manca sicuramente almeno una variabile $\theta_i$, quindi l'integrale fa $0$ 4, 7.
+    \item Se $n > N$, ci sono più di $N$ coppie di variabili: almeno una variabile $\theta_i$ (o $\bar{\theta}_i$) compare più di una volta e, poiché $\theta_i^2 = 0$, il termine si annulla identicamente 2, 7.
+  \end{itemize}
+  Pertanto \textbf{sopravvive esclusivamente il termine con $n = N$}:
+  \[I = -\frac{1}{N b^N} \int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \left(\bar{\theta}^T A \theta\right)^N\]
+
+  \item \textbf{Usiamo la formula dell'integrale gaussiano di Grassmann:} Sappiamo dalla teoria (Sez. III.7) che 9, 10:
+  \[\int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, e^{-\bar{\theta}^T A \theta} = \det A\]
+  Ma se sviluppiamo in serie di Taylor l'esponenziale $e^{-\bar{\theta}^T A \theta} = \sum_{n=0}^\infty \frac{(-1)^n}{n!} (\bar{\theta}^T A \theta)^n$, per lo stesso identico ragionamento nell'integrale sopravvive \textbf{solo il termine $n = N$} 7, 9:
+  \[\int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \frac{(-1)^N}{N!} \left(\bar{\theta}^T A \theta\right)^N = \det A\]
+  Moltiplicando ambo i membri per $(-1)^N N!$, ricaviamo il valore esatto dell'integrale che ci serve:
+  \[\int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \left(\bar{\theta}^T A \theta\right)^N = (-1)^N N! \det A\]
+
+  \item \textbf{Sostituzione finale:} Inserendo questo risultato in $I$, semplificando $\frac{N!}{N} = (N-1)!$ e assorbendo il segno meno davanti in $(-1)^N \cdot (-1) = (-1)^{N+1}$:
+  \[I = -\frac{1}{N b^N} \left[(-1)^N N! \det A \right] = (-1)^{N+1} \frac{(N-1)!}{b^N} \det A\]
+\end{enumerate}
+
+\textit{(Controllo rapido per $N=1$: $\int d\bar{\theta} d\theta \ln(b - \bar{\theta} A \theta) = -\frac{1}{b}\int d\bar{\theta}d\theta\,\bar{\theta}A\theta = +\frac{A}{b}$, che coincide con $(-1)^2 \frac{0!}{b^1} \det A = \frac{A}{b}$ 7, 12.)}
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}
 
@@ -276,5 +277,3 @@ $$
 
 ========================================================================================
 \end{verbatim}
-
-Ora che sappiamo integrare sulle variabili di Grassmann, nel prossimo passo (\textbf{Punto 4.5}) possiamo applicare subito questi integrali ai \textbf{campi fermionici $\psi, \bar{\psi}$} (Sezione III.8) per ricavare il propagatore di Dirac $S_F(x - x')$ e poi entrare nel vivo della \textbf{QCD}
