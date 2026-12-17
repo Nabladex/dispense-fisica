@@ -55,7 +55,7 @@ dove \(H(q, p)\) è l'Hamiltoniana classica del sistema.\\
 Ogni punto \(x(t) = (q(t), p(t))\) si muove nello spazio delle fasi seguendo una traiettoria determinata dal vettore velocità \(6N\)-dimensionale \(\mathbf{v}\):
 
 \[
-\mathbf{v} \equiv (\dot{q}*1, \dots, \dot{q}*{3N}, \dot{p}*1, \dots, \dot{p}*{3N}) = \left( \frac{\partial H}{\partial p_1}, \dots, \frac{\partial H}{\partial p_{3N}}, -\frac{\partial H}{\partial q_1}, \dots, -\frac{\partial H}{\partial q_{3N}} \right)
+\mathbf{v} \equiv (\dot{q}_1, \dots, \dot{q}_{3N}, \dot{p}_1, \dots, \dot{p}_{3N}) = \left( \frac{\partial H}{\partial p_1}, \dots, \frac{\partial H}{\partial p_{3N}}, -\frac{\partial H}{\partial q_1}, \dots, -\frac{\partial H}{\partial q_{3N}} \right)
 \]
 
 Poiché le traiettorie hamiltoniane sono deterministiche e uniche (non si creano né si distruggono copie dei sistemi, cioè non vi sono ``sorgenti'' né ``pozzi'' di probabilità nello spazio delle fasi), il numero totale di punti dello sciame deve conservarsi rigidamente.\\
@@ -80,13 +80,13 @@ dove \(\hat{\mathbf{n}}\) è il versore normale uscente da \(d\sigma\). Applican
 dove l'operatore di divergenza nello spazio delle fasi è definito esplicitamente come:\\
 \strut \\
 \[
-\nabla_\Gamma \cdot (\rho \mathbf{v}) \equiv \sum_{i=1}^{3N} \left\frac{\partial (\rho \dot{q}_i)}{\partial q_i} + \frac{\partial (\rho \dot{p}_i)}{\partial p_i} \right \
+\nabla_\Gamma \cdot (\rho \mathbf{v}) \equiv \sum_{i=1}^{3N} \left[ \frac{\partial (\rho \dot{q}_i)}{\partial q_i} + \frac{\partial (\rho \dot{p}_i)}{\partial p_i} \right]
 \]
 
 Uguagliando la derivata temporale all'opposto del flusso uscente:\\
 \strut \\
 \[
-\int_\omega \left\frac{\partial \rho}{\partial t} + \nabla_\Gamma \cdot (\rho \mathbf{v}) \right d\omega = 0 \
+\int_\omega \left[ \frac{\partial \rho}{\partial t} + \nabla_\Gamma \cdot (\rho \mathbf{v}) \right] d\omega = 0
 \]
 
 Poiché il volume di integrazione \(\omega\) è del tutto arbitrario, l'integrando deve annullarsi identicamente in ogni punto dello spazio delle fasi. Otteniamo così la rigorosa \textbf{equazione di continuità per la densità d'ensemble}:
@@ -106,7 +106,7 @@ Sviluppiamo la divergenza del prodotto nell'equazione di continuità applicando 
 Scritto per componenti:\\
 \strut \\
 \[
-\sum_{i=1}^{3N} \left\frac{\partial (\rho \dot{q}_i)}{\partial q_i} + \frac{\partial (\rho \dot{p}_i)}{\partial p_i} \right = \sum_{i=1}^{3N} \left( \dot{q}_i \frac{\partial \rho}{\partial q_i} + \dot{p}*i \frac{\partial \rho}{\partial p_i} \right) + \rho \sum*{i=1}^{3N} \left( \frac{\partial \dot{q}_i}{\partial q_i} + \frac{\partial \dot{p}_i}{\partial p_i} \right) \
+\sum_{i=1}^{3N} \left[ \frac{\partial (\rho \dot{q}_i)}{\partial q_i} + \frac{\partial (\rho \dot{p}_i)}{\partial p_i} \right] = \sum_{i=1}^{3N} \left( \dot{q}_i \frac{\partial \rho}{\partial q_i} + \dot{p}_i \frac{\partial \rho}{\partial p_i} \right) + \rho \sum_{i=1}^{3N} \left( \frac{\partial \dot{q}_i}{\partial q_i} + \frac{\partial \dot{p}_i}{\partial p_i} \right)
 \]
 
 Calcoliamo il termine \(\nabla_\Gamma \cdot \mathbf{v}\) (la \emph{compressibilità dello spazio delle fasi}) sfruttando le equazioni canoniche di Hamilton:
@@ -163,7 +163,7 @@ Questo risultato costituisce l'enunciato del \textbf{Teorema di Liouville}:\\
 \emph{La densità di probabilità nello spazio delle fasi \(\rho\) attorno a qualunque punto rappresentativo rimane costante durante il moto del punto stesso.}Ovvero: se un osservatore ``sale a bordo'' di un punto del sistema e ne segue l'orbita nello spazio delle fasi, vede la densità di punti circostante restare invariabile per tutti i tempi:
 
 \[
-\rho(q(t), p(t); t) = \rho(q(0), p(0); 0\)
+\rho(q(t), p(t); t) = \rho(q(0), p(0); 0)
 \]
 
 \subsection{5. L'Equazione di Liouville e la Condizione di Equilibrio Statistico}
@@ -183,13 +183,13 @@ Sostituiamo le equazioni di moto di Hamilton per \(\dot{q}_i\) e \(\dot{p}_i\):
 Ricordiamo la definizione formale di \textbf{Parentesi di Poisson} tra due funzioni generiche \(A(q, p)\) e \(B(q, p)\) definite sullo spazio delle fasi:
 
 \[
-\{A, B\}*{PB} \equiv \sum*{i=1}^{3N} \left( \frac{\partial A}{\partial q_i} \frac{\partial B}{\partial p_i} - \frac{\partial A}{\partial p_i} \frac{\partial B}{\partial q_i} \right)
+\{A, B\}_{PB} \equiv \sum_{i=1}^{3N} \left( \frac{\partial A}{\partial q_i} \frac{\partial B}{\partial p_i} - \frac{\partial A}{\partial p_i} \frac{\partial B}{\partial q_i} \right)
 \]
 
 La sommatoria al secondo membro coincide con la parentesi di Poisson tra \(\rho\) e l'Hamiltoniana \(H\). Otteniamo così la celebre \textbf{Equazione di Liouville}:
 
 \[
-\frac{\partial \rho}{\partial t} = -\{\rho, H\}*{PB} \iff \frac{\partial \rho}{\partial t} + \{\rho, H\}*{PB} = 0
+\frac{\partial \rho}{\partial t} = -\{\rho, H\}_{PB} \iff \frac{\partial \rho}{\partial t} + \{\rho, H\}_{PB} = 0
 \]
 
 \paragraph{Attenzione all'insidia d'esame sul segno:}
@@ -209,7 +209,7 @@ Per la densità di probabilità \(\rho\), invece, il teorema di Liouville impone
 La presenza del segno meno riflette la struttura delle equazioni di continuità. In meccanica quantistica ritroveremo l'analogo esatto con l'equazione di Liouville-von Neumann per la matrice densità:\\
 \strut \\
 \[
-i\hbar \frac{\partial \hat{\rho}}{\partial t} = \hat{H}, \hat{\rho} \iff \frac{\partial \hat{\rho}}{\partial t} = -\frac{1}{i\hbar}\hat{\rho}, \hat{H} \
+i\hbar \frac{\partial \hat{\rho}}{\partial t} = \hat{H}, \hat{\rho} \iff \frac{\partial \hat{\rho}}{\partial t} = -\frac{1}{i\hbar}\hat{\rho}, \hat{H}
 \]
 
 \subsection{6. La Condizione di Equilibrio Termodinamico}
@@ -250,13 +250,13 @@ Come si realizza questa condizione matematica?
 \item
   \hfill\break
   \[
-  \{\rho, H\}*{PB} = \sum*{i=1}^{3N} \left( \leftf'(H) \frac{\partial H}{\partial q_i} \right \frac{\partial H}{\partial p_i} - \leftf'(H) \frac{\partial H}{\partial p_i} \right \frac{\partial H}{\partial q_i} \right) \
+  \{\rho, H\}_{PB} = \sum_{i=1}^{3N} \left( \left[ f'(H) \frac{\partial H}{\partial q_i} \right] \frac{\partial H}{\partial p_i} - \left[ f'(H) \frac{\partial H}{\partial p_i} \right] \frac{\partial H}{\partial q_i} \right)
   \]
 \item
   Raccogliendo lo scalare \(f'(H)\) all'esterno della sommatoria:\\
 \item
   \[
-  \{\rho, H\}*{PB} = f'(H) \sum*{i=1}^{3N} \left( \frac{\partial H}{\partial q_i} \frac{\partial H}{\partial p_i} - \frac{\partial H}{\partial p_i} \frac{\partial H}{\partial q_i} \right)
+  \{\rho, H\}_{PB} = f'(H) \sum_{i=1}^{3N} \left( \frac{\partial H}{\partial q_i} \frac{\partial H}{\partial p_i} - \frac{\partial H}{\partial p_i} \frac{\partial H}{\partial q_i} \right)
   \]
 \item
   All'interno della parentesi tonda i due termini sono identici e si annullano per ciascun indice \(i\):\\
@@ -268,7 +268,7 @@ Come si realizza questa condizione matematica?
   Dunque:\\
 \item
   \[
-  \{\rho, H\}*{PB} = f'(H) \, \{H, H\}*{PB} = f'(H) \cdot 0 = 0
+  \{\rho, H\}_{PB} = f'(H) \, \{H, H\}_{PB} = f'(H) \cdot 0 = 0
   \]
 \item
   poiché la parentesi di Poisson di una qualunque grandezza con se stessa è identicamente nulla.\\

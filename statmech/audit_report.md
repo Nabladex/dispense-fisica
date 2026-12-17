@@ -170,3 +170,84 @@ Di conseguenza, come da regola deterministica **Caso A**, le 28 sezioni già str
 | 6.2 | `27_6_2_gruppo_rinormalizzazione.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,436 | 1,436 | +0.00% |
 | 6.3 | `28_6_3_punti_fissi_rg.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,749 | 1,749 | +0.00% |
 | 6.4 | `29_6_4_ising_1d_decimazione.tex` | `Dispense_StatMech_Complete_Ordinate.tex` | 1,441 | 1,441 | +0.00% |
+
+---
+
+## Micro-chat 3 — Sanitizzazione Sintattica LaTeX
+
+- **Timestamp (UTC)**: `2026-12-17T16:49:05Z`
+- **Script**: `statmech/scripts/sanitize_latex.py` (modalità `--check` e applicativa)
+- **File analizzati**: `29/29` in `statmech/lezioni/*.tex` (`12` file modificati, `17` invariati, `50` fix totali)
+
+### 1. Riepilogo fix sintattici per categoria
+
+| Categoria fix | Descrizione | Occorrenze |
+|---|---|---:|
+| `broken_subscript_star` | `*` usato come pedice matematico (`*1`, `*{3N}`, `*{PB}`, `*{i=1}`, `*v`) -> `_` | 17 |
+| `unescaped_text_specials` | `_` non escapato in testo piano (nomi file foto `20200122_*.jpg`) -> `\_` | 17 |
+| `malformed_left_right` | Delimitatori mancanti da `pandoc` (`\leftf'(H)`, `\left\frac`, `\right ` -> `\left[`, `\right]`) | 10 |
+| `trailing_backslash_in_math` | `\` spuria a fine riga dentro `\[ ... \]` | 5 |
+| `spurious_math_paren_close` | `0\)` dentro `\[ ... \]` -> `0)` | 1 |
+| `double_scripts` / `inverted_slash_macros` / `invisible_unicode` / `nbsp_normalized` / `unicode_math_replaced` | Nessuna occorrenza rilevata | 0 |
+| **Totale** | | **50** |
+
+### 2. Riepilogo fix per file (`12/29` modificati)
+
+| Modulo `.tex` | `broken_subscript_star` | `malformed_left_right` | `trailing_backslash_in_math` | `spurious_math_paren_close` | `unescaped_text_specials` | Totale |
+|---|---:|---:|---:|---:|---:|---:|
+| `02_1_1_1_teorema_di_liouville.tex` | 16 | 10 | 5 | 1 | 0 | **32** |
+| `11_2_4_gas_di_fermi.tex` | 0 | 0 | 0 | 0 | 1 | **1** |
+| `14_2_6_statistica_di_bose_einstein.tex` | 0 | 0 | 0 | 0 | 1 | **1** |
+| `15_2_7_termodinamica_bec.tex` | 1 | 0 | 0 | 0 | 0 | **1** |
+| `16_3_1_serie_di_mayer.tex` | 0 | 0 | 0 | 0 | 1 | **1** |
+| `18_3_3_distribuzione_radiale.tex` | 0 | 0 | 0 | 0 | 1 | **1** |
+| `19_3_4_teoria_campo_medio.tex` | 0 | 0 | 0 | 0 | 1 | **1** |
+| `21_4_2_teoria_di_landau.tex` | 0 | 0 | 0 | 0 | 2 | **2** |
+| `23_5_1_modello_di_ising.tex` | 0 | 0 | 0 | 0 | 1 | **1** |
+| `24_5_2_modello_di_ising.tex` | 0 | 0 | 0 | 0 | 3 | **3** |
+| `27_6_2_gruppo_rinormalizzazione.tex` | 0 | 0 | 0 | 0 | 2 | **2** |
+| `28_6_3_punti_fissi_rg.tex` | 0 | 0 | 0 | 0 | 4 | **4** |
+
+### 3. Verifica idempotenza e integrità blocchi `\begin{verbatim}`
+
+- **Test di idempotenza (seconda esecuzione `--check`)**: **SUPERATO** (`files_modified = 0`, `total_fixes = 0`, `git diff` nullo).
+- **Blocchi `\begin{verbatim}` (`5/5` intatti byte-per-byte e identici a `Dispense_StatMech_Complete_Ordinate.tex`)**:
+
+| File | Righe | SHA-256 (pre = post) |
+|---|---:|---|
+| `21_4_2_teoria_di_landau.tex` | 98–106 | `880a58ed9d412bb31bc35b96f3cd0f8e21a0364d59f55db1903ab5779c46bd5c` |
+| `22_4_3_teoremi_lee_yang.tex` | 79–95 | `d81382ba4874c819788cf5e7d7da9e0d1e040dea196f086ebcc8e27ad901543a` |
+| `22_4_3_teoremi_lee_yang.tex` | 168–183 | `c39fcb4de2439e4dffe1317ad820b8a05e290ec98118ba9a8ba1e12aa69ad51c` |
+| `27_6_2_gruppo_rinormalizzazione.tex` | 29–41 | `7b642deca893ffe84ad7effb4be3f2dc93b5d750403bce868a3f91d757a88af4` |
+| `29_6_4_ising_1d_decimazione.tex` | 115–123 | `ff39284aabae9c6e570c160c58483c70da1cafe11dd894d3b405fc39861c35eb` |
+
+### 4. Inventario caratteri Unicode residui (fuori da `verbatim` e commenti)
+
+Nessun simbolo matematico Unicode, nessun carattere invisibile (`U+200B`/`U+FEFF`) e nessun `NBSP` residuo. Restano esclusivamente `13` codepoint testuali standard (coperti da `[utf8]{inputenc}` + eventuali `\DeclareUnicodeCharacter` per `°`, `–`, `—` in Micro-chat 4):
+
+| Codepoint | Carattere | Nome Unicode | Occorrenze | Esempio |
+|---|---|---|---:|---|
+| `U+00E0` | `à` | LATIN SMALL LETTER A WITH GRAVE | 548 | `01_1_1_teorema_di_liouville.tex:L1` |
+| `U+00E8` | `è` | LATIN SMALL LETTER E WITH GRAVE | 530 | `01_1_1_teorema_di_liouville.tex:L5` |
+| `U+00E9` | `é` | LATIN SMALL LETTER E WITH ACUTE | 167 | `01_1_1_teorema_di_liouville.tex:L15` |
+| `U+00F2` | `ò` | LATIN SMALL LETTER O WITH GRAVE | 52 | `01_1_1_teorema_di_liouville.tex:L117` |
+| `U+2013` | `–` | EN DASH | 50 | `15_2_7_termodinamica_bec.tex:L139` |
+| `U+2014` | `—` | EM DASH | 40 | `01_1_1_teorema_di_liouville.tex:L1` |
+| `U+00F9` | `ù` | LATIN SMALL LETTER U WITH GRAVE | 34 | `03_1_2_paradosso_di_loschmidt.tex:L79` |
+| `U+00EC` | `ì` | LATIN SMALL LETTER I WITH GRAVE | 21 | `01_1_1_teorema_di_liouville.tex:L18` |
+| `U+00C8` | `È` | LATIN CAPITAL LETTER E WITH GRAVE | 14 | `12_2_5_gas_di_fermi.tex:L69` |
+| `U+00B0` | `°` | DEGREE SIGN | 10 | `07_1_6_legendre_fenchel.tex:L151` |
+| `U+00D9` | `Ù` | LATIN CAPITAL LETTER U WITH GRAVE | 5 | `21_4_2_teoria_di_landau.tex:L108` |
+| `U+00F6` | `ö` | LATIN SMALL LETTER O WITH DIAERESIS | 4 | `08_2_1_matrice_densita_quantistica.tex:L117` |
+| `U+00C5` | `Å` | LATIN CAPITAL LETTER A WITH RING ABOVE | 1 | `27_6_2_gruppo_rinormalizzazione.tex:L1` |
+
+### 5. Righe ambigue lasciate intatte per verifica manuale
+
+- **`02_1_1_1_teorema_di_liouville.tex:211`**: possibile mancanza delle parentesi di commutatore `[...]` (mangiate da `pandoc` durante la conversione di `\[...\]` in Markdown), lasciato intatto per non alterare la notazione matematica:
+  `\[ i\hbar \frac{\partial \hat{\rho}}{\partial t} = \hat{H}, \hat{\rho} \iff \frac{\partial \hat{\rho}}{\partial t} = -\frac{1}{i\hbar}\hat{\rho}, \hat{H} \]`
+
+### 6. Audit offline parole post-sanitizzazione
+
+- **Parole testo puro pre-sanitizzazione (Micro-chat 2)**: **51,987**
+- **Parole testo puro post-sanitizzazione (Micro-chat 3)**: **51,989** (**+2** token dovuti alla separazione sintattica di `\leftf'(H)` in `\left[ f'(H)` su 2 occorrenze in `02_1_1_1_teorema_di_liouville.tex`, **+0.0038%**, **0% perdita di testo**).
+
