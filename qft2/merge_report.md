@@ -230,3 +230,76 @@ Segnalati ma lasciati invariati per fedeltà al sorgente:
 
 - **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo4.tex` (con `qft2/preamble.tex` e i 5 file fusi `4.1`--`4.5`).
 - **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo4.pdf` (29 pagine, 314473 byte).
+
+---
+
+## 6. Merge Modulo 5 — Parte 1 (`5.1`--`5.4`)
+
+- **File risultanti**: `39_5_1_fisica_della_qcd.tex`, `41_5_2_teoria_della_qcd.tex`, `43_5_3_fisica_dei_ghost.tex`, `45_5_4_gauge_assiale.tex`.
+- **File rimossi**: `40_5_1_1_le_origini_qcd.tex`, `42_5_2_1_fisica_qcd.tex`, `44_5_3_1_fisica_dei_ghost.tex`, `46_5_4_1_gauge_assiale_e_cono_di_luce.tex`.
+- **Aggiornamento indice**: rimossi i 4 `\input` dei file `5.1.1`--`5.4.1` in `qft2/main.tex`.
+
+### Tabella riepilogativa parole (`wc -w`) e box aggiunti
+
+| Coppia | Base (prima) | Rallentato (prima) | Somma iniziale | Risultato (dopo) | Delta vs base | Delta vs somma | Box aggiunti |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `5.1` + `5.1.1` | 1773 | 1811 | 3584 | 2163 | +390 | -1421 | 3 `osservazione`, 0 `esempio` |
+| `5.2` + `5.2.1` | 1939 | 2019 | 3958 | 2285 | +346 | -1673 | 2 `osservazione`, 0 `esempio` |
+| `5.3` + `5.3.1` | 1179 | 1157 | 2336 | 1416 | +237 | -920 | 2 `osservazione`, 0 `esempio` |
+| `5.4` + `5.4.1` | 1333 | 1341 | 2674 | 1597 | +264 | -1077 | 2 `osservazione`, 0 `esempio` |
+
+### Dettaglio per coppia
+
+#### 6.1 `5.1` + `5.1.1` (`39_5_1_fisica_della_qcd.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 2 ($R_\gamma$): esplicitate le cariche elettriche di charm ($+2/3$) e bottom ($-1/3$) nel calcolo a $5$ sapori.
+  - Sezione 3 (DIS e variabile di Bjorken $x$): esplicitato che nel sistema a momento infinito $P \gg M$ si trascura la massa del protone $M$ (e $\xi^2 P^2 = \xi^2 M^2 \ll Q^2$) nel passaggio a $\hat{s} \simeq 2\xi P\cdot k = \xi s$ e $0 = (\xi P + q)^2 \simeq 2\xi P\cdot q - Q^2$.
+  - Sezione 4 (*Momentum Sum Rule*): esplicitato l'intervallo di integrazione $x \in [0, 1]$ (in `5.1.1` troncato in `x \in 12` per perdita delle parentesi quadre).
+- **Box aggiunti (3 `osservazione`)**:
+  - `[Dal paradosso della $\Delta^{++}$ al confinamento in singoletti]`
+  - `[Separazione delle scale temporali in $e^+ e^- \to \text{adroni}$]`
+  - `[Risoluzione del fotone, scaling e libertà asintotica]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat in `5.1.1` (*"Rifacciamo tutto il Punto 5.1 ... usando la solita formattazione con \$..."*), duplicazione quasi integrale dei 4 indizi sperimentali e del riepilogo finale a 6 punti.
+- **Refusi meccanici corretti**: eliminati 3 `\item` spuri usati solo per equazioni in display dentro elenchi `itemize` (stato $|\Delta^{++}; 3/2\rangle$ e i due casi di $R_\gamma$); convertiti in `\begin{enumerate}` gli elenchi numerati in testo piano (`1..2` nella Sezione 2 e `1..6` nel riassunto finale) che altrimenti collassavano in un unico paragrafo; normalizzate virgolette tipografiche ```...''`.
+
+#### 6.2 `5.2` + `5.2.1` (`41_5_2_teoria_della_qcd.tex`)
+- **Passaggi integrati in linea**:
+  - Parte 1: richiamo del commutatore QED $[D_\mu, D_\nu] = ieF_{\mu\nu}$ per motivare il segno di $F_{\mu\nu} = \frac{i}{g}[D_\mu, D_\nu]$; passaggio esplicito $(-ig)(i) = +g$ e antisimmetria ciclica $f^{bca} = -f^{bac} = +f^{abc}$ per $F_{\mu\nu}^a$; calcolo esplicito della traccia $-\frac{1}{2}\text{Tr}[F_{\mu\nu}F^{\mu\nu}] = -\frac{1}{2}F_{\mu\nu}^a F^{b\mu\nu}\frac{\delta^{ab}}{2} = -\frac{1}{4}F_{\mu\nu}^a F^{a\mu\nu}$; motivazione esplicita dell'assenza di massa del gluone (termine disomogeneo $-\frac{i}{g}(\partial_\mu U)U^{-1}$ nella trasformazione di $A_\mu$).
+  - Parte 2 (Passo 1 e Passo 2): esplicitato $U^{-1} \simeq 1 - i\Lambda^a t^a$ e l'identità $-(\partial_\mu U)U^{-1} = +U\partial_\mu U^{-1}$; passaggio esplicito di scambio indici muti $a \leftrightarrow c$ con $-f^{cba} = +f^{abc}$; relazione esplicita dei generatori aggiunti $(T^b)_{ac} = i f^{abc}$ ($f^{abc} = -i(T^b)_{ac}$) con fattorizzazione di $\frac{1}{g}$; chiarimento esplicito sulla scomparsa di $\Lambda$ dall'integrando dopo la rinomina $A^\Lambda \to A$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Da $U(1)$ a $SU(3)$: non commutatività, auto-interazione e covarianza di $F_{\mu\nu}$]`
+  - `[Il senso del determinante nell'identità di Faddeev-Popov]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat e riepilogo puntato ridondante in `5.2.1`, chiusura colloquiale verso il Punto 5.3 in `5.2`. Blocco `verbatim` finale preservato intatto su righe dedicate con riga vuota prima e dopo.
+- **Refusi meccanici corretti**:
+  - **Parentesi quadre perse in commutatori, tracce e funzionali ripristinate in 21 occorrenze**: `[t^a, t^b]`, `[A_\mu, A_\nu]` (2 occorrenze), `[D_\mu, D_\nu]` (2 occorrenze), `[t^b, t^c]`, `\text{Tr}[t^a A_\mu]`, `\text{Tr}[F_{\mu\nu}F^{\mu\nu}]` (4 occorrenze), `\text{Tr}[U F_{\mu\nu} U^{-1} U F^{\mu\nu} U^{-1}]`, `\text{Tr}[A_\mu A^\mu]`, `\exp[i\Lambda^a(x)t^a]` (parentesi chiusa mancante), `S_{\text{YM}}[A]` (7 occorrenze), `S_{\text{YM}}[A^\Lambda]`, `S_0[A]`.
+  - **Pedici persi nel $\theta$-term**: `\mathcal{L}\theta` $\to$ `\mathcal{L}_\theta` e `F{\mu\nu}^a` $\to$ `F_{\mu\nu}^a`.
+  - Corretto annidamento rotto di `\textbf{...}` nel bullet sui vertici cubico e quartico; convertiti corsivi Markdown `*(...)*` in `\textit{...}` (3 occorrenze); riordinati in `\begin{enumerate}` l'elenco `1..4` spezzato del Passo 1 e gli elenchi in testo piano; rimossi escape Markdown `1\.`--`3\.` e `\~` nel blocco `verbatim`.
+
+#### 6.3 `5.3` + `5.3.1` (`43_5_3_fisica_dei_ghost.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 1: esplicitata la formula dell'integrale gaussiano di Grassmann $\int \prod_i d\bar{\theta}_i d\theta_i\, e^{-\bar{\theta}^T M \theta} = \det M$ dalla Sezione III.7 prima della sua applicazione inversa a $\Delta[A]$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[I due ``intrusi'' fuori dall'esponenziale]`
+  - `[Ruolo fisico dei ghost nei diagrammi a loop]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat in `5.3.1`, ripetizione delle sezioni sui ghost, sul gauge-fixing $\xi$ e della tabella finale.
+- **Refusi meccanici corretti**:
+  - Ripristinate parentesi quadre perse in `S_{\text{YM}}[A]` (2 occorrenze) e `S_{\text{gh}}[A]`.
+  - **Tabella delle regole di Feynman convertita da CSV grezzo a `tabularx` + `booktabs`**: le righe 104--118 di `5.3` erano esportate come testo CSV con virgolette e virgole; riformattate in tabella LaTeX pulita preservando esattamente tutti gli indici e segni (incluso il vertice a 4 gluoni su tre righe allineate).
+  - Eliminati `\item` spuri sulle equazioni della Sezione 2; convertiti corsivi Markdown `*(...)*` in `\textit{...}` (4 occorrenze) e ripulito `\textit{ }\textbf{gauge di Feynman}\textbf{, ...}` rotto nella Sezione 3.
+
+#### 6.4 `5.4` + `5.4.1` (`45_5_4_gauge_assiale.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 1 ($\xi = 0$): strutturazione esplicita nei due modi equivalenti (dal propagatore del gluone e dal determinante di Faddeev-Popov).
+  - Sezione 2 (Gauge di cono di luce): esplicitato il passaggio $n \cdot k = \sqrt{2}k^0(\varepsilon_- \cdot \varepsilon_+) = \sqrt{2}k^0$ (con $\varepsilon_\pm$ reali) che semplifica $\sqrt{2}k^0$ nella sostituzione dentro $d^{\mu\nu}$; messe in display le polarizzazioni $\varepsilon_\pm^\mu(k)$ per moto lungo $+\hat{z}$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Vettore costante vs operatore differenziale nel limite $\xi \to 0$]`
+  - `[Compromesso pratico: gauge covariante vs gauge di cono di luce]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat in `5.4.1`, ripetizioni della derivazione della gauge assiale/cono di luce e dello schema di sintesi finale.
+- **Refusi meccanici corretti**:
+  - Rimossi 15 numeri di citazione orfani isolati su paragrafi dedicati dopo le equazioni (inclusi `\textbf{8}` e `\textbf{5}` spuri), mantenendo le citazioni inline sulle righe di prosa.
+  - Riordinato in `\begin{enumerate}` a 3 passi l'elenco spezzato `1..8` sul determinante di Faddeev-Popov; rimossi 2 asterischi Markdown spuri (`*Questo determinante...`, `*Il determinante...`); eliminati `\item` spuri per equazioni e citazioni negli elenchi `itemize`; convertito corsivo Markdown `*(Puoi verificarlo...)*` in `\textit{...}`.
+
+### Smoke-test `pdflatex` (Modulo 5 — Parte 1)
+
+- **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo5_p1.tex` (con `qft2/preamble.tex` e i 4 file fusi `5.1`--`5.4`).
+- **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo5_p1.pdf` (19 pagine, 266525 byte). Unici warning innocui: `hyperref` sui simboli matematici nei titoli di sezione per i segnalibri PDF e `rerunfilecheck`.
