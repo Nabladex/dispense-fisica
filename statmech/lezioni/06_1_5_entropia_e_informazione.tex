@@ -1,0 +1,183 @@
+\section{Unità 1.5 — Entropia di Shannon, Informazione e Limite Microcanonico}
+
+\subsection{L'Intuizione Fisica: Entropia come Mancanza di Informazione}
+
+Nei primi decenni del Novecento, l'entropia termodinamica sembrava un concetto legato esclusivamente al calore, alla temperatura e al disordine molecolare. Nel 1948 Claude Shannon, fondando la \textbf{Teoria Matematica della Comunicazione}, formulò una domanda astratta:
+
+\textit{Se abbiamo una variabile aleatoria discreta che può produrre diversi esiti, come possiamo quantificare in modo rigoroso e oggettivo il grado di incertezza (o mancanza di informazione) associato alla sua distribuzione di probabilità?}
+
+Immaginiamo un sistema che può trovarsi in $W$ stati microscopici distinti con probabilità $\{p_1, p_2, \dots, p_W\}$.
+
+\begin{itemize}
+  \item \textbf{Caso di certezza assoluta (minima incertezza):} sappiamo a priori che il sistema si trova nello stato $k$ con certezza ($p_k = 1$ e $p_{i \neq k} = 0$). Qui non c'è alcuna incertezza: la misura non ci darà alcuna informazione nuova, quindi l'entropia informativa deve essere \textbf{zero}.
+  \item \textbf{Caso di massima ignoranza:} non abbiamo alcuna informazione sul sistema; ogni microstato ha la stessa identica probabilità di verificarsi ($p_i = 1/W$). Qui l'incertezza è \textbf{massima}.
+\end{itemize}
+Shannon dimostrò matematicamente che l'unica funzione che soddisfa un insieme elementare di assiomi di consistenza (continuità, monotonicità, additività per eventi indipendenti) è la media logaritmica pesata delle probabilità.
+
+\subsection{La Definizione di Shannon per Sistemi a Stati Discreti}
+
+Consideriamo un sistema discreto descritto da un insieme di microstati numerabili $i = 1, 2, \dots, W$, ciascuno avente probabilità $p_i$. L'insieme delle probabilità deve soddisfare i requisiti fondamentali:
+
+\[
+p_i \ge 0 \quad (\forall i), \qquad \sum_{i=1}^W p_i = 1
+\]
+L'\textbf{Entropia di Shannon} $S_{Sh}$ (misurata tipicamente in bit o \textit{nat} a seconda della base del logaritmo) è definita come:
+
+\[
+S_{Sh} \equiv -\sum_{i=1}^W p_i \ln p_i = -\langle \ln p_i \rangle
+\]
+\textit{(convenzione standard di limite: per $p_i \to 0$, $p_i \ln p_i \to 0$)}.
+
+In Meccanica Statistica, per collegare questa misura d'incertezza all'entropia termodinamica e alle sue corrette unità dimensionali (Joule/Kelvin), introduciamo la \textbf{costante di Boltzmann} $k_B$ come fattore di scala universale:
+
+\[
+S[p] \equiv -k_B \sum_{i=1}^W p_i \ln p_i
+\]
+Questa formulazione è nota anche come \textbf{Entropia di Gibbs per stati discreti} (e costituisce l'equivalente classico dell'entropia di von Neumann per matrici densità quantistiche: $S = -k_B \text{Tr}(\hat{\rho} \ln \hat{\rho})$).
+
+\subsection{Massimizzazione Vincolata con Moltiplicatori di Lagrange}
+
+Veniamo ora al nucleo matematico: \textbf{il principio di massima entropia di Jaynes (MaxEnt)}. Se non possediamo alcuna informazione energetica o macroscopica aggiuntiva sul sistema (oltre al fatto che il sistema è confinato nei suoi $W$ stati accessibili), la distribuzione di probabilità più onesta, oggettiva e priva di bias è quella che \textbf{massimizza l'entropia $S$} sotto l'unico vincolo imposto dalla conservazione della probabilità totale:
+
+\[
+\phi(p_1, \dots, p_W) \equiv \sum_{i=1}^W p_i - 1 = 0
+\]
+Per trovare l'estremo vincolato, costruiamo il funzionale Lagrangiano introducendo un \textbf{moltiplicatore di Lagrange} $\lambda$ per il vincolo di normalizzazione:
+
+\[
+\mathcal{L}(p_1, \dots, p_W, \lambda) \equiv S[p] - \lambda \left( \sum_{i=1}^W p_i - 1 \right)
+\]
+Esplicitando la definizione dell'entropia:
+
+\[
+\mathcal{L} = -k_B \sum_{i=1}^W p_i \ln p_i - \lambda \sum_{i=1}^W p_i + \lambda
+\]
+
+\subsubsection*{Calcolo della variazione e annullamento del gradiente}
+
+Eseguiamo la derivata parziale del funzionale $\mathcal{L}$ rispetto alla singola probabilità generica $p_j$ (con $j = 1, \dots, W$) e la poniamo uguale a zero per trovare il punto stazionario:
+
+\[
+\frac{\partial \mathcal{L}}{\partial p_j} = 0
+\]
+Calcoliamo termine a termine:
+
+\[
+\frac{\partial}{\partial p_j} \left( -k_B \sum_{i=1}^W p_i \ln p_i \right) = -k_B \left( \ln p_j + p_j \frac{1}{p_j} \right) = -k_B (\ln p_j + 1)
+\]
+\[
+\frac{\partial}{\partial p_j} \left( -\lambda \sum_{i=1}^W p_i + \lambda \right) = -\lambda
+\]
+Dunque l'equazione di stazionarietà diventa:
+
+\[
+-k_B (\ln p_j + 1) - \lambda = 0
+\]
+Isoliamo il termine $\ln p_j$:
+
+\[
+\ln p_j = -1 - \frac{\lambda}{k_B}
+\]
+Esponenziamo entrambi i membri:
+
+\[
+p_j = \exp\left( -1 - \frac{\lambda}{k_B} \right)
+\]
+
+\subsubsection*{Determinazione del moltiplicatore di Lagrange $\lambda$}
+
+Notiamo un fatto cruciale: il membro di destra \textbf{non dipende in alcun modo dall'indice $j$}! Ciò significa che tutte le probabilità $p_j$ devono essere identiche fra loro, cioè una costante $C$:
+
+\[
+p_1 = p_2 = \dots = p_W = C = e^{-1 - \lambda/k_B}
+\]
+Determiniamo la costante $C$ sostituendo questa condizione nel vincolo fondamentale di normalizzazione:
+
+\[
+\sum_{i=1}^W p_i = \sum_{i=1}^W C = W \cdot C = 1 \implies C = \frac{1}{W}
+\]
+Pertanto, per ciascuno degli stati accessibili $j = 1, \dots, W$:
+
+\[
+p_j^* = \frac{1}{W}
+\]
+
+\subsubsection*{Verifica che si tratti di un massimo assoluto}
+
+Per verificare rigorosamente che la soluzione stazionaria sia un punto di massimo, calcoliamo la matrice Hessiana dell'entropia $S$:
+
+\[
+\frac{\partial^2 S}{\partial p_j \partial p_k} = \frac{\partial}{\partial p_k} \Big[-k_B (\ln p_j + 1) \Big] = -k_B \frac{1}{p_j} \delta_{jk}
+\]
+Poiché per definizione le probabilità fisiche sono strettamente positive ($p_j > 0$) e $k_B > 0$, tutti gli elementi diagonali sono strettamente negativi e i termini fuori diagonale sono nulli:
+
+\[
+\frac{\partial^2 S}{\partial p_j^2} = -\frac{k_B}{p_j} < 0
+\]
+La matrice Hessiana è definita negativa ovunque. Di conseguenza, il funzionale dell'entropia è \textbf{strettamente concavo} e la distribuzione uniforme $p_j^* = 1/W$ realizza il \textbf{massimo globale assoluto}.
+
+\subsection{Riduzione alla Formula di Boltzmann: $S = k_B \ln W$}
+
+Sostituiamo ora la distribuzione ottimale $p_j^* = \frac{1}{W}$ all'interno dell'espressione generale dell'entropia di Shannon-Gibbs:
+
+\[
+S[p^*] = -k_B \sum_{i=1}^W p_i^* \ln p_i^* = -k_B \sum_{i=1}^W \left( \frac{1}{W} \right) \ln\left( \frac{1}{W} \right)
+\]
+Sfruttando le proprietà elementari dei logaritmi:
+
+\[
+\ln\left( \frac{1}{W} \right) = -\ln W
+\]
+L'espressione diventa:
+
+\[
+S[p^*] = -k_B \sum_{i=1}^W \left( \frac{1}{W} \right) \Big( -\ln W \Big) = k_B \ln W \sum_{i=1}^W \frac{1}{W}
+\]
+Poiché $\sum_{i=1}^W \frac{1}{W} = W \cdot \frac{1}{W} = 1$, otteniamo:
+
+\[
+S = k_B \ln W
+\]
+Abbiamo riottenuto esattamente la \textbf{celebre formula di Boltzmann per l'Insieme Microcanonico}!
+
+\subsection{A Quale Insieme Corrisponde Questo Caso? (La Risposta d'Esame)}
+
+Questo risultato risponde punto per punto alla traccia d'esame:
+
+\begin{enumerate}
+  \item \textbf{L'Insieme Statistico:} corrisponde all'\textbf{Insieme Microcanonico} (sistema isolato a volume $V$, numero di particelle $N$ ed energia $E$ fissati).
+  \item \textbf{Il Significato Fisico:} In assenza di qualunque vincolo termico (nessun bagno con cui scambiare energia), lo stato di equilibrio termodinamico corrisponde alla \textbf{massima ignoranza microscopica compatibile con il vincolo macroscopico}. Il postulato dell'\textbf{uguale probabilità a priori} di Boltzmann e Gibbs ($p_i = 1/\Omega(E)$) non è un'ipotesi arbitraria: è l'\textbf{unica assegnazione di probabilità logicamente coerente che massimizza l'entropia di informazione di Shannon}!
+\end{enumerate}
+
+\subsection{Quadro Comparativo: Cosa Succede con Altri Vincoli?}
+
+Per completare il quadro concettuale in ottica di prova orale, osserviamo l'unificazione generale operata dal metodo dei moltiplicatori di Lagrange:
+
+\begin{itemize}
+  \item \textbf{Vincolo di sola normalizzazione} ($\sum p_i = 1$): Massimizzando $S$ si ottiene l'\textbf{Insieme Microcanonico}:
+  \[
+  p_i = \frac{1}{W} \implies S = k_B \ln W
+  \]
+  \item \textbf{Vincolo di normalizzazione + Energia media fissata} ($\sum p_i = 1$ e $\sum p_i E_i = U$): Introducendo due moltiplicatori $\lambda$ e $\beta$:
+  \[
+  \mathcal{L} = -k_B \sum p_i \ln p_i - \lambda\left(\sum p_i - 1\right) - \beta'\left(\sum p_i E_i - U\right)
+  \]
+  \item Derivando rispetto a $p_j$ si ottiene:
+  \[
+  p_j \propto e^{-\beta E_j} \implies \text{\textbf{Insieme Canonico}}
+  \]
+  \item \textbf{Vincolo di normalizzazione + Energia media + Numero medio di particelle} ($\sum p_{i,N} = 1$, $\langle E \rangle = U$, $\langle N \rangle = \bar{N}$): Massimizzando $S$ si ottiene:
+  \[
+  p_{i,N} \propto e^{-\beta(E_i - \mu N)} = z^N e^{-\beta E_i} \implies \text{\textbf{Insieme Gran Canonico}}
+  \]
+\end{itemize}
+
+\subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+
+\begin{enumerate}
+  \item \textbf{Definizione di Shannon:} $S_{Sh} = -\sum p_i \ln p_i$; moltiplicata per $k_B$ fornisce l'entropia statistica di Gibbs-Shannon in unità termodinamiche.
+  \item \textbf{Lagrangiano di ottimizzazione:} $\mathcal{L} = -k_B \sum p_i \ln p_i - \lambda(\sum p_i - 1)$.
+  \item \textbf{Annullamento della derivata:} $\frac{\partial \mathcal{L}}{\partial p_j} = -k_B(\ln p_j + 1) - \lambda = 0 \implies p_j = \text{costante}$.
+  \item \textbf{Normalizzazione:} $\sum_{i=1}^W C = 1 \implies C = \frac{1}{W} \implies p_i^* = \frac{1}{W}$.
+  \item \textbf{Emergenza di Boltzmann:} $S = -k_B \sum \frac{1}{W} \ln(1/W) = k_B \ln W$, che identifica l'\textbf{Insieme Microcanonico}.
+\end{enumerate}

@@ -1,0 +1,221 @@
+\section{Unità 6.4 — Applicazione Esatta d'Esame: Decimazione nel Modello di Ising 1D}
+
+\textit{(Fonti: Pathria pag. 543–546, Tuckerman pag. 643–648, dispense STATISTICAL MECHANICS lecture notes.pdf pag. 109–111, 116–118)}
+
+\subsection{Intuizione Fisica: Che Cos'è la "Decimazione"?}
+
+Nelle unità precedenti abbiamo introdotto il Gruppo di Rinormalizzazione (RG) in modo formale. Ora vediamo \textbf{la sua applicazione analitica più celebre, esatta e richiesta agli esami}: la \textbf{decimazione} (\textit{decimation}) della catena di Ising unidimensionale.
+
+Il termine storico "decimazione" richiama l'antica usanza militare romana di eliminare un soldato ogni dieci; in meccanica statistica indica una procedura di \textbf{coarse-graining spaziale esatto}:
+
+\begin{itemize}
+  \item Abbiamo una catena di $N$ spin interagenti tra primi vicini.
+  \item Eseguiamo la traccia (la somma sui microstati di Boltzmann) \textbf{esclusivamente su metà degli spin}, ad esempio su tutti i siti pari ($\sigma_2, \sigma_4, \sigma_6, \dots$), lasciando intatti i siti dispari ($\sigma_1, \sigma_3, \sigma_5, \dots$).
+  \item Così facendo, raddoppiamo la distanza reticolare tra gli spin superstiti (fattore di dilatazione \textbf{$\ell = 2$}) e dimezziamo i gradi di libertà ($N' = N/2$).
+  \item Richiediamo poi che la nuova catena riscalata abbia \textbf{la stessa forma funzionale dell'Hamiltoniana di partenza}, ma con una nuova costante di accoppiamento efficace $K'$.
+\end{itemize}
+Questa procedura permette di calcolare la trasformazione di rinormalizzazione $K' = \mathcal{R}(K)$ \textbf{senza alcuna approssimazione}.
+
+\subsection{Derivazione Passo per Passo della Relazione di Ricorrenza}
+
+Consideriamo una catena di $N$ spin (con $N$ pari) a campo magnetico esterno nullo ($h = 0$), con condizioni periodiche al contorno $\sigma_{N+1} \equiv \sigma_1$. L'Hamiltoniana adimensionale è:
+
+\[
+-\beta H[\{\sigma\}] = K \sum_{i=1}^N \sigma_i \sigma_{i+1} \qquad \text{con } K = \frac{J}{k_B T}
+\]
+La funzione di partizione canonica è:
+
+\[
+Z_N(K) = \sum_{\sigma_1 = \pm 1} \sum_{\sigma_2 = \pm 1} \dots \sum_{\sigma_N = \pm 1} \prod_{i=1}^N e^{K \sigma_i \sigma_{i+1}}
+\]
+
+\subsubsection*{Passo 1: Isolare gli spin di posto pari}
+
+Raggruppiamo i termini della catena a coppie di legami adiacenti che condividono uno spin pari:
+
+\[
+Z_N(K) = \sum_{\{\sigma_{\text{dispari}}\}} \sum_{\{\sigma_{\text{pari}}\}} \prod_{j=1}^{N/2} e^{K \sigma_{2j}(\sigma_{2j-1} + \sigma_{2j+1})}
+\]
+Osserviamo che \textbf{ogni spin pari $\sigma_{2j}$ interagisce solo con i suoi due vicini dispari immediati ($\sigma_{2j-1}$ e $\sigma_{2j+1}$)} e non compare in nessun altro termine del prodotto. Possiamo quindi scambiare la produttoria con la sommatoria ed eseguire la somma su ciascun $\sigma_{2j} = \pm 1$ in modo del tutto indipendente:
+
+\[
+\sum_{\sigma_{2j} = \pm 1} e^{K \sigma_{2j}(\sigma_{2j-1} + \sigma_{2j+1})} = e^{K(\sigma_{2j-1} + \sigma_{2j+1})} + e^{-K(\sigma_{2j-1} + \sigma_{2j+1})} = 2 \cosh\big[K(\sigma_{2j-1} + \sigma_{2j+1}) \big]
+\]
+La funzione di partizione diventa una somma sui soli $N' = N/2$ spin dispari superstiti:
+
+\[
+Z_N(K) = \sum_{\{\sigma_{\text{dispari}}\}} \prod_{j=1}^{N/2} 2 \cosh\big[K(\sigma_{2j-1} + \sigma_{2j+1}) \big]
+\]
+
+\subsubsection*{Passo 2: Imporre l'invarianza di forma dell'Hamiltoniana}
+
+Vogliamo che il contributo di ogni blocco decimato si riscriva esattamente come un nuovo legame di Ising tra i due spin dispari adiacenti $\sigma'_j \equiv \sigma_{2j-1}$ e $\sigma'_{j+1} \equiv \sigma_{2j+1}$, a meno di una costante additiva di energia di fondo $K'_0$:
+
+\[
+2 \cosh\big[K(\sigma'_j + \sigma'_{j+1}) \big] \equiv \exp\big( K'_0 + K' \sigma'_j \sigma'_{j+1} \big)
+\]
+Poiché le variabili di spin assumono solo i valori $\pm 1$, per la coppia di spin dispari $(\sigma'_j, \sigma'_{j+1})$ esistono solo \textbf{due configurazioni fisiche distinte}:
+
+\begin{enumerate}
+  \item \textbf{Spin Paralleli ($\sigma'_j = \sigma'_{j+1} = \pm 1$):} Il prodotto vale $\sigma'_j \sigma'_{j+1} = (+1)(+1) = (-1)(-1) = \mathbf{+1}$. La loro somma vale $\sigma'_j + \sigma'_{j+1} = \pm 2$. Poiché la funzione coseno iperbolico è pari ($\cosh(\pm 2K) = \cosh(2K)$), l'identità richiede:
+  \[
+  2 \cosh(2K) = e^{K'_0 + K'} \qquad \text{\textbf{(Equazione 1)}}
+  \]
+  \item \textbf{Spin Antiparalleli ($\sigma'_j = -\sigma'_{j+1} = \pm 1$):} Il prodotto vale $\sigma'_j \sigma'_{j+1} = (+1)(-1) = \mathbf{-1}$. La loro somma vale $\sigma'_j + \sigma'_{j+1} = 0$. Essendo $\cosh(0) = 1$, l'identità richiede:
+  \[
+  2 \cosh(0) = 2 \cdot 1 = e^{K'_0 - K'} \implies 2 = e^{K'_0 - K'} \qquad \text{\textbf{(Equazione 2)}}
+  \]
+\end{enumerate}
+
+\subsubsection*{Passo 3: Risoluzione del sistema ed estrazione di $K'$}
+
+Abbiamo un sistema algebrico elementare di due equazioni nelle incognite $K'$ e $K'_0$:
+
+\[
+\begin{cases} e^{K'_0 + K'} = 2 \cosh(2K) \\ e^{K'_0 - K'} = 2 \end{cases}
+\]
+Dividiamo membro a membro la prima equazione per la seconda per eliminare la costante $K'_0$:
+
+\[
+\frac{e^{K'_0 + K'}}{e^{K'_0 - K'}} = \frac{2 \cosh(2K)}{2} \implies e^{2K'} = \cosh(2K)
+\]
+Prendiamo il logaritmo naturale di ambo i membri:
+
+\[
+2K' = \ln \cosh(2K)
+\]
+Dividendo per 2 otteniamo la celebre \textbf{relazione di ricorrenza esatta di rinormalizzazione}:
+
+\[
+\mathbf{K' = \mathcal{R}(K) = \frac{1}{2} \ln \cosh(2K)}
+\]
+\textit{(Nota di completezza: moltiplicando invece le due equazioni membro a membro troviamo la costante di riposizionamento dell'energia libera di fondo: $e^{2K'_0} = 4 \cosh(2K) \implies K'_0 = \ln 2 + \frac{1}{2}\ln\cosh(2K) = \ln 2 + K'$)}.
+
+\subsection{Punti Fissi del Flusso RG}
+
+Un punto fisso $K^*$ soddisfa la condizione di invarianza di scala:
+
+\[
+K^* = \frac{1}{2} \ln \cosh(2K^*) \iff e^{2K^*} = \cosh(2K^*)
+\]
+Ricordiamo la definizione di coseno iperbolico:
+
+\[
+\cosh(2K) = \frac{e^{2K} + e^{-2K}}{2}
+\]
+Confrontiamo $e^{2K}$ e $\cosh(2K)$ per qualunque valore finito di $K > 0$:
+
+\[
+\cosh(2K) = \frac{e^{2K} + e^{-2K}}{2} < \frac{e^{2K} + e^{2K}}{2} = e^{2K} \qquad (\forall K > 0)
+\]
+Prendendo il logaritmo naturale:
+
+\[
+\ln \cosh(2K) < 2K \implies \mathbf{K' = \frac{1}{2} \ln \cosh(2K) < K}
+\]
+
+\subsubsection*{Conseguenza fondamentale:}
+
+Per \textbf{qualsiasi accoppiamento iniziale finito} ($0 < K < \infty$), la trasformazione di decimazione produce un nuovo accoppiamento $K'$ che è \textbf{strettamente minore di quello di partenza} ($K' < K$)! A ogni iterazione del Gruppo di Rinormalizzazione, la temperatura efficace del sistema aumenta:
+
+\[
+T' = \frac{J}{k_B K'} > T
+\]
+Vediamo ora quali sono gli unici due punti in cui l'uguaglianza può sussistere:
+
+\begin{verbatim}
+                  FLUSSO DI RINORMALIZZAZIONE (1D ISING)
+
+        T = 0                                                T = inf
+       (K = inf) ------------->-------------->--------------> (K = 0)
+    Punto Fisso                                            Punto Fisso
+     Instabile                                              Attrattore
+   (Non Fisico)                                              Stabile
+\end{verbatim}
+
+\begin{enumerate}
+  \item \textbf{Punto Fisso ad Alta Temperatura: $K^* = 0$ ($T = \infty$)} Se poniamo $K = 0$:
+  \[
+  K' = \frac{1}{2} \ln \cosh(0) = \frac{1}{2} \ln(1) = 0
+  \]
+  \item Il punto $K^* = 0$ è un \textbf{punto fisso banale}. Poiché per ogni $K$ finito si ha $K' < K$, iterando la trasformazione infinite volte ($K \to K' \to K'' \to \dots$) l'accoppiamento cola inevitabilmente a zero:
+  \[
+  \lim_{n \to \infty} K^{(n)} = 0
+  \]
+  \item Il punto $K^* = 0$ è un \textbf{attrattore stabile} per qualsiasi temperatura iniziale finita!
+  \item \textbf{Punto Fisso a Temperatura Zero: $K^* = \infty$ ($T = 0$)} Per $K \to \infty$, il termine $e^{-2K}$ diventa trascurabile, quindi:
+  \[
+  \cosh(2K) \approx \frac{1}{2} e^{2K}
+  \]
+  \item Sostituendo nella relazione di ricorrenza:
+  \[
+  K' = \frac{1}{2} \ln\left( \frac{1}{2} e^{2K} \right) = \frac{1}{2} \Big( 2K - \ln 2 \Big) = \mathbf{K - \frac{1}{2}\ln 2}
+  \]
+  \item Se $K = \infty$, allora anche $K' = \infty$: $K^* = \infty$ è un punto fisso. Tuttavia, poiché a ogni passo $K$ perde una quantità finita pari a $\frac{1}{2}\ln 2 \approx 0.347$, basta allontanarsi anche di pochissimo da infinito affinché il flusso scivoli inesorabilmente verso zero. Il punto $K^* = \infty$ è un \textbf{punto fisso instabile}.
+\end{enumerate}
+
+\subsection{Dimostrazione di Irrilevanza a Qualunque Temperatura Finita}
+
+Come si dimostra formalmente che non può esistere alcuna transizione di fase a temperatura finita?
+
+\subsubsection*{A. Linearizzazione attorno al punto fisso ad alta temperatura ($K^* = 0$)}
+
+Mettiamoci vicino al punto fisso $K^* = 0$ (cioè a temperatura molto alta, $K \ll 1$). Sviluppiamo in serie di Taylor il coseno iperbolico:
+
+\[
+\cosh(2K) \approx 1 + \frac{(2K)^2}{2!} = 1 + 2K^2
+\]
+Sostituiamo nell'equazione di flusso usando $\ln(1 + x) \approx x$:
+
+\[
+K' = \frac{1}{2} \ln\big( 1 + 2K^2 \big) \approx \frac{1}{2} (2K^2) = \mathbf{K^2}
+\]
+Calcoliamo l'autovalore lineare della matrice Jacobiana $T = \left. \frac{d\mathcal{R}}{dK} \right|_{K^*=0}$:
+
+\[
+\lambda = \left. \frac{d(K^2)}{dK} \right|_{K=0} = \left. 2K \right|_{K=0} = \mathbf{0}
+\]
+Poiché:
+
+\[
+|\lambda| = 0 < 1 \implies y < 0
+\]
+l'accoppiamento ferromagnetico $K$ è rigorosamente un \textbf{OPERATORE IRRILEVANTE attorno a $K^* = 0$}! Qualsiasi interazione microscopica iniziale tra spin viene completamente distrutta e "dimenticata" su scale macroscopiche dalle fluttuazioni termiche.
+
+\subsubsection*{B. Comportamento della Lunghezza di Correlazione $\xi$}
+
+Ricordiamo la legge di trasformazione della lunghezza di correlazione sotto un riscalamento spaziale con fattore $\ell = 2$ (avendo decimato metà degli spin):
+
+\[
+\xi(K') = \frac{\xi(K)}{2} \iff \xi(K) = 2 \, \xi(K')
+\]
+Se per assurdo esistesse una transizione di fase a temperatura critica finita $0 < T_c < \infty$, la lunghezza di correlazione dovrebbe divergere in corrispondenza di un valore finito di accoppiamento $K_c = J/k_B T_c$. Ma tale punto dovrebbe essere un punto fisso instabile a $K_c$ finito. Abbiamo appena dimostrato che:
+
+\begin{enumerate}
+  \item \textbf{Non esiste alcun punto fisso intermedio per $0 < K < \infty$}.
+  \item L'unico attrattore per qualsiasi $T > 0$ è $K^* = 0$, dove $\xi(0) = 0$.
+\end{enumerate}
+Di conseguenza:
+
+\[
+\mathbf{\xi(T) < \infty \quad \text{per ogni } T > 0}
+\]
+La lunghezza di correlazione può diventare infinita \textbf{solo al punto fisso instabile $K^* = \infty$, che corrisponde rigorosamente allo zero assoluto ($T = 0$)}.
+
+\subsection{Sintesi per l'esame: formule e passaggi-chiave da ricordare}
+
+\begin{itemize}
+  \item \textbf{La decimazione:} Sommare sui soli spin pari $\sigma_{2j} = \pm 1$, lasciando i dispari separati da passo reticolare doppio ($\ell = 2$).
+  \item \textbf{Equazioni sui due stati (paralleli / antiparalleli):}
+  \item $e^{K'_0 + K'} = 2\cosh(2K)$
+  \item $e^{K'_0 - K'} = 2$
+  \item \textbf{Relazione di ricorrenza esatta:}
+  \[
+  \mathbf{K' = \frac{1}{2} \ln \cosh(2K)}
+  \]
+  \item \textbf{Flusso e monotonia:} Poiché $\cosh(2K) < e^{2K}$, si ha sempre $K' < K$ per ogni $K > 0$. L'accoppiamento decade continuamente verso il disordine.
+  \item \textbf{I due punti fissi:}
+  \item \textbf{$K^* = 0$ ($T = \infty$):} attrattore stabile triviale (disordinato, $\xi = 0$).
+  \item \textbf{$K^* = \infty$ ($T = 0$):} punto fisso instabile (ordine perfetto a temperatura zero, $\xi = \infty$).
+  \item \textbf{Conclusione fisica:} L'interazione è un operatore irrilevante a qualsiasi temperatura finita: \textbf{nessuna transizione di fase a $T > 0$ in 1D}.
+\end{itemize}

@@ -1,0 +1,345 @@
+\section{Unità 3.2 — Coefficienti del Viriale ed Equazione di Stato}
+
+\textit{(Fonti: Pathria pag. 307–311, Kardar pag. 133–137)}
+
+\subsection{Intuizione Fisica: Dal Micro-Cluster all'Equazione di Stato Macroscopica}
+
+Nell'Unità 3.1 abbiamo visto che nel Gran Canonico la pressione $P$ e la densità numerica $n = N/V = 1/v$ sono espresse in forma parametrica tramite le serie di potenze della fugacità $z = e^{\beta \mu}$:
+
+\[
+\frac{P}{k_B T} = \frac{1}{\lambda^3} \sum_{l=1}^\infty b_l(T) z^l = \frac{1}{\lambda^3} \left( z + b_2 z^2 + b_3 z^3 + \dots \right)
+\]
+\[
+n = \frac{1}{\lambda^3} \sum_{l=1}^\infty l \, b_l(T) z^l = \frac{1}{\lambda^3} \left( z + 2 b_2 z^2 + 3 b_3 z^3 + \dots \right)
+\]
+In laboratorio, tuttavia, la fugacità $z$ (o il potenziale chimico $\mu$) non è una variabile facilmente misurabile con un manometro. I parametri termodinamici direttamente accessibili sono la \textbf{pressione $P$}, la \textbf{temperatura $T$} e la \textbf{densità $n$} (o volume specifico $v = V/N$).
+
+Vogliamo quindi \textbf{eliminare la fugacità $z$} tra le due equazioni parametriche, esprimendo $\frac{P}{k_B T}$ direttamente come uno sviluppo in serie di potenze della densità $n$:
+
+\[
+\frac{P}{k_B T} = n + B_2(T) n^2 + B_3(T) n^3 + \dots
+\]
+oppure, in termini del fattore di comprimibilità $Z = \frac{P v}{k_B T}$:
+
+\[
+\frac{P v}{k_B T} = 1 + \frac{B_2(T)}{v} + \frac{B_3(T)}{v^2} + \dots
+\]
+Questa è la celebre \textbf{espansione del viriale} proposta empiricamente da Kamerlingh Onnes nel 1901. Il suo immenso valore concettuale risiede nell'ordine delle interazioni:
+
+\begin{itemize}
+  \item Il termine $1$ descrive il \textbf{gas ideale} (particelle indipendenti).
+  \item Il \textbf{secondo coefficiente del viriale $B_2(T)$} descrive rigorosamente le deviazioni dovute all'\textbf{interazione a coppie (a 2 corpi)}.
+  \item Il \textbf{terzo coefficiente $B_3(T)$} ingloba le correlazioni simultanee a \textbf{3 corpi}, e così via.
+\end{itemize}
+
+\subsection{Inversione della Serie: Relazione Esatta tra i Cluster $b_l$ e i Coefficienti del Viriale $B_l(T)$}
+
+Eseguiamo l'inversione perturbativa passo dopo passo, valida nel regime di gas diluito (dove $n \lambda^3 \ll 1$).
+
+Dalla relazione per la densità:
+
+\[
+n \lambda^3 = z + 2 b_2 z^2 + 3 b_3 z^3 + \mathcal{O}(z^4)
+\]
+Vogliamo esprimere $z$ come una serie di potenze del parametro piccolo $\xi \equiv n \lambda^3$:
+
+\[
+z = c_1 \xi + c_2 \xi^2 + c_3 \xi^3 + \dots
+\]
+\begin{enumerate}
+  \item \textbf{Al primo ordine:}
+  \[
+  z \approx \xi = n \lambda^3
+  \]
+  \item \textbf{Al secondo ordine:} Sostituiamo $z \approx \xi + c_2 \xi^2$ nell'equazione di $n \lambda^3$:
+  \[
+  \xi = (\xi + c_2 \xi^2) + 2 b_2 (\xi + c_2 \xi^2)^2 = \xi + (c_2 + 2 b_2) \xi^2 + \mathcal{O}(\xi^3)
+  \]
+  \item Affinché l'uguaglianza sia soddisfatta, il coefficiente di $\xi^2$ deve annullarsi:
+  \[
+  c_2 + 2 b_2 = 0 \implies c_2 = -2 b_2
+  \]
+  \item Quindi:
+  \[
+  z = n \lambda^3 - 2 b_2 (n \lambda^3)^2 + \mathcal{O}((n \lambda^3)^3)
+  \]
+\end{enumerate}
+Ora sostituiamo questa espressione di $z$ nell'equazione della pressione:
+
+\[
+\frac{P}{k_B T} = \frac{1}{\lambda^3} \left[z + b_2 z^2 + \mathcal{O}(z^3) \right]
+\]
+Sviluppiamo:
+
+\[
+\frac{P}{k_B T} = \frac{1}{\lambda^3} \left[\Big( n \lambda^3 - 2 b_2 (n \lambda^3)^2 \Big) + b_2 \Big( n \lambda^3 - 2 b_2 (n \lambda^3)^2 \Big)^2 + \dots \right]
+\]
+\[
+\frac{P}{k_B T} = \frac{1}{\lambda^3} \left[n \lambda^3 - 2 b_2 (n \lambda^3)^2 + b_2 (n \lambda^3)^2 + \dots \right] = \frac{1}{\lambda^3} \left[n \lambda^3 - b_2 (n \lambda^3)^2 + \dots \right]
+\]
+Semplificando $\lambda^3$:
+
+\[
+\frac{P}{k_B T} = n - b_2 \lambda^3 n^2 + \mathcal{O}(n^3)
+\]
+Confrontando direttamente con la definizione del viriale $\frac{P}{k_B T} = n + B_2(T) n^2$, otteniamo la relazione fondamentale:
+
+\[
+B_2(T) = -b_2 \lambda^3
+\]
+Ricordando dall'Unità 3.1 la definizione dell'integrale di cluster a due particelle:
+
+\[
+b_2 = \frac{1}{2 \lambda^3} \int d^3r \, f(r) = \frac{2\pi}{\lambda^3} \int_0^\infty r^2 f(r) \, dr
+\]
+moltiplicando per $-\lambda^3$, otteniamo la formula integrale per il \textbf{secondo coefficiente del viriale}:
+
+\[
+B_2(T) = -\frac{1}{2} \int d^3r \, f(r) = -2\pi \int_0^\infty r^2 f(r) \, dr = -2\pi \int_0^\infty r^2 \Big( e^{-\beta u(r)} - 1 \Big) dr
+\]
+oppure, scrivendola invertendo i termini dentro la parentesi:
+
+\[
+B_2(T) = 2\pi \int_0^\infty r^2 \Big( 1 - e^{-\beta u(r)} \Big) dr
+\]
+\textit{(Nota sui libri di testo: Pathria usa spesso i coefficienti adimensionali $a_l$ definiti da $P v / k_B T = \sum a_l (\lambda^3/v)^{l-1}$, per cui $a_2 = -b_2$ e $B_2 = a_2 \lambda^3$; nei compiti d'esame del docente si adotta la convenzione standard $B_2(T)$, avente le dimensioni fisiche di un volume).}
+
+\subsection{Calcolo Esplicito di $B_2(T)$ per i Potenziali Tipici d'Esame}
+
+Vediamo come si calcola analiticamente questo integrale per i tre potenziali intermolecolari standard.
+
+\subsubsection*{Caso A: Gas a Sfere Rigide (Hard Spheres)}
+
+È il modello microscopico più semplice di repulsione sterica. Due particelle sferiche impenetrabili di diametro $\sigma$ (o raggio $R = \sigma/2$) non possono compenetrarsi:
+
+\[
+u(r) = \begin{cases} +\infty & \text{se } 0 \le r < \sigma \\ 0 & \text{se } r \ge \sigma \end{cases}
+\]
+Valutiamo la funzione di Mayer $f(r) = e^{-\beta u(r)} - 1$:
+
+\begin{itemize}
+  \item Per $r < \sigma$: $u = \infty \implies e^{-\infty} - 1 = -1$.
+  \item Per $r \ge \sigma$: $u = 0 \implies e^0 - 1 = 0$.
+\end{itemize}
+Calcoliamo l'integrale del secondo coefficiente:
+
+\[
+B_2 = -2\pi \int_0^\infty r^2 f(r) \, dr = -2\pi \left[\int_0^\sigma r^2 (-1) \, dr + \int_\sigma^\infty r^2 (0) \, dr \right]
+\]
+\[
+B_2 = 2\pi \int_0^\sigma r^2 \, dr = 2\pi \left[\frac{r^3}{3} \right]_0^\sigma = \frac{2\pi \sigma^3}{3}
+\]
+
+\subsubsection*{Significato fisico di $B_2$ per sfere rigide:}
+
+Il volume geometrico reale di una singola particella sferica di raggio $R = \sigma/2$ è:
+
+\[
+v_0 = \frac{4}{3}\pi R^3 = \frac{4}{3}\pi \left(\frac{\sigma}{2}\right)^3 = \frac{\pi \sigma^3}{6}
+\]
+Confrontando le due espressioni:
+
+\[
+B_2 = \frac{2\pi \sigma^3}{3} = 4 \left( \frac{\pi \sigma^3}{6} \right) = 4 v_0 \equiv b
+\]
+\begin{itemize}
+  \item Il secondo coefficiente del viriale per sfere rigide è \textbf{strettamente positivo} e \textbf{completamente indipendente dalla temperatura}.
+  \item È pari a \textbf{4 volte il volume atomico occupato dalle particelle}, che coincide esattamente con la metà del \textit{volume escluso} $v_{\text{escluso}} = \frac{4}{3}\pi \sigma^3 = 8 v_0$ attorno a ciascuna sfera.
+\end{itemize}
+
+\subsubsection*{Caso B: Nocciolo Duro + Buca Quadrata (Square-Well Potential)}
+
+\textit{(Questo è esattamente il potenziale che compare nel Compito d'Esame 22.01.2020, Ex. 6/7, e nel problema del Kardar pag. 150)}.
+
+Il potenziale è definito a tratti:
+
+\[
+u(r) = \begin{cases} +\infty & \text{per } 0 \le r < a \quad (\text{repulsione di nocciolo duro}) \\ -\varepsilon & \text{per } a \le r < b \quad (\text{buca attrattiva di profondità } \varepsilon > 0) \\ 0 & \text{per } r \ge b \quad (\text{interazione nulla}) \end{cases}
+\]
+Costruiamo la funzione di Mayer nei tre intervalli:
+
+\begin{enumerate}
+  \item Per $0 \le r < a$: $f(r) = e^{-\beta(\infty)} - 1 = -1$.
+  \item Per $a \le r < b$: $f(r) = e^{-\beta(-\varepsilon)} - 1 = e^{\beta \varepsilon} - 1$.
+  \item Per $r \ge b$: $f(r) = e^0 - 1 = 0$.
+\end{enumerate}
+Spezziamo l'integrale di $B_2(T)$ sui tre domini:
+
+\[
+B_2(T) = -2\pi \int_0^\infty r^2 f(r) \, dr = -2\pi \left[\int_0^a r^2 (-1) dr + \int_a^b r^2 (e^{\beta \varepsilon} - 1) dr + 0 \right]
+\]
+\[
+B_2(T) = 2\pi \int_0^a r^2 dr - 2\pi (e^{\beta \varepsilon} - 1) \int_a^b r^2 dr
+\]
+Eseguiamo gli integrali immediati:
+
+\[
+\int_0^a r^2 dr = \frac{a^3}{3}, \qquad \int_a^b r^2 dr = \frac{b^3 - a^3}{3}
+\]
+Raccogliendo:
+
+\[
+B_2(T) = \frac{2\pi a^3}{3} - \frac{2\pi (b^3 - a^3)}{3} \Big( e^{\beta \varepsilon} - 1 \Big)
+\]
+
+\subsubsection*{Analisi asintotica in temperatura:}
+
+\begin{itemize}
+  \item \textbf{Limite di alta temperatura ($k_B T \gg \varepsilon \implies \beta \varepsilon \ll 1$):} Espandiamo l'esponenziale al primo ordine: $e^{\beta \varepsilon} - 1 \approx \beta \varepsilon = \frac{\varepsilon}{k_B T}$:
+  \[
+  B_2(T) \approx \frac{2\pi a^3}{3} - \frac{2\pi (b^3 - a^3)}{3} \frac{\varepsilon}{k_B T}
+  \]
+  \item All'aumentare di $T$, il termine attrattivo diminuisce e $B_2$ tende al valore positivo delle sole sfere rigide $\frac{2\pi a^3}{3}$.
+  \item \textbf{Limite di bassa temperatura ($k_B T \ll \varepsilon \implies \beta \varepsilon \gg 1$):} L'esponenziale cresce violentemente: $e^{\beta \varepsilon} \gg 1$.
+  \[
+  B_2(T) \approx - \frac{2\pi (b^3 - a^3)}{3} e^{\beta \varepsilon} \longrightarrow -\infty
+  \]
+  \item Il secondo coefficiente diventa \textbf{fortemente negativo}, segnalando che l'attrazione intermolecolare tende a far collassare le particelle l'una verso l'altra (preludio della condensazione liquida).
+\end{itemize}
+
+\subsubsection*{Caso C: Nocciolo Duro + Coda Attrattiva di Van der Waals ($r^{-6}$)}
+
+\textit{(Trattazione ufficiale di Pathria pag. 309–311 e Kardar pag. 135)}.
+
+Consideriamo un potenziale realistico semplificato con nocciolo impenetrabile a $r_0$ e coda attrattiva coulombiana/dipolare indotta:
+
+\[
+u(r) = \begin{cases} +\infty & \text{per } r < r_0 \\ -u_0 \left(\frac{r_0}{r}\right)^6 & \text{per } r \ge r_0 \end{cases}
+\]
+Calcoliamo $B_2(T)$ usando l'espansione di alta temperatura $\beta u_0 = \frac{u_0}{k_B T} \ll 1$:
+
+\[
+B_2(T) = 2\pi \int_0^{r_0} r^2 (1) dr + 2\pi \int_{r_0}^\infty r^2 \left[1 - e^{\beta u_0 (r_0/r)^6} \right] dr
+\]
+Poiché per $r \ge r_0$ l'esponente è piccolo, approssimiamo $1 - e^x \approx -x$:
+
+\[
+1 - e^{\beta u_0 (r_0/r)^6} \approx -\frac{u_0}{k_B T} \left(\frac{r_0}{r}\right)^6
+\]
+Sostituendo nell'integrale:
+
+\[
+B_2(T) \approx 2\pi \frac{r_0^3}{3} - 2\pi \frac{u_0 r_0^6}{k_B T} \int_{r_0}^\infty \frac{r^2}{r^6} dr = \frac{2\pi r_0^3}{3} - 2\pi \frac{u_0 r_0^6}{k_B T} \int_{r_0}^\infty r^{-4} dr
+\]
+L'integrale vale:
+
+\[
+\int_{r_0}^\infty r^{-4} dr = \left[-\frac{1}{3 r^3} \right]_{r_0}^\infty = \frac{1}{3 r_0^3}
+\]
+Dunque:
+
+\[
+B_2(T) \approx \frac{2\pi r_0^3}{3} - 2\pi \frac{u_0 r_0^6}{k_B T} \left( \frac{1}{3 r_0^3} \right) = \frac{2\pi r_0^3}{3} \left( 1 - \frac{u_0}{k_B T} \right)
+\]
+
+\subsection{La Temperatura di Boyle $T_B$}
+
+Osserviamo la struttura generale di $B_2(T)$ per qualsiasi gas reale con parte repulsiva a corto raggio e parte attrattiva a medio raggio:
+
+\begin{itemize}
+  \item Ad \textbf{altissima temperatura}, le particelle si muovono così velocemente da non risentire della debole attrazione: sentono solo le collisioni di nocciolo duro $\implies B_2(T) > 0$. La pressione del gas reale è superiore a quella del gas ideale.
+  \item A \textbf{bassa temperatura}, le particelle si muovono lentamente e rimangono "intrappolate" nella buca attrattiva $\implies B_2(T) < 0$. La pressione del gas reale è inferiore a quella ideale.
+\end{itemize}
+Esiste quindi una specifica temperatura intermedia in cui \textbf{gli effetti repulsivi e gli effetti attrattivi si bilanciano esattamente}, annullando la correzione del secondo viriale:
+
+\[
+B_2(T_B) = 0
+\]
+Tale temperatura prende il nome di \textbf{Temperatura di Boyle} ($T_B$).
+
+\subsubsection*{Calcolo esplicito di $T_B$:}
+
+\begin{enumerate}
+  \item \textbf{Per il potenziale a buca quadrata (Caso B):}
+  \[
+  B_2(T_B) = 0 \iff \frac{2\pi a^3}{3} = \frac{2\pi (b^3 - a^3)}{3} \Big( e^{\varepsilon / k_B T_B} - 1 \Big)
+  \]
+  \[
+  e^{\varepsilon / k_B T_B} - 1 = \frac{a^3}{b^3 - a^3} \implies e^{\varepsilon / k_B T_B} = \frac{b^3}{b^3 - a^3}
+  \]
+  \item Prendendo il logaritmo:
+  \[
+  k_B T_B = \frac{\varepsilon}{\ln\left(\frac{b^3}{b^3 - a^3}\right)}
+  \]
+  \item \textit{(Questa formula risponde alla domanda 3 dell'Esercizio 7 del compito del 22.01.2020: "Verify if there is a value of the temperature at which the first order correction vanishes")}.
+  \item \textbf{Per il potenziale di Van der Waals (Caso C):}
+  \[
+  B_2(T_B) = \frac{2\pi r_0^3}{3} \left( 1 - \frac{u_0}{k_B T_B} \right) = 0 \implies 1 - \frac{u_0}{k_B T_B} = 0 \implies k_B T_B = u_0
+  \]
+\end{enumerate}
+Alla temperatura di Boyle $T = T_B$, la deviazione dall'idealità $B_2 = 0$ scompare, e il gas reale \textbf{obbedisce all'equazione di stato dei gas perfetti $P = n k_B T$ su un intervallo di pressioni sorprendentemente ampio} (fino a ordini superiori $\mathcal{O}(n^3)$)!
+
+\subsection{Connessione Rigorosa con l'Equazione di Van der Waals}
+
+Prendiamo l'espansione del viriale al secondo ordine usando la formula derivata per la coda attrattiva:
+
+\[
+\frac{P}{k_B T} = n + B_2(T) n^2 \approx n + \left[\frac{2\pi r_0^3}{3} - \frac{2\pi r_0^3 u_0}{3 k_B T} \right] n^2
+\]
+Definiamo i due parametri geometrico-energetici microscopici:
+
+\[
+b \equiv \frac{2\pi r_0^3}{3} = 4 v_0 \quad (\text{volume escluso per particella})
+\]
+\[
+a \equiv \frac{2\pi r_0^3 u_0}{3} = b \, u_0 \quad (\text{parametro di coesione attrattiva})
+\]
+Sostituendo $a$ e $b$ nell'equazione:
+
+\[
+\frac{P}{k_B T} = n + \left( b - \frac{a}{k_B T} \right) n^2 = n + b n^2 - \frac{a n^2}{k_B T}
+\]
+Portiamo il termine attrattivo a sinistra:
+
+\[
+\frac{P}{k_B T} + \frac{a n^2}{k_B T} = n (1 + b n) \iff P + a n^2 = n k_B T (1 + b n)
+\]
+Poiché siamo in regime di bassa densità ($b n = b/v \ll 1$), possiamo utilizzare lo sviluppo geometrico $1 + x \approx \frac{1}{1 - x}$:
+
+\[
+1 + b n \approx \frac{1}{1 - b n} = \frac{1}{1 - b/v} = \frac{v}{v - b}
+\]
+Sostituendo:
+
+\[
+P + \frac{a}{v^2} = \frac{k_B T}{v} \left( \frac{v}{v - b} \right) = \frac{k_B T}{v - b}
+\]
+Moltiplicando per $v - b$:
+
+\[
+\left( P + \frac{a}{v^2} \right) (v - b) = k_B T
+\]
+oppure per $N$ particelle in volume $V$ (ricordando che $v = V/N$):
+
+\[
+\left( P + a \frac{N^2}{V^2} \right) (V - N b) = N k_B T
+\]
+Abbiamo ricavato per via puramente statistica l'\textbf{equazione di Van der Waals}!
+
+\begin{itemize}
+  \item La correzione di \textbf{volume escluso $b$} ha origine microscopica dalla repulsione a corto raggio (nocciolo duro).
+  \item La correzione di \textbf{pressione interna $a/v^2$} ha origine microscopica dalle forze attrattive a medio raggio integrate su tutto lo spazio.
+\end{itemize}
+
+\subsection{Sintesi per l'esame: formule e concetti-chiave da ricordare}
+
+\begin{enumerate}
+  \item \textbf{Definizione di $B_2(T)$:}
+  \[
+  B_2(T) = -\frac{1}{2}\int d^3r \, f(r) = -2\pi \int_0^\infty r^2 f(r) \, dr = 2\pi \int_0^\infty r^2 \big( 1 - e^{-\beta u(r)} \big) dr
+  \]
+  \item \textbf{Relazione con i cluster di Mayer:} $B_2(T) = -b_2(T) \lambda^3$.
+  \item \textbf{Sfere rigide di diametro $\sigma$:}
+  \[
+  B_2 = \frac{2\pi \sigma^3}{3} = 4 v_0 = b \quad (\text{costante, indipendente da } T)
+  \]
+  \item \textbf{Buca quadrata (repulsione $a$, buca $-\varepsilon$ fino a $b$):}
+  \[
+  B_2(T) = \frac{2\pi a^3}{3} - \frac{2\pi (b^3 - a^3)}{3} (e^{\beta \varepsilon} - 1)
+  \]
+  \item \textbf{Temperatura di Boyle:} La temperatura $T_B$ alla quale repulsione e attrazione si compensano: $B_2(T_B) = 0$ (il gas simula un gas perfetto al primo ordine).
+  \item \textbf{Legame con Van der Waals:}
+  \[
+  B_2(T) \approx b - \frac{a}{k_B T} \implies \left(P + \frac{a}{v^2}\right)(v - b) = k_B T
+  \]
+\end{enumerate}

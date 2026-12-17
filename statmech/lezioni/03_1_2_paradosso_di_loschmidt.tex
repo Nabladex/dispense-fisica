@@ -1,0 +1,227 @@
+\section{Unità 1.2 — Il Paradosso dell'Irreversibilità e il Coarse-Graining di Gibbs}
+
+\subsection{L'Enigma dell'Irreversibilità (Il Paradosso di Loschmidt)}
+
+Nel blocco precedente abbiamo derivato il \textbf{Teorema di Liouville}: il campo di velocità nello spazio delle fasi è solenoidale (a divergenza nulla) e, lungo le traiettorie hamiltoniane, la densità di probabilità si conserva nel tempo:
+
+\[
+\frac{d\rho}{dt} = 0
+\]
+Inoltre, le equazioni canoniche di Hamilton sono \textbf{rigorosamente reversibili rispetto all'inversione temporale}: se a un istante generico invertiamo tutti i momenti coniugati delle particelle ($t \to -t$ e $\mathbf{p}_i \to -\mathbf{p}_i$), il sistema ripercorre all'indietro esattamente la medesima traiettoria nello spazio delle fasi.
+
+Da questo fatto nasce una contraddizione all'apparenza insormontabile, storicamente nota come \textbf{Paradosso di Loschmidt} (o obiezione di reversibilità):
+
+\begin{itemize}
+  \item \textbf{La Meccanica Microscopica} (Hamilton / Liouville) conserva rigidamente i volumi di fase e non distingue il passato dal futuro (invarianza per $T$-reversal).
+  \item \textbf{La Termodinamica Macroscopica} (Secondo Principio) impone una netta \textbf{freccia del tempo}: un sistema isolato posto fuori dall'equilibrio (ad esempio un gas confinato in mezza scatola al quale viene rimosso il setto divisorio) evolve spontaneamente e irreversibilmente verso uno stato di equilibrio uniforme a entropia massima:
+  \[
+  \Delta S_{\text{termo}} \ge 0
+  \]
+\end{itemize}
+Come può nascere l'irreversibilità macroscopica da una dinamica microscopica strettamente reversibile? Per rispondere, dobbiamo innanzitutto calcolare come si comporta l'entropia statistica definita da Gibbs.
+
+\subsection{L'Entropia di Gibbs "a Grana Fine" (Fine-Grained Entropy)}
+
+Gibbs propose di definire l'entropia statistica di un ensemble fuori dall'equilibrio a partire dalla densità di fase esatta $\rho(q, p; t)$:
+
+\[
+S_{\text{fine}}(t) \equiv -k_B \int_\Gamma \rho(q, p; t) \ln \rho(q, p; t) \, d\Gamma
+\]
+dove $d\Gamma = d^{3N}q \, d^{3N}p$. Questa quantità prende il nome di \textbf{entropia a grana fine} (\textit{fine-grained entropy}), perché è costruita utilizzando la distribuzione esatta $\rho$, calcolata con risoluzione spaziale e temporale infinita.
+
+\subsubsection*{Teorema: Conservazione temporale dell'entropia a grana fine}
+
+Calcoliamo esplicitamente la derivata temporale di $S_{\text{fine}}(t)$ sfruttando l'equazione di Liouville:
+
+\[
+\frac{dS_{\text{fine}}}{dt} = -k_B \int_\Gamma \frac{\partial}{\partial t} \Big[\rho \ln \rho \Big] d\Gamma
+\]
+Applichiamo la regola di derivazione del prodotto per la derivata parziale temporale dell'integrando:
+
+\[
+\frac{\partial}{\partial t} \Big[\rho \ln \rho \Big] = \frac{\partial \rho}{\partial t} \ln \rho + \rho \cdot \frac{1}{\rho} \frac{\partial \rho}{\partial t} = \frac{\partial \rho}{\partial t} \Big( \ln \rho + 1 \Big)
+\]
+Sostituiamo al posto di $\frac{\partial \rho}{\partial t}$ l'equazione di Liouville nella forma di divergenza incomprimibile, $\frac{\partial \rho}{\partial t} = -\nabla_\Gamma \cdot (\rho \mathbf{v})$, con $\mathbf{v} = (\dot{q}, \dot{p})$:
+
+\[
+\frac{dS_{\text{fine}}}{dt} = k_B \int_\Gamma \nabla_\Gamma \cdot (\rho \mathbf{v}) \, \Big( \ln \rho + 1 \Big) \, d\Gamma
+\]
+Possiamo riscrivere l'integrando notando la seguente identità differenziale per il prodotto scalare:
+
+\[
+\nabla_\Gamma \cdot \Big[\rho \mathbf{v} (\ln \rho + 1) \Big] = \Big( \nabla_\Gamma \cdot (\rho \mathbf{v}) \Big) (\ln \rho + 1) + \rho \mathbf{v} \cdot \nabla_\Gamma (\ln \rho + 1)
+\]
+Calcoliamo il gradiente dell'ultimo termine:
+
+\[
+\nabla_\Gamma (\ln \rho + 1) = \frac{1}{\rho} \nabla_\Gamma \rho
+\]
+Dunque:
+
+\[
+\rho \mathbf{v} \cdot \nabla_\Gamma (\ln \rho + 1) = \rho \mathbf{v} \cdot \left( \frac{1}{\rho} \nabla_\Gamma \rho \right) = \mathbf{v} \cdot \nabla_\Gamma \rho
+\]
+Poiché il campo $\mathbf{v}$ ha divergenza nulla ($\nabla_\Gamma \cdot \mathbf{v} = 0$), possiamo riscrivere questo termine come una divergenza totale:
+
+\[
+\mathbf{v} \cdot \nabla_\Gamma \rho = \nabla_\Gamma \cdot (\rho \mathbf{v}) - \rho (\nabla_\Gamma \cdot \mathbf{v}) = \nabla_\Gamma \cdot (\rho \mathbf{v})
+\]
+Sostituendo queste relazioni nell'integrale dell'entropia:
+
+\[
+\frac{dS_{\text{fine}}}{dt} = k_B \int_\Gamma \nabla_\Gamma \cdot \Big[\rho \mathbf{v} \ln \rho \Big] d\Gamma
+\]
+Applicando il \textbf{teorema della divergenza} a $6N$ dimensioni, l'integrale di volume si riduce a un integrale di flusso attraverso la superficie all'infinito $\partial \Gamma$:
+
+\[
+\frac{dS_{\text{fine}}}{dt} = k_B \int_{\partial \Gamma} \Big[\rho \mathbf{v} \ln \rho \Big] \cdot \hat{\mathbf{n}} \, d\sigma
+\]
+Poiché la densità di probabilità fisica $\rho$ e la sua energia si annullano molto rapidamente all'infinito nello spazio delle fasi (le particelle sono confinate in un volume $V$ finito e l'energia cinetica totale non può divergere), il flusso attraverso il bordo è rigorosamente nullo:
+
+\[
+\frac{dS_{\text{fine}}}{dt} \equiv 0 \implies S_{\text{fine}}(t) = S_{\text{fine}}(0) = \text{costante}
+\]
+
+\subsubsection*{Il paradosso si aggrava:}
+
+Questo risultato dimostra in modo inequivocabile che \textbf{l'entropia di Gibbs esatta non aumenta mai nel tempo}, nemmeno se facciamo espandere liberamente un gas o mescoliamo due fluidi a temperature diverse!
+
+L'entropia a grana fine non può quindi coincidere con l'entropia termodinamica di Clausius.
+
+\subsection{L'Intuizione Fisica di Gibbs: La Goccia d'Inchiostro e il "Mixing"}
+
+Per svelare dove risiede la soluzione, Gibbs propose una celebre analogia idrodinamica:
+
+\textit{Immagina di versare una goccia di inchiostro nero insolubile all'interno di un becher pieno d'acqua e di iniziare a mescolare con una bacchetta.}
+
+\begin{enumerate}
+  \item \textbf{A livello microscopico (grana fine):} L'inchiostro e l'acqua sono due fluidi incomprimibili (esattamente come lo spazio delle fasi per il teorema di Liouville). Man mano che mescoliamo, il volume occupato dalle molecole d'inchiostro non cresce di un singolo nanometro cubo. L'evoluzione dinamica stira e deforma la goccia in filamenti sempre più lunghi, sottili e tortuosi. A risoluzione infinita, in ogni punto dello spazio c'è o pura acqua o puro inchiostro: i due fluidi non si sono "fusi", l'informazione microscopica iniziale è ancora conservata per intero.
+  \item \textbf{A livello macroscopico (grana grossa):} Nessun occhio umano e nessuno strumento termodinamico possiede una risoluzione infinita. Il nostro rivelatore misura la media della concentrazione all'interno di una piccola celletta di volume finito $\Delta V$. Quando i filamenti di inchiostro diventano molto più sottili delle dimensioni della celletta, ogni volumetto conterrà sia filamenti d'inchiostro sia acqua: \textbf{ai nostri occhi la soluzione appare uniformemente grigia}.
+\end{enumerate}
+Nello spazio delle fasi accade la stessa cosa: la densità esatta $\rho(q, p; t)$ non si allarga occupando un volume maggiore (perché violerebbe Liouville), ma si deforma sviluppando una struttura a ragnatela con ramificazioni sottilissime che invadono l'intera regione energeticamente accessibile dello spazio delle fasi.
+
+\subsection{La Risoluzione Matematica: Il Coarse-Graining}
+
+Poiché la fisica sperimentale e la termodinamica trattano unicamente quantità macroscopiche accessibili a strumenti con \textbf{risoluzione finita} (e la meccanica quantistica fissa una scala naturale minima indivisibile attraverso la costante di Planck $\Delta \omega \sim h^{3N}$), lo spazio delle fasi non può essere descritto con precisione infinita.
+
+Dividiamo lo spazio delle fasi $\Gamma$ in una partizione di cellette contigue $\{\omega_i\}$, ciascuna di volume finito:
+
+\[
+\Delta \omega_i \equiv \int_{\omega_i} d\Gamma
+\]
+Definiamo la \textbf{densità a grana grossa (coarse-grained density)} $\bar{\rho}(q, p; t)$ come la media della densità microscopica all'interno di ciascuna celletta $\omega_i$:
+
+\[
+\bar{\rho}_i(t) \equiv \frac{1}{\Delta \omega_i} \int_{\omega_i} \rho(q, p; t) \, d\Gamma \quad \text{per ogni } (q, p) \in \omega_i
+\]
+Per costruzione, $\bar{\rho}(q, p; t)$ è una funzione costante a tratti su ciascuna celletta $\omega_i$, e conserva la normalizzazione totale:
+
+\[
+\int_\Gamma \bar{\rho} \, d\Gamma = \sum_i \bar{\rho}_i \Delta \omega_i = \sum_i \int_{\omega_i} \rho \, d\Gamma = \int_\Gamma \rho \, d\Gamma = 1
+\]
+Definiamo ora l'\textbf{Entropia a Grana Grossa (Coarse-Grained Entropy)} di Gibbs:
+
+\[
+\bar{S}(t) \equiv -k_B \int_\Gamma \bar{\rho}(q, p; t) \ln \bar{\rho}(q, p; t) \, d\Gamma = -k_B \sum_i \bar{\rho}_i(t) \ln \bar{\rho}_i(t) \, \Delta \omega_i
+\]
+
+\subsection{Dimostrazione Rigorosa: $\bar{S}(t) \ge S_{\text{fine}}(t)$}
+
+Vogliamo ora dimostrare che l'entropia a grana grossa è sempre maggiore o uguale all'entropia esatta a grana fine.
+
+Consideriamo la differenza tra le due entropie:
+
+\[
+\bar{S} - S_{\text{fine}} = k_B \int_\Gamma \rho \ln \rho \, d\Gamma - k_B \int_\Gamma \bar{\rho} \ln \bar{\rho} \, d\Gamma
+\]
+Spezziamo l'integrale sulla totalità delle cellette $\omega_i$:
+
+\[
+\bar{S} - S_{\text{fine}} = k_B \sum_i \int_{\omega_i} \Big( \rho \ln \rho - \bar{\rho} \ln \bar{\rho} \Big) d\Gamma
+\]
+All'interno di ciascuna celletta $\omega_i$, il valore $\bar{\rho}_i$ è una costante numerica rispetto all'integrazione. Possiamo quindi sfruttare la definizione di $\bar{\rho}_i$:
+
+\[
+\int_{\omega_i} \rho \, d\Gamma = \bar{\rho}_i \Delta \omega_i = \int_{\omega_i} \bar{\rho}_i \, d\Gamma
+\]
+Moltiplicando per la costante $\ln \bar{\rho}_i + 1$, otteniamo:
+
+\[
+\int_{\omega_i} \bar{\rho} \ln \bar{\rho} \, d\Gamma = \int_{\omega_i} \rho \ln \bar{\rho} \, d\Gamma
+\]
+e analogamente:
+
+\[
+\int_{\omega_i} (\rho - \bar{\rho}) \, d\Gamma = 0
+\]
+Possiamo dunque riscrivere la differenza delle entropie sommando zero all'integrando:
+
+\[
+\bar{S} - S_{\text{fine}} = k_B \sum_i \int_{\omega_i} \Big[\rho \ln \rho - \rho \ln \bar{\rho} - (\rho - \bar{\rho}) \Big] d\Gamma
+\]
+Raccogliendo $\rho$ nei primi due termini:
+
+\[
+\bar{S} - S_{\text{fine}} = k_B \int_\Gamma \left[\rho \ln \left( \frac{\rho}{\bar{\rho}} \right) - (\rho - \bar{\rho}) \right] d\Gamma
+\]
+Studiamo la funzione ausiliaria $g(x) \equiv x \ln x - (x - 1)$ per $x > 0$:
+
+\begin{itemize}
+  \item La derivata prima è $g'(x) = \ln x + 1 - 1 = \ln x$.
+  \item Per $x = 1$, $g'(1) = 0$ e $g(1) = 0$.
+  \item La derivata seconda è $g''(x) = 1/x > 0$, dunque la funzione è strettamente convessa e presenta un minimo assoluto in $x = 1$.
+\end{itemize}
+Ne consegue che per qualunque valore di $x > 0$:
+
+\[
+x \ln x - (x - 1) \ge 0 \iff x \ln x \ge x - 1
+\]
+con il segno di uguaglianza valido solo per $x = 1$.
+
+Ponendo $x = \rho / \bar{\rho}$ e moltiplicando l'intera disuguaglianza per la quantità non negativa $\bar{\rho}$:
+
+\[
+\bar{\rho} \left[\frac{\rho}{\bar{\rho}} \ln\left(\frac{\rho}{\bar{\rho}}\right) - \left(\frac{\rho}{\bar{\rho}} - 1\right) \right] \ge 0
+\]
+\[
+\rho \ln\left(\frac{\rho}{\bar{\rho}}\right) - (\rho - \bar{\rho}) \ge 0
+\]
+Poiché l'integrando è strettamente positivo o nullo in ogni punto dello spazio delle fasi, l'integrale complessivo deve essere maggiore o uguale a zero:
+
+\[
+\bar{S}(t) - S_{\text{fine}}(t) \ge 0 \implies \bar{S}(t) \ge S_{\text{fine}}(t)
+\]
+L'uguaglianza si verifica se e solo se $\rho(q, p; t) = \bar{\rho}(q, p; t)$ ovunque, cioè se la densità microscopica è già perfettamente uniforme all'interno di ciascuna celletta.
+
+\subsection{Come Nasce la Freccia del Tempo Macroscopica: $\bar{S}(t) \ge \bar{S}(0)$}
+
+Ora abbiamo tutti gli elementi per comprendere come nasce l'irreversibilità termodinamica:
+
+\begin{enumerate}
+  \item \textbf{Condizione iniziale (tempo $t = 0$):} Prepariamo macroscopicamente il sistema in uno stato ordinato di non-equilibrio (es. gas confinato in metà volume). A questo livello di preparazione macroscopica, la distribuzione $\rho(0)$ è uniforme sulla regione iniziale accessibile. Di conseguenza, la media a grana grossa non distorce la distribuzione:
+  \[
+  \bar{\rho}(0) \approx \rho(0) \implies \bar{S}(0) \approx S_{\text{fine}}(0)
+  \]
+  \item \textbf{Evoluzione dinamica (tempo $t > 0$):} Il sistema evolve secondo le equazioni di Hamilton. Per il teorema di Liouville, l'entropia microscopica si conserva invariata nel tempo:
+  \[
+  S_{\text{fine}}(t) = S_{\text{fine}}(0)
+  \]
+  \item \textbf{Misura macroscopica e perdita di correlazione:} Mentre il tempo scorre, la complessa dinamica non lineare a $10^{23}$ corpi sviluppa filamenti microscopici e correlazioni sottilissime. Quando applichiamo la grana grossa al tempo $t$, queste oscillazioni microscopiche sub-cella vengono mediate e cancellate (perdita di informazione microscopicamente irrecuperabile):
+  \[
+  \bar{S}(t) \ge S_{\text{fine}}(t) = S_{\text{fine}}(0) \approx \bar{S}(0)
+  \]
+  \[
+  \bar{S}(t) \ge \bar{S}(0)
+  \]
+\end{enumerate}
+L'\textbf{entropia termodinamica è l'entropia a grana grossa $\bar{S}$}: il suo aumento nel tempo non deriva da una violazione delle leggi della meccanica classica, ma dal passaggio irreversibile di informazione dai grandi gradi di libertà macroscopici (accessibili alla misura) a correlazioni microscopiche a cortissima scala, completamente inaccessibili a qualunque osservatore termodinamico.
+
+\subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+
+\begin{enumerate}
+  \item \textbf{Paradosso di Loschmidt:} La contraddizione tra reversibilità microscopica delle leggi di moto (Hamilton) e la freccia del tempo termodinamica (crescita dell'entropia).
+  \item \textbf{Invarianza dell'entropia a grana fine:} Per un'evoluzione retta dall'equazione di Liouville, l'entropia di Gibbs esatta $S_{\text{fine}} = -k_B \int \rho \ln \rho \, d\Gamma$ soddisfa rigorosamente $\frac{dS_{\text{fine}}}{dt} = 0$.
+  \item \textbf{Coarse-Graining:} Definizione della densità media sulle cellette finite $\bar{\rho}_i = \frac{1}{\Delta \omega_i} \int_{\omega_i} \rho \, d\Gamma$.
+  \item \textbf{Disuguaglianza fondamentale:} $\bar{S}(t) \ge S_{\text{fine}}(t)$, dimostrata sfruttando la convessità della funzione $x \ln x$.
+  \item \textbf{Aumento dell'entropia:} All'inizio $\bar{S}(0) \approx S_{\text{fine}}(0)$; con l'evoluzione la densità si filamenta e la media sulle cellette distrugge l'informazione fine, portando a $\bar{S}(t) \ge \bar{S}(0)$ fino al raggiungimento dell'equilibrio termodinamico.
+\end{enumerate}

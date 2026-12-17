@@ -1,0 +1,328 @@
+% ============================================================================
+% Statistical Mechanics — Dispense di Fisica Teorica
+% Preambolo editoriale moderno e pubblicabile (modello qft2/preamble.tex)
+% ============================================================================
+\documentclass[11pt,a4paper,openany,oneside]{book}
+
+% --- Codifica e lingua ------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{italian.ldf}{\usepackage[italian]{babel}}{%
+  \renewcommand{\contentsname}{Indice}%
+  \renewcommand{\chaptername}{Capitolo}%
+  \renewcommand{\figurename}{Figura}%
+  \renewcommand{\tablename}{Tabella}%
+}
+
+% --- Font e microtipografia -------------------------------------------------
+% Palatino (testo + matematica) + Helvetica (titoli sans-serif) + Courier (mono)
+\usepackage[sc]{mathpazo}
+\linespread{1.08}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{courier}
+\usepackage[protrusion=true,expansion=true]{microtype}
+
+% --- Geometria di pagina e spaziatura paragrafi -----------------------------
+\usepackage[
+  a4paper,
+  top=2.5cm,
+  bottom=2.5cm,
+  left=2.3cm,
+  right=2.3cm,
+  headheight=22pt,
+  headsep=0.8cm,
+  footskip=1.1cm
+]{geometry}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.2em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+
+% --- Matematica e fisica teorica --------------------------------------------
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{slashed}
+\usepackage{graphicx}
+\allowdisplaybreaks[2]
+
+% --- Tabelle ed elenchi -----------------------------------------------------
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\setlist{itemsep=0.25em, topsep=0.45em, parsep=0.1em}
+\setlist[itemize,1]{label=\textcolor{smSecondary}{\textbullet}}
+\setlist[itemize,2]{label=\textcolor{smMuted}{\textendash}}
+
+% --- Palette cromatica sobria e stampabile ----------------------------------
+\usepackage[dvipsnames,svgnames,table]{xcolor}
+\definecolor{smPrimary}{HTML}{1E3A5F}    % Blu ardesia scuro
+\definecolor{smSecondary}{HTML}{2A6F7B}  % Ottanio sobrio
+\definecolor{smMuted}{HTML}{4A5568}      % Grigio ardesia
+\definecolor{smAccent}{HTML}{744C32}     % Bronzo caldo tenue
+\definecolor{smBgLight}{HTML}{F4F6F9}    % Sfondo blu-grigio chiarissimo
+\definecolor{smBgTeal}{HTML}{F2F8F9}     % Sfondo ottanio chiarissimo
+\definecolor{smBgGray}{HTML}{F7F8FA}     % Sfondo grigio neutro chiarissimo
+\definecolor{smBgWarm}{HTML}{FAF7F4}     % Sfondo avorio chiarissimo
+\definecolor{smBorder}{HTML}{CBD5E1}     % Bordo sottile grigio-ardesia
+
+% --- Testatine e piè di pagina (fancyhdr) -----------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\fancyhead[L]{\sffamily\footnotesize\color{smMuted}\nouppercase{\leftmark}}
+\fancyhead[R]{\sffamily\footnotesize\color{smMuted}\nouppercase{\rightmark}}
+\fancyfoot[C]{\sffamily\small\color{smMuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{smBorder}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\sffamily\small\color{smMuted}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% --- Gerarchia titoli sobri e moderni (titlesec) ----------------------------
+\usepackage{titlesec}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily}
+  {\fontsize{11}{13}\selectfont\bfseries\color{smSecondary}\MakeUppercase{\chaptername\ \thechapter}}
+  {4pt}
+  {\fontsize{20}{24}\selectfont\bfseries\color{smPrimary}}
+  [\vspace{6pt}{\color{smBorder}\titlerule[0.8pt]}]
+\titlespacing*{\chapter}{0pt}{-12pt}{22pt}
+
+\titleformat{\section}
+  {\normalfont\Large\sffamily\bfseries\color{smPrimary}}
+  {\thesection}
+  {0.7em}
+  {}
+  [\vspace{2pt}{\color{smBorder!70}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{20pt plus 4pt minus 2pt}{8pt plus 2pt}
+
+\titleformat{\subsection}
+  {\normalfont\large\sffamily\bfseries\color{smPrimary!85!black}}
+  {\thesubsection}
+  {0.6em}
+  {}
+  \titlespacing*{\subsection}{0pt}{14pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\sffamily\bfseries\color{smMuted}}
+  {\thesubsubsection}
+  {0.5em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% --- Ambienti editoriali tcolorbox (breakable) ------------------------------
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+
+\newtcolorbox{definizione}[1][]{%
+  breakable,
+  enhanced,
+  colback=smBgTeal,
+  colframe=smSecondary!35,
+  borderline west={3pt}{0pt}{smSecondary},
+  boxrule=0.4pt,
+  arc=2pt,
+  left=10pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=10pt,
+  after skip=10pt,
+  coltitle=smSecondary!90!black,
+  fonttitle=\sffamily\bfseries,
+  attach title to upper={\par\vspace{3pt}},
+  title={Definizione\if\relax\detokenize{#1}\relax\else\ --- #1\fi}
+}
+
+\newtcolorbox{teorema}[1][]{%
+  breakable,
+  enhanced,
+  colback=smBgLight,
+  colframe=smPrimary!35,
+  borderline west={3pt}{0pt}{smPrimary},
+  boxrule=0.4pt,
+  arc=2pt,
+  left=10pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=10pt,
+  after skip=10pt,
+  coltitle=smPrimary,
+  fonttitle=\sffamily\bfseries,
+  attach title to upper={\par\vspace{3pt}},
+  title={Teorema\if\relax\detokenize{#1}\relax\else\ --- #1\fi}
+}
+
+\newtcolorbox{osservazione}[1][]{%
+  breakable,
+  enhanced,
+  colback=smBgGray,
+  colframe=smBorder,
+  borderline west={2.5pt}{0pt}{smMuted},
+  boxrule=0.4pt,
+  arc=2pt,
+  left=10pt,
+  right=10pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=9pt,
+  after skip=9pt,
+  coltitle=smMuted,
+  fonttitle=\sffamily\bfseries,
+  attach title to upper={\par\vspace{3pt}},
+  title={Osservazione\if\relax\detokenize{#1}\relax\else\ --- #1\fi}
+}
+
+\newtcolorbox{esempio}[1][]{%
+  breakable,
+  enhanced,
+  colback=smBgWarm,
+  colframe=smAccent!35,
+  borderline west={2.5pt}{0pt}{smAccent},
+  boxrule=0.4pt,
+  arc=2pt,
+  left=10pt,
+  right=10pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=9pt,
+  after skip=9pt,
+  coltitle=smAccent,
+  fonttitle=\sffamily\bfseries,
+  attach title to upper={\par\vspace{3pt}},
+  title={Esempio\if\relax\detokenize{#1}\relax\else\ --- #1\fi}
+}
+
+% --- Stile elegante e sicuro per blocchi verbatim (fvextra + tcolorbox) -----
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{%
+  fontsize=\scriptsize,
+  breaklines=true,
+  breakanywhere=true,
+  breaksymbolleft={\color{smMuted}\tiny\ensuremath{\hookrightarrow}\,},
+  xleftmargin=0pt,
+  xrightmargin=0pt
+}
+\tcolorboxenvironment{verbatim}{%
+  breakable,
+  enhanced,
+  colback=smBgLight,
+  colframe=smBorder,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=10pt,
+  after skip=10pt
+}
+
+% --- Mappature Unicode (copertura completa dei 13 codepoint + extra) --------
+\DeclareUnicodeCharacter{00AA}{\textsuperscript{a}}
+\DeclareUnicodeCharacter{00B0}{\ifmmode^\circ\else\textdegree\fi}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^1}}
+\DeclareUnicodeCharacter{0127}{\ensuremath{\hbar}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{0398}{\ensuremath{\Theta}}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\DeclareUnicodeCharacter{03A0}{\ensuremath{\Pi}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2020}{\ensuremath{\dagger}}
+\DeclareUnicodeCharacter{2070}{\ensuremath{^0}}
+\DeclareUnicodeCharacter{2074}{\ensuremath{^4}}
+\DeclareUnicodeCharacter{2075}{\ensuremath{^5}}
+\DeclareUnicodeCharacter{207A}{\ensuremath{^+}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^-}}
+\DeclareUnicodeCharacter{207D}{\ensuremath{^(}}
+\DeclareUnicodeCharacter{207E}{\ensuremath{^)}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_2}}
+\DeclareUnicodeCharacter{2083}{\ensuremath{_3}}
+\DeclareUnicodeCharacter{2084}{\ensuremath{_4}}
+\DeclareUnicodeCharacter{208A}{\ensuremath{_+}}
+\DeclareUnicodeCharacter{208B}{\ensuremath{_-}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{220F}{\ensuremath{\prod}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\sqrt{}}}
+\DeclareUnicodeCharacter{221D}{\ensuremath{\propto}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2283}{\ensuremath{\supset}}
+\DeclareUnicodeCharacter{2500}{-}
+\DeclareUnicodeCharacter{2502}{|}
+\DeclareUnicodeCharacter{253C}{+}
+\DeclareUnicodeCharacter{2550}{=}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\Box}}
+\DeclareUnicodeCharacter{25B2}{\ensuremath{\blacktriangle}}
+\DeclareUnicodeCharacter{25BA}{\ensuremath{\blacktriangleright}}
+\DeclareUnicodeCharacter{25CB}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{25CF}{\ensuremath{\bullet}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+
+% --- Hyperref (sempre per ultimo) -------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=smPrimary,
+  citecolor=smSecondary,
+  urlcolor=smSecondary,
+  pdfborder={0 0 0},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdftitle={Dispense di Statistical Mechanics},
+  pdfsubject={Dispense di Fisica Teorica --- Statistical Mechanics},
+  pdfauthor={Dispense di Fisica Teorica}
+}

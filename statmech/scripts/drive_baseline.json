@@ -1,0 +1,973 @@
+{
+  "timestamp_utc": "2026-12-17T14:55:57Z",
+  "lezioni_gemini": {
+    "folder_id": "1KON5ydYoeyqmM7nnT_5hyldXtvs6ot45",
+    "file_count": 29,
+    "total_lines": 4469,
+    "total_chars": 467572,
+    "total_words": 56968,
+    "anomalies": {
+      "markdown_code_fences": 0,
+      "markdown_images": 0,
+      "lessons_with_inline_numeric_citations": 23
+    },
+    "files": [
+      {
+        "id": "1sX6NGiilJOjB_cXRELp8BUFScAWFd0SHl4NsjL8ggLI",
+        "lesson_id": "1.1",
+        "name": "1.1 Teorema di Liouville",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 9131,
+        "modifiedTime": "2026-12-13T23:54:27.923Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/1.1_Teorema_di_Liouville.md",
+        "local_size_bytes": 17118,
+        "sha256": "f8e326b847209a2bdbd2ce7a90bb027fcaaa2affacfc150974ac2ede7aa6e11e",
+        "lines": 127,
+        "chars": 17042,
+        "words": 1970
+      },
+      {
+        "id": "1EEdrb36Ljv0NyGKfdGZS-qpWpJ2p9XJfknoW6t9jJdk",
+        "lesson_id": "1.1.1",
+        "name": "1.1.1 Teorema di Liouville",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 9324,
+        "modifiedTime": "2026-12-13T23:54:33.073Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/1.1.1_Teorema_di_Liouville.md",
+        "local_size_bytes": 17846,
+        "sha256": "40692b4a9ca05cd915fd25cc0e0735070183152e54f62bafaad19f3a1c42c885",
+        "lines": 132,
+        "chars": 17767,
+        "words": 1944
+      },
+      {
+        "id": "1l8Q0AAZ98frFb-OpQnI_q89sCV3DD7Y6EM_LMfQlLcw",
+        "lesson_id": "1.2",
+        "name": "1.2 Paradosso di Loschmidt",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 9059,
+        "modifiedTime": "2026-12-13T23:54:38.233Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/1.2_Paradosso_di_Loschmidt.md",
+        "local_size_bytes": 15986,
+        "sha256": "1c842e3ee0fbfb869de437f04d112a7bdb1e9e17862e1a0deed669c51164f6eb",
+        "lines": 130,
+        "chars": 15920,
+        "words": 1774
+      },
+      {
+        "id": "1SE3IWBPF5rO51YifXqPcVaBn_pVGi_w7tcH0ubvnU6g",
+        "lesson_id": "1.3",
+        "name": "1.3 Entropia e Boltzmann",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 9892,
+        "modifiedTime": "2026-12-13T23:54:42.671Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/1.3_Entropia_e_Boltzmann.md",
+        "local_size_bytes": 16191,
+        "sha256": "c72630807d6666f5ee50c2e341fe433183074f9b4c9b05edf753c771e37e9ca7",
+        "lines": 144,
+        "chars": 16124,
+        "words": 2028
+      },
+      {
+        "id": "1IUZoilawnVQMC2Hdk4Ti-7JMpNeUq6pUWNGJM8G4i3s",
+        "lesson_id": "1.4",
+        "name": "1.4 Insiemi Statistici",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 10141,
+        "modifiedTime": "2026-12-13T23:54:48.812Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/1.4_Insiemi_Statistici.md",
+        "local_size_bytes": 16950,
+        "sha256": "a8ef477cdd95a94f5ceee664895afc74442fbee504e1041ab30b192e9a5d0a7f",
+        "lines": 176,
+        "chars": 16888,
+        "words": 2098
+      },
+      {
+        "id": "1xwthd2paQX5gaIikS6NXu0MlIfUQL9cop6V_zpYSEys",
+        "lesson_id": "1.5",
+        "name": "1.5 Entropia e Informazione",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 7573,
+        "modifiedTime": "2026-12-13T23:54:52.445Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/1.5_Entropia_e_Informazione.md",
+        "local_size_bytes": 10769,
+        "sha256": "414fd17117c1a52bfc220981c16bacfc393b8152ade7674ad80d6ba7b744296b",
+        "lines": 107,
+        "chars": 10717,
+        "words": 1376
+      },
+      {
+        "id": "1ZdhAoIc3RY_sD1J3Qdfv5jpOJfXeZRxTIrqwJ7XoxRk",
+        "lesson_id": "1.6",
+        "name": "1.6 Legendre Fenchel",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 9982,
+        "modifiedTime": "2026-12-13T23:54:58.679Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/1.6_Legendre_Fenchel.md",
+        "local_size_bytes": 14963,
+        "sha256": "525e8db29706139d7e40a7088ae702d2e39576a6373d66577cec50bb0e4fe8dc",
+        "lines": 153,
+        "chars": 14904,
+        "words": 2069
+      },
+      {
+        "id": "1UwFz1L021gxd9rPlt-WqnVLUqrsQfPb0pXSuHilXXrA",
+        "lesson_id": "2.1",
+        "name": "2.1 Matrice Densità Quantistica",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 9455,
+        "modifiedTime": "2026-12-14T09:31:47.692Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/2.1_Matrice_Densità_Quantistica.md",
+        "local_size_bytes": 16281,
+        "sha256": "61cc954614f9e4af57702699f6ad2b96c7470210ba5987ed94347429a7436176",
+        "lines": 140,
+        "chars": 16214,
+        "words": 1574
+      },
+      {
+        "id": "1q9QZXfs4DnQDMfgoUxKKjTuVRP_7FEAnJKfW8GSTJd0",
+        "lesson_id": "2.2",
+        "name": "2.2 Seconda Quantizzazione",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 11889,
+        "modifiedTime": "2026-12-14T09:31:54.058Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/2.2_Seconda_Quantizzazione.md",
+        "local_size_bytes": 18754,
+        "sha256": "2de1b0db096b2dbf72443d85977565d9eb89b11417a5bd27057a7417ac054b63",
+        "lines": 160,
+        "chars": 18718,
+        "words": 1918
+      },
+      {
+        "id": "1tsh2rBuAOawhRJebDrbv7_-rv8u4mQmtSmH5oUgwWAs",
+        "lesson_id": "2.3",
+        "name": "2.3 Statistica Quantistica",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 7886,
+        "modifiedTime": "2026-12-14T09:31:58.754Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/2.3_Statistica_Quantistica.md",
+        "local_size_bytes": 14615,
+        "sha256": "45a74de946464959b3ac97e09735efd7d27ecda05593a81e29dcaae2e168f27e",
+        "lines": 133,
+        "chars": 14567,
+        "words": 1267
+      },
+      {
+        "id": "1Qr-UwJdVMQ45NE-txJ6oT_GJSVcxJLGFZsprVGibns8",
+        "lesson_id": "2.4",
+        "name": "2.4 Gas di Fermi",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 11279,
+        "modifiedTime": "2026-12-14T09:32:02.688Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/2.4_Gas_di_Fermi.md",
+        "local_size_bytes": 19790,
+        "sha256": "5a73a55b2a44fd482ec35dda9950539944e5ce172e3c8af7ce9e35bc488e74a9",
+        "lines": 181,
+        "chars": 19722,
+        "words": 2521
+      },
+      {
+        "id": "1FkvJsap58C7CvtqNInGollPAUcbZJGgI4A3a1imDP0w",
+        "lesson_id": "2.5",
+        "name": "2.5 Gas di Fermi",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 11135,
+        "modifiedTime": "2026-12-14T09:32:06.701Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/2.5_Gas_di_Fermi.md",
+        "local_size_bytes": 21486,
+        "sha256": "180b41fa124c757f310f8b45170c95d9abc5cb71a3e0a840ebd7fc1203bca763",
+        "lines": 184,
+        "chars": 21413,
+        "words": 2344
+      },
+      {
+        "id": "1CVX2s6NXXbQDApGp0RsyAr2X3G4PHgWWm0q1oS_ho24",
+        "lesson_id": "2.5.1",
+        "name": "2.5.1 Derivata Fermi-Dirac",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 3157,
+        "modifiedTime": "2026-12-14T09:32:10.864Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/2.5.1_Derivata_Fermi-Dirac.md",
+        "local_size_bytes": 3157,
+        "sha256": "6266911e9c6b660fa45e85f4f79c590c31754983ed33a62a45ec347acc5145a6",
+        "lines": 39,
+        "chars": 3140,
+        "words": 286
+      },
+      {
+        "id": "1k3CY7eO8ciEWCaJE1-WqGvKxjmoXeCbXZ_ZVtS5qzaQ",
+        "lesson_id": "2.6",
+        "name": "2.6 Statistica di Bose-Einstein",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 11405,
+        "modifiedTime": "2026-12-14T09:32:15.079Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/2.6_Statistica_di_Bose-Einstein.md",
+        "local_size_bytes": 17457,
+        "sha256": "b2849404ed5b2e47a897a8046af7dea8f8b1178bcad41738713af25ae67080b7",
+        "lines": 164,
+        "chars": 17384,
+        "words": 2289
+      },
+      {
+        "id": "1oNTZ93q52C4I99J_gxZNZPEmncEztRHhCJ6MgZPYWxc",
+        "lesson_id": "2.7",
+        "name": "2.7 Termodinamica BEC",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 9969,
+        "modifiedTime": "2026-12-14T09:32:18.820Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/2.7_Termodinamica_BEC.md",
+        "local_size_bytes": 17755,
+        "sha256": "bf7995b40bf2192fb21d0bfaa9b36d1b77454db2f2278e033738be2c658d95c7",
+        "lines": 158,
+        "chars": 17704,
+        "words": 2281
+      },
+      {
+        "id": "1KxxSb3I-phfO2snxS5J0eZA1sLS1kItLkjzDzGO_F6I",
+        "lesson_id": "3.1",
+        "name": "3.1 Serie di Mayer",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 10600,
+        "modifiedTime": "2026-12-14T09:32:25.194Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/3.1_Serie_di_Mayer.md",
+        "local_size_bytes": 16785,
+        "sha256": "8bab034203a8a4d11db63aefdfb87416f88859ee2da61f1d2684accc42540c3a",
+        "lines": 152,
+        "chars": 16727,
+        "words": 2377
+      },
+      {
+        "id": "1BKCY3AKTQp2jeq-CVEL_eFl2vocTu9MNxSsItHRSRjI",
+        "lesson_id": "3.2",
+        "name": "3.2 Coefficienti Viriali",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 10821,
+        "modifiedTime": "2026-12-14T09:32:29.637Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/3.2_Coefficienti_Viriali.md",
+        "local_size_bytes": 17617,
+        "sha256": "f038cf91c2e78563748dc3b654d8266682f36371e403e031a2bee934e7e67399",
+        "lines": 184,
+        "chars": 17569,
+        "words": 2479
+      },
+      {
+        "id": "1rPl_RhZewAxd3fLSN0dgg2IToaTBKngoOFoCyslm2iE",
+        "lesson_id": "3.3",
+        "name": "3.3 Distribuzione Radiale",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 10957,
+        "modifiedTime": "2026-12-14T09:32:32.799Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/3.3_Distribuzione_Radiale.md",
+        "local_size_bytes": 19032,
+        "sha256": "0206fe653ecbe32fb00f2fabca12442bce8b11f6c58fdd4878aa19baa76c5151",
+        "lines": 181,
+        "chars": 18948,
+        "words": 2658
+      },
+      {
+        "id": "1m3gJzyEmvIaFhcwPOYHsxKphnKQY26kqvvfIdpeyJRM",
+        "lesson_id": "3.4",
+        "name": "3.4 Teoria Campo Medio",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 9521,
+        "modifiedTime": "2026-12-14T09:32:38.009Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/3.4_Teoria_Campo_Medio.md",
+        "local_size_bytes": 15278,
+        "sha256": "8485a77a648bcfe46805fdc2744d4695ec8c6dcc9ff51b4e584cf3f4ca21bdae",
+        "lines": 169,
+        "chars": 15219,
+        "words": 2138
+      },
+      {
+        "id": "1Cj54q6bYg2xu31xbTXrSUghJI_LUk876c8OnmmBqGFI",
+        "lesson_id": "4.1",
+        "name": "4.1 Transizioni di Fase",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 9876,
+        "modifiedTime": "2026-12-14T09:32:42.131Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/4.1_Transizioni_di_Fase.md",
+        "local_size_bytes": 14972,
+        "sha256": "bdb52db54adb9d9306e863567eb61426e777612c5e0587354dcef33ea2b01c85",
+        "lines": 156,
+        "chars": 14656,
+        "words": 1756
+      },
+      {
+        "id": "1NXLh07Beh3JtVl06lgGwEJIjLHOjzSHDAs83ezCgFyo",
+        "lesson_id": "4.2",
+        "name": "4.2 Teoria di Landau",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 13050,
+        "modifiedTime": "2026-12-14T09:32:47.221Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/4.2_Teoria_di_Landau.md",
+        "local_size_bytes": 19369,
+        "sha256": "a930c92d932a3ce8bfde13b8e8fb718ddbb1ae3cb4119a5c5643a6efd0e96844",
+        "lines": 218,
+        "chars": 19272,
+        "words": 2665
+      },
+      {
+        "id": "1afVROn9nvYBlkRQiJC9YJPh6lhJXc3EDL7Pyv_ciAlM",
+        "lesson_id": "4.3",
+        "name": "4.3 Teoremi Lee-Yang",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 11069,
+        "modifiedTime": "2026-12-14T09:32:50.696Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/4.3_Teoremi_Lee-Yang.md",
+        "local_size_bytes": 16643,
+        "sha256": "357cab416da4da867f3851faea641074b6ff80db0cb6b88d3eeb9934b5a602f7",
+        "lines": 166,
+        "chars": 16341,
+        "words": 2129
+      },
+      {
+        "id": "1btVgTA0IeJaCxIMn9vuRHMK1s08EjfBLW1NrQwVJXw8",
+        "lesson_id": "5.1",
+        "name": "5.1 Modello di Ising",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 8584,
+        "modifiedTime": "2026-12-14T09:32:54.260Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/5.1_Modello_di_Ising.md",
+        "local_size_bytes": 15227,
+        "sha256": "a486086097974dee4236a8171497e684020be96e0c70b2dedc829d1363865cdc",
+        "lines": 140,
+        "chars": 15169,
+        "words": 1683
+      },
+      {
+        "id": "19uW1lozOIBZABBz3P9EY2tUMDzJHTlMx7O1rsVNyH_s",
+        "lesson_id": "5.2",
+        "name": "5.2 Modello di Ising",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 10650,
+        "modifiedTime": "2026-12-14T09:32:58.936Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/5.2_Modello_di_Ising.md",
+        "local_size_bytes": 18849,
+        "sha256": "247a65acb4c82f83df1414aa3d8ed87a89058429ba6823d63ee218b619b1bd25",
+        "lines": 175,
+        "chars": 18796,
+        "words": 1981
+      },
+      {
+        "id": "121mBK7ZR0FW0PRL3vEBjlQkE2_lKqAHcxNN40gKSLLM",
+        "lesson_id": "5.3",
+        "name": "5.3 Modello di Ising 2D",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 11151,
+        "modifiedTime": "2026-12-14T09:33:02.706Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/5.3_Modello_di_Ising_2D.md",
+        "local_size_bytes": 17131,
+        "sha256": "eacbe196d810ba0855ef8f9c3fa9f6e3c9ea10294923b7b159d0788050c433a2",
+        "lines": 159,
+        "chars": 17040,
+        "words": 2267
+      },
+      {
+        "id": "1j9JzbPask63ZGBRwTDNZLmYmUUzYYuyi9Ja8eoicO0A",
+        "lesson_id": "6.1",
+        "name": "6.1 Scaling Critico",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 11711,
+        "modifiedTime": "2026-12-14T09:33:05.948Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/6.1_Scaling_Critico.md",
+        "local_size_bytes": 17272,
+        "sha256": "88d7d3d74dafec99527910df57e64e8c9fc3dac9900b4216d334dea0b01ab27e",
+        "lines": 190,
+        "chars": 17204,
+        "words": 1986
+      },
+      {
+        "id": "1_xMbbd02JHKGr8ezbFr5BqsUlSwB1EFA_ORi6vWtjns",
+        "lesson_id": "6.2",
+        "name": "6.2 Gruppo Rinormalizzazione",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 9281,
+        "modifiedTime": "2026-12-14T09:33:11.984Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/6.2_Gruppo_Rinormalizzazione.md",
+        "local_size_bytes": 13808,
+        "sha256": "81ea4a6c4a58370ac24a9db861c7a1d6eabaa105c92e613f05996cfbea39d699",
+        "lines": 133,
+        "chars": 13299,
+        "words": 1516
+      },
+      {
+        "id": "1jKecBwxHOU-mRx36Z9lnVdENFrRiXJacUQECfcmfneU",
+        "lesson_id": "6.3",
+        "name": "6.3 Punti Fissi RG",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 10843,
+        "modifiedTime": "2026-12-14T09:33:17.307Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/6.3_Punti_Fissi_RG.md",
+        "local_size_bytes": 16004,
+        "sha256": "766acd9a0b5dd2b47c8fcc4262104d43bcc7bcad79dae46f8988ec1f7f002c86",
+        "lines": 182,
+        "chars": 15652,
+        "words": 1898
+      },
+      {
+        "id": "10b6EIuKYvyCxjbFIhS0uj3Ht26Vp6y4ZPvdiBbSTM3I",
+        "lesson_id": "6.4",
+        "name": "6.4 Ising 1D Decimazione",
+        "mimeType": "application/vnd.google-apps.document",
+        "format": "Google Doc -> md",
+        "drive_size_bytes": 9351,
+        "modifiedTime": "2026-12-14T09:33:21.838Z",
+        "local_path": "statmech/sources_raw/lezioni_gemini/6.4_Ising_1D_Decimazione.md",
+        "local_size_bytes": 13601,
+        "sha256": "76a6246bb61992a2b1f3b416e394d0fe61c7245d4b5f272946bbd6c93e2909a6",
+        "lines": 136,
+        "chars": 13456,
+        "words": 1696
+      }
+    ]
+  },
+  "dispense_complete": {
+    "folder_id": "1sjaJEnmT3aHHR-5RVxkLCsDxpJLCx4uJ",
+    "files": [
+      {
+        "id": "1X70xgML0Tcm3t5Zi9oQec2sy4X-Jdmnj",
+        "name": "Dispense_StatMech.pdf",
+        "mimeType": "application/pdf",
+        "drive_size_bytes": 1279770,
+        "modifiedTime": "2026-12-15T21:17:49.124Z",
+        "local_path": "statmech/sources_raw/dispense_complete/Dispense_StatMech.pdf",
+        "local_size_bytes": 1279770,
+        "sha256": "d029fb1c5f3f6302a86d8a28da1af189431985b06525ddf57c071f5391e0e67c"
+      },
+      {
+        "id": "1Y6by74dGgOI1eiCXKHGOeOWfLaDJUkqZ",
+        "name": "Dispense_StatMech_Complete_Ordinate.tex",
+        "mimeType": "text/x-tex",
+        "drive_size_bytes": 400910,
+        "modifiedTime": "2026-12-15T20:57:31.926Z",
+        "local_path": "statmech/sources_raw/dispense_complete/Dispense_StatMech_Complete_Ordinate.tex",
+        "local_size_bytes": 400910,
+        "sha256": "b6556a00ebc184702ed434a5d44f1607364b1d566327fc200b52b43fbe0f5525"
+      }
+    ],
+    "tex_analysis": {
+      "path": "statmech/sources_raw/dispense_complete/Dispense_StatMech_Complete_Ordinate.tex",
+      "chapters": [
+        "Modulo 1: Fondamenti, Ensembles e Matematica Termodinamica",
+        "Modulo 2: Statistiche Quantistiche, Gas Ideali e Degenerazione",
+        "MODULO 3 — Sistemi Interagenti Classici e Metodi Approssimati",
+        "MODULO 4 — Transizioni di Fase e Teoria di Landau",
+        "MODULO 5 — Il Modello di Ising",
+        "MODULO 6 — Scaling e Gruppo di Rinormalizzazione (RG)"
+      ],
+      "full_stats": {
+        "lines": 6989,
+        "chars": 399372,
+        "words": 50225
+      },
+      "sections_count": 28,
+      "sections_word_sum": 49875,
+      "sections": [
+        {
+          "unit_id": "1.1",
+          "title": "Unità 1.1 — Spazio delle Fasi, Densità d'Ensemble e Teorema di Liouville",
+          "lines": 234,
+          "chars": 15660,
+          "words": 1815
+        },
+        {
+          "unit_id": "1.2",
+          "title": "Unità 1.2 — Il Paradosso dell'Irreversibilità e il Coarse-Graining di Gibbs",
+          "lines": 217,
+          "chars": 14283,
+          "words": 1637
+        },
+        {
+          "unit_id": "1.3",
+          "title": "Unità 1.3 — Ipotesi Ergodica, Microcanonico ed Entropia di Boltzmann",
+          "lines": 227,
+          "chars": 14051,
+          "words": 1813
+        },
+        {
+          "unit_id": "1.4",
+          "title": "Unità 1.4 — Insieme Canonico e Gran Canonico",
+          "lines": 295,
+          "chars": 14618,
+          "words": 1933
+        },
+        {
+          "unit_id": "1.5",
+          "title": "Unità 1.5 — Entropia di Shannon, Informazione e Limite Microcanonico",
+          "lines": 169,
+          "chars": 9457,
+          "words": 1246
+        },
+        {
+          "unit_id": "1.6",
+          "title": "Unità 1.6 — Trasformata di Legendre-Fenchel e Funzioni Non Convesse",
+          "lines": 223,
+          "chars": 13437,
+          "words": 1917
+        },
+        {
+          "unit_id": "2.1",
+          "title": "Unità 2.1 — Matrice Densità ed Equazione di Liouville-von Neumann",
+          "lines": 213,
+          "chars": 14568,
+          "words": 1480
+        },
+        {
+          "unit_id": "2.2",
+          "title": "Unità 2.2 — Formalismo di Seconda Quantizzazione",
+          "lines": 237,
+          "chars": 16863,
+          "words": 1686
+        },
+        {
+          "unit_id": "2.3",
+          "title": "Unità 2.3 — Distribuzioni di Fermi-Dirac e Bose-Einstein nel Gran Canonico",
+          "lines": 226,
+          "chars": 12649,
+          "words": 1183
+        },
+        {
+          "unit_id": "2.4",
+          "title": "Unità 2.4 — Gas di Fermi a $T = 0$ e Superficie di Fermi",
+          "lines": 310,
+          "chars": 17167,
+          "words": 2342
+        },
+        {
+          "unit_id": "2.5",
+          "title": "Unità 2.5 — Gas di Fermi a Basse Temperature ed Espansione di Sommerfeld",
+          "lines": 309,
+          "chars": 18767,
+          "words": 2149
+        },
+        {
+          "unit_id": "2.5.1",
+          "title": "Approfondimento 2.5.1 — La Derivata della Distribuzione di Fermi-Dirac",
+          "lines": 56,
+          "chars": 2618,
+          "words": 228
+        },
+        {
+          "unit_id": "2.6",
+          "title": "Unità 2.6 — Condensazione di Bose-Einstein (Gas Ideale)",
+          "lines": 241,
+          "chars": 15400,
+          "words": 2064
+        },
+        {
+          "unit_id": "2.7",
+          "title": "Unità 2.7 — Termodinamica della BEC e Rottura Spontanea di Simmetria",
+          "lines": 262,
+          "chars": 15244,
+          "words": 2061
+        },
+        {
+          "unit_id": "3.1",
+          "title": "Unità 3.1 — Espansione a Cluster di Mayer (Mayer-Ursell Formalism)",
+          "lines": 233,
+          "chars": 14101,
+          "words": 2029
+        },
+        {
+          "unit_id": "3.2",
+          "title": "Unità 3.2 — Coefficienti del Viriale ed Equazione di Stato",
+          "lines": 327,
+          "chars": 15114,
+          "words": 2213
+        },
+        {
+          "unit_id": "3.3",
+          "title": "Unità 3.3 — Funzione di Distribuzione Radiale $g(r)$",
+          "lines": 305,
+          "chars": 16701,
+          "words": 2448
+        },
+        {
+          "unit_id": "3.4",
+          "title": "Unità 3.4 — Teoria di Campo Medio per la Condensazione dei Gas Reali",
+          "lines": 291,
+          "chars": 13838,
+          "words": 2078
+        },
+        {
+          "unit_id": "4.1",
+          "title": "Unità 4.1 — Fenomenologia delle Transizioni di Fase ed Esponenti Critici",
+          "lines": 226,
+          "chars": 12816,
+          "words": 1506
+        },
+        {
+          "unit_id": "4.2",
+          "title": "Unità 4.2 — Teoria Fenomenologica di Landau",
+          "lines": 337,
+          "chars": 16985,
+          "words": 2407
+        },
+        {
+          "unit_id": "4.3",
+          "title": "Unità 4.3 — Teoremi di Lee-Yang",
+          "lines": 209,
+          "chars": 14953,
+          "words": 1921
+        },
+        {
+          "unit_id": "5.1",
+          "title": "Unità 5.1 — Modello di Ising 1D e Metodo della Matrice di Trasferimento",
+          "lines": 273,
+          "chars": 12942,
+          "words": 1516
+        },
+        {
+          "unit_id": "5.2",
+          "title": "Unità 5.2 — Lunghezza di Correlazione e Assenza di Transizione di Fase in 1D",
+          "lines": 309,
+          "chars": 16492,
+          "words": 1851
+        },
+        {
+          "unit_id": "5.3",
+          "title": "Unità 5.3 — Modello di Ising 2D: Cenni Essenziali e Dualità di Kramers-Wannier",
+          "lines": 253,
+          "chars": 15090,
+          "words": 2038
+        },
+        {
+          "unit_id": "6.1",
+          "title": "Unità 6.1 — Ipotesi di Scaling di Widom e Relazioni tra Esponenti Critici",
+          "lines": 295,
+          "chars": 14967,
+          "words": 1721
+        },
+        {
+          "unit_id": "6.2",
+          "title": "Unità 6.2 — Concetti Fondamentali del Gruppo di Rinormalizzazione (Kadanoff \\& Wilson)",
+          "lines": 186,
+          "chars": 11965,
+          "words": 1425
+        },
+        {
+          "unit_id": "6.3",
+          "title": "Unità 6.3 — Punti Fissi e Classificazione degli Operatori",
+          "lines": 297,
+          "chars": 14420,
+          "words": 1740
+        },
+        {
+          "unit_id": "6.4",
+          "title": "Unità 6.4 — Applicazione Esatta d'Esame: Decimazione nel Modello di Ising 1D",
+          "lines": 206,
+          "chars": 11511,
+          "words": 1428
+        }
+      ],
+      "anomalies": {
+        "verbatim_blocks": 5,
+        "lstlisting_blocks": 0,
+        "includegraphics_calls": 0,
+        "figure_envs": 0,
+        "todo_markers": 0
+      }
+    }
+  },
+  "excluded_files": [],
+  "comparison": {
+    "rows": [
+      {
+        "lesson_id": "1.1",
+        "drive_name": "1.1 Teorema di Liouville",
+        "drive_words": 1970,
+        "tex_title": "Unità 1.1 — Spazio delle Fasi, Densità d'Ensemble e Teorema di Liouville",
+        "tex_words": 1815,
+        "delta_pct": -7.868020304568528,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "1.1.1",
+        "drive_name": "1.1.1 Teorema di Liouville",
+        "drive_words": 1944,
+        "tex_title": "—",
+        "tex_words": 0,
+        "delta_pct": null,
+        "status": "MANCANTE"
+      },
+      {
+        "lesson_id": "1.2",
+        "drive_name": "1.2 Paradosso di Loschmidt",
+        "drive_words": 1774,
+        "tex_title": "Unità 1.2 — Il Paradosso dell'Irreversibilità e il Coarse-Graining di Gibbs",
+        "tex_words": 1637,
+        "delta_pct": -7.722660653889515,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "1.3",
+        "drive_name": "1.3 Entropia e Boltzmann",
+        "drive_words": 2028,
+        "tex_title": "Unità 1.3 — Ipotesi Ergodica, Microcanonico ed Entropia di Boltzmann",
+        "tex_words": 1813,
+        "delta_pct": -10.601577909270217,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "1.4",
+        "drive_name": "1.4 Insiemi Statistici",
+        "drive_words": 2098,
+        "tex_title": "Unità 1.4 — Insieme Canonico e Gran Canonico",
+        "tex_words": 1933,
+        "delta_pct": -7.86463298379409,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "1.5",
+        "drive_name": "1.5 Entropia e Informazione",
+        "drive_words": 1376,
+        "tex_title": "Unità 1.5 — Entropia di Shannon, Informazione e Limite Microcanonico",
+        "tex_words": 1246,
+        "delta_pct": -9.44767441860465,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "1.6",
+        "drive_name": "1.6 Legendre Fenchel",
+        "drive_words": 2069,
+        "tex_title": "Unità 1.6 — Trasformata di Legendre-Fenchel e Funzioni Non Convesse",
+        "tex_words": 1917,
+        "delta_pct": -7.346544224262928,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "2.1",
+        "drive_name": "2.1 Matrice Densità Quantistica",
+        "drive_words": 1574,
+        "tex_title": "Unità 2.1 — Matrice Densità ed Equazione di Liouville-von Neumann",
+        "tex_words": 1480,
+        "delta_pct": -5.972045743329097,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "2.2",
+        "drive_name": "2.2 Seconda Quantizzazione",
+        "drive_words": 1918,
+        "tex_title": "Unità 2.2 — Formalismo di Seconda Quantizzazione",
+        "tex_words": 1686,
+        "delta_pct": -12.095933263816477,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "2.3",
+        "drive_name": "2.3 Statistica Quantistica",
+        "drive_words": 1267,
+        "tex_title": "Unità 2.3 — Distribuzioni di Fermi-Dirac e Bose-Einstein nel Gran Canonico",
+        "tex_words": 1183,
+        "delta_pct": -6.629834254143646,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "2.4",
+        "drive_name": "2.4 Gas di Fermi",
+        "drive_words": 2521,
+        "tex_title": "Unità 2.4 — Gas di Fermi a $T = 0$ e Superficie di Fermi",
+        "tex_words": 2342,
+        "delta_pct": -7.1003570011900035,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "2.5",
+        "drive_name": "2.5 Gas di Fermi",
+        "drive_words": 2344,
+        "tex_title": "Unità 2.5 — Gas di Fermi a Basse Temperature ed Espansione di Sommerfeld",
+        "tex_words": 2149,
+        "delta_pct": -8.319112627986348,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "2.5.1",
+        "drive_name": "2.5.1 Derivata Fermi-Dirac",
+        "drive_words": 286,
+        "tex_title": "Approfondimento 2.5.1 — La Derivata della Distribuzione di Fermi-Dirac",
+        "tex_words": 228,
+        "delta_pct": -20.27972027972028,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "2.6",
+        "drive_name": "2.6 Statistica di Bose-Einstein",
+        "drive_words": 2289,
+        "tex_title": "Unità 2.6 — Condensazione di Bose-Einstein (Gas Ideale)",
+        "tex_words": 2064,
+        "delta_pct": -9.82961992136304,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "2.7",
+        "drive_name": "2.7 Termodinamica BEC",
+        "drive_words": 2281,
+        "tex_title": "Unità 2.7 — Termodinamica della BEC e Rottura Spontanea di Simmetria",
+        "tex_words": 2061,
+        "delta_pct": -9.644892590968873,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "3.1",
+        "drive_name": "3.1 Serie di Mayer",
+        "drive_words": 2377,
+        "tex_title": "Unità 3.1 — Espansione a Cluster di Mayer (Mayer-Ursell Formalism)",
+        "tex_words": 2029,
+        "delta_pct": -14.640302902818677,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "3.2",
+        "drive_name": "3.2 Coefficienti Viriali",
+        "drive_words": 2479,
+        "tex_title": "Unità 3.2 — Coefficienti del Viriale ed Equazione di Stato",
+        "tex_words": 2213,
+        "delta_pct": -10.73013311819282,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "3.3",
+        "drive_name": "3.3 Distribuzione Radiale",
+        "drive_words": 2658,
+        "tex_title": "Unità 3.3 — Funzione di Distribuzione Radiale $g(r)$",
+        "tex_words": 2448,
+        "delta_pct": -7.900677200902935,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "3.4",
+        "drive_name": "3.4 Teoria Campo Medio",
+        "drive_words": 2138,
+        "tex_title": "Unità 3.4 — Teoria di Campo Medio per la Condensazione dei Gas Reali",
+        "tex_words": 2078,
+        "delta_pct": -2.8063610851262863,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "4.1",
+        "drive_name": "4.1 Transizioni di Fase",
+        "drive_words": 1756,
+        "tex_title": "Unità 4.1 — Fenomenologia delle Transizioni di Fase ed Esponenti Critici",
+        "tex_words": 1506,
+        "delta_pct": -14.236902050113894,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "4.2",
+        "drive_name": "4.2 Teoria di Landau",
+        "drive_words": 2665,
+        "tex_title": "Unità 4.2 — Teoria Fenomenologica di Landau",
+        "tex_words": 2407,
+        "delta_pct": -9.681050656660412,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "4.3",
+        "drive_name": "4.3 Teoremi Lee-Yang",
+        "drive_words": 2129,
+        "tex_title": "Unità 4.3 — Teoremi di Lee-Yang",
+        "tex_words": 1921,
+        "delta_pct": -9.769844997651479,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "5.1",
+        "drive_name": "5.1 Modello di Ising",
+        "drive_words": 1683,
+        "tex_title": "Unità 5.1 — Modello di Ising 1D e Metodo della Matrice di Trasferimento",
+        "tex_words": 1516,
+        "delta_pct": -9.92275698158051,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "5.2",
+        "drive_name": "5.2 Modello di Ising",
+        "drive_words": 1981,
+        "tex_title": "Unità 5.2 — Lunghezza di Correlazione e Assenza di Transizione di Fase in 1D",
+        "tex_words": 1851,
+        "delta_pct": -6.562342251388189,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "5.3",
+        "drive_name": "5.3 Modello di Ising 2D",
+        "drive_words": 2267,
+        "tex_title": "Unità 5.3 — Modello di Ising 2D: Cenni Essenziali e Dualità di Kramers-Wannier",
+        "tex_words": 2038,
+        "delta_pct": -10.101455668284077,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "6.1",
+        "drive_name": "6.1 Scaling Critico",
+        "drive_words": 1986,
+        "tex_title": "Unità 6.1 — Ipotesi di Scaling di Widom e Relazioni tra Esponenti Critici",
+        "tex_words": 1721,
+        "delta_pct": -13.343403826787512,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "6.2",
+        "drive_name": "6.2 Gruppo Rinormalizzazione",
+        "drive_words": 1516,
+        "tex_title": "Unità 6.2 — Concetti Fondamentali del Gruppo di Rinormalizzazione (Kadanoff \\& Wilson)",
+        "tex_words": 1425,
+        "delta_pct": -6.002638522427441,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "6.3",
+        "drive_name": "6.3 Punti Fissi RG",
+        "drive_words": 1898,
+        "tex_title": "Unità 6.3 — Punti Fissi e Classificazione degli Operatori",
+        "tex_words": 1740,
+        "delta_pct": -8.324552160168599,
+        "status": "SCOSTAMENTO > 2%"
+      },
+      {
+        "lesson_id": "6.4",
+        "drive_name": "6.4 Ising 1D Decimazione",
+        "drive_words": 1696,
+        "tex_title": "Unità 6.4 — Applicazione Esatta d'Esame: Decimazione nel Modello di Ising 1D",
+        "tex_words": 1428,
+        "delta_pct": -15.80188679245283,
+        "status": "SCOSTAMENTO > 2%"
+      }
+    ],
+    "status_counts": {
+      "OK": 0,
+      "SCOSTAMENTO > 2%": 28,
+      "MANCANTE": 1,
+      "TRONCATA": 0,
+      "EXTRA_TEX": 0
+    }
+  }
+}

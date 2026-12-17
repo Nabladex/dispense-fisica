@@ -1,0 +1,266 @@
+\section{Unità 5.3 — Modello di Ising 2D: Cenni Essenziali e Dualità di Kramers-Wannier}
+
+\textit{(Fonti: Pathria pag. 457–468, 490–495, Huang pag. 341–346, dispense del corso STATISTICAL MECHANICS lecture notes.pdf pag. 77–78, 86–90)}
+
+\subsection{Intuizione Fisica: Perché la Dimensionalità Spaziale Salva la Transizione di Fase?}
+
+Nell'Unità 5.2 abbiamo dimostrato analiticamente che una catena lineare di spin (Ising 1D) non può sostenere alcuna magnetizzazione spontanea a temperatura finita: le fluttuazioni termiche creano pareti di dominio libere a costo energetico trascurabile, distruggendo l'ordine macroscopico.
+
+Cosa cambia radicalmente passando da 1 dimensione a \textbf{2 dimensioni} (un reticolo quadrato di spin)?
+
+\begin{itemize}
+  \item In 1D, un'isola di spin ribaltati è separata dal resto della catena da soli \textbf{2 punti di taglio}. Il costo energetico per creare l'isola è fisso (vale sempre $2J + 2J = 4J$), indipendentemente da quanto l'isola sia estesa.
+  \item In 2D, per isolare un'isola (o goccia) di spin ribaltati dobbiamo tracciare una \textbf{linea chiusa (un perimetro di parete di dominio)}. Se l'isola ha perimetro $L$, taglia esattamente $L$ legami ferromagnetici: il costo energetico \textbf{cresce proporzionalmente al perimetro $L$}.
+\end{itemize}
+Questa semplice differenza geometrica ribalta la competizione termodinamica tra energia ed entropia nell'energia libera $\Delta F = \Delta E - T \Delta S$, consentendo all'ordine ferromagnetico di sopravvivere fino a una temperatura critica finita e non nulla $T_c > 0$.
+
+\subsection{L'Argomento Euristico di Peierls in 2 Dimensioni}
+
+L'argomento di Peierls (1936) dimostra in modo geometrico e intuitivo perché a basse temperature il reticolo quadrato bidimensionale possiede una magnetizzazione spontanea non nulla.
+
+Immaginiamo il sistema a temperatura molto bassa, partendo dallo stato fondamentale in cui tutti gli $N$ spin puntano verso l'alto ($\sigma_i = +1$). Le eccitazioni termiche consistono in isole di spin capovolti verso il basso ($\sigma_i = -1$). Il confine tra spin $+1$ e spin $-1$ forma un \textbf{guscio chiuso di perimetro $L$} (misurato in unità di passo reticolare) tracciato sui legami del reticolo duale.
+
+Valutiamo la variazione di energia libera $\Delta F(L) = \Delta E(L) - T \Delta S(L)$ associata alla comparsa di una parete chiusa di lunghezza $L$:
+
+\begin{enumerate}
+  \item \textbf{Costo Energetico ($\Delta E$):} Ogni segmento del perimetro attraversa un legame tra due spin antiparalleli ($+1$ e $-1$). Rispetto alla configurazione parallela di minima energia (che ha energia $-J$), il legame antiparallelo costa $+J$, quindi una penalità energetica di $2J$ per singolo legame:
+  \[
+  \Delta E(L) = 2J \cdot L
+  \]
+  \item \textit{Nota fondamentale:} Il costo energetico scala linearmente con il perimetro $L$!
+  \item \textbf{Entropia Configurazionale ($\Delta S$):} Quanti cammini chiusi auto-evitanti di lunghezza $L$ possiamo tracciare sul reticolo? A ogni passo lungo il reticolo, la parete può scegliere tra al più $q - 1 = 3$ direzioni (non può tornare indietro su se stessa). Il numero totale di cammini chiusi di lunghezza $L$ è superiormente limitato da:
+  \[
+  \Omega(L) \le N \cdot z^L
+  \]
+  \item dove $N$ tiene conto della scelta del punto di partenza della goccia sul reticolo e $z$ è un numero di coordinazione efficace (per un reticolo quadrato $z \approx 2 \div 3$). L'entropia associata alla formazione della parete è dunque:
+  \[
+  \Delta S(L) = k_B \ln \Omega(L) \approx k_B \ln(N) + k_B L \ln z
+  \]
+  \item Trascurando il termine logaritmico $\ln N$ rispetto ai termini lineari in $L$ per grandi isole:
+  \[
+  \Delta S(L) \approx k_B L \ln z
+  \]
+  \item \textbf{Variazione Netta di Energia Libera $\Delta F$:}
+  \[
+  \Delta F(L) = \Delta E - T \Delta S \approx L \Big( 2J - k_B T \ln z \Big)
+  \]
+\end{enumerate}
+Esaminiamo il segno di $\Delta F$ al variare della temperatura:
+
+\begin{itemize}
+  \item \textbf{Se la temperatura è sufficientemente bassa:}
+  \[
+  2J > k_B T \ln z \iff T < T^* = \frac{2J}{k_B \ln z}
+  \]
+  \item In questo regime si ha $\Delta F(L) > 0$ e cresce all'aumentare di $L$. La probabilità termica di Boltzmann di formare una grande isola di spin ribaltati decade esponenzialmente con la sua lunghezza:
+  \[
+  P(L) \propto e^{-\beta \Delta F(L)} \sim e^{-\beta L (2J - k_B T \ln z)} \xrightarrow{L \to \infty} 0
+  \]
+  \item Le grandi isole non possono formarsi spontaneamente: il reticolo resta occupato da un "oceano infinito" di spin SU, punteggiato soltanto da microscopiche e rare goccioline di spin GIÙ. \textbf{L'ordine a lungo raggio persiste e la magnetizzazione spontanea è non nulla ($m_0 > 0$)!}
+  \item \textbf{Se la temperatura supera il valore critico:}
+  \[
+  T > T^* \implies \Delta F(L) < 0
+  \]
+  \item Il guadagno entropico vince sul costo energetico della parete. Isole di perimetro arbitrariamente grande proliferano liberamente, distruggendo l'allineamento globale e portando il sistema nella fase disordinata paramagnetica ($m_0 = 0$).
+\end{itemize}
+L'argomento di Peierls dimostra rigorosamente che in 2D la temperatura critica è finita e non nulla: $\mathbf{T_c > 0}$.
+
+\subsection{La Trasformazione di Dualità di Kramers-Wannier}
+
+Sapendo che in 2D esiste una transizione di fase a temperatura finita, come possiamo determinare il valore esatto di $T_c$ senza dover calcolare la complicatissima soluzione esatta di Onsager? La risposta è la \textbf{Dualità di Kramers-Wannier} (1941).
+
+L'idea matematica consiste nel confrontare due espansioni esatte della funzione di partizione del reticolo quadrato:
+
+\begin{enumerate}
+  \item L'espansione ad \textbf{alta temperatura} (High-T expansion).
+  \item L'espansione a \textbf{bassa temperatura} (Low-T expansion).
+\end{enumerate}
+
+\subsubsection*{A. L'espansione ad Alta Temperatura (High-T Expansion)}
+
+Consideriamo il reticolo quadrato originale $\Lambda$ con $N$ siti e $\mathcal{N} = 2N$ legami (poiché ogni sito ha coordinazione $q=4$, $\mathcal{N} = \frac{1}{2} q N = 2N$). La funzione di partizione a campo nullo è:
+
+\[
+Z_N(K) = \sum_{\{\sigma = \pm 1\}} \prod_{\langle i, j \rangle} e^{K \sigma_i \sigma_j} \qquad \text{con } K \equiv \beta J = \frac{J}{k_B T}
+\]
+Poiché la variabile $\sigma_i \sigma_j$ può assumere unicamente i valori $+1$ o $-1$, possiamo riscrivere identicamente il fattore di Boltzmann di legame:
+
+\[
+e^{K \sigma_i \sigma_j} = \cosh K + \sigma_i \sigma_j \sinh K = \cosh K \Big( 1 + v \, \sigma_i \sigma_j \Big)
+\]
+dove abbiamo introdotto la variabile ad alta temperatura:
+
+\[
+v \equiv \tanh K = \tanh\left(\frac{J}{k_B T}\right)
+\]
+\textit{(Nota: ad alta temperatura $T \to \infty$, $K \to 0$, quindi $v \to 0$: $v$ è un parametro di sviluppo piccolo perfetto per $T$ grande)}.
+
+Sostituendo il prodotto su tutti i $\mathcal{N} = 2N$ legami:
+
+\[
+Z_N(K) = (\cosh K)^{2N} \sum_{\{\sigma\}} \prod_{\langle i, j \rangle} \big( 1 + v \, \sigma_i \sigma_j \big)
+\]
+Sviluppando il prodotto, otteniamo una somma di termini contenenti monomi del tipo $v^r (\sigma_{i_1}\sigma_{j_1}) \dots (\sigma_{i_r}\sigma_{j_r})$. Eseguiamo ora la traccia sugli spin $\sum_{\sigma_k = \pm 1}$. Ricordando che per un singolo spin:
+
+\[
+\sum_{\sigma_k = \pm 1} \sigma_k^p = \begin{cases} 2 & \text{se } p \text{ è pari} \\ 0 & \text{se } p \text{ è dispari} \end{cases}
+\]
+affinché un termine sopravviva alla sommatoria, \textbf{ogni sito del reticolo deve essere toccato da un numero pari di legami (2 o 4)}. Geometricamente, questo significa che i soli grafi che sopravvivono sono \textbf{insiemi di cammini o poligoni chiusi tracciati sui legami del reticolo}!
+
+Ogni configurazione di legami chiusi di lunghezza totale $r$ contribuisce con un fattore $2^N v^r$:
+
+\[
+Z_N(K) = 2^N (\cosh K)^{2N} \sum_{r} n(r) \, v^r
+\]
+dove $n(r)$ è il \textbf{numero di grafi chiusi di perimetro totale $r$} tracciabili sul reticolo quadrato.
+
+\subsubsection*{B. L'espansione a Bassa Temperatura (Low-T Expansion)}
+
+A bassissima temperatura ($T \to 0$, $K \to \infty$), il sistema è quasi interamente allineato nello stato fondamentale con tutti gli spin paralleli ($E_0 = -J \mathcal{N} = -2NJ$). Le eccitazioni consistono in gruppi di spin capovolti. Come visto con Peierls, ogni legame che unisce due spin opposti giace su un segmento del \textbf{reticolo duale $\Lambda^*$} (il reticolo i cui vertici sono situati al centro delle celle del reticolo originale). I legami disallineati formano \textbf{linee chiuse (perimetri) sul reticolo duale}.
+
+Se una data configurazione possiede $r$ legami antiparalleli, la sua energia è:
+
+\[
+E = -J (\mathcal{N} - 2r) = -2NJ + 2Jr
+\]
+Il suo peso di Boltzmann è dunque:
+
+\[
+e^{-\beta E} = e^{2NK} e^{-2Kr} = e^{2NK} (e^{-2K})^r
+\]
+Sommando su tutte le configurazioni di spin (moltiplicando per 2 per la simmetria globale $\uparrow \leftrightarrow \downarrow$):
+
+\[
+Z_N(K) = 2 \, e^{2NK} \sum_{r} m(r) \, \big( e^{-2K} \big)^r
+\]
+dove $m(r)$ è il \textbf{numero di insiemi di poligoni chiusi di perimetro totale $r$ tracciabili sul reticolo duale}.
+
+\subsubsection*{C. La Relazione Esatta di Dualità}
+
+Confrontiamo i coefficienti combinatori delle due espansioni:
+
+\begin{itemize}
+  \item Nell'espansione ad alta temperatura, $n(r)$ conta i grafi chiusi sul reticolo originale $\Lambda$.
+  \item Nell'espansione a bassa temperatura, $m(r)$ conta i grafi chiusi sul reticolo duale $\Lambda^*$.
+\end{itemize}
+Ma il reticolo duale di un reticolo quadrato è \textbf{ancora un reticolo quadrato}! Diciamo che il reticolo quadrato è \textbf{auto-duale} (self-dual):
+
+\[
+\Lambda^* \equiv \Lambda \implies n(r) = m(r) \quad \forall r
+\]
+Le due serie combinatorie hanno esattamente la stessa identica struttura polinomiale! Possiamo mappare formalmente l'una nell'altra imponendo che la variabile di bassa temperatura $e^{-2K}$ coincida con la variabile di alta temperatura $v^* = \tanh K^*$ calcolata a una \textbf{temperatura duale $K^*$}:
+
+\[
+\tanh K^* \equiv e^{-2K}
+\]
+Usando l'identità trigonometrica $\sinh(2x) = \frac{2\tanh x}{1 - \tanh^2 x}$, questa relazione si riscrive in una forma perfettamente simmetrica rispetto allo scambio $K \leftrightarrow K^*$:
+
+\[
+\mathbf{\sinh(2K) \sinh(2K^*) = 1}
+\]
+Questa è la \textbf{Relazione di Dualità di Kramers-Wannier}.
+
+\subsection{Determinazione Esatta della Temperatura Critica $T_c$}
+
+Analizziamo il comportamento della mappa di dualità $\sinh(2K) \sinh(2K^*) = 1$:
+
+\begin{itemize}
+  \item Se $T \to \infty$ (altissima temperatura, regime disordinato), allora $K \to 0$ e $\sinh(2K) \to 0$. Affinché il prodotto faccia 1, dobbiamo avere $\sinh(2K^*) \to \infty$, cioè $K^* \to \infty$ (bassissima temperatura $T^* \to 0$)!
+  \item Viceversa, se $T \to 0$, allora $T^* \to \infty$.
+\end{itemize}
+La trasformazione di Kramers-Wannier stabilisce un ponte speculare esatto tra la fisica ad alta temperatura e quella a bassa temperatura:
+
+\[
+T \longleftrightarrow T^* \qquad (\text{fase paramagnetica } \longleftrightarrow \text{fase ferromagnetica})
+\]
+
+\subsubsection*{Il principio di auto-dualità per trovare $T_c$:}
+
+Se la funzione di partizione presenta \textbf{un'unica singolarità (un solo punto critico)} tra $T = 0$ e $T = \infty$ — come dimostrato dai teoremi di Lee-Yang — allora tale punto critico deve necessariamente corrispondere al punto fisso della trasformazione di dualità, dove il sistema coincide con il suo duale:
+
+\[
+K_c = K_c^*
+\]
+Uguagliando $K = K^* = K_c$ nella relazione di dualità:
+
+\[
+\sinh(2K_c) \sinh(2K_c) = 1 \implies \sinh^2(2K_c) = 1
+\]
+Poiché per temperature fisiche $K > 0$, scartiamo la radice negativa e otteniamo la celebre condizione esatta:
+
+\[
+\mathbf{\sinh(2K_c) = 1}
+\]
+
+\subsubsection*{Calcolo esplicito del valore numerico di $T_c$:}
+
+Risolviamo analiticamente l'equazione $\sinh(2K_c) = 1$ per ricavare $K_c$:
+
+\[
+\frac{e^{2K_c} - e^{-2K_c}}{2} = 1 \implies e^{2K_c} - e^{-2K_c} - 2 = 0
+\]
+Moltiplichiamo per $e^{2K_c}$ e poniamo $X = e^{2K_c} > 0$:
+
+\[
+X^2 - 2X - 1 = 0
+\]
+Risolviamo l'equazione quadratica in $X$:
+
+\[
+X = e^{2K_c} = \frac{2 \pm \sqrt{4 - 4(1)(-1)}}{2} = \frac{2 \pm \sqrt{8}}{2} = 1 \pm \sqrt{2}
+\]
+Poiché $X = e^{2K_c} > 0$, dobbiamo scegliere la radice positiva:
+
+\[
+e^{2K_c} = 1 + \sqrt{2} = \sqrt{2} + 1
+\]
+Prendendo il logaritmo naturale:
+
+\[
+2K_c = \ln(\sqrt{2} + 1) \implies \mathbf{K_c = \frac{1}{2} \ln(\sqrt{2} + 1) \approx 0.4406868}
+\]
+Esprimendo il risultato in termini della temperatura critica $T_c$:
+
+\[
+K_c = \frac{J}{k_B T_c} \implies \mathbf{k_B T_c = \frac{2J}{\ln(\sqrt{2} + 1)} \approx 2.269185 \, J}
+\]
+\textit{(Confronto fondamentale per l'orale: la teoria di campo medio rozza con coordinazione $q=4$ prediceva $k_B T_c^{\text{MF}} = qJ = 4J$; il valore esatto di Kramers-Wannier e Onsager è $k_B T_c \approx 2.27 J$. Il campo medio sovrastima la temperatura critica di quasi il 75\% perché ignora completamente le fluttuazioni termiche locali!)}.
+
+\subsection{Quadro dei Risultati Esatti di Onsager (1944) per Ising 2D}
+
+Anche se all'esame non è richiesta la derivazione dell'integrale di Onsager, è indispensabile conoscere a memoria il quadro degli esponenti critici e le singolarità esatte:
+
+\begin{enumerate}
+  \item \textbf{Magnetizzazione spontanea (formula di Yang, 1952):}
+  \[
+  m_0(T) = \begin{cases} 0 & \text{per } T > T_c \\ \Big[1 - \sinh^{-4}(2\beta J) \Big]^{1/8} & \text{per } T < T_c \end{cases} \implies \mathbf{\beta = \frac{1}{8} = 0.125}
+  \]
+  \item \textbf{Calore specifico $C_V$ (Onsager, 1944):}
+  \item Non ha un salto a gradino come in Landau, ma diverge \textbf{logaritmicamente} al punto critico:
+  \[
+  C_V(T) \propto -\ln\left| 1 - \frac{T}{T_c} \right| \implies \mathbf{\alpha = 0 \, (\text{log})}
+  \]
+  \item \textbf{Suscettività magnetica $\chi$:}
+  \[
+  \chi \propto |T - T_c|^{-7/4} \implies \mathbf{\gamma = \frac{7}{4} = 1.75}
+  \]
+  \item \textbf{Lunghezza di correlazione $\xi$ ed esponente di anomalia dimensionale $\eta$:}
+  \[
+  \xi \propto |T - T_c|^{-1} \implies \mathbf{\nu = 1}, \qquad G(r)|_{T_c} \propto \frac{1}{r^{1/4}} \implies \mathbf{\eta = \frac{1}{4} = 0.25}
+  \]
+\end{enumerate}
+
+\subsection{Sintesi per l'esame: concetti e formule-chiave da ricordare}
+
+\begin{enumerate}
+  \item \textbf{Perché in 2D c'è transizione e in 1D no?} Per l'\textbf{argomento di Peierls}: in 2D la parete di dominio che isola un'isola ribaltata è una curva chiusa il cui costo energetico scala con il perimetro $L$ ($\Delta E = 2JL$). A basse temperature questo costo vince sull'entropia ($\Delta S \approx k_B L \ln z$), sopprimendo le fluttuazioni macroscopiche e garantendo $T_c > 0$.
+  \item \textbf{Dualità di Kramers-Wannier:} Mappa l'espansione ad alta temperatura del reticolo quadrato originale (grafi chiusi con peso $\tanh K$) nell'espansione a bassa temperatura del reticolo duale (pareti chiuse con peso $e^{-2K}$).
+  \item \textbf{Condizione di auto-dualità:}
+  \[
+  \sinh(2K) \sinh(2K^*) = 1 \xrightarrow{\text{al punto critico } K = K^*} \sinh(2K_c) = 1
+  \]
+  \item \textbf{Valore esatto di $T_c$:}
+  \[
+  K_c = \frac{J}{k_B T_c} = \frac{1}{2} \ln(\sqrt{2} + 1) \approx 0.4407 \implies k_B T_c \approx 2.269 \, J
+  \]
+\end{enumerate}
