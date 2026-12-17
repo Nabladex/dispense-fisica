@@ -1,0 +1,156 @@
+\section{6.10.1 Modello Georgi-Glashow}
+Rifacciamo il \textbf{Punto 6.10 (Sezione IV.12)} con calma, passo dopo passo e usando solo \$ e \$\$ per le formule.
+
+\subsection{L'idea di fondo: perché studiamo questo modello?}
+
+Nel modello abeliano ($U(1)$) c'era un solo bosone di gauge, quindi dopo la rottura spontanea di simmetria (SSB) diventava massivo e non restava nessun bosone a massa nulla.
+
+Nella realtà però (pensa alle interazioni elettrodeboli) abbiamo \textbf{sia} bosoni di gauge massivi ($W^\pm, Z^0$) \textbf{sia} un bosone di gauge a massa nulla (il fotone $\gamma$) 1. Per capire come possano convivere nella stessa teoria, il professore introduce il \textbf{modello di Georgi–Glashow}: una teoria con gruppo di gauge $SU(2)$ (quindi 3 bosoni di gauge) in cui la SSB lascia intatta \textbf{una} delle tre simmetrie e ne rompe \textbf{due} 1-3.
+
+\subsection{1. Gli ingredienti della Lagrangiana}
+
+Abbiamo due tipi di campi 2, 4:
+
+1.  I \textbf{3 bosoni di gauge} $A_\mu^a$ ($a = 1, 2, 3$) del gruppo $SU(2)$ 2, 4.
+2.  Un \textbf{campo scalare reale a 3 componenti} $\phi = (\phi^1, \phi^2, \phi^3)^T$ (scalare sotto Lorentz) che trasforma nella rappresentazione vettoriale tridimensionale (aggiunta) di $SU(2)$ 2, 4.
+
+La Lagrangiana è 4:
+
+$$
+\mathcal{L} = -\frac{1}{4} F_{\mu\nu}^a F^{a\mu\nu} + \frac{1}{2} (D_\mu \phi)^a (D^\mu \phi)^a - V(\phi)
+$$
+
+Vediamo cosa sono i tre pezzi 4:
+
+\begin{itemize}
+  \item \textbf{Tensore di campo} (come in QCD, ma con le costanti di struttura di $SU(2)$ che sono $\varepsilon^{abc}$):
+  \item $$
+F_{\mu\nu}^a = \partial_\mu A_\nu^a - \partial_\nu A_\mu^a + g\varepsilon^{abc} A_\mu^b A_\nu^c
+$$
+  \item \textbf{Derivata covariante} nella rappresentazione aggiunta:
+  \item $$(D_\mu \phi)^a = \partial_\mu \phi^a + g\varepsilon^{abc} A_\mu^b \phi^c = \partial_\mu \phi^a - ig(T^b)_{ac} A_\mu^b \phi^c$$
+  \item dove $(T^b)_{ac} = i\varepsilon^{abc}$ sono i tre generatori $3 \times 3$ di $SU(2)$ nella rappresentazione aggiunta 4. Scritti per esteso come matrici sono:
+  \item $$
+T^1 = -i\begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & -1 & 0 \end{pmatrix}, \qquad T^2 = -i\begin{pmatrix} 0 & 0 & -1 \\ 0 & 0 & 0 \\ 1 & 0 & 0 \end{pmatrix}, \qquad T^3 = -i\begin{pmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}
+$$
+  \item \textbf{(Intuitivamente: queste tre matrici generano le normali rotazioni 3D del vettore $\phi$ attorno agli assi 1, 2 e 3.)}
+  \item \textbf{Potenziale scalare} (con $m^2 > 0$, quindi con il segno meno davanti al termine quadratico):
+  \item $$
+V(\phi) = -\frac{m^2}{2}\phi^a\phi^a + \frac{\lambda}{4}(\phi^a\phi^a)^2
+$$
+\end{itemize}
+
+\subsection{2. Il vuoto $\langle\phi\rangle$ e quali simmetrie si rompono}
+
+Cerchiamo il minimo del potenziale $V(\phi)$ derivando rispetto a $\phi^a\phi^a$ e ponendo uguale a zero ($-\frac{m^2}{2} + \frac{\lambda}{2}\phi^a\phi^a = 0$). Il minimo si trova sulla sfera di raggio $v$ 3:
+
+$$
+\phi^a \phi^a = \frac{m^2}{\lambda} \equiv v^2
+$$
+
+Senza perdere generalità, possiamo ruotare gli assi nello spazio interno in modo che il valore di aspettazione sul vuoto (VEV) punti lungo la \textbf{terza direzione} 3:
+
+$$
+\langle \phi^c \rangle = v \delta^{c3}, \qquad \text{cioè} \qquad \langle\phi\rangle = \begin{pmatrix} 0 \\ 0 \\ v \end{pmatrix}
+$$
+
+Ora facciamo la prova fondamentale: \textbf{applichiamo le tre matrici $T^1, T^2, T^3$ sul vettore di vuoto $\langle\phi\rangle$} 3:
+
+$$
+T^1\langle\phi\rangle = -i\begin{pmatrix} 0 \\ v \\ 0 \end{pmatrix} \neq 0, \qquad T^2\langle\phi\rangle = i\begin{pmatrix} v \\ 0 \\ 0 \end{pmatrix} \neq 0, \qquad T^3\langle\phi\rangle = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} = 0
+$$
+
+Cosa significa questo risultato?
+
+\begin{itemize}
+  \item $T^1$ e $T^2$ spostano il vettore $\langle\phi\rangle$ (non lo annichilano): quindi \textbf{2 delle 3 simmetrie sono rotte spontaneamente} 3.
+  \item $T^3$ invece lascia $\langle\phi\rangle$ invariato (lo annichila): intuitivamente, una rotazione attorno all'asse 3 non cambia un vettore che punta già lungo l'asse 3! Quindi la simmetria associata a $T^3$ resta intatta 3.
+\end{itemize}
+
+\subsection{3. Espansione attorno al vuoto (solo termini quadratici di massa)}
+
+Per leggere lo spettro delle masse lavoriamo in \textbf{gauge unitaria}, tenendo traccia solo dei termini quadratici (quelli che danno le masse) 3. Scriviamo il campo scalare come il suo valore sul vuoto più le fluttuazioni $\rho^a$ 5:
+
+$$
+\phi^a = \langle\phi^a\rangle + \rho^a
+$$
+
+\subsubsection{A. Espansione del potenziale $V(\phi)$}
+
+Sostituiamo $\phi^a = \langle\phi^a\rangle + \rho^a$ nei due termini di $V(\phi)$ 5:
+
+$$
+-\frac{m^2}{2}\phi^a\phi^a = -\frac{m^2}{2}v^2 - \frac{m^2}{2}\rho^a\rho^a - m^2\langle\phi^a\rangle\rho^a
+$$
+
+$$
+\frac{\lambda}{4}(\phi^a\phi^a)^2 = \frac{\lambda}{4}\left(v^2 + 2\langle\phi^a\rangle\rho^a + \rho^a\rho^a\right)^2 = \frac{\lambda v^4}{4} + \lambda v^2\langle\phi^a\rangle\rho^a + \frac{\lambda v^2}{2}\rho^a\rho^a + \lambda(\langle\phi^a\rangle\rho^a)^2 + \dots
+$$
+
+Siccome sul minimo vale $v^2 = \frac{m^2}{\lambda}$, i termini lineari in $\rho^a$ ($-m^2 + \lambda v^2 = 0$) e i termini quadratici isotropi ($-\frac{m^2}{2} + \frac{\lambda v^2}{2} = 0$) si cancellano esattamente. Buttando la costante additiva e sostituendo $\langle\phi^a\rangle = v\delta^{a3}$, nel potenziale rimane solo 5:
+
+$$
+V = \lambda(\langle\phi^a\rangle\rho^a)^2 + \dots = \lambda v^2 (\rho^3)^2 + \dots
+$$
+
+Vedi subito che \textbf{solo $\rho^3$ ha un termine di massa}, mentre $\rho^1$ e $\rho^2$ non hanno termine quadratico nel potenziale 5.
+
+\subsubsection{B. Espansione della derivata covariante $(D_\mu\phi)^a$}
+
+Sostituiamo $\phi^a = \langle\phi^a\rangle + \rho^a$ nella derivata covariante (ricordando che $\langle\phi^c\rangle$ è costante, quindi $\partial_\mu\langle\phi^c\rangle = 0$) 5:
+
+$$(D_\mu\phi)^a = \partial_\mu\rho^a - ig(T^b)_{ac}A_\mu^b(\langle\phi^c\rangle + \rho^c) = (D_\mu\rho)^a - ig(A_\mu^b T^b\langle\phi\rangle)^a$$
+
+Il termine che dà la massa ai bosoni di gauge viene dal quadrato dell'ultimo pezzo 5, 6. Scrivendolo in indici espliciti con $(T^b)_{ac} = i\varepsilon^{abc}$ e ricordando che $\langle\phi^c\rangle = v\delta^{c3}$, il termine dentro $\frac{1}{2}(D_\mu\phi)^a(D^\mu\phi)^a$ è 6:
+
+$$
+\frac{1}{2} g^2 \varepsilon^{abc} A_\mu^b \langle\phi^c\rangle \varepsilon^{ade} A^{d\mu} \langle\phi^e\rangle = \frac{1}{2} g^2 v^2 A_\mu^b A^{d\mu} \varepsilon^{ab3} \varepsilon^{ad3}
+$$
+
+Qui usiamo l'identità dei simboli di Levi-Civita $\varepsilon^{ab3}\varepsilon^{ad3} = \delta^{bd} - \delta^{b3}\delta^{d3}$ (cioè vale $1$ se $b=d=1$ oppure $b=d=2$, e $0$ se uno dei due indici è $3$) 6. Quindi otteniamo esattamente:
+
+$$
+\frac{1}{2} g^2 v^2 A_\mu^b A^{d\mu} (\delta^{bd} - \delta^{b3}\delta^{d3}) = \frac{g^2 v^2}{2}\left(A_\mu^1)^2 + (A_\mu^2)^2\right]
+$$
+
+\subsection{4. Gauge unitaria, masse e conteggio dei gradi di libertà}
+
+Grazie alla libertà di gauge locale $SU(2)$, possiamo ruotare via le due componenti piatte $\rho^1$ e $\rho^2$, fissando la \textbf{gauge unitaria} 6:
+
+$$
+\rho^1 = \rho^2 = 0
+$$
+
+Raccogliendo i termini quadratici, la Lagrangiana diventa 6:
+
+$$
+\mathcal{L} = -\frac{1}{4}(\partial_\mu A_\nu^a - \partial_\nu A_\mu^a)^2 + \frac{g^2 v^2}{2}\left(A_\mu^1)^2 + (A_\mu^2)^2\right] - \frac{1}{2}\rho^3\square\rho^3 - \lambda v^2(\rho^3)^2 + \text{interazioni}
+$$
+
+Da qui leggiamo lo spettro completo delle particelle 6:
+
+\begin{itemize}
+  \item \textbf{$A_\mu^1, A_\mu^2$:} hanno massa $M^2 = g^2 v^2$ (2 bosoni vettori massivi) 6.
+  \item \textbf{$A_\mu^3$:} ha massa $0$ (1 bosone vettore a massa nulla, legato al generatore intatto $T^3$) 5, 6.
+  \item \textbf{$\rho^3$:} poiché $\lambda v^2 = m^2$, il termine $-\lambda v^2(\rho^3)^2 = -m^2(\rho^3)^2 = -\frac{1}{2}(2m^2)(\rho^3)^2$ dà massa $m_\rho^2 = 2m^2$ (1 scalare reale) 6.
+\end{itemize}
+
+\textbf{Controllo dei gradi di libertà (devono essere uguali prima e dopo):}
+
+\begin{itemize}
+  \item \textbf{Prima della SSB:} $3$ bosoni di gauge a massa nulla ($3 \times 2 = 6$) $+$ $3$ scalari reali ($3$) $= 9$ gradi di libertà 6.
+  \item \textbf{Dopo la SSB:} $1$ bosone di gauge a massa nulla ($2$ polarizzazioni) $+$ $2$ bosoni di gauge massivi ($2 \times 3 = 6$ polarizzazioni) $+$ $1$ scalare reale $\rho^3$ ($1$) $= 2 + 6 + 1 = 9$ gradi di libertà 6.
+\end{itemize}
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{Modello di Georgi–Glashow (Sez. IV.12):} gruppo $SU(2)$ con scalare reale $\phi^a$ ($a=1,2,3$) nella rappresentazione aggiunta 1, 2, 4.
+  \item \textbf{Derivata covariante:} $(D_\mu\phi)^a = \partial_\mu\phi^a + g\varepsilon^{abc}A_\mu^b\phi^c = \partial_\mu\phi^a - ig(T^b)_{ac}A_\mu^b\phi^c$ con $(T^b)_{ac} = i\varepsilon^{abc}$ 4.
+  \item \textbf{Vuoto $\langle\phi\rangle = (0,0,v)^T$ ($v^2 = m^2/\lambda$):} $T^1\langle\phi\rangle \neq 0$, $T^2\langle\phi\rangle \neq 0$ (2 simmetrie rotte), mentre $T^3\langle\phi\rangle = 0$ (1 simmetria residua intatta) 3.
+  \item \textbf{Spettro in gauge unitaria ($\rho^1 = \rho^2 = 0$):}
+  \item $A_\mu^{1,2}$: $M^2 = g^2 v^2$ (2 vettori massivi) 6;
+  \item $A_\mu^3$: massa $0$ (1 vettore massless) 6;
+  \item $\rho^3$: $m_\rho^2 = 2m^2$ (1 scalare reale) 6.
+  \item \textbf{Gradi di libertà:} $3 \times 2 + 3 = 9 \longrightarrow 2 + 2 \times 3 + 1 = 9$ 6.
+\end{itemize}

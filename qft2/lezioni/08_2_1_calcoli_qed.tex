@@ -1,0 +1,222 @@
+\section{2.1 Calcoli QED}
+Entriamo nel vivo del \textbf{MODULO 2: Calcoli Tree-Level in QED (Dispense Parte 2)} 1, 2.
+
+Con la \textbf{Domanda 2.1} passiamo dalla teoria dei campi liberi alla prima vera teoria quantistica di campo interagente: l'\textbf{Elettrodinamica Quantistica (QED)} 1, 3.
+
+Come sempre, userò \textbf{esclusivamente il dollaro singolo \$} per tutte le formule e ti spiegherò ogni passaggio in modo chiaro e intuitivo, mostrandoti il legame logico tra simmetria geometrica e regole pratiche di calcolo.
+
+\subsection{Quadro Concettuale: Perché la QED si costruisce così?}
+
+Nel Modulo 1 abbiamo studiato separatamente 2:
+
+1.  Il campo di Dirac libero $\psi(x)$ per fermioni di spin 1/2 4, 5.
+2.  Il campo fotonico libero $A_\mu(x)$ per bosoni di gauge a massa nulla di spin 1 6, 7.
+
+Come facciamo interagire l'elettrone con il fotone? In fisica moderna non si aggiungono termini di interazione arbitrari ad hoc. Si segue il \textbf{Principio di Gauge (o principio di invarianza locale)} 3:
+
+\begin{itemize}
+  \item La teoria fermionica libera possiede una simmetria di fase globale continua $U(1)$ 3, 8.
+  \item Se richiediamo che questa simmetria sia valida punto per punto nello spaziotempo (\textbf{simmetria locale}), la derivata ordinaria $\partial_\mu$ cessa di essere covariante 3.
+  \item Per compensare il disallineamento di fase locale, siamo \textbf{costretti a introdurre un campo vettoriale mediatore $A_\mu$\textbf{ e a sostituire la derivata con la }derivata covariante} $D_\mu$ 3.
+\end{itemize}
+
+L'interazione tra materia e radiazione non è quindi un'ipotesi empirica, ma la \textbf{conseguenza geometrica inevitabile della simmetria di gauge locale} 3.
+
+\subsection{1. Dalla Simmetria Globale alla Simmetria Locale $U(1)$}
+
+Consideriamo la Lagrangiana di Dirac libera per un elettrone di massa $m$ 3, 5:
+
+$\mathcal{L}_{0} = \bar{\psi}(i\gamma^\mu \partial_\mu - m)\psi$
+
+Questa Lagrangiana è palesemente invariante sotto una trasformazione globale di fase $U(1)$ costante (con parametro reale $\alpha$ fisso per tutto l'universo) 3:
+
+$\psi(x) \to \psi'(x) = e^{-ie\alpha}\psi(x), \qquad \bar{\psi}(x) \to \bar{\psi}'(x) = e^{ie\alpha}\bar{\psi}(x)$
+
+dove $e$ è la carica elettrica elementare 1, 3.
+
+Cosa succede se rendiamo la trasformazione \textbf{locale}, cioè se il parametro di fase dipende dalla posizione spaziotemporale $\alpha = \Lambda(x)$ 3?
+
+$\psi(x) \to \psi'(x) = e^{-ie\Lambda(x)}\psi(x)$
+
+$\bar{\psi}(x) \to \bar{\psi}'(x) = \bar{\psi}(x) e^{ie\Lambda(x)}$
+
+Il termine di massa $-m\bar{\psi}\psi$ rimane banalmente invariato poiché $e^{ie\Lambda(x)} e^{-ie\Lambda(x)} = 1$ 3. Il problema nasce nel termine cinetico con la derivata ordinaria $\partial_\mu$, a causa della regola di Leibniz 3:
+
+$\partial_\mu \psi(x) \to \partial_\mu \left( e^{-ie\Lambda(x)}\psi(x) \right) = e^{-ie\Lambda(x)} \partial_\mu \psi(x) - ie(\partial_\mu \Lambda(x)) e^{-ie\Lambda(x)}\psi(x)$
+
+Il secondo termine, proporzionale a $\partial_\mu \Lambda$, rompe l'invarianza! La variazione della Lagrangiana libera risulta essere 3:
+
+$\delta \mathcal{L}_0 = e \bar{\psi}\gamma^\mu \psi \, \partial_\mu \Lambda$
+
+Per ristabilire l'invarianza, dobbiamo cancellare esattamente questo termine non omogeneo 3.
+
+\subsection{2. La Derivata Covariante di Gauge}
+
+Definiamo la \textbf{derivata covariante} $D_\mu$ accoppiando il campo fermionico a un campo di gauge vettoriale $A_\mu(x)$ 3:
+
+$D_\mu \equiv \partial_\mu + ieA_\mu$
+
+*(Nota di convenzione delle dispense: se la carica dell'elettrone è $-e$, il fattore nella derivata covariante è $+ieA_\mu$, così che l'interazione sia $-e\bar{\psi}\gamma^\mu A_\mu\psi$)* 1, 3.
+
+Vogliamo che sotto trasformazione di gauge locale la derivata covariante trasformi in modo omogeneo, cioè \textbf{esattamente come il campo stesso} 3:
+
+$D_\mu \psi(x) \to (D_\mu \psi)'(x) = e^{-ie\Lambda(x)} D_\mu \psi(x)$
+
+Verifichiamo quale legge di trasformazione deve avere $A_\mu(x)$ per garantire questa proprietà 3:
+
+$(D_\mu \psi)' = (\partial_\mu + ieA'_\mu) (e^{-ie\Lambda}\psi) = e^{-ie\Lambda}\partial_\mu \psi - ie(\partial_\mu \Lambda)e^{-ie\Lambda}\psi + ie A'_\mu e^{-ie\Lambda}\psi$*
+
+*Raccogliendo $e^{-ie\Lambda}$:*
+
+*$(D_\mu \psi)' = e^{-ie\Lambda} \left[\partial_\mu \psi + ie \left( A'_\mu - \partial_\mu \Lambda \right) \psi \right]$
+
+Affinché l'espressione tra parentesi quadre coincida esattamente con $D_\mu \psi = (\partial_\mu + ieA_\mu)\psi$, deve valere 3:
+
+$A'_\mu(x) - \partial_\mu \Lambda(x) = A_\mu(x) \implies A_\mu(x) \to A'_\mu(x) = A_\mu(x) + \partial_\mu \Lambda(x)$
+
+Ritroviamo così, come necessità geometrica, la classica \textbf{trasformazione di gauge dell'elettromagnetismo} 3.
+
+\subsubsection{Proprietà Fondamentale del Commutatore delle Derivate Covarianti}
+
+Se calcoliamo il commutatore di due derivate covarianti che agiscono su uno spinore arbitrario $\psi(x)$ 3:
+
+$D_\mu, D_\nu\psi = (\partial_\mu + ieA_\mu)(\partial_\nu + ieA_\nu)\psi - (\partial_\nu + ieA_\nu)(\partial_\mu + ieA_\mu)\psi$
+
+Sviluppando le derivate:
+
+$D_\mu, D_\nu\psi = \left( ie\partial_\mu A_\nu - ie\partial_\nu A_\mu \right)\psi = ie (\partial_\mu A_\nu - \partial_\nu A_\mu)\psi = ie F_{\mu\nu}\psi$
+
+Quindi il tensore del campo elettromagnetico di Maxwell $F_{\mu\nu}$ emerge direttamente come \textbf{curvatura dello spazio di gauge} 3, 9:
+
+$D_\mu, D_\nu = ie F_{\mu\nu}$
+
+\subsection{3. La Densità Lagrangiana Completa della QED}
+
+Sostituendo la derivata ordinaria con la derivata covariante nella Lagrangiana di Dirac e aggiungendo il termine cinetico puro di Maxwell per il campo fotonico (invariante di gauge), otteniamo la \textbf{Lagrangiana classica della QED} 3:
+
+$\mathcal{L}_{QED} = \bar{\psi}(i\gamma^\mu D_\mu - m)\psi - \frac{1}{4}F_{\mu\nu}F^{\mu\nu}$
+
+Esplicitando la derivata covariante $D_\mu = \partial_\mu + ieA_\mu$ 3:
+
+$\mathcal{L}_{QED} = \bar{\psi}(i\gamma^\mu \partial_\mu - m)\psi - \frac{1}{4}F_{\mu\nu}F^{\mu\nu} - e\bar{\psi}\gamma^\mu \psi A_\mu$
+
+Possiamo decomporre la Lagrangiana in tre parti concettualmente distinte 1, 3:
+
+$\mathcal{L}_{QED} = \mathcal{L}_{Dirac}^{libera} + \mathcal{L}_{Maxwell}^{libera} + \mathcal{L}_{int}$
+
+dove il termine di interazione è 1, 3:
+
+$\mathcal{L}_{int} = - j^\mu A_\mu = - e\bar{\psi}\gamma^\mu A_\mu \psi$
+
+con $j^\mu = e\bar{\psi}\gamma^\mu \psi$ la corrente elettromagnetica conservata di Dirac 3.
+
+Per poter quantizzare in modo covariante ed eliminare le configurazioni ridondanti di gauge (come abbiamo visto nel Problema 2), si aggiunge il termine di \textbf{gauge-fixing} 10, 11:
+
+$\mathcal{L}_{\xi} = -\frac{1}{2\xi}(\partial_\mu A^\mu)^2$
+
+La Lagrangiana finale su cui si fonda la teoria perturbativa è dunque 3, 10, 11:
+
+$\mathcal{L}_{tot} = \bar{\psi}(i\gamma^\mu \partial_\mu - m)\psi - \frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{1}{2\xi}(\partial_\mu A^\mu)^2 - e\bar{\psi}\gamma^\mu A_\mu \psi$
+
+\subsection{4. Dalla Matrice S alle Regole di Feynman}
+
+In teoria delle perturbazioni, l'ampiezza di transizione tra uno stato iniziale $|i\rangle$ e uno finale $|f\rangle$ è retta dalla \textbf{matrice S (Scattering Matrix)} 1:
+
+$\langle f | S | i \rangle = \langle f | T \exp\left[-i \int d^4x \, \mathcal{H}_{int}(x) \right] | i \rangle$
+
+dove $\mathcal{H}_{int} = -\mathcal{L}_{int} = e\bar{\psi}\gamma^\mu A_\mu \psi$ 1.
+
+Sviluppando l'esponenziale in serie di potenze della costante di accoppiamento $e$ (oppure in termini della costante di struttura fine $\alpha = e^2/(4\pi) \approx 1/137$) e applicando il teorema di Wick, ogni elemento di matrice si traduce in una somma di \textbf{diagrammi di Feynman} 1, 12.
+
+Estraiamo la delta quadridimensionale di conservazione dell'energia-impulso totale definendo l'\textbf{ampiezza di scattering invariante $\mathcal{M}_{fi}$} 13:
+
+$\langle f | S - \mathbb{I} | i \rangle = (2\pi)^4 \delta^{(4)}\left( \sum p_{in} - \sum p_{out} \right) i\mathcal{M}_{fi}$
+
+\subsection{5. Il Formulario Ufficiale delle Regole di Feynman in QED (Nello Spazio degli Impulsi)}
+
+Per calcolare l'ampiezza adimensionale $i\mathcal{M}$ di qualsiasi processo tree-level in QED (ad esempio $e^- e^- \to e^- e^-$, $e^+ e^- \to \mu^+ \mu^-$, o Compton scattering), disegniamo tutti i diagrammi topologicamente distinti e applichiamo le seguenti regole prescritte nelle dispense 1, 12, 13:
+
+\subsubsection{1. Vertice di Interazione Elettrone-Positrone-Fotone}
+
+A ogni vertice in cui si incontrano due linee fermioniche e una linea fotonica 1, 13:
+
+$-ie\gamma^\mu$
+
+*(Il vertice è una matrice $4 \times 4$ nello spazio degli indici di Dirac con un indice di Lorentz $\mu$ contratto con il fotone)* 13.
+
+\subsubsection{2. Linee Interne (Propagatori Virtuali)}
+
+\begin{itemize}
+  \item \textbf{Fotone interno} con quadrimpulso $p$ (in gauge covariante generico $\xi$) 10, 13, 14:
+  \item $\tilde{D}_{\mu\nu}(p) = \frac{i}{p^2 + i\epsilon} \left( -g_{\mu\nu} + (1 - \xi)\frac{p_\mu p_\nu}{p^2} \right)$
+  \item Nel \textbf{gauge di Feynman} ($\xi = 1$), che è il più usato nei calcoli pratici, si riduce a 14, 15:
+  \item $\tilde{D}_{\mu\nu}(p) = -\frac{i g_{\mu\nu}}{p^2 + i\epsilon}$
+  \item \textbf{Fermione interno} con quadrimpulso $p$ orientato lungo la freccia fermionica 13:
+  \item $S_F(p) = \frac{i}{\not{p} - m + i\epsilon} = \frac{i(\not{p} + m)}{p^2 - m^2 + i\epsilon}$
+\end{itemize}
+
+\subsubsection{3. Linee Esterne (Particelle Fisiche Asintotiche On-Shell)}
+
+\begin{itemize}
+  \item \textbf{Fotone iniziale} (in arrivo con momento $p$, polarizzazione $\lambda$) 13:$\varepsilon_\lambda^\mu(p)$
+  \item \textbf{Fotone finale} (in uscita con momento $p$, polarizzazione $\lambda$) 13:$\varepsilon_\lambda^{\mu *}(p)$
+  \item \textbf{Elettrone iniziale} (fermiore in arrivo, freccia verso il vertice) 13:$u_r(p)$
+  \item \textbf{Elettrone finale} (fermione in uscita, freccia via dal vertice) 13:$\bar{u}_r(p)$
+  \item \textbf{Positrone iniziale} (antifermione in arrivo, freccia opposta al moto, verso l'esterno) 13:$\bar{v}_r(p)$
+  \item \textbf{Positrone finale} (antifermione in uscita, freccia opposta al moto, verso il vertice) 13:$v_r(p)$
+\end{itemize}
+
+\subsubsection{4. Conservazione del Quadrimpulso e Regole Topologiche}
+
+\begin{itemize}
+  \item A ogni vertice imponi la \textbf{conservazione rigorosa del quadrimpulso}: $\sum p_{entranti} = \sum p_{uscenti}$ 13.
+  \item Per ogni linea fermionica aperta, scrivi le matrici gamma e gli spinori \textbf{procedendo all'indietro rispetto al verso della freccia fermionica} (cioè da sinistra verso destra nelle formule: parte dall'esterno $\bar{u}$ o $\bar{v}$, attraversa i vertici $\gamma^\mu$ e i propagatori, e termina con $u$ o $v$) 13, 16.
+  \item Se ci sono particelle identiche nello stato finale (es. due elettroni in $e^- e^- \to e^- e^-$), introduci un segno meno relativo tra i diagrammi scambiati per rispettare il \textbf{principio di esclusione di Pauli} 17, 18.
+  \item Per ogni loop fermionico chiuso (che incontreremo nel Modulo 3): traccia di Dirac $\text{Tr}\dots$, integrazione sul momento libero $\int \frac{d^4q}{(2\pi)^4}$ e un fattore globale $(-1)$ 13, 19.
+\end{itemize}
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}\begin{verbatim}
+========================================================================================
+
+                         SCHEDA DI SINTESI: FEYNMAN RULES IN QED
+
+========================================================================================
+
+
+
+ELEMENTO GRAFICO           FATTORE ANALITICO             NOTE FISICHE
+
+----------------------------------------------------------------------------------------
+
+Vertice (e⁻ e⁺ γ)          -ie γ^μ                       Accoppiamento vettoriale conservato
+
+Propagatore γ (Feynman)    -i g_μν / (p² + iε)           Gauge ξ = 1 (scelta standard)
+
+Propagatore Fermione       i (p/ + m) / (p² - m² + iε)   Inversa dell'operatore di Dirac
+
+
+
+Elettrone IN               u_r(p)                        Spinore energia positiva
+
+Elettrone OUT              u-bar_r(p)                        Spinore aggiunto
+
+Positrone IN               v-bar_r(p)                        Antiparticella (freccia esce)
+
+Positrone OUT              v_r(p)                        Antiparticella (freccia entra)
+
+
+
+Fotone IN                  ε_λ^μ(p)                      Vettore polarizzazione trasversa
+
+Fotone OUT                 ε_λ^μ*(p)                     Complesso coniugato polarizzazione
+
+----------------------------------------------------------------------------------------
+
+Conservazione:             (2π)⁴ δ⁴(Σ p_in - Σ p_out) ad ogni processo globale
+
+Frecce Fermioniche:        Si leggono "a ritroso" (da u-bar a u) lungo la linea continua
+
+========================================================================================
+\end{verbatim}
+
+Avendo fissato le regole di base, siamo pronti ad affrontare la \textbf{Domanda 2.2: Spazio delle fasi a 2 corpi ($d\Pi_2$) e formula per la sezione d'urto differenziale $d\sigma/d\Omega$ nel centro di massa \& PROBLEMA 4} 17.

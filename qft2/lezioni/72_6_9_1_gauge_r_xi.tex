@@ -1,0 +1,140 @@
+\section{6.9.1 Gauge R\_xi}
+Rifacciamo il \textbf{Punto 6.9 (Sezione IV.11)} da zero, passo dopo passo e usando solo \$ e \$\$ per le formule.
+
+\subsection{L'idea di base: perché ci serve la gauge $R_\xi$?}
+
+Nella \textbf{gauge unitaria} (Punto 6.8) era facilissimo leggere le masse delle particelle, ma il propagatore del bosone vettore massivo era 1, 2:
+
+$$
+D_{\mu\nu}(k) = -\frac{i}{k^2 - M^2}\left( g_{\mu\nu} - \frac{k_\mu k_\nu}{M^2} \right)
+$$
+
+Il problema di questa formula emerge ad \textbf{alte energie} ($k \gg M$): il termine $\frac{k_\mu k_\nu}{M^2}$ cancella il $k^2$ al denominatore e il propagatore \textbf{diventa costante} ($D_{\mu\nu}(k) \simeq i\frac{k_\mu k_\nu}{k^2 M^2}$) invece di scendere come $1/k^2$ 2. Quando provi a fare un integrale di loop, un propagatore costante fa divergere tutto in modo incontrollabile e rende difficilissimo (se non impossibile) rinormalizzare la teoria 2.
+
+L'obiettivo della \textbf{gauge $R_\xi$} ($R$ sta per \textit{renormalizable}) è proprio trovare una gauge in cui \textbf{tutti i propagatori scendano come $1/k^2$ ad alti momenti} 3.
+
+\subsection{Passo 1: Scriviamo $\phi$ in parte reale e immaginaria (niente fase esponenziale)}
+
+Invece di usare modulo e fase, decomponiamo il campo scalare complesso $\phi$ attorno al vuoto $v = \frac{2m}{\sqrt{\lambda}}$ usando due campi reali $\rho(x)$ e $b(x)$ 4:
+
+$$
+\phi = \frac{1}{\sqrt{2}}(v + \rho + ib)
+$$
+
+Vediamo cosa succede ai due pezzi della Lagrangiana del modello di Higgs abeliano:
+
+1.  \textbf{Nel potenziale $V(\phi) = -m^2\phi^*\phi + \frac{\lambda}{4}(\phi^*\phi)^2$:}
+2.  Sostituendo $\phi^*\phi = \frac{1}{2}(v+\rho)^2 + b^2$ e buttando la costante $-\frac{m^4}{\lambda}$, i termini lineari in $\rho$ e i termini quadratici in $b^2$ si cancellano 4. Resta 4:
+3.  $$V = m^2\rho^2 + \frac{\lambda v}{4}\rho(\rho^2 + b^2) + \frac{\lambda}{16}(\rho^2 + b^2)^2$$
+4.  Nel potenziale \textbf{solo $\rho$ ha un termine di massa}, mentre $b$ (il bosone di Goldstone) ne è privo 4.
+5.  \textbf{Nel termine cinetico $|D_\mu\phi|^2$:}
+6.  Calcoliamo $D_\mu\phi = (\partial_\mu - igA_\mu)\phi$ separando la parte reale e la parte immaginaria 5:
+7.  \[D_\mu\phi = \frac{1}{\sqrt{2}}(\partial_\mu\rho + g b A_\mu) + \frac{i}{\sqrt{2}}\big[\partial_\mu b - g(v + \rho)A_\mu\big]\]
+8.  Facendone il modulo quadro $|D_\mu\phi|^2$ ed espandendo i quadrati, otteniamo 5:
+9.  $$|D_\mu\phi|^2 = \frac{1}{2}\partial_\mu\rho\partial^\mu\rho + \frac{1}{2}\partial_\mu b\partial^\mu b + \frac{g^2 v^2}{2}A_\mu A^\mu - gv A_\mu \partial^\mu b + gA_\mu(b\partial^\mu\rho - \rho\partial^\mu b) + g^2 v\rho A_\mu A^\mu + \frac{g^2}{2}(b^2 + \rho^2)A_\mu A^\mu$$
+
+Guarda bene quel pezzo nella prima riga: \textbf{$-gv A_\mu \partial^\mu b$} 5. È un termine quadratico strano che mescola il campo di gauge $A_\mu$ con la derivata di $b$ 5: finché c'è lui, non possiamo invertire facilmente i termini quadratici per trovare i propagatori separati.
+
+\subsection{Passo 2: Il trucco della gauge $R_\xi$ per cancellare il termine misto}
+
+Quando fissiamo la gauge nel path integral, aggiungiamo alla Lagrangiana il termine di \textit{gauge-fixing} e quello dei \textit{ghost} 6:
+
+$$
+\mathcal{L}*{\text{gf}} + \mathcal{L}*{\text{gh}} = -\frac{1}{2\xi} G^2 - \bar{c}\, g \frac{\partial G^\Lambda}{\partial \Lambda} c
+$$
+
+Il trucco geniale della gauge $R_\xi$ è scegliere la funzione $G$ proprio in modo da \textbf{cancellare $-gv A_\mu \partial^\mu b$} 6:
+
+$$
+G = \partial_\mu A^\mu + \xi g v b
+$$
+
+*(Nota che quando $v \to 0$ si riduce alla solita gauge covariante $\partial_\mu A^\mu$)* 6. Calcolando $-\frac{1}{2\xi} G^2$ otteniamo tre pezzi 6:
+
+$$
+\mathcal{L}*{\text{gf}} = -\frac{1}{2\xi}(\partial_\mu A^\mu)^2 - \frac{1}{2}\xi g^2 v^2 b^2 - g v b \partial_\mu A^\mu
+$$
+
+Guarda cosa fa ciascun pezzo:
+
+\begin{itemize}
+  \item $-\frac{1}{2\xi}(\partial_\mu A^\mu)^2$ rende invertibile la parte quadratica di $A_\mu$ 3.
+  \item $-\frac{1}{2}\xi g^2 v^2 b^2$ dà al bosone di Goldstone $b$ una \textbf{massa dipendente da $\xi$} 6.
+  \item $-g v b \partial_\mu A^\mu$ si somma al termine misto $-gv A_\mu \partial^\mu b$ che avevamo in $|D_\mu\phi|^2$: insieme formano la \textbf{derivata totale} $-gv \partial_\mu(b A^\mu)$, che nell'azione possiamo scartare 6! Così il mescolamento sparisce.
+\end{itemize}
+
+\subsection{Passo 3: Perché qui compaiono i Ghost anche se la teoria è abeliana?}
+
+In QED normale (senza rottura spontanea) i ghost non interagivano con nulla e li buttavamo via 7. Qui invece $G$ contiene il campo scalare $b$, che trasforma sotto gauge 6, 8!
+
+Prendiamo una trasformazione di gauge infinitesima di parametro $\Lambda(x)$ 8:
+
+$$
+A_\mu^\Lambda = A_\mu + \frac{1}{g}\partial_\mu\Lambda, \qquad \phi^\Lambda \simeq \phi + i\Lambda\phi = \frac{1}{\sqrt{2}}(v + \rho - \Lambda b) + \frac{i}{\sqrt{2}}\big[b + \Lambda(v + \rho)\big]
+$$
+
+Leggendo la parte immaginaria, vediamo subito come varia $b$ 8:
+
+$$
+b^\Lambda = b + \Lambda(v + \rho)
+$$
+
+Quindi la funzione $G$ trasformata diventa $G^\Lambda = \partial_\mu A^{\Lambda\mu} + \xi g v b^\Lambda$, da cui 8:
+
+$$
+\frac{\partial G^\Lambda}{\partial \Lambda} = \frac{1}{g}\square + \xi g v(v + \rho)
+$$
+
+Sostituendo dentro $\mathcal{L}_{\text{gh}} = -\bar{c}\, g \frac{\partial G^\Lambda}{\partial \Lambda} c$, otteniamo la Lagrangiana dei ghost 6, 8:
+
+$$
+\mathcal{L}_{\text{gh}} = -\bar{c}\square c - \xi g^2 v^2 \bar{c}c - \xi g^2 v \rho \bar{c}c
+$$
+
+\textbf{Punto cruciale:} quando $v \neq 0$, il ghost $c$ \textbf{non può essere trascurato} nemmeno in una teoria abeliana, perché ha una massa non nulla (dipendente da $\xi$) e interagisce con il campo scalare fisico $\rho$ tramite il vertice $-\xi g^2 v \rho \bar{c}c$ 8.
+
+\subsection{Passo 4: Masse e Propagatori in gauge $R_\xi$}
+
+Mettendo tutto insieme, dalla parte quadratica della Lagrangiana leggiamo subito le masse di tutte le particelle 9:
+
+\begin{itemize}
+  \item \textbf{$A_\mu$:} $M^2 = g^2 v^2$ (fisico) 9
+  \item \textbf{$\rho$:} $m_\rho^2 = 2m^2$ (fisico) 9
+  \item \textbf{$b$ (Goldstone):} $m_b^2 = \xi g^2 v^2$ (non fisico, dipende da $\xi$) 9
+  \item \textbf{$c$ (ghost):} $m_c^2 = \xi g^2 v^2$ (non fisico, dipende da $\xi$) 9
+\end{itemize}
+
+I gradi di libertà fisici restano sempre \textbf{4}: un bosone vettore massivo (3 polarizzazioni) e uno scalare reale $\rho$ 9.
+
+Nello spazio dei momenti, i propagatori sono 3:
+
+\begin{itemize}
+  \item \textbf{Scalare $\rho$:} $\displaystyle \frac{i}{p^2 - 2m^2}$ 3
+  \item \textbf{Goldstone $b$ e ghost $c$:} $\displaystyle \frac{i}{p^2 - \xi g^2 v^2}$ 3
+  \item \textbf{Bosone vettore $A_\mu$:} invertendo l'operatore quadratico $\left(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu\left(1 - \frac{1}{\xi}\right)\right] D_{\mu\nu} = i\delta^\rho_\nu$, si trova 3:
+  \item $$
+D_{\mu\nu}(k) = -\frac{i}{k^2 - M^2}\left( g_{\mu\nu} - (1 - \xi)\frac{k_\mu k_\nu}{k^2 - \xi M^2} \right)
+$$
+\end{itemize}
+
+Guarda cosa succede ora ad \textbf{alte energie} ($k \gg M$): il termine $(1-\xi)\frac{k_\mu k_\nu}{k^2 - \xi M^2}$ resta di ordine $1$, quindi tutto $D_{\mu\nu}(k)$ \textbf{scende come $1/k^2$} (proprio come i propagatori di $\rho$, $b$ e $c$) 3. Adesso la teoria è rinormalizzabile 3! Inoltre, scegliendo $\xi = 1$ (gauge di Feynman), il propagatore diventa semplicemente $D_{\mu\nu}(k) = -\frac{ig_{\mu\nu}}{k^2 - M^2}$ 3, 10.
+
+\subsection{Passo 5: Il limite $\xi \to \infty$ (ritorno alla gauge unitaria)}
+
+Per capire fino in fondo il legame con la gauge unitaria, proviamo a mandare $\xi \to \infty$ 10:
+
+1.  \textbf{Il propagatore di $A_\mu$} si riduce esattamente a quello della gauge unitaria 10.
+2.  \textbf{Il campo $b$ sparisce (si disaccoppia):} la sua massa $m_b^2 = \xi g^2 v^2$ va all'infinito, mentre i suoi vertici con $\rho$ (come $\rho^2 b^2 \propto \lambda$) non crescono con $\xi$ 10. Quindi un loop con $b$ interno va come $\sim \frac{\lambda^2}{\xi^2 g^4 v^4} \to 0$ 10.
+3.  \textbf{Il ghost $c$ NON sparisce:\textbf{ è vero che anche la sua massa diventa infinita, }ma il suo vertice con $\rho$ è $-\xi g^2 v \rho \bar{c}c$, cioè cresce con $\xi$} 8, 10! In un diagramma a loop $\rho \to c\bar{c} \to \rho$, la $\xi$ dei due vertici cancella la $\xi$ dei due propagatori 10, 11:
+4.  $$\sim \frac{(\xi g^2 v)^2}{(\xi g^2 v^2)^2} = \frac{1}{v^2} \neq 0$$
+5.  Ecco perché nella gauge unitaria i loop divergono male: per qualsiasi calcolo oltre il livello albero bisogna tenere $\xi$ \textbf{finito} 11.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{Decomposizione in $R_\xi$:} $\phi = \frac{1}{\sqrt{2}}(v + \rho + ib)$ produce il termine misto $-gv A_\mu \partial^\mu b$ 4, 5.
+  \item \textbf{Scelta di $G$:} $G = \partial_\mu A^\mu + \xi g v b$ trasforma il termine misto in derivata totale e dà a $b$ massa $m_b^2 = \xi g^2 v^2$ 6.
+  \item \textbf{Ghost ($v \neq 0$):} $b^\Lambda = b + \Lambda(v+\rho) \implies \mathcal{L}_{\text{gh}} = -\bar{c}\square c - \xi g^2 v^2 \bar{c}c - \xi g^2 v \rho \bar{c}c$ (non si disaccoppia!) 8.
+  \item \textbf{Propagatore di $A_\mu$:} $D_{\mu\nu}(k) = -\frac{i}{k^2 - M^2}\left( g_{\mu\nu} - (1-\xi)\frac{k_\mu k_\nu}{k^2 - \xi M^2} \right)$, che cade come $1/k^2$ ad alti momenti 3.
+  \item \textbf{Limite $\xi \to \infty$:} $b$ si disaccoppia, ma il loop di ghost resta $\sim \frac{1}{v^2} \neq 0$ 10, 11.
+\end{itemize}

@@ -1,0 +1,255 @@
+\section{5.7 Rinormalizzazione QCD}
+In questa lezione (\textbf{Sezione III.18} delle dispense e \textbf{Problema 14}) passiamo dai concetti formali ai conti concreti di \textbf{rinormalizzazione a 1-loop in QCD} 1, 2.
+
+\subsection{1. Perché dobbiamo dimostrare $\frac{Z_1}{Z_2} = \frac{Z_{1c}}{Z_c}$?}
+
+Nella Lagrangiana della QCD ci sono \textbf{quattro vertici diversi} ($q\bar{q}g$, $ggg$, $gggg$ e $c\bar{c}g$), ma tutti devono avere \textbf{la stessa costante di accoppiamento} fisica $g$ 3, 4. Quando passiamo dai campi e parametri nudi ($q_B, A_B, c_B, g_B$) a quelli rinormalizzati in $d = 4 - 2\epsilon$ dimensioni:
+
+$$
+q_B = \sqrt{Z_2}\,q, \qquad A_B = \sqrt{Z_3}\,A, \qquad c_B = \sqrt{Z_c}\,c
+$$
+
+il legame tra il coupling nudo $g_B$ e quello rinormalizzato $g$ deve valere contemporaneamente per tutti e quattro i vertici 3:
+
+$$
+g_B = \mu^\epsilon \frac{Z_1}{Z_2 \sqrt{Z_3}} g = \mu^\epsilon \frac{Z_{3A}}{Z_3^{3/2}} g = \mu^\epsilon \frac{\sqrt{Z_{4A}}}{Z_3} g = \mu^\epsilon \frac{Z_{1c}}{Z_c \sqrt{Z_3}} g
+$$
+
+Questo impone dei vincoli molto forti tra le costanti di rinormalizzazione 4. In particolare, confrontando il vertice quark–gluone ($Z_1$) con quello ghost–gluone ($Z_{1c}$), si semplifica $\sqrt{Z_3}$ e deve valere l'identità:
+
+$$
+\frac{Z_1}{Z_2} = \frac{Z_{1c}}{Z_c}
+$$
+
+In generale questa relazione si dimostra a tutti gli ordini usando le \textbf{identità di Slavnov–Taylor} (la versione non abeliana delle identità di Ward–Takahashi) 4. Nel \textbf{Problema 14} il professore ci chiede di verificarla esplicitamente a \textbf{1-loop} nello schema \textbf{MS} 1, 5.
+
+Come nelle dispense (Sez. III.18), scegliamo la \textbf{gauge di Feynman ($\xi = 1$)} e ricordiamo i valori di $Z_2$ e $Z_1$ già calcolati dal professore 6-8:
+
+$$
+Z_2 = 1 - \frac{\alpha_s C_F}{4\pi\epsilon}, \qquad Z_1 = 1 - \frac{\alpha_s}{4\pi\epsilon}(C_F + C_A)
+$$
+
+Facendo il rapporto all'ordine $\mathcal{O}(\alpha_s)$ (cioè usando $\frac{1}{1 - x} \simeq 1 + x$), otteniamo il valore noto che dobbiamo riprodurre:
+
+$$
+\frac{Z_1}{Z_2} = 1 - \frac{\alpha_s C_A}{4\pi\epsilon} + \mathcal{O}(\alpha_s^2)
+$$
+
+*(Nota: nello schema MS a 1-loop teniamo solo i poli $1/\epsilon$ e buttiamo via $\mu^\epsilon$ nei grafici, perché entra solo nelle parti finite 6. Inoltre usiamo $\alpha_s = \frac{g^2}{4\pi}$, ovvero $\frac{g^2}{16\pi^2} = \frac{\alpha_s}{4\pi}$ 2.)*
+
+\subsection{2. Svolgimento del Problema 14 — Parte 1: Propagatore del ghost e $Z_c$}
+
+Partiamo dalla Lagrangiana dei ghost data nel testo del Problema 14 1:
+
+$$
+\mathcal{L}*{\text{ghost}} = -Z_c \bar{c}^a \square c^a - \mu^\epsilon g Z_{1c} f^{abc} \bar{c}^a \partial_\mu (A^{b\mu} c^c)
+$$
+
+Separiamo la parte libera dal controtermine per il propagatore scrivendo $Z_c = 1 + (Z_c - 1)$:
+
+$$
+\mathcal{L}_{\text{ghost, kin}} = -\bar{c}^a \square c^a - (Z_c - 1)\bar{c}^a \square c^a
+$$
+
+Nello spazio dei momenti $\square \to -p^2$, quindi il termine di controtermine diventa $+(Z_c - 1)p^2 \bar{c}^a c^a$. Moltiplicando per $i$, la \textbf{regola di Feynman del controtermine} per il propagatore del ghost è:
+
+$$
+\text{Controtermine (ghost 2-punti)} = i(Z_c - 1) p^2 \delta^{ab}
+$$
+
+\subsubsection{Il diagramma 1PI a 1-loop}
+
+C'è \textbf{un solo diagramma 1PI a 1-loop} per il propagatore del ghost: il ghost entrante $(b, p)$ emette un gluone interno $(c, \mu, p-\ell)$, prosegue come ghost interno $(d, \ell)$ e poi riassorbe il gluone $(c, \nu, p-\ell)$ uscendo come ghost $(a, p)$.
+
+Usiamo le regole di Feynman della QCD in gauge di Feynman ($\xi = 1$) 9:
+
+\begin{itemize}
+  \item Primo vertice (ghost uscente $(d,\ell)$): $-g f^{dcb} \ell^\mu$
+  \item Secondo vertice (ghost uscente $(a,p)$): $-g f^{acd} p^\nu$
+  \item Propagatore ghost interno: $\frac{i}{\ell^2 + i\epsilon}$
+  \item Propagatore gluone interno ($\xi = 1$): $-\frac{i g_{\mu\nu}}{(p-\ell)^2 + i\epsilon}$
+\end{itemize}
+
+*(Attenzione: qui la linea di ghost è aperta, non è un loop chiuso di ghost, quindi NON c'è il fattore $(-1)$ 9.)*
+
+Scriviamo l'integrale del diagramma:
+
+$$
+i\Sigma_{\text{gh}}^{ab}(p) = \int \frac{d^d\ell}{(2\pi)^d} (-g f^{dcb} \ell^\mu) \frac{i}{\ell^2} (-g f^{acd} p^\nu) \frac{-i g_{\mu\nu}}{(p-\ell)^2}
+$$
+
+Sistemiamo subito i prefattori e il fattore di colore:
+
+1.  I segni davanti danno $(-g)(-g)(i)(-i) = +g^2$.
+2.  Per il fattore di colore $f^{acd} f^{dcb}$, usiamo l'antisimmetria di $f$ per portare gli indici sommati $c,d$ alla fine nello stesso ordine:
+3.  $$f^{acd} = -f^{adc}, \qquad f^{dcb} = -f^{cdb} = +f^{bcd}$$
+4.  Quindi, usando la formula delle dispense $f^{adc} f^{bcd} = C_A \delta^{ab}$ 9, 10:
+5.  $$f^{acd} f^{dcb} = -f^{adc} f^{bcd} = -C_A \delta^{ab}$$
+
+L'integrale diventa quindi:
+
+$$
+i\Sigma_{\text{gh}}^{ab}(p) = -g^2 C_A \delta^{ab} \int \frac{d^d\ell}{(2\pi)^d} \frac{p \cdot \ell}{\ell^2 (p-\ell)^2}
+$$
+
+\subsubsection{Calcolo del polo $1/\epsilon$}
+
+Introduciamo la parametrizzazione di Feynman:
+
+$$
+\frac{1}{\ell^2 (p-\ell)^2} = \int_0^1 dx \, \frac{1}{\left(1-x)\ell^2 + x(p-\ell)^2\right]^2} = \int_0^1 dx \, \frac{1}{\left(\ell - xp)^2 - \Delta\right]^2}
+$$
+
+con $\Delta = -x(1-x)p^2$.
+
+Spostiamo la variabile di integrazione $\ell \to \ell + xp$: al numeratore $p\cdot \ell \to p\cdot \ell + x p^2$, e il termine lineare in $\ell$ si annulla per simmetria. Resta:
+
+$$
+i\Sigma_{\text{gh}}^{ab}(p) = -g^2 C_A \delta^{ab} p^2 \int_0^1 dx \, x \int \frac{d^d\ell}{(2\pi)^d} \frac{1}{(\ell^2 - \Delta)^2}
+$$
+
+Ricordiamo l'integrale standard in $d = 4 - 2\epsilon$ dimensioni dalla Sez. II.15 11:
+
+$$
+\int \frac{d^d\ell}{(2\pi)^d} \frac{1}{(\ell^2 - \Delta)^2} = \frac{i}{16\pi^2 \epsilon} + \text{termini finiti}
+$$
+
+Sostituendo e integrando $\int_0^1 dx \, x = \frac{1}{2}$:
+
+$$
+i\Sigma_{\text{gh}}^{ab}(p) = -g^2 C_A \delta^{ab} p^2 \left(\frac{1}{2}\right) \left(\frac{i}{16\pi^2\epsilon}\right) + \text{finito} = -i \frac{\alpha_s}{4\pi\epsilon} \frac{C_A}{2} p^2 \delta^{ab} + \text{finito}
+$$
+
+\subsubsection{Determinazione di $Z_c$}
+
+Nello schema MS, la somma del diagramma a 1-loop e del controtermine deve essere priva di poli $1/\epsilon$:
+
+$$
+-i \frac{\alpha_s}{4\pi\epsilon} \frac{C_A}{2} p^2 \delta^{ab} + i(Z_c - 1) p^2 \delta^{ab} = \text{finito} \implies Z_c - 1 = +\frac{\alpha_s C_A}{8\pi\epsilon}
+$$
+
+Quindi:
+
+$$
+Z_c = 1 + \frac{\alpha_s C_A}{8\pi\epsilon}
+$$
+
+\subsection{3. Svolgimento del Problema 14 — Parte 2: Vertice ghost–gluone ($c\bar{c}g$) e $Z_{1c}$}
+
+Dalla Lagrangiana del Problema 14 1, il controtermine del vertice ghost–antighost–gluone ha regola di Feynman (dove $p$ è il momento del ghost uscente):
+
+$$
+\text{Controtermine (vertice } c\bar{c}g\text{)} = -g (Z_{1c} - 1) f^{abc} p^\mu
+$$
+
+\subsubsection{I due diagrammi 1PI a 1-loop}
+
+Ci sono \textbf{due diagrammi 1PI a 1-loop} per il vertice $c\bar{c}g$:
+
+\begin{itemize}
+  \item \textbf{Diagramma 1:} un gluone interno collega la linea di ghost entrante alla linea di ghost uscente (analogo al diagramma a triangolo della QED).
+  \item \textbf{Diagramma 2:} i due ghost si scambiano due gluoni interni che si uniscono al gluone esterno tramite il \textbf{vertice a 3 gluoni}.
+\end{itemize}
+
+\textbf{Trucco fondamentale per i conti:} poiché siamo interessati solo alla parte UV divergente ($1/\epsilon$), che è logaritmica e indipendente dai dettagli dei momenti esterni (a parte il fattore lineare $p^\mu$ del vertice ghost), possiamo semplificare enormemente la cinematica mettendo \textbf{a zero il momento del gluone esterno} ($q = 0$) 12, così che sia il ghost entrante $(c)$ che quello uscente $(a)$ abbiano lo stesso momento $p$.
+
+\subsubsection{Calcolo del Diagramma 1 (scambio di gluone tra i ghost)}
+
+\begin{itemize}
+  \item \textbf{Ghost entrante} $(c, p)$ al vertice 1 emette il gluone interno $(d, \rho, \ell)$ e prosegue come ghost interno $(e, p-\ell)$: vertice $-g f^{edc} (p-\ell)^\rho$.
+  \item \textbf{Vertice 2} col gluone esterno $(b, \mu, q=0)$: $-g f^{fbe} (p-\ell)^\mu$.
+  \item \textbf{Vertice 3} riassorbe il gluone interno $(d, \sigma, \ell)$ ed esce il ghost $(a, p)$: $-g f^{adf} p^\sigma$.
+  \item \textbf{Propagatori interni:} due di ghost $\frac{i}{(p-\ell)^2}\frac{i}{(p-\ell)^2}$ e uno di gluone $-\frac{i g_{\rho\sigma}}{\ell^2}$.
+\end{itemize}
+
+Mettendo tutto insieme:
+
+$$
+\mathcal{D}_1^\mu = (-g)^3 (i)^2 (-i) f^{adf} f^{fbe} f^{edc} \int \frac{d^d\ell}{(2\pi)^d} \frac{\left(p-\ell)\cdot p\right] (p-\ell)^\mu}{\ell^2 \left(p-\ell)^2\right]^2}
+$$
+
+1.  \textbf{Prefattore:} $(-g)^3 (i)^2 (-i) = -i g^3$.
+2.  \textbf{Fattore di colore:} usando la rappresentazione aggiunta $(T_A^x)_{yz} = -i f^{xyz}$ 9, 10 e l'identità vista dal professore $T_A^d T_A^b T_A^d = \left(C_A - \frac{C_A}{2}\right) T_A^b = \frac{C_A}{2} T_A^b$ 10:
+3.  $$f^{adf} f^{fbe} f^{edc} = i (T_A^d T_A^b T_A^d)_{ac} = i \frac{C_A}{2} (T_A^b)_{ac} = i \frac{C_A}{2} (i f^{abc}) = -\frac{C_A}{2} f^{abc}$$
+4.  \textbf{Parte UV divergente dell'integrale:} per $\ell \gg p$, il denominatore va come $\ell^6$; per avere una divergenza logaritmica ($\int d^4\ell \, \ell^2 / \ell^6$) teniamo solo i termini quadratici in $\ell$ (e lineari in $p$) del numeratore:
+5.  \[\left[(p-\ell)\cdot p\right](p-\ell)^\mu = (p^2 - p\cdot \ell)(p^\mu - \ell^\mu) \xrightarrow{\text{UV log}} +(p\cdot \ell)\ell^\mu\]
+6.  Per simmetria dell'integrale su $\ell$, possiamo sostituire $\ell^\nu \ell^\mu \to \frac{g^{\nu\mu}}{d}\ell^2 \xrightarrow{d\to 4} \frac{g^{\nu\mu}}{4}\ell^2$, ottenendo $+\frac{1}{4}\ell^2 p^\mu$ 13.
+7.  Poiché $\int \frac{d^d\ell}{(2\pi)^d} \frac{\ell^2}{\ell^6} = \int \frac{d^d\ell}{(2\pi)^d} \frac{1}{(\ell^2)^2} = \frac{i}{16\pi^2\epsilon} + \text{finito}$ (regolando l'infrarosso con un termine di scala che non altera il polo UV $1/\epsilon$), il Diagramma 1 vale:
+8.  $$\mathcal{D}_1^\mu = (-i g^3) \left(-\frac{C_A}{2} f^{abc}\right) \left(+\frac{1}{4} p^\mu\right) \frac{i}{16\pi^2\epsilon} + \text{finito} = -g f^{abc} p^\mu \frac{\alpha_s}{4\pi\epsilon} \frac{C_A}{8} + \text{finito}$$
+
+\subsubsection{Calcolo del Diagramma 2 (con il vertice a 3 gluoni)}
+
+\begin{itemize}
+  \item \textbf{Vertice 1} (ghost entrante $(c,p)$, ghost interno $(f, p-\ell)$, gluone $(d,\rho,\ell)$): $-g f^{fdc} (p-\ell)^\rho$.
+  \item \textbf{Vertice 2} (ghost interno $(f, p-\ell)$, ghost uscente $(a,p)$, gluone $(e,\sigma,\ell)$): $-g f^{aef} p^\sigma$.
+  \item \textbf{Vertice a 3 gluoni} (momenti entranti: $(b,\mu,0)$, $(d,\rho,\ell)$, $(e,\sigma,-\ell)$) 9:
+  \item $$
+g f^{bde} \left[-g^{\mu\rho}\ell^\sigma + 2 g^{\rho\sigma} \ell^\mu - g^{\sigma\mu}\ell^\rho \right]
+$$
+  \item \textbf{Propagatori interni:} un ghost $\frac{i}{(p-\ell)^2}$ e due gluoni $\left(-\frac{i}{\ell^2}\right)^2$.
+\end{itemize}
+
+Mettendo tutto insieme:
+
+$$
+\mathcal{D}_2^\mu = (-g)(-g)(g) (i)(-i)^2 f^{aef} f^{bde} f^{fdc} \int \frac{d^d\ell}{(2\pi)^d} \frac{(p-\ell)_\rho p_\sigma \left[-g^{\mu\rho}\ell^\sigma + 2 g^{\rho\sigma}\ell^\mu - g^{\sigma\mu}\ell^\rho \right]}{(p-\ell)^2 (\ell^2)^2}
+$$
+
+1.  \textbf{Prefattore:} $(+g^3)(-i) = -i g^3$.
+2.  \textbf{Fattore di colore:} rinominando gli indici muti si verifica che $f^{aef} f^{bde} f^{fdc} = -\frac{C_A}{2} f^{abc}$, identico a quello del Diagramma 1.
+3.  \textbf{Parte UV divergente dell'integrale:} contraendo gli indici $\rho$ e $\sigma$ nel numeratore:
+4.  \[-(p-\ell)^\mu (p\cdot \ell) + 2\left(p-\ell)\cdot p\right]\ell^\mu - p^\mu \left(p-\ell)\cdot \ell\right]\]
+5.  Tenendo solo i termini quadratici in $\ell$ (lineari in $p$) per $\ell \gg p$:
+6.  $$+\ell^\mu (p\cdot \ell) - 2(p\cdot \ell)\ell^\mu + \ell^2 p^\mu = -(p\cdot \ell)\ell^\mu + \ell^2 p^\mu$$
+7.  Sostituendo come prima $\ell^\nu \ell^\mu \to \frac{g^{\nu\mu}}{4}\ell^2$ 13, otteniamo:
+8.  $$-\frac{1}{4}\ell^2 p^\mu + \ell^2 p^\mu = +\frac{3}{4}\ell^2 p^\mu$$
+9.  Quindi il Diagramma 2 vale:
+10. $$\mathcal{D}_2^\mu = (-i g^3) \left(-\frac{C_A}{2} f^{abc}\right) \left(+\frac{3}{4} p^\mu\right) \frac{i}{16\pi^2\epsilon} + \text{finito} = -g f^{abc} p^\mu \frac{\alpha_s}{4\pi\epsilon} \frac{3C_A}{8} + \text{finito}$$
+
+\subsubsection{Somma dei due diagrammi e determinazione di $Z_{1c}$}
+
+Sommando i due contributi a 1-loop:
+
+$$
+\mathcal{D}_1^\mu + \mathcal{D}_2^\mu = -g f^{abc} p^\mu \frac{\alpha_s}{4\pi\epsilon} C_A \left(\frac{1}{8} + \frac{3}{8}\right) + \text{finito} = -g f^{abc} p^\mu \frac{\alpha_s}{4\pi\epsilon} \frac{C_A}{2} + \text{finito}
+$$
+
+Aggiungiamo ora il controtermine $-g(Z_{1c} - 1) f^{abc} p^\mu$ e imponiamo la cancellazione del polo $1/\epsilon$ nello schema MS:
+
+$$
+-g f^{abc} p^\mu \frac{\alpha_s}{4\pi\epsilon} \frac{C_A}{2} - g(Z_{1c} - 1) f^{abc} p^\mu = 0 \implies Z_{1c} - 1 = -\frac{\alpha_s C_A}{8\pi\epsilon}
+$$
+
+Quindi:
+
+$$
+Z_{1c} = 1 - \frac{\alpha_s C_A}{8\pi\epsilon}
+$$
+
+\subsection{4. Verifica finale: $\frac{Z_1}{Z_2} = \frac{Z_{1c}}{Z_c}$}
+
+Calcoliamo ora il rapporto $\frac{Z_{1c}}{Z_c}$ all'ordine $\mathcal{O}(\alpha_s)$:
+
+$$
+\frac{Z_{1c}}{Z_c} = \frac{1 - \frac{\alpha_s C_A}{8\pi\epsilon}}{1 + \frac{\alpha_s C_A}{8\pi\epsilon}} = 1 - \frac{\alpha_s C_A}{8\pi\epsilon} - \frac{\alpha_s C_A}{8\pi\epsilon} + \mathcal{O}(\alpha_s^2) = 1 - \frac{\alpha_s C_A}{4\pi\epsilon} + \mathcal{O}(\alpha_s^2)
+$$
+
+Confrontandolo con il rapporto $\frac{Z_1}{Z_2}$ trovato nella Sez. III.18 7, 8:
+
+$$
+\frac{Z_1}{Z_2} = 1 - \frac{\alpha_s C_A}{4\pi\epsilon} + \mathcal{O}(\alpha_s^2) = \frac{Z_{1c}}{Z_c}
+$$
+
+L'identità è \textbf{verificata esattamente all'ordine $\alpha_s$} 5! Questo dimostra che la costante di accoppiamento rinormalizzata del vertice ghost–gluone è esattamente la stessa del vertice quark–gluone 4, 5.
+
+*(Nota bonus per l'orale: nella Sez. III.18 il professore riporta $Z_1$ e $Z_2$ anche in una gauge covariante arbitraria $\xi$ 14, da cui $\frac{Z_1}{Z_2} = 1 - \frac{\alpha_s C_A}{4\pi\epsilon}\frac{3+\xi}{4}$. Anche $Z_c$ e $Z_{1c}$ dipendono separatamente da $\xi$ — precisamente $Z_c = 1 + \frac{\alpha_s C_A}{4\pi\epsilon}\frac{3-\xi}{4}$ e $Z_{1c} = 1 - \frac{\alpha_s C_A}{4\pi\epsilon}\frac{\xi}{2}$ — e nel rapporto $\frac{Z_{1c}}{Z_c}$ si ritrova esattamente lo stesso risultato per ogni $\xi$!)*
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{Obiettivo del Problema 14:} verificare a 1-loop in schema MS (in gauge di Feynman $\xi = 1$) che $\frac{Z_1}{Z_2} = \frac{Z_{1c}}{Z_c}$ 1, 5, 6.
+  \item \textbf{Valore noto (Sez. III.18):} $Z_2 = 1 - \frac{\alpha_s C_F}{4\pi\epsilon}$ e $Z_1 = 1 - \frac{\alpha_s}{4\pi\epsilon}(C_F + C_A) \implies \frac{Z_1}{Z_2} = 1 - \frac{\alpha_s C_A}{4\pi\epsilon}$ 7, 8.
+  \item \textbf{Propagatore del ghost (1 diagramma 1PI):} colore $-C_A\delta^{ab}$, controtermine $+i(Z_c - 1)p^2\delta^{ab} \implies Z_c = 1 + \frac{\alpha_s C_A}{8\pi\epsilon}$.
+  \item \textbf{Vertice $c\bar{c}g$ (2 diagrammi 1PI con $q_{\text{ext}} = 0$):} colore $-\frac{C_A}{2}f^{abc}$ per entrambi; il triangolo dà $-\frac{1}{8}$ e il vertice $3g$ dà $-\frac{3}{8}$, totale $-\frac{1}{2} \implies Z_{1c} = 1 - \frac{\alpha_s C_A}{8\pi\epsilon}$.
+  \item \textbf{Verifica finale:} $\frac{Z_{1c}}{Z_c} = 1 - \frac{\alpha_s C_A}{4\pi\epsilon} = \frac{Z_1}{Z_2}$ 5.
+\end{itemize}

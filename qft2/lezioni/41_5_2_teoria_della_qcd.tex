@@ -1,0 +1,248 @@
+\section{5.2 Teoria della QCD}
+Con questa lezione (\textbf{Sezioni III.10 e III.11} delle dispense) costruiamo la teoria matematica della \textbf{QCD} e risolviamo il problema fondamentale della sua quantizzazione tramite gli integrali sui cammini.
+
+L'argomento si divide in due blocchi molto chiari:
+
+1.  \textbf{Come si costruisce la Lagrangiana di Yang-Mills / QCD} (cioè come generalizziamo la QED da $U(1)$ a $SU(3)$ e perché compaiono gluoni che interagiscono tra loro).
+2.  \textbf{Il metodo di Faddeev-Popov} (come evitare che l'integrale sui cammini diverga contando infinite volte le stesse configurazioni fisiche, e da dove salta fuori il determinante funzionale).
+
+\subsection{Parte 1: La Lagrangiana della QCD e di Yang-Mills (Sez. III.10)}
+
+In QED avevamo una simmetria di gauge locale abeliana $U(1)$ (una semplice fase complessa $e^{-ie\Lambda(x)}$). In QCD i quark hanno \textbf{3 colori} ($N_c = 3$), quindi la trasformazione di fase diventa una \textbf{matrice unitaria $3 \times 3$ a determinante $1$}, cioè un elemento del gruppo non abeliano $SU(3)$ 1, 2:
+
+$$
+U(x) = \exp\left[i \Lambda^a(x) t^a \right], \qquad U^{-1} = U^\dagger
+$$
+
+dove $t^a$ (con $a = 1, 2, \dots, N_c^2 - 1$, quindi $8$ generatori per $SU(3)$) sono i generatori di $SU(N_c)$ nella \textbf{rappresentazione fondamentale} (matrici $N_c \times N_c$ hermitiane e a traccia nulla) 1, 2. A differenza di $U(1)$, queste matrici non commutano tra loro e obbediscono all'algebra 1:
+
+$$
+t^a, t^b = i f^{abc} t^c, \qquad \text{Tr}(t^a t^b) = \frac{\delta^{ab}}{2}
+$$
+
+dove $f^{abc}$ sono le costanti di struttura completamente antisimmetriche del gruppo 1, 3.
+
+\subsubsection{1. Costruzione della Lagrangiana}
+
+Per scrivere una Lagrangiana invariante sotto trasformazioni locali di colore $q(x) \to U(x)q(x)$, introduciamo il campo dei gluoni sotto forma di matrice $A_\mu = A_\mu^a t^a$ (per cui $A_\mu^a = 2\,\text{Tr}t^a A_\mu$) e definiamo la \textbf{derivata covariante} e il \textbf{tensore di forza del campo} (\textit{field strength}) 1, 2:
+
+$$
+D_\mu = \partial_\mu - i g A_\mu
+$$
+
+$$
+F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu - i g A_\mu, A_\nu = \frac{i}{g}D_\mu, D_\nu
+$$
+
+La Lagrangiana completa della QCD è quindi 1:
+
+$$
+\mathcal{L} = \bar{q} i \not{D} q - m \bar{q} q - \frac{1}{2}\text{Tr}F_{\mu\nu} F^{\mu\nu}
+$$
+
+*(Ricorda: il campo di quark $q$ porta implicitamente tre indici — Dirac, sapore e colore — e $m$ è una matrice diagonale che dipende solo dal sapore 1.)*
+
+\subsubsection{2. Forma esplicita in componenti di colore e auto-interazioni dei gluoni}
+
+Usando $A_\mu = A_\mu^a t^a$, il commutatore $A_\mu, A_\nu = A_\mu^b A_\nu^c t^b, t^c = i f^{bca} A_\mu^b A_\nu^c t^a$ ci permette di scrivere le componenti di colore del tensore $F_{\mu\nu} = F_{\mu\nu}^a t^a$ 3:
+
+$$
+F_{\mu\nu}^a = \partial_\mu A_\nu^a - \partial_\nu A_\mu^a + g f^{abc} A_\mu^b A_\nu^c
+$$
+
+Usando la formula di traccia $\text{Tr}(t^a t^b) = \frac{\delta^{ab}}{2}$, la Lagrangiana diventa esplicita negli indici di colore $a = 1, \dots, 8$ 3:
+
+$$
+\mathcal{L} = \bar{q}(i\not{\partial} - m)q + g\bar{q}\not{A}^a t^a q - \frac{1}{4} F_{\mu\nu}^a F^{a\mu\nu}
+$$
+
+Guardiamo da vicino l'ultimo pezzo, $-\frac{1}{4} F_{\mu\nu}^a F^{a\mu\nu}$, chiamato \textbf{Lagrangiana di Yang-Mills} 3. Se sviluppiamo il quadrato di $F_{\mu\nu}^a$, troviamo \textbf{tre pezzi} 3:
+
+$$
+-\frac{1}{4} F_{\mu\nu}^a F^{a\mu\nu} = -\frac{1}{4}(\partial_\mu A_\nu^a - \partial_\nu A_\mu^a)^2 - g f^{abc}(\partial_\mu A_\nu^a) A^{b\mu} A^{c\nu} - \frac{1}{4} g^2 f^{abc} f^{ade} A_\mu^b A_\nu^c A^{d\mu} A^{e\nu}
+$$
+
+Questo è il punto chiave che distingue la QCD dalla QED:
+
+\begin{itemize}
+  \item Il primo termine è il termine cinetico libero (identico a $8$ copie del fotone) 3.
+  \item Il secondo e il terzo termine sono \textbf{un vertice cubico ($ggg$, proporzionale a $g$)\textbf{ e }un vertice quartico ($gggg$, proporzionale a $g^2$)\textbf{ 3-5. I gluoni portano essi stessi carica di colore e quindi }interagiscono direttamente tra loro}, al contrario dei fotoni che sono elettricamente neutri 4.
+\end{itemize}
+
+\subsubsection{3. Verifica dell'invarianza di gauge e assenza di massa}
+
+Come trasformano i campi sotto una trasformazione locale $U(x) = \exp[i\Lambda^a(x)t^a$? 2
+
+$$
+q(x) \to U(x)q(x), \qquad A_\mu(x) \to U(x)A_\mu(x)U^{-1}(x) - \frac{i}{g}\partial_\mu U(x)U^{-1}(x)
+$$
+
+Con un rapido calcolo (usando $\partial_\mu(U U^{-1}) = 0 \implies (\partial_\mu U)U^{-1} = -U \partial_\mu U^{-1}$), si verifica che la derivata covariante trasforma semplicemente come 2, 6:
+
+$$
+D_\mu \to U D_\mu U^{-1}
+$$
+
+Di conseguenza, il termine cinetico dei quark $\bar{q} i \not{D} q \to \bar{q} U^\dagger U i \not{D} U^{-1} U q = \bar{q} i \not{D} q$ è invariante 2. E per il tensore di campo 6:
+
+$$
+F_{\mu\nu} = \frac{i}{g}D_\mu, D_\nu \to U F_{\mu\nu} U^{-1}
+$$
+
+Nota bene: a differenza della QED, in QCD \textbf{$F_{\mu\nu}$ non è invariante di gauge}, ma cambia per rotazione di colore 6! È però invariante la sua traccia quadratica nella Lagrangiana, grazie alla proprietà ciclica della traccia 6:
+
+$$
+\text{Tr}F_{\mu\nu}F^{\mu\nu} \to \text{Tr}U F_{\mu\nu} U^{-1} U F^{\mu\nu} U^{-1} = \text{Tr}F_{\mu\nu}F^{\mu\nu}
+$$
+
+Inoltre, un termine di massa per i gluoni del tipo $m^2 \text{Tr}A_\mu A^\mu$ avrebbe la giusta dimensione di massa $4$, ma \textbf{non è invariante di gauge}: per questo i gluoni sono privi di massa 6. *(Esiste anche un altro termine di dimensione $4$ e gauge-invariante, il $\theta$-term $\mathcal{L}\theta = \frac{\theta g^2}{32\pi^2} F{\mu\nu}^a \tilde{F}^{a\mu\nu}$ con $\tilde{F}^{a\mu\nu} = \frac{1}{2}\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}^a$, legato alla violazione di CP e vincolato sperimentalmente a $\theta < 10^{-10}$, il cosiddetto strong CP problem 7.)*
+
+\subsection{Parte 2: Il Gauge Fixing di Faddeev-Popov (Sez. III.11)}
+
+Ora vogliamo quantizzare questa teoria usando il path integral 5, 8:
+
+$$
+Z = \int \mathcal{D}A \, e^{i S_{\text{YM}}A}, \qquad S_{\text{YM}}A = \int d^4x \left( -\frac{1}{4} F_{\mu\nu}^a F^{a\mu\nu} \right)
+$$
+
+\subsubsection{Il problema: perché questo integrale diverge?}
+
+Se prendiamo solo la parte quadratica dell'azione gluonica (dopo integrazione per parti), abbiamo 5, 8:
+
+$$
+S_0A = \frac{1}{2} \int d^4x \, A_\mu^a(x) (g^{\mu\nu}\square - \partial^\mu \partial^\nu) A_\nu^a(x)
+$$
+
+Proprio come succedeva per il fotone in QED, questo operatore differenziale ha determinante nullo e \textbf{non si può invertire} per trovare il propagatore 5. Il motivo è fisico: se trasformiamo il campo con una trasformazione di gauge $A \to A^\Lambda$, l'azione $S_{\text{YM}}A$ non cambia 8, 9. Quindi l'integrale $\int \mathcal{D}A \, e^{i S_{\text{YM}}A}$ somma \textbf{infinite volte} su configurazioni di campo che rappresentano esattamente la stessa situazione fisica, e quindi \textbf{diverge} 8.
+
+\subsubsection{L'idea di Faddeev-Popov}
+
+Vogliamo imporre una condizione di \textit{gauge fixing} $G(A) = 0$ (ad esempio la gauge di Lorentz covariante $G^a(A) = \partial_\mu A^{a\mu} = 0$) in modo da scegliere \textbf{un solo rappresentante} per ogni orbita di gauge 10, 11.
+
+Come si fa in modo rigoroso dentro l'integrale? Ricordiamo la formula elementare della delta di Dirac in una dimensione 10:
+
+$$
+1 = \int dx \, |f'(x)| \, \delta(f(x))
+$$
+
+Generalizzando al caso funzionale (un integrale su tutte le trasformazioni di gauge $\Lambda^a(x)$ in ogni punto dello spaziotempo), inseriamo dentro $Z$ il numero \textbf{$1$} scritto così 10:
+
+$$
+1 = \int \mathcal{D}\Lambda \, \delta(G(A^\Lambda)) \det\left( \frac{\delta G^a(A^\Lambda)}{\delta \Lambda^c} \right)
+$$
+
+Cosa fa questa espressione? Per un campo qualunque $A_\mu$ (che in generale non soddisfa $G(A)=0$), la delta $\delta(G(A^\Lambda))$ seleziona l'unica trasformazione $\Lambda^a(x)$ che trasforma $A_\mu$ nel campo gauge-equivalente $A_\mu^\Lambda$ che invece soddisfa $G(A^\Lambda) = 0$ 10, 11.
+
+Inserendo questo $1$ dentro il path integral otteniamo 11:
+
+$$
+Z = \int \mathcal{D}A \int \mathcal{D}\Lambda \, e^{i S_{\text{YM}}A} \delta(G(A^\Lambda)) \det\left( \frac{\delta G^a(A^\Lambda)}{\delta \Lambda^c} \right)
+$$
+
+\subsubsection{Passo 1: Calcoliamo il determinante $\det\left(\frac{\delta G^a(A^\Lambda)}{\delta \Lambda^c}\right)$}
+
+Siccome la delta fissa $G(A^\Lambda) = 0$, possiamo valutare la derivata funzionale per una trasformazione \textbf{infinitesima} $\Lambda^a(x) \ll 1$ con $U = \exp(i\Lambda^a t^a) \simeq 1 + i\Lambda^a t^a$ 11, 12.
+
+Partiamo da $A_\mu^\Lambda = U A_\mu U^{-1} + \frac{i}{g} U \partial_\mu U^{-1}$ e sviluppiamo al prim'ordine in $\Lambda$ 12:
+
+1.  Il termine con la derivata dà 12:
+2.  $$\frac{i}{g} U \partial_\mu U^{-1} \simeq \frac{i}{g} \partial_\mu(-i \Lambda^a t^a) = \frac{1}{g} \partial_\mu \Lambda^a t^a$$
+3.  Il termine $U A_\mu U^{-1}$ dà 12:
+4.  \[U A_\mu U^{-1} \simeq (1 + i\Lambda^a t^a) A_\mu (1 - i\Lambda^a t^a) \simeq A_\mu + i\Lambda^a A_\mu^b t^a, t^b = A_\mu - f^{abc}\Lambda^a A_\mu^b t^c = A_\mu + f^{abc} A_\mu^b \Lambda^c t^a\]
+
+Estraendo i coefficienti di $t^a$, abbiamo la legge di trasformazione infinitesima del gluone 12:
+
+$$
+A_\mu^{\Lambda a} \simeq A_\mu^a + \frac{1}{g}\partial_\mu \Lambda^a + f^{abc} A_\mu^b \Lambda^c
+$$
+
+Ora usiamo una notazione compatta molto elegante: ricordando che nella rappresentazione aggiunta $f^{abc} = -i(T^b)_{ac}$, possiamo riscrivere il tutto come 12:
+
+$$
+A_\mu^{\Lambda a} \simeq A_\mu^a + \frac{1}{g}\left[\partial_\mu \delta^{ac} - i g (T^b A_\mu^b)_{ac} \right] \Lambda^c = A_\mu^a + \frac{1}{g} D_\mu^{ac} \Lambda^c
+$$
+
+dove $D_\mu^{ac}$ è la \textbf{derivata covariante nella rappresentazione aggiunta} 12!
+
+Applichiamo ora la condizione di gauge lineare $G^a(A) = \partial^\mu A_\mu^a$ 9, 10, 12:
+
+$$
+\partial^\mu A_\mu^{\Lambda a} \simeq \partial^\mu A_\mu^a + \frac{1}{g} \partial^\mu D_\mu^{ac} \Lambda^c \quad \Longrightarrow \quad \frac{\delta G^a(A^\Lambda)}{\delta \Lambda^c} = \frac{1}{g} \partial^\mu D_\mu^{ac}
+$$
+
+*(Nota: poiché $G$ è lineare in $A$, questa derivata non dipende da $\Lambda$! 12)*
+
+\subsubsection{Passo 2: Isoliamo la divergenza di gauge $\int \mathcal{D}\Lambda$}
+
+Guardiamo i pezzi dentro $Z$ 9:
+
+1.  L'azione di Yang-Mills è invariante di gauge: $S_{\text{YM}}A = S_{\text{YM}}A^\Lambda$ 9.
+2.  La misura di integrazione è invariante: $\mathcal{D}A = \mathcal{D}A^\Lambda$ (perché in ogni punto dello spaziotempo è una traslazione seguita da una rotazione nello spazio di colore) 9.
+3.  Anche il determinante funzionale è invariante di gauge 9.
+
+Quindi nell'integrale compare ovunque il campo trasformato $A^\Lambda$ 9. Ma $A^\Lambda$ è solo la variabile muta di integrazione, quindi la possiamo semplicemente \textbf{rinominare $A$} 9:
+
+$$
+Z = \left( \int \mathcal{D}\Lambda \right) \int \mathcal{D}A \, e^{i S_{\text{YM}}A} \delta(G(A)) \, \Delta[A], \qquad \text{con } \Delta[A] = \det\left( \frac{1}{g} \partial^\mu D_\mu^{ac} \right)
+$$
+
+L'integrale $\int \mathcal{D}\Lambda$ è ora una \textbf{costante infinita puramente moltiplicativa} che non dipende dai campi né dalle sorgenti 13: è esattamente il "volume" delle trasformazioni di gauge ridondanti! Possiamo finalmente \textbf{buttarlo via} (viene cancellato dalla normalizzazione di $Z$), ottenendo il path integral di Faddeev-Popov 13:
+
+$$
+Z = \int \mathcal{D}A \, e^{i S_{\text{YM}}A} \delta(G(A)) \, \Delta[A]
+$$
+
+\subsubsection{La differenza cruciale tra QED e QCD}
+
+Perché in QED non abbiamo mai sentito parlare di questo determinante $\Delta[A]$?
+
+\begin{itemize}
+  \item \textbf{Nel caso Abeliano (QED)}: $f^{abc} = 0$, quindi $D_\mu \to \partial_\mu$ 13. Il determinante diventa $\det(\square / g)$, che \textbf{non dipende dal campo $A_\mu$}! È una costante irrilevante che sparisce nella normalizzazione 13.
+  \item \textbf{Nel caso Non Abeliano (QCD)}: $D_\mu^{ac} = \partial_\mu \delta^{ac} + g f^{abc} A_\mu^b$, quindi il determinante \textbf{$\Delta[A]$ dipende dal campo gluonico $A_\mu^a$} 12, 13! Non possiamo buttarlo via perché contiene nuove interazioni fisicamente necessarie per mantenere l'unitarietà e l'invarianza di gauge ai loop 13.
+\end{itemize}
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}\begin{verbatim}
+========================================================================================
+
+       YANG-MILLS, TENSORE F^a_μν E GAUGE FIXING DI FADDEEV-POPOV (SEZ. III.10-11)
+
+========================================================================================
+
+
+
+1\. LAGRANGIANA DI QCD E YANG-MILLS
+
+   - D_μ = ∂_μ - i g A_μ,   A_μ = A_μ^a t^a,   [t^a, t^b] = i f^{abc} t^c,   Tr(t^a t^b) = δ^{ab}/2
+
+   - F_μν = (i/g)[D_μ, D_ν]  ===>  F_μν^a = ∂_μ A_ν^a - ∂_ν A_μ^a + g f^{abc} A_μ^b A_ν^c
+
+   - L_QCD = q-bar(i∂/ - m)q + g q-bar A/^a t^a q - (1/4) F_μν^a F^{a μν}
+
+   - Novità non abeliana: - (1/4) F^2 contiene vertici cubici ggg (\~ g) e quartici gggg (\~ g^2).
+
+   - Sotto U = exp(i Λ^a t^a):  F_μν -> U F_μν U^{-1}  (non invariante, ma Tr[F^2] lo è!).
+
+
+
+2\. IL PROBLEMA DI FADDEEV-POPOV
+
+   - ∫ DA e^{i S_YM[A]} diverge perché conta infinite volte configurazioni gauge-equivalenti.
+
+   - Inseriamo 1 = ∫ DΛ δ(G(A^Λ)) det(δG^a(A^Λ) / δΛ^c) per selezionare G(A) = 0.
+
+
+
+3\. DETERMINANTE FUNZIONALE (GAUGE DI LORENTZ G^a = ∂^μ A_μ^a)
+
+   - Trasformazione infinitesima:  A_μ^{Λ a} ≃ A_μ^a + (1/g) D_μ^{ac} Λ^c  (D_μ^{ac} nell'aggiunta)
+
+   - Determinante:  Δ[A] = det( (1/g) ∂^μ D_μ^{ac} )
+
+   - Isoliamo e buttiamo ∫ DΛ:  Z = ∫ DA e^{i S_YM[A]} δ(G(A)) Δ[A].
+
+   - In QED Δ è indipendente da A (si butta). In QCD Δ[A] dipende da A_μ^a (servono i ghost!).
+
+========================================================================================
+\end{verbatim}
+
+Adesso che abbiamo questo determinante $\Delta[A]$ davanti all'esponenziale, nel \textbf{Punto 5.3} vedremo il trucco geniale (usando proprio gli integrali di Grassmann della Parte A!) per portarlo dentro l'esponente sotto forma di \textbf{campi fantasma (ghost)} e ricaveremo il \textbf{propagatore del gluone}. Vuoi procedere con il \textbf{Punto 5.3}?

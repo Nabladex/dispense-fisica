@@ -1,0 +1,512 @@
+\section{3.3 Polarizzazione Vuoto}
+\subsection{Quadro Concettuale Intuitivo: Che cos'è la Polarizzazione del Vuoto?}
+
+In elettrodinamica classica, se immergiamo una carica elettrica positiva dentro un \textbf{mezzo dielettrico} (come l'acqua), le molecole d'acqua si orientano: la parte negativa delle molecole circonda la carica positiva 1. Il risultato è che, guardando la carica da lontano, essa appare \textbf{schermata} (più debole) 1.
+
+In teoria quantistica dei campi (QED), \textbf{il vuoto stesso si comporta come un mezzo dielettrico polarizzabile} 1!
+
+Un fotone che viaggia non è solo un'onda elettromagnetica classica: per brevi istanti (consentiti dal principio di indeterminazione di Heisenberg), esso può fluttuare nel vuoto creando una \textbf{coppia virtuale elettrone-positrone} ($e^+ e^-$), che poi si riannichila ricreando il fotone 1, 2.
+
+Questo diagramma a "bolla" fermionica è il grafico 1PI a due punti del fotone, ed è chiamato \textbf{tensore di polarizzazione del vuoto} o auto-energia del fotone, indicato con $i\Pi^{\mu\nu}(q)$ 2, 3.
+
+\subsection{Risoluzione Integrale del PROBLEMA 8}
+
+Il \textbf{Problema 8} (dal foglio d'esame \textit{Problems and Topics}) guida passo dopo passo attraverso l'intero calcolo a 1-loop in regolarizzazione dimensionale 4.
+
+\textbf{Testo del Problema 8:}
+
+*The one-loop vacuum polarization diagram in $d = 4 - 2\epsilon$ dimensions is given by:*
+
+$$
+i\Pi_2^{\mu\nu}(q) = -(-ie\mu^\epsilon)^2 \int \frac{d^d k}{(2\pi)^d} \frac{\text{Tr}\gamma^\nu (\not{q} + \not{k} + m) \gamma^\mu (\not{k} + m)}{(q + k)^2 - m^2 + i\epsilon} \qquad (12)
+$$
+
+*1. Show that it satisfies the Ward identity $q_\mu \Pi_2^{\mu\nu}(q) = 0$. This implies that $\Pi_2^{\mu\nu}(q) = (q^2 g^{\mu\nu} - q^\mu q^\nu)\Pi_2(q^2)$. Invert the last equality to express $\Pi_2(q^2)$ in terms of $\Pi_2^{\mu\nu}(q)$ and then give its integral expression using (12).*
+
+*2. Calculate $\Pi_2(q^2)$, introducing Feynman parametrization, doing the momentum integration and expanding for small $\epsilon$ keeping the $1/\epsilon$ and constant terms. Give the final answer as an integral over the Feynman parameter $x$.*
+
+*3. Use the on-shell renormalization condition to determine $Z_3 - 1$. Add the counterterm contribution and calculate the renormalized $\Pi_2^R(q^2)$.*
+
+*4. Show that and explain why the branch cut occurs at $q^2 > 4m^2$. Calculate the imaginary part of $\Pi_2^R(q^2)$ for $q^2 > 4m^2$.* 4
+
+\subsection{PUNTO 1: Identità di Ward, Struttura Trasversa e Inversione}
+
+\subsubsection{A. Spiegazione della Formula (12)}
+
+La formula (12) applica direttamente le regole di Feynman di QED nello spazio degli impulsi 2, 5:
+
+\begin{itemize}
+  \item Due vertici di interazione: $(-ie\mu^\epsilon \gamma^\mu)$ e $(-ie\mu^\epsilon \gamma^\nu)$, dove $\mu^\epsilon$ è la scala di massa introdotta affinché la carica $e$ rimanga adimensionale in $d = 4 - 2\epsilon$ dimensioni 2, 6.
+  \item Due propagatori fermionici interni: $\frac{i(\not{q} + \not{k} + m)}{(q+k)^2 - m^2 + i\epsilon}$ e $\frac{i(\not{k} + m)}{k^2 - m^2 + i\epsilon}$ 4, 5.
+  \item Un fattore \textbf{$-1$ globale dovuto al loop chiuso di fermioni} (statistica di Fermi-Dirac) 5, 7.
+  \item La \textbf{traccia sulle matrici gamma} $\text{Tr}\dots$, perché gli indici spinoriali lungo il loop chiuso sono saturati 4, 7.
+\end{itemize}
+
+\subsubsection{B. Dimostrazione dell'Identità di Ward: $q_\mu \Pi_2^{\mu\nu}(q) = 0$}
+
+Contraiamo l'espressione con il quadrimpulso esterno $q_\mu$ 4, 7.
+
+Al numeratore della traccia compare il fattore $q_\mu \gamma^\mu = \not{q}$ 4:
+
+$$
+\not{q}(\not{k} + m) = (\not{q} + \not{k} - m) - (\not{k} - m)(\not{k} + m)
+$$
+
+Sfruttando l'identità fondamentale $(\not{p} - m)(\not{p} + m) = p^2 - m^2$, riscriviamo i due termini:
+
+1.  Il primo pezzo moltiplicato per il propagatore a sinistra:
+2.  $$(\not{q} + \not{k} + m)(\not{q} + \not{k} - m) = (q + k)^2 - m^2$$
+3.  Questo termine cancella esattamente il denominatore $(q + k)^2 - m^2$ 8!
+4.  Il secondo pezzo moltiplicato per il propagatore a destra:
+5.  $$-(\not{k} - m)(\not{k} + m) = -(k^2 - m^2)$$
+6.  Questo termine cancella esattamente il denominatore $k^2 - m^2$ 8!
+
+Sostituendo dentro l'integrale, otteniamo la differenza di due integrali 8:
+
+$$
+q_\mu \Pi_2^{\mu\nu}(q) \propto \int \frac{d^d k}{(2\pi)^d} \left[ \frac{\text{Tr}\gamma^\nu (\not{k} + m)}{k^2 - m^2 + i\epsilon} - \frac{\text{Tr}\gamma^\nu (\not{q} + \not{k} + m)}{(q + k)^2 - m^2 + i\epsilon} \right]
+$$
+
+Nel secondo termine eseguiamo il cambio di variabile di integrazione (shift del momento):
+
+$$
+k' = k + q \implies d^d k' = d^d k
+$$
+
+I due integrali diventano assolutamente identici e \textbf{si cancellano a vicenda} 8:
+
+$$
+q_\mu \Pi_2^{\mu\nu}(q) = 0
+$$
+
+\begin{itemize}
+  \item \textbf{Nota d'esame cruciale}: questo shift di momento è matematicamente lecito e rigoroso \textbf{se e solo se l'integrale è regolarizzato dimensionalmente} 9! Con un cutoff rigido lineare $\Lambda$, la traslazione dell'integrale divergente genererebbe termini di bordo non nulli violando l'invarianza di gauge. La regolarizzazione dimensionale preserva l'invarianza di traslazione e dunque rispetta l'identità di Ward 7, 9.
+\end{itemize}
+
+\subsubsection{C. La Forma Trasversa del Tensore}
+
+Poiché $\Pi_2^{\mu\nu}(q)$ è un tensore simmetrico di secondo rango dipendente solo da $q^\mu$, la condizione di trasversalità $q_\mu \Pi_2^{\mu\nu}(q) = 0$ impone in modo univoco che esso sia proporzionale al \textbf{proiettore trasverso di Lorentz} 7, 10:
+
+$$
+\Pi_2^{\mu\nu}(q) = (q^2 g^{\mu\nu} - q^\mu q^\nu) \Pi_2(q^2)
+$$
+
+dove $\Pi_2(q^2)$ è una funzione scalare adimensionale detta fattore di forma di polarizzazione del vuoto 7.
+
+\begin{itemize}
+  \item \textbf{Perché questo protegge la massa del fotone?}Se contraiamo il propagatore del fotone con questo tensore, per $q^2 \to 0$ la correzione quantistica svanisce come $q^2$ 11, 12. Il polo del fotone rimane rigorosamente in $q^2 = 0$: \textbf{il fotone rimane privo di massa a tutti gli ordini grazie all'invarianza di gauge} 11, 12!
+\end{itemize}
+
+\subsubsection{D. Inversione e Formula Integrale per $\Pi_2(q^2)$}
+
+Per ricavare la funzione scalare $\Pi_2(q^2)$ contraiamo entrambi i membri con il tensore metrico $g_{\mu\nu}$ in $d$ dimensioni 7:
+
+$$
+g_{\mu\nu} \Pi_2^{\mu\nu}(q) = g_{\mu\nu} (q^2 g^{\mu\nu} - q^\mu q^\nu) \Pi_2(q^2)
+$$
+
+Ricordiamo che in $d$ dimensioni la traccia della metrica è la dimensione dello spaziotempo 13:
+
+$$
+g_{\mu\nu} g^{\mu\nu} = d, \qquad g_{\mu\nu} q^\mu q^\nu = q^2
+$$
+
+Quindi:
+
+$$
+g_{\mu\nu} (q^2 g^{\mu\nu} - q^\mu q^\nu) = q^2 d - q^2 = (d - 1) q^2
+$$
+
+Uguagliando i membri:
+
+$$
+g_{\mu\nu} \Pi_2^{\mu\nu}(q) = (d - 1) q^2 \Pi_2(q^2)
+$$
+
+da cui otteniamo l'inversione esatta 7:
+
+$$
+\Pi_2(q^2) = \frac{g_{\mu\nu}\Pi_2^{\mu\nu}(q)}{(d - 1)q^2}
+$$
+
+Sostituendo l'espressione integrale (12) moltiplicata per $g_{\mu\nu}$ 4, 7:
+
+$$
+\Pi_2(q^2) = \frac{i e^2 \mu^{2\epsilon}}{(d - 1)q^2} \int \frac{d^d k}{(2\pi)^d} \frac{\text{Tr}\gamma^\mu (\not{q} + \not{k} + m) \gamma_\mu (\not{k} + m)}{(q + k)^2 - m^2 + i\epsilon}
+$$
+
+\subsection{PUNTO 2: Calcolo Esplicito di $\Pi_2(q^2)$ in $d = 4 - 2\epsilon$}
+
+\subsubsection{Passo 1: Algebra della Traccia in $d$ Dimensioni}
+
+Calcoliamo il numeratore usando le proprietà delle matrici gamma in $d$ dimensioni 13, 14:
+
+\begin{itemize}
+  \item Traccia di un numero dispari di matrici gamma = $0$ 14, 15.
+  \item $\gamma^\mu \gamma_\mu = d$ 13, 14.
+  \item $\gamma^\mu \not{a} \gamma_\mu = -(d - 2)\not{a}$ 13, 14.
+  \item $\text{Tr}\gamma^\mu \gamma^\nu = 4 g^{\mu\nu}$ (convenzione standard delle dispense per $d$ dimensioni) 13, 14, 16.
+\end{itemize}
+
+Sviluppiamo il prodotto dentro la traccia:
+
+$$
+\text{Tr}\gamma^\mu (\not{q} + \not{k} + m) \gamma_\mu (\not{k} + m) = \text{Tr}\gamma^\mu (\not{q} + \not{k})\gamma_\mu \not{k} + m^2 \text{Tr}\gamma^\mu \gamma_\mu
+$$
+
+\begin{itemize}
+  \item Il termine con la massa: $m^2 \text{Tr}d \cdot \mathbb{I} = 4 d m^2$ 14.
+  \item Il termine con i momenti: $\text{Tr}-(d - 2)(\not{q} + \not{k})\not{k} = -(d - 2) \cdot 4 (q\cdot k + k^2)$ 14.
+\end{itemize}
+
+Quindi il numeratore vale 14:
+
+$$
+\text{Numeratore} = 4 d m^2 - 4(d - 2)(k^2 + k\cdot q)
+$$
+
+\subsubsection{Passo 2: Parametrizzazione di Feynman}
+
+Uniamo i due denominatori usando l'identità dei parametri di Feynman 14, 17:
+
+$$
+\frac{1}{A B} = \int_0^1 dx \, \frac{1}{x A + (1 - x)B^2}
+$$
+
+con $A = (q + k)^2 - m^2 + i\epsilon$ e $B = k^2 - m^2 + i\epsilon$ 14.
+
+Il denominatore combinato diventa 14:
+
+$$
+x(q + k)^2 - m^2 + (1 - x)k^2 - m^2 + i\epsilon = k^2 + 2x k\cdot q + x q^2 - m^2 + i\epsilon
+$$
+
+Completiamo il quadrato rispetto a $k$ ponendo $k' = k + x q$ 14:
+
+$$
+= (k + x q)^2 + x(1 - x)q^2 - m^2 + i\epsilon \equiv k'^2 - \Delta + i\epsilon
+$$
+
+dove definiamo la scala cinematica fondamentale $\Delta$ 14:
+
+$$
+\Delta \equiv m^2 - x(1 - x)q^2
+$$
+
+\subsubsection{Passo 3: Shift dell'Impulso di Loop}
+
+Trasliamo la variabile di integrazione: $k \to k - x q$ 14.
+
+Il denominatore diventa $k^2 - \Delta + i\epsilon^2$ 14.
+
+Nel numeratore sostituiamo $k \to k - x q$ 14:
+
+$$
+k^2 + k\cdot q \longrightarrow (k - x q)^2 + (k - x q)\cdot q = k^2 - 2x k\cdot q + x^2 q^2 + k\cdot q - x q^2
+$$
+
+I termini lineari in $k$ sono dispari e si annullano per simmetria sotto $\int d^d k$ 14, 18.
+
+Sopravvivono solo i termini pari 18:
+
+$$
+k^2 + x^2 q^2 - x q^2 = k^2 - x(1 - x)q^2
+$$
+
+Il numeratore integrato diventa quindi 18:
+
+$$
+\text{Numeratore} = 4 d m^2 + 4(d - 2)x(1 - x)q^2 - 4(d - 2)k^2
+$$
+
+Sostituendo dentro $\Pi_2(q^2)$ 18:
+
+$$
+\Pi_2(q^2) = \frac{4ie^2\mu^{2\epsilon}}{(d - 1)q^2} \int_0^1 dx \int \frac{d^d k}{(2\pi)^d} \frac{d m^2 + (d - 2)x(1 - x)q^2 - (d - 2)k^2}{(k^2 - \Delta + i\epsilon)^2}
+$$
+
+\subsubsection{Passo 4: Integrazione nel Continuo in $d$ Dimensioni}
+
+Gli integrali su $d^d k$ si risolvono tramite \textbf{rotazione di Wick} allo spazio euclideo ($k^0 = i k_E^0$, $k^2 = -k_E^2$) e integrazione in coordinate sferiche a $d$ dimensioni 18-23:
+
+1.  $\int \frac{d^d k}{(2\pi)^d} \frac{1}{(k^2 - \Delta + i\epsilon)^2} = \frac{i}{(4\pi)^{d/2}} \frac{\Gamma(2 - d/2)}{(\Delta - i\epsilon)^{2 - d/2}}$ 22, 23
+2.  $\int \frac{d^d k}{(2\pi)^d} \frac{k^2}{(k^2 - \Delta + i\epsilon)^2} = -\frac{i}{(4\pi)^{d/2}} \frac{d}{2} \frac{\Gamma(1 - d/2)}{(\Delta - i\epsilon)^{1 - d/2}} = -\frac{i}{(4\pi)^{d/2}} \frac{d}{2} \frac{\Gamma(2 - d/2)}{1 - d/2} (\Delta - i\epsilon)^{2 - d/2}$ 23
+
+Sostituendo queste due formule dentro l'espressione:
+
+Il termine con $k^2$ genera a numeratore 23:
+
+$$
+-(d - 2) \cdot \left[-\frac{d}{2} \frac{\Gamma(2 - d/2)}{1 - d/2} \Delta \right] = -d \, \Gamma(2 - d/2) \Delta = -d \, \Gamma(2 - d/2)m^2 - x(1 - x)q^2
+$$
+
+Sommando questo termine al termine $d m^2$ già presente 23, 24:
+
+$$
+d m^2 - d m^2 + d x(1 - x)q^2 + (d - 2)x(1 - x)q^2 = 2(d - 1)x(1 - x)q^2
+$$
+
+I termini con la massa $m^2$ \textbf{si cancellano identicamente} 23, 24!
+
+Rimane semplicemente:
+
+$$
+2(d - 1) x(1 - x) q^2 \Gamma(2 - d/2)
+$$
+
+Guarda la bellezza algebrica di questo risultato:
+
+Il fattore $(d - 1) q^2$ al numeratore \textbf{cancella esattamente il fattore $(d - 1) q^2$ al denominatore} 24!
+
+L'integrale si riduce all'espressione compatta esatta delle dispense (\textit{pag. 74}) 24:
+
+$$
+\Pi_2(q^2) = -\frac{2\alpha}{\pi} \mu^{2\epsilon} \frac{\Gamma(2 - d/2)}{(4\pi)^{1 - d/2}} \int_0^1 dx \, x(1 - x) (\Delta - i\epsilon)^{d/2 - 2}
+$$
+
+dove abbiamo usato $\alpha = \frac{e^2}{4\pi}$ 20, 24.
+
+Ponendo $d = 4 - 2\epsilon$, abbiamo $2 - d/2 = \epsilon$ 24, 25:
+
+$$
+\Pi_2(q^2) = -\frac{2\alpha}{\pi} \Gamma(\epsilon) \int_0^1 dx \, x(1 - x) \left( \frac{4\pi\mu^2}{\Delta - i\epsilon} \right)^\epsilon
+$$
+
+\subsubsection{Passo 5: Sviluppo in Serie per Piccoli $\epsilon$ ($\epsilon \to 0$)}
+
+Espandiamo le funzioni speciali attorno a $\epsilon = 0$ 22, 24:
+
+\begin{itemize}
+  \item $\Gamma(\epsilon) = \frac{1}{\epsilon} - \gamma_E + \mathcal{O}(\epsilon)$ 22, 24
+  \item $A^\epsilon = e^{\epsilon \ln A} = 1 + \epsilon \ln A + \mathcal{O}(\epsilon^2)$ 22, 24
+\end{itemize}
+
+Moltiplicando i due termini:
+
+$$
+\Gamma(\epsilon) \left( \frac{4\pi\mu^2}{\Delta - i\epsilon} \right)^\epsilon = \left( \frac{1}{\epsilon} - \gamma_E \right) \left[1 + \epsilon \ln\left(\frac{4\pi\mu^2}{\Delta - i\epsilon}\right) \right] = \frac{1}{\epsilon} + \ln\left( \frac{4\pi e^{-\gamma_E} \mu^2}{\Delta - i\epsilon} \right) + \mathcal{O}(\epsilon)
+$$
+
+Definendo come da convenzione standard delle dispense la scala MS $\tilde{\mu}^2 \equiv 4\pi e^{-\gamma_E} \mu^2$ 22, 24:
+
+$$
+= \frac{1}{\epsilon} + \ln\left( \frac{\tilde{\mu}^2}{\Delta - i\epsilon} \right)
+$$
+
+Poiché $\int_0^1 dx \, x(1 - x) = \left[\frac{x^2}{2} - \frac{x^3}{3} \right]_0^1 = \frac{1}{6}$, il polo $1/\epsilon$ integrato dà:
+
+$$
+-\frac{2\alpha}{\pi} \frac{1}{\epsilon} \left(\frac{1}{6}\right) = -\frac{\alpha}{3\pi\epsilon}
+$$
+
+Otteniamo la risposta richiesta al \textbf{Punto 2 del Problema 8} 4, 24:
+
+$$
+\Pi_2(q^2) = -\frac{\alpha}{\pi} \left[\frac{1}{3\epsilon} + 2 \int_0^1 dx \, x(1 - x) \ln\left( \frac{\tilde{\mu}^2}{m^2 - x(1 - x)q^2 - i\epsilon} \right) \right]
+$$
+
+\subsection{PUNTO 3: Condizione On-Shell, Controtermine $Z_3$ e $\Pi_2^R(q^2)$}
+
+\subsubsection{A. La Condizione di Rinormalizzazione On-Shell}
+
+Il propagatore completo del fotone risommato a tutti gli ordini è 10:
+
+$$
+D_{\mu\nu}(q) = \frac{-i g_{\mu\nu}}{q^2 1 - \Pi^R(q^2)}
+$$
+
+Nello \textbf{schema On-Shell}, richiediamo che per un fotone reale sul guscio di massa ($q^2 \to 0$), il propagatore abbia polo in $q^2 = 0$ con residuo esattamente uguale al propagatore libero standard $-i g_{\mu\nu}$ 12:
+
+$$
+\Pi^R(q^2 = 0) = 0
+$$
+
+A livello di 1-loop, includendo il diagramma del controtermine generato da $\mathcal{L}*{\text{c.t.}} \supset -\frac{1}{4}(Z_3 - 1)F_{\mu\nu}F^{\mu\nu}$ (che ha regola di Feynman $-i(Z_3 - 1)(q^2 g^{\mu\nu} - q^\mu q^\nu)$) 3, 12, 26, 27:
+
+$$
+\Pi_2^R(q^2) = \Pi_2(q^2) - (Z_3 - 1)
+$$
+
+Imponendo la condizione on-shell $\Pi_2^R(0) = 0$ 12, 28:
+
+$$
+Z_3 - 1 = \Pi_2(0)
+$$
+
+\subsubsection{B. Calcolo del Controtermine $Z_3 - 1$}
+
+Valutiamo $\Pi_2(q^2)$ in $q^2 = 0$ (dove $\Delta = m^2$) 24:
+
+$$
+\Pi_2(0) = -\frac{\alpha}{\pi} \left[\frac{1}{3\epsilon} + 2 \ln\left(\frac{\tilde{\mu}^2}{m^2}\right) \underbrace{\int_0^1 dx \, x(1 - x)}_{1/6} \right] = -\frac{\alpha}{3\pi} \left[\frac{1}{\epsilon} + \ln\left( \frac{\tilde{\mu}^2}{m^2} \right) \right]
+$$
+
+Quindi il controtermine di rinormalizzazione della funzione d'onda del fotone vale 24, 29:
+
+$$
+Z_3 - 1 = -\frac{\alpha}{3\pi} \left[\frac{1}{\epsilon} + \ln\left( \frac{\tilde{\mu}^2}{m^2} \right) \right]
+$$
+
+\subsubsection{C. La Polarizzazione del Vuoto Rinormalizzata $\Pi_2^R(q^2)$}
+
+Sottraendo il controtermine:
+
+$$
+\Pi_2^R(q^2) = \Pi_2(q^2) - \Pi_2(0)
+$$
+
+Il polo divergente $\frac{1}{3\epsilon}$ e la dipendenza dalla scala arbitraria $\tilde{\mu}^2$ \textbf{si cancellano in modo esatto e perfetto} 29!
+
+Rimane l'espressione finita e fisica 29:
+
+$$
+\Pi_2^R(q^2) = -\frac{2\alpha}{\pi} \int_0^1 dx \, x(1 - x) \ln\left( \frac{m^2}{m^2 - x(1 - x)q^2 - i\epsilon} \right)
+$$
+
+Questa funzione è completamente finita, indipendente dal regolatore $\epsilon$ e rispetta manifestamente $\Pi_2^R(0) = 0$ 29.
+
+\subsection{PUNTO 4: Taglio di Ramo a $q^2 > 4m^2$ e Calcolo della Parte Immaginaria}
+
+\subsubsection{A. Perché il Taglio di Ramo si verifica a $q^2 > 4m^2$?}
+
+Analizziamo l'argomento del logaritmo in $\Pi_2^R(q^2)$:
+
+$$
+\Delta(x, q^2) = m^2 - x(1 - x)q^2
+$$
+
+La funzione quadratica $f(x) = x(1 - x)$ è una parabola con concavità verso il basso nell'intervallo $x \in 30$, che assume il suo valore massimo al centro, in $x = 1/2$:
+
+$$
+\max_{x \in 30} x(1 - x) = \frac{1}{2}\left(1 - \frac{1}{2}\right) = \frac{1}{4}
+$$
+
+\begin{itemize}
+  \item \textbf{Se $q^2 < 0$ (fotone space-like, come nello scattering $e^- p \to e^- p$)}:$-x(1 - x)q^2 > 0 \implies \Delta > m^2 > 0$. L'argomento del logaritmo è sempre strettamente positivo. $\Pi_2^R(q^2)$ è puramente reale 31.
+  \item \textbf{Se $0 \le q^2 < 4m^2$}:Il valore minimo di $\Delta$ è $\Delta_{\min} = m^2 - \frac{q^2}{4} > m^2 - \frac{4m^2}{4} = 0$. $\Delta$ rimane strettamente positivo per ogni $x \in 30$. La funzione resta reale 29, 31.
+  \item \textbf{Se $q^2 > 4m^2$ (fotone time-like ad alta energia, come nei collisori $e^+ e^-$)} 29, 32:Il termine $x(1 - x)q^2$ supera $m^2$ per una certa regione di $x$ attorno a $1/2$!In tale intervallo, $\Delta$ diventa \textbf{negativo} 32.
+\end{itemize}
+
+Il punto $q^2 = 4m^2$ è il punto di diramazione (branch point) da cui si estende un \textbf{taglio di ramo (branch cut)} lungo l'asse reale positivo $(4m^2, +\infty)$ 29, 33.
+
+\begin{itemize}
+  \item \textbf{Significato Fisico Profondo (Unitarietà e Teorema Ottico)}:$q^2$ è l'energia invariante al quadrato trasportata dal fotone virtuale.Due particelle reali (un elettrone e un positrone, ciascuno di massa $m$) hanno un'energia di riposo minima pari a $2m$ nel loro centro di massa, corrispondente a un quadrato dell'energia pari a $(2m)^2 = 4m^2$.Quando $q^2 > 4m^2$, l'energia del fotone è sufficiente per \textbf{produrre una vera coppia elettrone-positrone fisica e reale nello stato finale} 29, 34!Le particelle nel loop possono andare "on-shell" contemporaneamente. L'acquisizione di una parte immaginaria è la firma matematica dell'apertura di un canale di decadimento reale (Teorema Ottico: $\text{Im}\mathcal{M} \propto \sigma_{\text{tot}}$).
+\end{itemize}
+
+\subsubsection{B. Calcolo Esplicito della Parte Immaginaria}
+
+Determiniamo i punti in cui $\Delta = 0$, cioè $x(1 - x)q^2 = m^2 \implies x^2 - x + \frac{m^2}{q^2} = 0$:
+
+$$
+x_\pm = \frac{1 \pm \sqrt{1 - \frac{4m^2}{q^2}}}{2}
+$$
+
+Per $x \in (x_-, x_+)$, si ha $\Delta < 0$ 32.
+
+Tenendo conto della prescrizione $+i\epsilon$ nel propagatore, l'argomento del logaritmo si trova appena sotto l'asse reale negativo 32, 34, 35:
+
+$$
+\ln(\Delta - i\epsilon) = \ln(-|\Delta| - i\epsilon) = \ln|\Delta| - i\pi
+$$
+
+Il logaritmo salta di un valore immaginario puro costante: $-i\pi$ 32, 34, 35!
+
+Poiché nella formula di $\Pi_2^R(q^2)$ il logaritmo compare come $\ln\left(\frac{m^2}{\Delta - i\epsilon}\right) = \ln(m^2) - \ln(\Delta - i\epsilon)$, la sua parte immaginaria è 29:
+
+$$
+\text{Im}\left[-\ln(\Delta - i\epsilon) \right] = -(-i\pi) = +i\pi
+$$
+
+Integrando sull'intervallo $(x_-, x_+)$ in cui $\Delta < 0$ 32:
+
+$$
+\text{Im}\Pi_2^R(q^2) = -\frac{2\alpha}{\pi} (-\pi) \int_{x_-}^{x_+} dx \, x(1 - x) = 2\alpha \int_{x_-}^{x_+} dx \, x(1 - x)
+$$
+
+Eseguiamo l'integrale definito:
+
+Poniamo il cambio di variabile simmetrico rispetto al centro: $x = \frac{1}{2} + y$, con $y \in -\beta/2, \beta/2$, dove definiamo la velocità relativistica delle particelle prodotte:
+
+$$
+\beta \equiv \sqrt{1 - \frac{4m^2}{q^2}}
+$$
+
+Allora $x(1 - x) = \left(\frac{1}{2} + y\right)\left(\frac{1}{2} - y\right) = \frac{1}{4} - y^2$.
+
+L'integrale diventa:
+
+$$
+\int_{-\beta/2}^{\beta/2} dy \left( \frac{1}{4} - y^2 \right) = 2 \left[\frac{y}{4} - \frac{y^3}{3} \right]_0^{\beta/2} = 2 \left( \frac{\beta}{8} - \frac{\beta^3}{24} \right) = \frac{\beta}{4} \left( 1 - \frac{\beta^2}{3} \right)
+$$
+
+Sostituendo $\beta^2 = 1 - \frac{4m^2}{q^2}$:
+
+$$
+1 - \frac{\beta^2}{3} = 1 - \frac{1}{3} + \frac{4m^2}{3q^2} = \frac{2}{3} + \frac{4m^2}{3q^2} = \frac{2}{3}\left( 1 + \frac{2m^2}{q^2} \right)
+$$
+
+Moltiplicando per $\frac{\beta}{4}$ e per il fattore pre-integrale $2\alpha$:
+
+$$
+\text{Im}\Pi_2^R(q^2) = 2\alpha \cdot \frac{\beta}{4} \cdot \frac{2}{3}\left( 1 + \frac{2m^2}{q^2} \right) = \frac{\alpha}{3} \beta \left( 1 + \frac{2m^2}{q^2} \right)
+$$
+
+Ovvero, in termini espliciti di $q^2$ e $m$:
+
+$$
+\text{Im}\Pi_2^R(q^2) = \frac{\alpha}{3} \sqrt{1 - \frac{4m^2}{q^2}} \left( 1 + \frac{2m^2}{q^2} \right) \Theta(q^2 - 4m^2)
+$$
+
+Questo conclude in modo esatto, rigoroso ed elegante tutti i quattro punti del Problema 8.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}\begin{verbatim}
+========================================================================================
+
+             POLARIZZAZIONE DEL VUOTO A 1-LOOP IN QED (PROBLEMA 8)
+
+========================================================================================
+
+
+
+1\. IDENTITÀ DI WARD E TRASVERSALITÀ
+
+   q_μ Π₂^{μν}(q) = 0   ===>   Π₂^{μν}(q) = (q² g^{μν} - q^μ q^ν) Π₂(q²)
+
+   - Inversione:  Π₂(q²) = [ g_{μν} Π₂^{μν}(q) ] / [ (d - 1) q² ]
+
+
+
+2\. REGOLARIZZAZIONE DIMENSIONALE (d = 4 - 2ε)
+
+   - Feynman parameter: Δ = m² - x(1 - x)q²
+
+   - Integrazione loop: i termini m² si cancellano e il fattore (d - 1)q² si elide!
+
+   - Espansione per ε ---> 0:
+
+     Π₂(q²) = - (α / π) [ 1 / (3ε) + 2 ∫₀¹ dx x(1 - x) ln( μ-tilde² / (m² - x(1 - x)q² - iε) ) ]
+
+
+
+3\. RINORMALIZZAZIONE ON-SHELL (q² = 0)
+
+   - Condizione fisica: Π₂^R(0) = 0  ===>  Z₃ - 1 = Π₂(0) = - (α / 3π) [ 1/ε + ln(μ-tilde² / m²) ]
+
+   - Risultato finito:
+
+     Π₂^R(q²) = - (2α / π) ∫₀¹ dx x(1 - x) ln( m² / [m² - x(1 - x)q² - iε] )
+
+
+
+4\. TAGLIO DI RAMO A q² > 4m² (TEOREMA OTTICO)
+
+   - Soglia cinematica: produzione reale della coppia e⁺e⁻ (soglia a 2m, q² > 4m²).
+
+   - Per q² > 4m², Δ diventa negativo nell'intervallo (x₋, x₊): ln(Δ - iε) = ln|Δ| - iπ.
+
+   - Parte Immaginaria:
+
+     Im Π₂^R(q²) = (α / 3) √(1 - 4m²/q²) (1 + 2m²/q²) Θ(q² - 4m²)
+
+========================================================================================
+\end{verbatim}

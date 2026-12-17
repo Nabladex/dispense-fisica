@@ -1,0 +1,264 @@
+\section{3.7 Rinormalizzazione QED}
+\subsection{Quadro Concettuale Intuitivo: Che cos'è la Rinormalizzabilità?}
+
+Fino a questo momento abbiamo calcolato tre specifici diagrammi a 1-loop in QED:
+
+1.  L'auto-energia dell'elettrone $\Sigma_2(p)$ (risolta con il controtermine di massa $\delta m$ e della funzione d'onda $Z_2$).
+2.  La polarizzazione del vuoto $\Pi_2(q^2)$ (risolta con il controtermine del fotone $Z_3$).
+3.  La correzione al vertice $\Lambda_\mu$ (risolta con il controtermine del vertice $Z_1$, dove abbiamo scoperto che $Z_1 = Z_2$).
+
+Ora sorge una domanda fondamentale: \textbf{Cosa succede se andiamo a 2-loop, 3-loop, o a ordini arbitrari?}
+
+Incontreremo nuovi tipi di infiniti selvaggi che richiedono di aggiungere all'infinito nuovi controtermini e nuovi parametri non misurabili nella Lagrangiana?
+
+\begin{itemize}
+  \item Se a ogni ordine di perturbazione spuntassero nuove divergenze che richiedono nuovi parametri arbitrari, la teoria perderebbe qualsiasi potere predittivo (teoria \textbf{non rinormalizzabile}).
+  \item Se invece tutte le possibili divergenze a tutti gli ordini possono essere assorbite \textbf{sempre e solo nella ridefinizione del numero finito di parametri già presenti nella Lagrangiana} ($m$, $e$ e i riscalamenti dei campi), la teoria si dice \textbf{rinormalizzabile}.
+\end{itemize}
+
+Lo strumento matematico per stabilire se una teoria quantistica dei campi è rinormalizzabile si chiama \textbf{conteggio delle potenze (Power Counting)} e si basa sul calcolo del \textbf{grado superficiale di divergenza $S$} 1-3.
+
+\subsection{1. Definizione e Derivazione del Grado Superficiale di Divergenza $S$}
+
+Consideriamo un generico diagramma di Feynman a $L$ loop in QED con 3:
+
+\begin{itemize}
+  \item $L$: numero di loop (integrali sui momenti interni non vincolati $\int d^4k$) 3.
+  \item $P_e$: numero di propagatori interni dell'elettrone 3.
+  \item $P_\gamma$: numero di propagatori interni del fotone 3.
+  \item $V$: numero di vertici di interazione 4.
+  \item $N_e$: numero di linee esterne di elettroni/positroni 4.
+  \item $N_\gamma$: numero di linee esterne di fotoni 4.
+\end{itemize}
+
+\subsubsection{L'Idea Fisica Intuitiva: Contare le potenze di $k$}
+
+A energie infinitamente alte ($k \to \infty$):
+
+\begin{itemize}
+  \item Ogni loop porta un integrale quadridimensionale: $d^4k \sim k^4$ (quindi $+4$ potenze di momento al numeratore) 3.
+  \item Ogni propagatore fermionico interno vale $\frac{i}{\not{k} - m} \sim \frac{1}{k}$ (quindi porta $-1$ potenza di momento al denominatore) 3.
+  \item Ogni propagatore fotonico interno vale $\frac{-i}{k^2} \sim \frac{1}{k^2}$ (quindi porta $-2$ potenze di momento al denominatore) 3.
+  \item I vertici di QED ($-ie\gamma^\mu$) non contengono derivate, quindi portano $0$ potenze di momento.
+\end{itemize}
+
+Il \textbf{grado superficiale di divergenza $S$} è semplicemente la differenza tra il numero di potenze di momento a numeratore e quelle a denominatore 3:
+
+$S = 4L - P_e - 2P_\gamma$ 3
+
+Cosa ci aspettiamo in base al valore di $S$? Se tagliamo l'integrale con un cutoff ultravioletto $\Lambda$ 3:
+
+\begin{itemize}
+  \item Se $S > 0$: il diagramma diverge come una potenza $\Lambda^S$ (divergenza quadratica se $S=2$, lineare se $S=1$) 3.
+  \item Se $S = 0$: il diagramma diverge logaritmicamente come $\ln \Lambda$ 3.
+  \item Se $S < 0$: il diagramma è superficialmente \textbf{convergente} (finito) 3.
+\end{itemize}
+
+\subsection{2. Eliminazione delle Linee Interne: La Formula Topologica}
+
+Calcolare $S$ contando i loop e i propagatori interni non è pratico perché $L, P_e, P_\gamma$ crescono vertiginosamente a ordini perturbativi alti 4. Vogliamo esprimere $S$ in funzione \textbf{esclusivamente delle linee esterne} ($N_e$ e $N_\gamma$), che definiscono il processo fisico 4!
+
+Per farlo, usiamo tre relazioni topologiche esatte dei grafi di Feynman 4:
+
+1.  \textbf{Numero di Loop e Conservazione dell'Impulso}:
+2.  Ogni propagatore interno porta un impulso arbitrario ($P_e + P_\gamma$), ma a ogni vertice c'è una delta di Dirac di conservazione del quadrimpulso. Una combinazione globale di delta esprime la conservazione dell'impulso totale esterno. Dunque il numero di integrali indipendenti sui loop è dato da 4:
+3.  $L = P_e + P_\gamma - V + 1$ 4
+4.  \textbf{Bilancio delle Linee Fotoniche ai Vertici}:
+5.  Ogni vertice di QED ha esattamente 1 gamba di fotone. Se sommiamo su tutti i $V$ vertici, ogni linea fotonica interna $P_\gamma$ tocca 2 vertici, mentre ogni linea fotonica esterna $N_\gamma$ tocca 1 solo vertice 4:
+6.  $V = 2P_\gamma + N_\gamma \implies 2P_\gamma = V - N_\gamma$ 4
+7.  \textbf{Bilancio delle Linee Fermioniche ai Vertici}:
+8.  Ogni vertice di QED ha esattamente 2 linee fermioniche (una entrante e una uscente). Ogni linea interna $P_e$ tocca 2 vertici, mentre ogni linea esterna $N_e$ tocca 1 vertice 4:
+9.  $2V = 2P_e + N_e \implies P_e = V - \frac{N_e}{2}$ 4
+
+\subsubsection{Sostituzione Algebrica}
+
+Sostituamo la prima relazione ($L = P_e + P_\gamma - V + 1$) nella definizione di $S$ 4:
+
+$S = 4(P_e + P_\gamma - V + 1) - P_e - 2P_\gamma = 3P_e + 2P_\gamma - 4V + 4$ 4
+
+Ora sostituiamo le espressioni per $P_e$ e $2P_\gamma$ 4:
+
+$S = 3\left( V - \frac{N_e}{2} \right) + (V - N_\gamma) - 4V + 4$ 4
+
+$= 3V - \frac{3}{2}N_e + V - N_\gamma - 4V + 4$
+
+I termini contenenti il numero di vertici $V$ \textbf{si cancellano in modo identico} 4:
+
+$3V + V - 4V = 0$ 4
+
+Otteniamo la celebre formula delle dispense (\textit{Sezione II.20, pag. 84}):
+
+$S = 4 - N_\gamma - \frac{3}{2}N_e$ 4
+
+\subsection{3. La Conseguenza Fisica Fondamentale: Perché la QED è Rinormalizzabile?}
+
+Guardiamo questa formula:
+
+$S = 4 - N_\gamma - \frac{3}{2}N_e$ 4
+
+\begin{itemize}
+  \item \textbf{Il numero di vertici $V$ è completamente scomparso!} 4Questo accade perché lo spaziotempo ha $d=4$ dimensioni e l'accoppiamento $e$ è adimensionale 4, 5. Significa che il grado di divergenza di un processo \textbf{non peggiora man mano che andiamo a ordini perturbativi più alti (più vertici e più loop)} 4!
+  \item \textbf{$S$ decresce rapidamente all'aumentare delle particelle esterne}:Ogni fotone esterno in più sottrae $1$ a $S$.Ogni fermione esterno in più sottrae $3/2$ a $S$ 4.Non appena aggiungiamo linee esterne, $S$ diventa irrimediabilmente \textbf{negativo}, rendendo tutti i diagrammi a molti corpi convergenti e finiti 4, 6!
+\end{itemize}
+
+Esistono \textbf{soltanto 7 combinazioni possibili di diagrammi 1PI} con $S \ge 0$ in tutta la QED 6:
+
+Caso,Linee Esterne,Valore di $S$,Nome del Diagramma,Divergenza Nominale
+
+(a),"$N_e = 0, N_\gamma = 0$",$S = 4$,Bolle di vuoto (Vacuum energy),Quartica ($\Lambda^4$)
+
+(b),"$N_e = 0, N_\gamma = 1$",$S = 3$,Tadpole a 1 fotone,Cubica ($\Lambda^3$)
+
+(c),"$N_e = 0, N_\gamma = 2$",$S = 2$,Polarizzazione del vuoto $\Pi^{\mu\nu}$,Quadratica ($\Lambda^2$)
+
+(d),"$N_e = 2, N_\gamma = 0$",$S = 1$,Auto-energia dell'elettrone $\Sigma(p)$,Lineare ($\Lambda$)
+
+(e),"$N_e = 0, N_\gamma = 3$",$S = 1$,Vertice a 3 fotoni,Lineare ($\Lambda$)
+
+(f),"$N_e = 2, N_\gamma = 1$",$S = 0$,Vertice $\Lambda^\mu$,Logaritmica ($\ln \Lambda$)
+
+(g),"$N_e = 0, N_\gamma = 4$",$S = 0$,Scattering fotone-fotone ($4\gamma$),Logaritmica ($\ln \Lambda$)
+
+Qualsiasi altro diagramma ha $S < 0$ ed è finito (ad esempio lo scattering elettrone-elettrone a 4 fermioni ha $N_e = 4 \implies S = 4 - 0 - 6 = -2 < 0$)!
+
+\subsection{4. Il Ruolo delle Simmetrie: Come Cancellano o Abbassano le Divergenze}
+
+Il grado superficiale $S$ sovrastima enormemente le divergenze reali perché fa un calcolo puramente dimensionale, ignorando le simmetrie della teoria (invarianza di Lorentz, invarianza di gauge e parità di carica $C$) 3.
+
+Vediamo come le simmetrie agiscono su ciascuno dei 7 casi 6:
+
+\subsubsection{1. Caso (a): Bolle di vuoto ($S=4$)}
+
+Sono diagrammi chiusi senza particelle esterne. Corrispondono all'energia dello stato di vuoto $\langle \Omega | \Omega \rangle$. Nella teoria della matrice $S$, i diagrammi sconnessi di vuoto si fattorizzano e si cancellano completamente nel rapporto di normalizzazione 6, 7. Non hanno alcun effetto misurabile in teoria quantistica dei campi (hanno effetto solo in gravità classica sotto forma di costante cosmologica) 6.
+
+\subsubsection{2. Casi (b) ed (e): Tadpole ($S=3$) e Triangolo a 3 fotoni ($S=1$)}
+
+\begin{itemize}
+  \item Il tadpole a 1 fotone ($N_\gamma=1$) si annulla per invarianza sotto rotazioni di Lorentz (l'integrale su $\ell^\mu$ è dispari) 6, 8.
+  \item Entrambi i diagrammi hanno un numero \textbf{dispari} di fotoni esterni ($N_\gamma = 1, 3$). Come abbiamo dimostrato nel \textbf{Problema 9}, per il \textbf{Teorema di Furry} (simmetria di coniugazione di carica $C$), \textbf{questi diagrammi si annullano identicamente a zero} 6, 9!
+  \item Dunque: nessuna divergenza 6.
+\end{itemize}
+
+\subsubsection{3. Caso (c): Polarizzazione del vuoto ($S=2$)}
+
+Nominalmente l'integrale parrebbe divergere quadraticamente ($\Lambda^2$).Tuttavia, l'\textbf{invarianza di gauge} impone l'identità di Ward $q_\mu \Pi^{\mu\nu}(q) = 0$, che costringe il tensore ad avere la forma trasversa 3, 10:
+
+$\Pi^{\mu\nu}(q) = (q^2 g^{\mu\nu} - q^\mu q^\nu) \Pi(q^2)$ 10
+
+L'estrazione di questo fattore $q^2$ tira fuori due potenze di momento esterno dall'integrale 10!Di conseguenza, il grado effettivo di divergenza scende da quadratico a logaritmico:
+
+$S_{\text{eff}} = 2 - 2 = 0$La polarizzazione del vuoto diverge solo \textbf{logaritmicamente} ed è assorbita dal controtermine $Z_3 - 1$ 6, 10, 11!
+
+\subsubsection{4. Caso (d): Auto-energia dell'elettrone ($S=1$)}
+
+Nominalmente parrebbe divergere linearmente ($\Lambda$).Ma per invarianza di Lorentz e parità, l'auto-energia si decompone come 6, 12:
+
+$\Sigma(p) = A(p^2)\not{p} + B(p^2)m$ 12
+
+I termini a numeratore lineari nell'impulso di loop cadono per simmetria sferica, e nel limite in cui la massa nuda va a zero ($m \to 0$), la simmetria chirale impedisce a $\Sigma(p)$ di sviluppare un termine costante indipendente da $\not{p}$ 12, 13.Anche qui il grado effettivo scende a logaritmico:
+
+$S_{\text{eff}} = 0$L'auto-energia diverge solo \textbf{logaritmicamente} ed è assorbita dai controtermini $\delta m$ e $Z_2 - 1$ 6, 14, 15!
+
+\subsubsection{5. Caso (f): Correzione al Vertice ($S=0$)}
+
+Diverge logaritmicamente ed è assorbita dal controtermine $Z_1 - 1$ 6, 16.E sappiamo che grazie all'identità di Ward vale $Z_1 = Z_2$, quindi non introduce nemmeno un parametro nuovo indipendente 17, 18!
+
+\subsubsection{6. Caso (g): Scattering Luce-Luce ($N_\gamma = 4, N_e = 0$, $S=0$)}
+
+Questo è il caso più affascinante (trattato dettagliatamente alle pagg. 84–85 delle dispense) 2, 6, 19!
+
+Nominalmente $S = 4 - 4 = 0$, quindi sembrerebbe divergere logaritmicamente ($\ln \Lambda$) 6, 19. Se così fosse, dovremmo inventare un'interazione a 4 fotoni diretta $\lambda (A_\mu A^\mu)^2$ nella Lagrangiana classica per assorbire l'infinito, rompendo la teoria 2!
+
+Cosa succede in realtà?
+
+L'ampiezza a 4 fotoni è un tensore a 4 indici $V^{\mu\nu\rho\sigma}(k_1, k_2, k_3, k_4)$ 19.
+
+L'\textbf{identità di Ward} impone che contraendo con il momento di qualunque fotone esterno, l'ampiezza si annulli identicamente 19, 20:
+
+$k_{1\mu} V^{\mu\nu\rho\sigma} = 0, \quad k_{2\nu} V^{\mu\nu\rho\sigma} = 0, \quad \dots$ 19
+
+Questo vincolo impone che, se sviluppiamo l'ampiezza in serie di Taylor per piccoli impulsi esterni $k_i \to 0$, il termine costante di ordine $k^0$, quello di ordine $k^1$, $k^2$ e $k^3$ siano tutti rigorosamente nulli 19!
+
+L'ampiezza deve necessariamente iniziare all'ordine $k^4$ 19:
+
+$V \sim k^4 \left. \frac{d^4 V}{dk^4} \right|_{k=0}$ 19
+
+Ogni derivata rispetto a un impulso esterno aggiunge una potenza di impulso al denominatore dei propagatori nel loop 19:
+
+$\frac{\partial}{\partial k^\mu} \left( \frac{1}{\ell^2 - m^2} \right) \sim \frac{\ell_\mu}{(\ell^2 - m^2)^2} \sim \frac{1}{\ell^3}$ 19, 21
+
+Quindi 4 derivate abbassano il grado superficiale di divergenza di ben 4 unità 21:
+
+$S_{\text{eff}} = S - 4 = 0 - 4 = -4 < 0$ 21
+
+L'ampiezza di scattering luce-luce a 4 fotoni è \textbf{rigorosamente FINITA} 21! Non c'è alcun bisogno di un controtermine a 4 fotoni 21.
+
+\subsection{5. Il Verdetto Finale sulla Rinormalizzabilità della QED}
+
+Mettendo insieme tutto quello che abbiamo trovato:
+
+\begin{itemize}
+  \item Tutti i diagrammi con più particelle esterne hanno $S < 0$ e sono finiti 4, 6.
+  \item L'unico diagramma con $S=0$ a 4 corpi ($4\gamma$) è reso finito dall'invarianza di gauge 6, 19, 21.
+  \item I diagrammi con $N_\gamma$ dispari svaniscono per il Teorema di Furry 6, 9.
+  \item Gli \textbf{unici infiniti reali} di tutta la teoria sono racchiusi in sole tre strutture a due e tre punti 2, 6:
+  \item L'auto-energia dell'elettrone $\Sigma(p) \implies$ assorbita da $\delta m$ e $Z_2$ 14, 22.
+  \item La polarizzazione del vuoto $\Pi(q^2) \implies$ assorbita da $Z_3$ 16, 23.
+  \item Il vertice $\Lambda_\mu \implies$ assorbita da $Z_1$ (con $Z_1 = Z_2$) 16, 17.
+\end{itemize}
+
+\textbf{Conclusione:}
+
+Bastano esattamente le costanti di rinormalizzazione già previste per i parametri liberi della Lagrangiana nuda per assorbire tutte le divergenze a qualsiasi ordine perturbativo 2, 4.\textbf{La QED è una teoria quantistica dei campi a tutti gli effetti RINORMALIZZABILE} 2, 4, 21.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}\begin{verbatim}
+========================================================================================
+
+             GRADO SUPERFICIALE S E RINORMALIZZABILITÀ DELLA QED
+
+========================================================================================
+
+
+
+1\. FORMULA FONDAMENTALE DI POWER COUNTING
+
+   S = 4L - P_e - 2P_γ  ===> Sostituendo le relazioni topologiche:
+
+   S = 4 - N_γ - (3/2) N_e
+
+   - Il numero di vertici V si elide! L'indice di divergenza NON cresce coi loop.
+
+   - S decresce rapidamente all'aumentare delle linee esterne (teoria rinormalizzabile).
+
+
+
+2\. I 7 DIAGRAMMI 1PI CON S ≥ 0 E LE LORO SIMMETRIE
+
+   - Vuoto (S = 4):            Bolle sconnesse, inosservabili (cancellate da ⟨Ω|Ω⟩).
+
+   - Tadpole (S = 3):          Annullato da Lorentz e dal Teorema di Furry.
+
+   - 3 fotoni (S = 1):         Annullato identicamente dal Teorema di Furry (C = -1).
+
+   - Polarizzazione (S = 2):    Abbassato a S_eff = 0 da invarianza di gauge (q_μ Π^μν = 0).
+
+   - Auto-energia (S = 1):     Abbassato a S_eff = 0 da simmetria chirale e Lorentz.
+
+   - Vertice 3 punti (S = 0):   Divergenza logaritmica assorbita da Z₁ (con Z₁ = Z₂).
+
+   - Box a 4 fotoni (S = 0):   Le identità di Ward impongono V \~ k⁴, abbassando
+
+                               S_eff = 0 - 4 = -4 (STRETTAMENTE FINITO!).
+
+
+
+3\. MESSAGGIO CHIAVE PER L'ORALE
+
+   Solo 3 funzioni sono primitivamente divergenti (auto-energia, polarizzazione e vertice).
+
+   Tutti gli infiniti della QED a qualunque ordine a loop sono riassorbiti esattamente
+
+   da 3 soli controtermini: δm, Z₂ e Z₃. La teoria è pienamente predittiva.
+
+========================================================================================
+\end{verbatim}

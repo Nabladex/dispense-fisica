@@ -1,0 +1,387 @@
+\section{3.10 Gruppo Rinormalizzazione}
+\subsection{1. Il Quadro Concettuale: Da dove nasce il Gruppo di Rinormalizzazione?}
+
+Nel punto precedente abbiamo visto che nello schema $\overline{\text{MS}}$ i controtermini cancellano solo i poli divergenti $1/\epsilon$ (e la combinazione finita $\ln 4\pi - \gamma_E$) 1.
+
+Per fare questo, in regolarizzazione dimensionale ($d = 4 - 2\epsilon$) siamo stati costretti a introdurre una \textbf{scala di massa ausiliaria $\mu$} 2, affinché la carica elettrica rimanesse un numero adimensionale:
+
+$$
+e \longrightarrow e\mu^\epsilon
+$$
+
+A questo punto sorge una domanda: \textbf{cos'è esattamente questa scala $\mu$?}
+
+La risposta è netta: \textbf{$\mu$ è un parametro completamente artificiale ed arbitrario} 3!
+
+La natura non sa cosa sia $\mu$. Un osservabile fisico reale misurato in laboratorio (come una sezione d'urto $\sigma$ o la massa fisica dell'elettrone $m_{\text{ph}}$) \textbf{non può e non deve dipendere dalla scelta di $\mu$} 3, 4:
+
+$$
+\frac{d\sigma}{d\ln\mu^2} = 0, \qquad \frac{dm_{\text{ph}}}{d\ln\mu^2} = 0
+$$
+
+Tuttavia, quando calcoliamo un processo a loop nello schema $\overline{\text{MS}}$, nelle nostre formule compaiono esplicitamente i parametri rinormalizzati $\alpha(\mu^2)$, $m(\mu^2)$ e logaritmi del tipo $\ln(\mu^2/s)$ 5-7.
+
+Affinché il risultato fisico finale sia indipendente da $\mu$, \textbf{i parametri della Lagrangiana ($\alpha$ ed $m$) devono necessariamente variare al variare di $\mu$} in modo da compensare esattamente i logaritmi espliciti 3, 6!
+
+Questo è il \textbf{Gruppo di Rinormalizzazione (RG)}:
+
+Lo studio di come i parametri di una teoria quantistica dei campi (accoppiamento e massa) devono "scorrere" (\textit{run}) al variare della scala di energia $\mu$, per garantire che la fisica reale rimanga immutata 6, 8.
+
+\subsection{2. La Funzione $\beta(\alpha)$ e il "Running Coupling" in QED}
+
+Vediamo come si ricava l'equazione del gruppo di rinormalizzazione per la costante di struttura fine $\alpha$ 6, 9.
+
+\subsubsection{A. Derivazione della Funzione $\beta$}
+
+La carica nuda della Lagrangiana originaria $e_B$ (o $\alpha_B = e_B^2/4\pi$) è definita prima di qualsiasi regolarizzazione e, per definizione, \textbf{non sa cosa sia la scala $\mu$} 10, 11:
+
+$$
+\frac{d\alpha_B}{d\ln\mu^2} = 0
+$$
+
+La relazione tra accoppiamento nudo e accoppiamento rinormalizzato nello schema $\overline{\text{MS}}$ in $d = 4 - 2\epsilon$ dimensioni è 9, 11:
+
+$$
+\alpha_B = \mu^{2\epsilon} \frac{Z_1^2}{Z_2^2 Z_3} \alpha
+$$
+
+Poiché per l'identità di Ward-Takahashi sappiamo che a tutti gli ordini vale $Z_1 = Z_2$ 9, 11, 12, la relazione si semplifica notevolmente:
+
+$$
+\alpha_B = \mu^{2\epsilon} \frac{\alpha}{Z_3}
+$$
+
+Prendiamo il logaritmo naturale di entrambi i membri 11:
+
+$$
+\ln \alpha_B = \epsilon \ln\mu^2 + \ln\alpha - \ln Z_3
+$$
+
+Differenziamo rispetto a $\ln\mu^2$ imponendo $d\ln\alpha_B / d\ln\mu^2 = 0$ 11:
+
+$$
+0 = \epsilon + \frac{1}{\alpha}\frac{d\alpha}{d\ln\mu^2} - \frac{d\ln Z_3}{d\ln\mu^2}
+$$
+
+Usando la regola della catena $\frac{d\ln Z_3}{d\ln\mu^2} = \frac{d\ln Z_3}{d\alpha} \frac{d\alpha}{d\ln\mu^2}$ 11:
+
+$$
+\left[\frac{1}{\alpha} - \frac{d\ln Z_3}{d\alpha} \right] \frac{d\alpha}{d\ln\mu^2} = -\epsilon
+$$
+
+Ricordiamo il valore del controtermine $Z_3$ ricavato al Punto 3.3 per la polarizzazione del vuoto a 1-loop nello schema $\overline{\text{MS}}$ 13:
+
+$$
+Z_3 = 1 - \frac{\alpha}{3\pi\epsilon} \implies \ln Z_3 \simeq -\frac{\alpha}{3\pi\epsilon} \implies \frac{d\ln Z_3}{d\alpha} = -\frac{1}{3\pi\epsilon}
+$$
+
+Sostituendo nell'equazione differenziale 11:
+
+$$
+\left[\frac{1}{\alpha} + \frac{1}{3\pi\epsilon} \right] \frac{d\alpha}{d\ln\mu^2} = -\epsilon
+$$
+
+Risolvendo per la derivata sviluppando per piccolo $\alpha$ 11, 14:
+
+$$
+\frac{d\alpha}{d\ln\mu^2} = -\epsilon \alpha \left[1 + \frac{\alpha}{3\pi\epsilon} \right]^{-1} = -\epsilon \alpha \left[1 - \frac{\alpha}{3\pi\epsilon} + \mathcal{O}(\alpha^2) \right] = -\epsilon \alpha + \frac{\alpha^2}{3\pi} + \mathcal{O}(\alpha^3)
+$$
+
+Nel limite fisico in cui rimuoviamo il regolatore dimensionale mandando $\epsilon \to 0$, otteniamo l'\textbf{Equazione del Gruppo di Rinormalizzazione per l'accoppiamento di QED} 6, 14:
+
+$$
+\frac{d\alpha}{d\ln\mu^2} = \frac{\alpha^2}{3\pi} \equiv \beta(\alpha)
+$$
+
+La funzione $\beta(\alpha)$ a 1-loop in QED vale 6, 8:
+
+$$
+\beta(\alpha) = b \alpha^2 \qquad \text{con } b = \frac{1}{3\pi} > 0
+$$
+
+\subsubsection{B. Soluzione dell'Equazione: L'Accoppiamento Efficace Corrente $\alpha(\mu^2)$}
+
+Separando le variabili e integrando tra una scala di riferimento $\mu_0^2$ (ad esempio a basse energie) e una scala generica $\mu^2 = s$ 8:
+
+$$
+\int_{\alpha(\mu_0^2)}^{\alpha(s)} \frac{d\alpha}{\alpha^2} = b \int_{\mu_0^2}^s d\ln\mu^2
+$$
+
+$$
+-\left( \frac{1}{\alpha(s)} - \frac{1}{\alpha(\mu_0^2)} \right) = b \ln\left(\frac{s}{\mu_0^2}\right)
+$$
+
+$$
+\frac{1}{\alpha(s)} = \frac{1}{\alpha(\mu_0^2)} - b \ln\left(\frac{s}{\mu_0^2}\right)
+$$
+
+Invertendo la relazione 8:
+
+$$
+\alpha(s) = \frac{\alpha(\mu_0^2)}{1 - b \, \alpha(\mu_0^2) \ln(s/\mu_0^2)} = \frac{\alpha(\mu_0^2)}{1 - \frac{\alpha(\mu_0^2)}{3\pi} \ln(s/\mu_0^2)}
+$$
+
+\subsubsection{C. Significato Fisico Intuitivo del Running in QED}
+
+Cosa dice questa formula 8?
+
+\begin{itemize}
+  \item Poiché $b = +1/3\pi > 0$ (il segno della funzione $\beta$ è \textbf{positivo}), il denominatore decresce all'aumentare dell'energia $s$ 8, 15!
+  \item Quindi \textbf{l'accoppiamento elettrico $\alpha$ aumenta a energie crescenti (distanze corte)} e diminuisce a basse energie (grandi distanze) 8.
+\end{itemize}
+
+\textbf{L'intuizione fisica (Screening del Vuoto):}Un elettrone nudo è immerso nel vuoto quantistico. A causa delle fluttuazioni quantistiche, il vuoto pullula di coppie virtuali $e^+ e^-$ (polarizzazione del vuoto) 8. I positroni virtuali sono attratti verso l'elettrone, mentre gli elettroni virtuali vengono respinti 15. Si crea così una \textbf{sfera di carica positiva di schermatura attorno all'elettrone} 8, 15:
+
+\begin{itemize}
+  \item A grande distanza (basse energie, ad esempio nella fisica atomica ordinaria), noi "vediamo" l'elettrone schermato dalla nube di positroni: la carica efficace misurata è $\alpha \approx 1/137$.
+  \item Se invece scagliamo una particella ad altissima energia $s \gg m^2$, questa penetra all'interno della nube di polarizzazione e "vede" la carica nuda non schermata, che è \textbf{più intensa}! Ad esempio, alla scala del bosone $Z$ ($M_Z \approx 91.2 \text{ GeV}$), l'accoppiamento elettromagnetico sale a circa $\alpha(M_Z^2) \approx 1/128$.
+\end{itemize}
+
+\subsection{3. La Dimensione Anomala di Massa $\gamma_m$ e la "Running Mass" $m(\mu)$}
+
+Così come la carica, anche la \textbf{massa dell'elettrone $m$ nello schema $\overline{\text{MS}}$ dipende dalla scala $\mu$} 3, 9.
+
+\subsubsection{A. Derivazione di $\gamma_m$}
+
+La massa fisica dell'elettrone $m_{\text{ph}}$ (la posizione del polo del propagatore completo, $m_{\text{ph}} \approx 0.511 \text{ MeV}$) è un dato sperimentale e non può dipendere dalla scelta matematica di $\mu$ 3, 5:
+
+$$
+\frac{dm_{\text{ph}}}{d\ln\mu^2} = 0
+$$
+
+Nello schema $\overline{\text{MS}}$, calcolando la posizione del polo del propagatore $S(p)$ a 1-loop, le dispense mostrano che la massa fisica $m_{\text{ph}}$ e la massa rinormalizzata $m(\mu^2)$ sono legate dalla relazione finita (\textit{Dispense pag. 95, Sez. II.18}) 3, 5:
+
+$$
+m_{\text{ph}} \simeq m(\mu^2) \left[1 + \frac{3\alpha}{4\pi} \left( \ln\frac{\mu^2}{m^2} + \frac{4}{3} \right) \right]
+$$
+
+Imponendo che la derivata rispetto a $\ln\mu^2$ sia rigorosamente nulla 3, 9:
+
+$$
+\frac{dm_{\text{ph}}}{d\ln\mu^2} = \frac{dm(\mu^2)}{d\ln\mu^2} \left[1 + \dots \right] + m \frac{3\alpha}{4\pi} = 0
+$$
+
+Trascurando termini di ordine $\alpha^2$, ricaviamo l'\textbf{Equazione del Gruppo di Rinormalizzazione per la massa} 9:
+
+$$
+\frac{dm}{d\ln\mu^2} = -\frac{3\alpha}{4\pi} m \equiv \gamma_m(\alpha) m
+$$
+
+dove il coefficiente adimensionale:
+
+$$
+\gamma_m(\alpha) \equiv -\frac{3\alpha}{4\pi}
+$$
+
+è chiamato \textbf{dimensione anomala di massa} (\textit{mass anomalous dimension}) 9.
+
+\subsubsection{B. Soluzione per la Running Mass $m(p^2)$}
+
+Sostituendo l'espressione di $\alpha(\mu'^2)$ precedentemente ricavata 10:
+
+$$
+\frac{d\ln m}{d\ln\mu'^2} = -c \, \alpha(\mu'^2) = -\frac{c \, \alpha(\mu^2)}{1 - b\alpha(\mu^2)\ln(\mu'^2/\mu^2)}
+$$
+
+con $c = \frac{3}{4\pi}$ e $b = \frac{1}{3\pi}$ 10.
+
+Integrando tra la scala iniziale $\mu^2$ e una scala generica $p^2$ 10:
+
+$$
+\int_{m(\mu^2)}^{m(p^2)} d\ln m = -\int_{\mu^2}^{p^2} \frac{c \, \alpha(\mu^2)}{1 - b\alpha(\mu^2)\ln(\mu'^2/\mu^2)} d\ln\mu'^2
+$$
+
+Notiamo che il numeratore è proporzionale alla derivata esatta del denominatore! L'integrale dà un logaritmo:
+
+$$
+\ln\left(\frac{m(p^2)}{m(\mu^2)}\right) = \frac{c}{b} \ln\left[1 - b\alpha(\mu^2)\ln\left(\frac{p^2}{\mu^2}\right) \right]
+$$
+
+Esponenziale ad ambo i membri 10:
+
+$$
+m(p^2) = m(\mu^2) \left[1 - b\alpha(\mu^2)\ln\left(\frac{p^2}{\mu^2}\right) \right]^{c/b}
+$$
+
+Poiché il rapporto tra i due coefficienti vale:
+
+$$
+\frac{c}{b} = \frac{3/(4\pi)}{1/(3\pi)} = \frac{9}{4}
+$$
+
+otteniamo:
+
+$$
+m(p^2) = m(\mu^2) \left[1 - \frac{\alpha(\mu^2)}{3\pi}\ln\left(\frac{p^2}{\mu^2}\right) \right]^{9/4}
+$$
+
+\begin{itemize}
+  \item \textbf{Comportamento fisico}: All'aumentare dell'energia ($p^2 \gg \mu^2$), il termine tra parentesi quadre diminuisce. Di conseguenza, \textbf{la massa corrente $m(p^2)$ decresce ad alte energie}!
+  \item (Questo concetto sarà vitale in QCD: i quark hanno una massa "corrente" a scala dell'ordine di $2 \text{ GeV}$ molto piccola, ad esempio $m_u \approx 2 \text{ MeV}$, che è ben diversa dalla massa costituente di circa $300 \text{ MeV}$ che manifestano a basse energie all'interno dei protoni).
+\end{itemize}
+
+\subsection{4. Il Teorema di Risommazione: Come il Gruppo di Rinormalizzazione "Salva" la Teoria delle Perturbazioni}
+
+Questo è il punto concettuale su cui i professori insistono di più all'esame orale (\textit{Dispense Sez. II.18, pagg. 97–99}) 4, 7.
+
+Immaginiamo di calcolare una sezione d'urto adimensionale $\bar{\sigma}$ a una grande energia nel centro di massa $s \gg m^2$ 7.
+
+Nello schema $\overline{\text{MS}}$, il calcolo a loop genera una serie perturbativa ordinata in potenze di $\alpha(\mu^2)$ 7, 16:
+
+$$
+\bar{\sigma} = \alpha^2(\mu^2) A_2 + \alpha^3(\mu^2) \left[A_3' \ln\left(\frac{s}{\mu^2}\right) + \text{cost.} \right] + \alpha^4(\mu^2) \left[A_4'' \ln^2\left(\frac{s}{\mu^2}\right) + \dots \right] + \dots
+$$
+
+\begin{itemize}
+  \item Se scegliamo una scala arbitraria $\mu$ molto lontana dall'energia fisica dell'esperimento (ad esempio $\mu \sim m \ll \sqrt{s}$), il logaritmo $\ln(s/\mu^2)$ diventa enorme 16, 17!
+  \item Ogni ordine perturbativo successivo contiene una potenza in più del grande logaritmo: $\alpha^n \ln^{n-2}(s/\mu^2)$ 17.
+  \item La serie perturbativa smette di convergere.
+\end{itemize}
+
+\subsubsection{La Soluzione del Gruppo di Rinormalizzazione}
+
+Poiché la sezione d'urto fisica non può dipendere da $\mu$ ($d\sigma/d\ln\mu^2 = 0$) 7, imponendo l'equazione del gruppo di rinormalizzazione:
+
+$$
+\left[\frac{\partial}{\partial\ln\mu^2} + \beta(\alpha)\frac{\partial}{\partial\alpha} \right] \bar{\sigma}\left(\frac{s}{\mu^2}, \alpha(\mu^2)\right) = 0
+$$
+
+si dimostra che \textbf{tutti i coefficienti dei grandi logaritmi sono rigidamente legati tra loro dalla funzione $\beta$} 7, 16:
+
+$$
+A_3' = 2b A_2, \qquad A_4'' = 3b^2 A_2, \qquad \dots
+$$
+
+Raccogliendo i termini dominanti 17:
+
+$$
+\bar{\sigma} = \alpha^2(\mu^2) A_2 \left[1 + 2b\alpha(\mu^2)\ln\left(\frac{s}{\mu^2}\right) + 3b^2\alpha^2(\mu^2)\ln^2\left(\frac{s}{\mu^2}\right) + \dots \right]
+$$
+
+Riconosciamo lo sviluppo della serie geometrica di una derivata 17:
+
+$$
+\bar{\sigma} = A_2 \left[\frac{\alpha(\mu^2)}{1 - b\alpha(\mu^2)\ln(s/\mu^2)} \right]^2 + \dots
+$$
+
+Ma l'espressione dentro la parentesi quadra è \textbf{esattamente la definizione di $\alpha(s)$, l'accoppiamento valutato alla scala fisica $s$} 15, 17!
+
+Dunque:
+
+$$
+\bar{\sigma} = A_2 \, \alpha^2(s) + \mathcal{O}(\alpha^3(s))
+$$
+
+\subsubsection{La Regola Aurea per l'Esame}
+
+Qual è il messaggio fondamentale 15, 18?
+
+In una teoria di campo rinormalizzata in $\overline{\text{MS}}$, \textbf{la scelta ottimale della scala di rinormalizzazione è impostare $\mu^2$ pari all'energia tipica del processo fisico considerato ($\mu^2 = s$)} 18.
+
+Scegliendo $\mu^2 = s$, il logaritmo scompare identicamente:
+
+$$
+\ln\left(\frac{s}{\mu^2}\right) = \ln(1) = 0
+$$
+
+I grandi logaritmi non vengono cancellati "a mano": \textbf{vengono automaticamente risommati all'infinito dentro la costante di accoppiamento corrente $\alpha(s)$} 15, 17!
+
+E se invece di $\mu^2 = s$ scegliessimo una scala leggermente diversa, ad esempio $\mu^2 = \lambda s$ con $\lambda \sim \mathcal{O}(1)$ (es. $\lambda = 2$ o $\lambda = 1/2$) 18?
+
+Le dispense dimostrano che la variazione dell'osservabile è dell'ordine del primo termine perturbativo trascurato 10, 18:
+
+$$
+\sigma(\mu^2 = \lambda s) - \sigma(\mu^2 = s) = \mathcal{O}(\alpha^{N+1}(s))
+$$
+
+Questo scarto numerico al variare di $\lambda$ costituisce la cosiddetta \textbf{incertezza teorica da scala di rinormalizzazione}, che studieremo matematicamente nel Problema 13 19-22!
+
+\subsection{5. L'Equazione Generale di Callan-Symanzik per le Funzioni di Green}
+
+Chiudiamo con la formulazione generale presentata nella Sezione II.19 delle dispense 10, 23.
+
+Consideriamo una generica funzione di Green connessa amputata a $n$ punti (o un propagatore $\Delta$) 23. La relazione fondamentale tra la funzione nuda $\Gamma_B$ e quella rinormalizzata $\Gamma_R$ è 23:
+
+$$
+\Gamma_B = \prod_{i=1}^n Z_{\phi_i}^{-1/2} \, \Gamma_R(p_i, m, \mu, \alpha)
+$$
+
+Poiché la funzione nuda non dipende da $\mu$ ($d\Gamma_B / d\ln\mu^2 = 0$) 10, 23, 24, applicando la regola della catena otteniamo la celebre \textbf{Equazione di Callan-Symanzik} 24:
+
+$$
+\left[\frac{\partial}{\partial\ln\mu^2} + \beta(\alpha)\frac{\partial}{\partial\alpha} + \gamma_m(\alpha) m \frac{\partial}{\partial m} + \sum_{i=1}^n \gamma_{\phi_i}(\alpha) \right] \Gamma_R(p_i, m, \mu, \alpha) = 0
+$$
+
+dove:
+
+\begin{itemize}
+  \item $\beta(\alpha) = \frac{d\alpha}{d\ln\mu^2}$ è la funzione beta dell'accoppiamento 6, 24.
+  \item $\gamma_m(\alpha) = \frac{d\ln m}{d\ln\mu^2}$ è la dimensione anomala della massa 9, 24.
+  \item $\gamma_{\phi}(\alpha) = \frac{1}{2}\frac{d\ln Z_\phi}{d\ln\mu^2}$ è la \textbf{dimensione anomala del campo} 24.
+\end{itemize}
+
+Questa equazione differenziale alle derivate parziali governa l'intero comportamento di scala della teoria quantistica dei campi 24, 25.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}\begin{verbatim}
+========================================================================================
+
+            GRUPPO DI RINORMALIZZAZIONE, CALLAN-SYMANZIK E RUNNING PARAMETERS
+
+========================================================================================
+
+
+
+1\. ORIGINE CONCETTUALE
+
+   - La scala μ in MS-bar è un artefatto matematico arbitrario.
+
+   - Gli osservabili fisici sono indipendenti da μ:  dσ/d ln μ² = 0.
+
+   - Di conseguenza, i parametri della Lagrangiana (α, m) devono variare ("correre") con μ.
+
+
+
+2\. RUNNING COUPLING IN QED
+
+   - Relazione:       α_B = μ^(2ε) α / Z₃   (poiché Z₁ = Z₂).
+
+   - Equazione RG:    dα / d ln μ² = β(α) = + α² / (3π).
+
+   - Soluzione:       α(s) = α(μ₀²) / [ 1 - (α(μ₀²)/3π) ln(s/μ₀²) ].
+
+   - Fisica:          β > 0 ===> la carica aumenta ad alte energie (screening del vuoto).
+
+
+
+3\. RUNNING MASS IN QED
+
+   - Massa fisica:    m_ph = m(μ²) [ 1 + (3α/4π) (ln(μ²/m²) + 4/3) ].
+
+   - Equazione RG:    dm / d ln μ² = γ_m(α) m = - (3α/4π) m.
+
+   - Soluzione:       m(p²) = m(μ²) [ 1 - b α(μ²) ln(p²/μ²) ]^(9/4).
+
+   - Fisica:          γ_m < 0 ===> la massa corrente diminuisce ad alte energie.
+
+
+
+4\. RISOMMAZIONE DEI GRANDI LOGARITMI
+
+   - Ad alte energie s >> m², compaiono grandi logaritmi α^n ln^n(s/μ²).
+
+   - Scelta fisica:   Impostare μ² = s.
+
+   - Risultato:       ln(s/μ²) = 0, e tutti i grandi logaritmi sono risommati dentro
+
+                      l'accoppiamento corrente α(s).
+
+   - Incertezza:      σ(μ² = λs) - σ(μ² = s) = O(α^(N+1)(s)).
+
+
+
+5\. EQUAZIONE GENERALE DI CALLAN-SYMANZIK
+
+   [ ∂/∂lnμ² + β(α) ∂/∂α + γ_m m ∂/∂m + ∑ γ_φ ] Γ_R = 0.
+
+========================================================================================
+\end{verbatim}

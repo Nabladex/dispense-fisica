@@ -1,0 +1,201 @@
+\section{5.6 Simmetria BRST}
+Nella lezione precedente abbiamo visto che in QCD l'identità di Ward ordinaria "si rompe" se gli altri gluoni esterni non sono fisici (on-shell e trasversi) 1, 2. Inoltre, usando le gauge covarianti ci siamo portati in casa \textbf{4 tipi di oggetti non fisici}: le due polarizzazioni non trasverse del gluone ($\varepsilon_+, \varepsilon_-$), i ghost ($c$) e gli antighost ($\bar{c}$) 3, 4.
+
+Come facciamo a essere sicuri che, in qualsiasi processo fisico (anche a molti loop), questi stati non fisici non vengano mai prodotti e non rovinino la teoria? La risposta è la \textbf{simmetria BRST} (\textbf{Sezione III.17} delle dispense) 5, 6.
+
+\subsection{1. Il campo ausiliario $B^a$ (Nakanishi–Lautrup)}
+
+Per scrivere la simmetria BRST in modo pulito, il professore parte riscrivendo la Lagrangiana della QCD in gauge covariante introducendo un campo ausiliario $B^a(x)$ 5:
+
+$$
+\mathcal{L} = -\frac{1}{4} F_{\mu\nu}^a F^{a\mu\nu} + \bar{q}(i\not{D} - m)q + \frac{\xi}{2} B^a B^a + B^a \partial_\mu A^{a\mu} - \bar{c}^a \partial_\mu D^{\mu ac} c^c
+$$
+
+Guarda bene $B^a$: nella Lagrangiana \textbf{non compaiono sue derivate}, quindi non ha una propria dinamica (non è una particella che si propaga) 5. Se lo integriamo via dal path integral (oppure usiamo la sua equazione del moto classica, $B^a = -\frac{1}{\xi}\partial_\mu A^{a\mu}$), ritroviamo esattamente il solito termine di \textit{gauge-fixing} $-\frac{1}{2\xi}(\partial_\mu A^{a\mu})^2$ 5. In pratica, $B^a$ rappresenta i modi non trasversi di $A_\mu^a$ (quelli con $k_\mu \varepsilon^\mu(k) \neq 0$) 5.
+
+\subsection{2. Le trasformazioni BRST e l'invarianza di $\mathcal{L}$}
+
+Una volta fissata la gauge, la Lagrangiana non è più invariante sotto le normali trasformazioni di gauge. Tuttavia, possiede una nuova \textbf{simmetria globale} (cioè con parametro costante) chiamata \textbf{simmetria BRST} (da Becchi, Rouet, Stora e Tyutin) 7.
+
+Introduciamo una variabile \textbf{anticommutante} (di Grassmann) infinitesima $\theta$ (costante, di spin $0$ e dimensione di massa $-1$) e definiamo le \textbf{trasformazioni BRST} dei campi 7:
+
+\begin{itemize}
+  \item $\delta A_\mu^a = \theta D_\mu^{ac} c^c$ 7
+  \item $\delta q = i g \theta c^a t^a q$ 7
+  \item $\delta c^a = -\frac{1}{2} g \theta f^{abc} c^b c^c$ 7
+  \item $\delta \bar{c}^a = \theta B^a$ 7
+  \item $\delta B^a = 0$ 7
+\end{itemize}
+
+*(Nota: non è un problema che $\delta c^a$ e $\delta \bar{c}^a$ siano così diversi e non coniugati hermitiani tra loro, perché $c$ e $\bar{c}$ sono variabili indipendenti fin da quando li abbiamo introdotti per il determinante 7.)*
+
+\textbf{L'intuizione fondamentale:} guarda le prime due trasformazioni ($\delta A_\mu^a$ e $\delta q$) 7. Sono \textbf{identiche} a una normale trasformazione di gauge infinitesima in cui al posto del parametro $\Lambda^a(x)$ abbiamo messo $\Lambda^a(x) \to g \theta c^a(x)$! 7 (E il prodotto $\theta c^a$ è un numero commutante normale, perché è il prodotto di due variabili anticommutanti 7.)
+
+\subsubsection{Verifichiamo che $\mathcal{L}$ è invariante}
+
+Controlliamo i pezzi della Lagrangiana uno per uno 8:
+
+\begin{itemize}
+  \item \textbf{Primi due termini} ($-\frac{1}{4}F^2 + \bar{q}(i\not{D}-m)q$): poiché su $A_\mu^a$ e $q$ la trasformazione BRST agisce come una vera trasformazione di gauge, questi due pezzi sono automaticamente invarianti 8.
+  \item \textbf{Terzo termine} ($\frac{\xi}{2}B^a B^a$): poiché $\delta B^a = 0$, è banalmente invariante 8.
+  \item \textbf{Quarto termine + variazione di $\bar{c}^a$ nel quinto termine}:
+  \item $$
+\delta(B^a \partial_\mu A^{a\mu}) = B^a \theta \partial_\mu D^{\mu ac} c^c
+$$
+  \item che \textbf{cancella esattamente} la variazione di $\bar{c}^a$ nell'ultimo termine 8:
+  \item $$
+-\delta \bar{c}^a \partial_\mu D^{\mu ac} c^c = -\theta B^a \partial_\mu D^{\mu ac} c^c
+$$
+  \item \textbf{Resto del quinto termine}: rimane da controllare che $\delta(D_\mu^{ac} c^c) = 0$ 8. Sviluppando $\delta(D_\mu^{ac} c^c) = \partial_\mu \delta c^a + g f^{abc} A_\mu^b \delta c^c + g f^{abc}(\delta A_\mu^b) c^c$ 8:
+  \item I termini con $\partial_\mu$ si cancellano grazie all'anticommutatività dei ghost e all'antisimmetria di $f^{abc}$.
+  \item I termini proporzionali a $g^2$ si raccolgono in $-\frac{1}{2}g^2 \theta A_\mu^b c^d c^e (f^{abc}f^{dec} + f^{dac}f^{bec} + f^{aec}f^{bdc})$, che fa \textbf{zero} per l'\textbf{identità di Jacobi} delle costanti di struttura 9.
+\end{itemize}
+
+Quindi $\delta \mathcal{L} = 0$: l'intera Lagrangiana (compresi gauge-fixing e ghost!) è invariante BRST 9.
+
+\subsection{3. La proprietà chiave: Nilpotenza ($Q^2 = 0$)}
+
+Scriviamo la trasformazione BRST separando il parametro $\theta$:
+
+$$
+\delta \varphi = \theta Q \varphi
+$$
+
+dove $\varphi$ è uno qualunque dei campi ($A, q, B, c, \bar{c}$) e $Q$ è l'operatore (anticommutante) di variazione BRST 9.
+
+La proprietà matematica più importante di $Q$ è che è \textbf{nilpotente}, cioè applicarlo due volte dà sempre zero 9:
+
+$$
+Q^2 \varphi = 0 \quad \text{per tutti i campi } \varphi
+$$
+
+*(Attenzione: abbiamo tolto $\theta$ apposta, altrimenti $\delta^2 = 0$ sarebbe stato banale per via di $\theta^2 = 0$ 9.)* Verifichiamolo su tutti i campi:
+
+\begin{itemize}
+  \item \textbf{Su $B^a$ e $\bar{c}^a$:} $Q B^a = 0 \implies Q^2 B^a = 0$, e $Q^2 \bar{c}^a = Q(B^a) = 0$ 9.
+  \item \textbf{Su $A_\mu^a$:} $Q^2 A_\mu^a = Q(D_\mu^{ac} c^c) = 0$ (è esattamente il conto che abbiamo appena fatto per mostrare che l'ultimo termine di $\mathcal{L}$ era invariante!) 10.
+  \item \textbf{Su $q$:} applicando $Q$ a $i g c^a t^a q$ (ricordando che quando $Q$ scavalca $c^a$ prende un segno meno perché entrambi anticommutano):
+  \item $$
+Q^2 q = i g Q(c^a t^a q) = i g \left( -\frac{1}{2} g f^{abc} c^b c^c t^a q - i g c^a t^a c^b t^b q \right) = -\frac{i g^2}{2} c^a c^b f^{abc} t^c q + \frac{g^2}{2} c^a c^b t^a, t^b q = 0
+$$
+  \item perché $t^a, t^b = i f^{abc} t^c$ 10.
+  \item \textbf{Su $c^a$:} $Q^2 c^a = -\frac{1}{2} g f^{abc} Q(c^b c^c) = \frac{1}{2} g^2 f^{abc} f^{bde} c^d c^e c^c = 0$, ancora una volta per l'identità di Jacobi 10.
+\end{itemize}
+
+\textbf{Nota elegante:} grazie a $Q$, tutta la parte di \textit{gauge-fixing} e di \textit{ghost} nella Lagrangiana si può scrivere come una variazione BRST esatta 10, 11:
+
+$$
+\mathcal{L} = -\frac{1}{4}F_{\mu\nu}^a F^{a\mu\nu} + \bar{q}(i\not{D}-m)q + Q\left[\bar{c}^a \left( \frac{\xi}{2}B^a + \partial_\mu A^{a\mu} \right) \right]
+$$
+
+(ricordando la regola di Leibniz graduata $Q(\bar{c}^a \dots) = (Q\bar{c}^a)(\dots) - \bar{c}^a Q(\dots)$) 10. Questo mostra che ghost e gauge-fixing nascono sempre insieme 11.
+
+\subsection{4. La carica quantistica $\hat{Q}$ e la Coomologia (Spazio di Hilbert fisico)}
+
+Per il teorema di Noether, alla simmetria BRST corrisponde una \textbf{carica conservata} $\hat{Q}$ 11, che a livello quantistico è:
+
+\begin{itemize}
+  \item \textbf{Hermitiana:} $\hat{Q} = \hat{Q}^\dagger$ 12
+  \item \textbf{Nilpotente:} $\hat{Q}^2 = 0$ 4, 12
+  \item \textbf{Conservata:} $\hat{H}, \hat{Q} = 0$ (commuta con l'Hamiltoniana perché $\mathcal{L}$ è invariante BRST) 4, 12
+\end{itemize}
+
+Essa genera le trasformazioni BRST sui campi tramite commutatori (per i campi bosoni $A_\mu, B$) o anticommutatori (per i campi fermionici/Grassmann $q, c, \bar{c}$): $i\hat{Q}, \varphi = Q\varphi$ oppure $i\{\hat{Q}, \varphi\} = Q\varphi$ 11.
+
+Passando nello spazio dei momenti, otteniamo l'algebra fondamentale di $\hat{Q}$ con gli \textbf{operatori di creazione} (trascurando gli indici di colore; $\omega$ è l'energia del modo gluonico) 4:
+
+\begin{itemize}
+  \item \textbf{Gluoni:} $\hat{Q}, a_\lambda^\dagger(k) = \sqrt{2\omega}\,\delta_{\lambda +}\, c^\dagger(k)$ (cioè $\hat{Q}$ manda $a_+^\dagger$ in $c^\dagger$, mentre commuta con $a_T^\dagger$ e $a_-^\dagger$) 4
+  \item \textbf{Quark:} $\{\hat{Q}, d_{1,2}^\dagger(k)\} = 0$ 4
+  \item \textbf{Ghost:} $\{\hat{Q}, c^\dagger(k)\} = 0$ 4
+  \item \textbf{Antighost:} $\{\hat{Q}, b^\dagger(k)\} = \frac{\sqrt{2\omega}}{\xi} a_-^\dagger(k)$ 4
+\end{itemize}
+
+\subsubsection{Come si selezionano gli stati fisici? (Kernel, Image e Coomologia)}
+
+Poiché $\hat{Q}^2 = 0$, dividiamo tutti gli stati dello spazio di Hilbert esteso in tre zone 4, 13:
+
+1.  \textbf{Il Kernel di $\hat{Q}$:} tutti gli stati $|\psi\rangle$ tali che $\hat{Q}|\psi\rangle = 0$ 4.
+2.  \textbf{L'Image di $\hat{Q}$ (dentro il Kernel):} tutti gli stati che si possono scrivere come $|\psi\rangle = \hat{Q}|\chi\rangle$ per qualche stato $|\chi\rangle$ (che deve stare \textit{fuori} dal Kernel, altrimenti $\hat{Q}|\chi\rangle = 0$) 4, 6. Poiché $\hat{Q}^2 = 0$, ogni stato dell'Image sta automaticamente nel Kernel ($\hat{Q}(\hat{Q}|\chi\rangle) = 0$). \textbf{Proprietà cruciale:} ogni stato nell'Image ha \textbf{norma nulla}, perché 12:
+3.  $$\langle \psi | \psi \rangle = \langle \chi | \hat{Q}^\dagger \hat{Q} | \chi \rangle = \langle \chi | \hat{Q}^2 | \chi \rangle = 0$$
+4.  \textbf{La Coomologia di $\hat{Q}$ (Kernel / Image):\textbf{ sono gli stati nel Kernel che }non} appartengono all'Image ($|\psi\rangle \neq \hat{Q}|\chi\rangle$), normalizzati a $1$ 4, 12. (Due stati nella coomologia la cui differenza sta nell'Image vengono identificati come lo stesso stato fisico 12.)
+
+\textbf{Perché questa è proprio la definizione di "stato fisico"?}
+
+Perché $\hat{H}, \hat{Q} = 0$ 12:
+
+\begin{itemize}
+  \item Se parti da uno stato nel Kernel ($\hat{Q}|\psi\rangle = 0$), l'evoluzione temporale lo lascia nel Kernel: $\hat{Q} e^{-iHt}|\psi\rangle = e^{-iHt}\hat{Q}|\psi\rangle = 0$ 12.
+  \item Poiché l'evoluzione temporale è unitaria, conserva la norma: uno stato con norma $1$ (in Coomologia) \textbf{non potrà mai mescolarsi} con stati a norma zero (nell'Image) 12!
+\end{itemize}
+
+\subsubsection{Verifichiamo quali particelle sopravvivono!}
+
+Partiamo dal vuoto $|\Omega\rangle$: esso soddisfa $\hat{Q}|\Omega\rangle = 0$ e $\langle\Omega|\Omega\rangle = 1$, quindi \textbf{sta in Coomologia} 6. Ora prendiamo un qualsiasi stato $|\psi\rangle$ in Coomologia e proviamo ad aggiungere una particella di ciascun tipo usando l'algebra vista sopra 12:
+
+1.  \textbf{Gluone trasverso ($a_T^\dagger |\psi\rangle$):}
+2.  $\hat{Q} a_T^\dagger |\psi\rangle = 0 \implies$ è nel Kernel 14. La sua norma è $\langle\psi|a_T a_T^\dagger|\psi\rangle = \langle\psi|N_T|\psi\rangle + 1 \ge 1$ 14. Non ha norma nulla, quindi \textbf{è in Coomologia (stato fisico)} 14!
+3.  \textbf{Quark ($d_{1,2}^\dagger |\psi\rangle$):}
+4.  $\hat{Q} d_{1,2}^\dagger |\psi\rangle = 0$ e norma $\ge 1 \implies$ \textbf{è in Coomologia (stato fisico)} 14!
+5.  \textbf{Gluone con polarizzazione $+$ ($a_+^\dagger |\psi\rangle$):}
+6.  $\hat{Q} a_+^\dagger |\psi\rangle = \sqrt{2\omega}\, c^\dagger |\psi\rangle \neq 0 \implies$ \textbf{è fuori dal Kernel} (non è nemmeno un candidato fisico) 14!
+7.  \textbf{Gluone con polarizzazione $-$ ($a_-^\dagger |\psi\rangle$):}
+8.  $\hat{Q} a_-^\dagger |\psi\rangle = 0 \implies$ è nel Kernel 14. Ma usando l'algebra dell'antighost possiamo scriverlo come $a_-^\dagger |\psi\rangle = \frac{\xi}{\sqrt{2\omega}} \hat{Q} b^\dagger |\psi\rangle \implies$ \textbf{è nell'Image} (norma nulla, non è in Coomologia) 14!
+9.  \textbf{Ghost ($c^\dagger |\psi\rangle$):}
+10. $\hat{Q} c^\dagger |\psi\rangle = 0 \implies$ è nel Kernel 6. Ma usando l'algebra di $a_+^\dagger$ si scrive come $c^\dagger |\psi\rangle = \frac{1}{\sqrt{2\omega}} \hat{Q} a_+^\dagger |\psi\rangle \implies$ \textbf{è nell'Image} (norma nulla, non è in Coomologia) 6!
+11. \textbf{Antighost ($b^\dagger |\psi\rangle$):}
+12. $\hat{Q} b^\dagger |\psi\rangle = \frac{\sqrt{2\omega}}{\xi} a_-^\dagger |\psi\rangle \neq 0 \implies$ \textbf{è fuori dal Kernel} 6!
+
+\textbf{Conclusione fisica:} partendo dal vuoto $|\Omega\rangle$, possiamo costruire stati fisici (in Coomologia) \textbf{solo aggiungendo quark e gluoni trasversi} 6. L'evoluzione temporale mantiene lo stato dentro la Coomologia, garantendo che \textbf{nessun gluone non trasverso, nessun ghost e nessun antighost possa mai essere prodotto in un processo fisico di scattering} 6.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}\begin{verbatim}
+========================================================================================
+
+                     SIMMETRIA BRST E COOMOLOGIA IN QCD (SEZ. III.17)
+
+========================================================================================
+
+
+
+1\. CAMPO AUSILIARIO B^a (Nakanishi-Lautrup)
+
+   - L = -1/4 F^2 + q-bar(iD/ - m)q + (ξ/2) B^a B^a + B^a ∂_μ A^{aμ} - c-bar^a ∂_μ D^{μ ac} c^c
+
+   - EOM: B^a = -(1/ξ) ∂_μ A^{aμ}  (rappresenta i modi non trasversi k_μ ε^μ ≠ 0).
+
+
+
+2\. TRASFORMAZIONI BRST (θ anticommutante) & NILPOTENZA (Q^2 = 0)
+
+   - δA_μ^a = θ D_μ^{ac} c^c,   δq = ig θ c^a t^a q,   δc^a = -(1/2) g θ f^{abc} c^b c^c
+
+   - δc-bar^a = θ B^a,             δB^a = 0
+
+   - δL = 0  (grazie a cancellazione B^a ↔ c-bar^a e identità di Jacobi).
+
+   - Scrivendo δφ = θ Qφ:  Q^2 φ = 0  per tutti i campi!
+
+
+
+3\. CARICA QUANTISTICA Q-hat E COOMOLOGIA (Ker Q-hat / Im Q-hat)
+
+   - Q-hat = Q-hat†,   Q-hat^2 = 0,   [H-hat, Q-hat] = 0.
+
+   - Stati in IMAGE (|ψ> = Q-hat|χ>): hanno norma nulla (<χ|Q-hat^2|χ> = 0).
+
+   - Stati in COOMOLOGIA (Q-hat|ψ> = 0, |ψ> ≠ Q-hat|χ>): norma > 0, stabili nel tempo.
+
+
+
+4\. CLASSIFICAZIONE DEI MODI
+
+   - COOMOLOGIA (Fisici):   |Ω>,  a_T†|ψ> (gluoni trasversi),  d_{1,2}†|ψ> (quark)
+
+   - IMAGE (Norma zero):    a_-†|ψ> = (ξ/√2ω) Q-hat b†|ψ>,   c†|ψ> = (1/√2ω) Q-hat a_+†|ψ>
+
+   - FUORI DAL KERNEL:      a_+†|ψ>,   b†|ψ>
+
+========================================================================================
+\end{verbatim}
+
+Con la simmetria BRST abbiamo chiuso la parte formale della quantizzazione della QCD! Nel prossimo passo (\textbf{5.7}) passiamo ai conti concreti di \textbf{rinormalizzazione a 1-loop in QCD} (con il \textbf{Problema 14} sul propagatore dei ghost e sul vertice ghost–gluone per dimostrare $Z_1/Z_2 = Z_{1c}/Z_c$). Vuoi procedere con quello?

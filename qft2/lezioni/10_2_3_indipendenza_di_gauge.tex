@@ -1,0 +1,214 @@
+\section{2.3 Indipendenza di Gauge}
+
+Tutte le formule matematiche usano esclusivamente il delimitatore \$ per garantirti la massima leggibilità.
+
+\subsection{Quadro Concettuale: Perché le Ampiezze Fisiche non dipendono da $\xi$?}
+
+Nel Problema 2 abbiamo visto che per quantizzare il fotone in modo covariante dobbiamo aggiungere un termine di gauge-fixing dipendente da un parametro reale arbitrario $\xi$ 1, 3. Il propagatore del fotone risultante è 1, 4, 5:
+
+$D_{\mu\nu}(p) = \frac{i}{p^2 + i\epsilon} \left( -g_{\mu\nu} + (1 - \xi)\frac{p_\mu p_\nu}{p^2} \right)$
+
+La presenza del parametro $\xi$ sembrerebbe una minaccia: le sezioni d'urto misurate negli acceleratori sono numeri reali oggettivi e \textbf{non possono dipendere dalla scelta arbitraria di un parametro di gauge} 2.
+
+Il meccanismo fondamentale che garantisce questa indipendenza è la \textbf{conservazione della corrente elettromagnetica} ($\partial_\mu j^\mu = 0$), che nello spazio dei momenti si traduce nelle \textbf{identità di Ward} ($p_\mu \mathcal{M}^\mu = 0$) 2, 6.
+
+Poiché la parte dipendente da $\xi$ nel propagatore è proporzionale a $p_\mu p_\nu$, quando contraiamo il propagatore con le linee fermioniche esterne, il termine longitudinale si annulla identicamente 1, 2.
+
+Nel \textbf{Problema 3}, il testo richiede di verificare questa cancellazione in diagrammi di ordine $g^4$ (a un loop, denominati storicamente anche a 2 fotoni scambiati) 1. Come suggerito dalla nota del problema, \textbf{in QED l'invarianza di gauge vale lungo una singola linea fermionica} 2, 7.
+
+\subsection{Risoluzione Guidata del PROBLEMA 3}
+
+\textbf{Testo del Problema 3 (dal foglio "Problems and Topics") 1:}
+
+\textit{The photon propagator in covariant gauge is given by:}
+
+$D_{\mu\nu}(p) = \frac{i}{p^2} \left( -g_{\mu\nu} + (1 - \xi)\frac{p_\mu p_\nu}{p^2} \right)$
+
+*Consider the order $g^4$ diagrams in $e^- e^- \to e^- e^-$ scattering as shown in Fig. 1. Show that the $\xi$-dependence cancels in the total amplitude given by the sum of the two diagrams. Clearly the cancellation should hold separately for the $(1 - \xi)$ and the $(1 - \xi)^2$ terms.*
+
+\textit{NB: In QED gauge invariance holds along a single fermion line. Thus, it is enough to consider only one fermion line, making sure that the other fermion line has the same kinematics in both diagrams.} 7
+
+\subsubsection{1. Cinematica e Struttura dei Due Diagrammi (Fig. 1)}
+
+I due diagrammi di ordine $g^4$ (box e crossed-box) per $e^-(p_1) + e^-(p_2) \to e^-(p_3) + e^-(p_4)$ coinvolgono lo scambio di due fotoni 1, 7:
+
+1.  \textbf{Diagramma (a) (Box Diretto)}: i due fotoni collegano la linea superiore e inferiore in parallelo 7.
+2.  \textbf{Diagramma (b) (Crossed Box)}: i due fotoni si incrociano 7.
+
+Seguendo il suggerimento del testo 7 e le dispense del corso 2, 8, consideriamo la \textbf{linea fermionica superiore} con elettrone entrante di momento $p_1$ ed uscente di momento $p_3$ 2, 8.
+
+Siano $q_5$ e $q_6$ i quadrimpulsi dei due fotoni uscenti dalla linea fermionica superiore (con $p_1 = p_3 + q_5 + q_6$) 8.
+
+Lungo la linea fermionica superiore, nei due diagrammi l'ordine temporale di emissione dei due fotoni è scambiato 8:
+
+\begin{itemize}
+  \item Nel diagramma $A$, il vertice con momento $q_6$ precede quello con $q_5$ 8. Il propagatore fermionico intermedio trasporta momento $p_3 + q_5$ 8.
+  \item Nel diagramma $B$, l'ordine dei vertici è invertito 8. Il propagatore fermionico intermedio trasporta momento $p_1 - q_5$ 8.
+\end{itemize}
+
+La linea fermionica superiore per i due diagrammi ha la struttura analitica:
+
+$\Gamma_A^{\mu\nu} = \bar{u}(p_3) (-ie\gamma^\mu) \frac{i(\not{p}_3 + \not{q}_5 + m)}{(p_3 + q_5)^2 - m^2} (-ie\gamma^\nu) u(p_1)$ 8
+
+$\Gamma_B^{\mu\nu} = \bar{u}(p_3) (-ie\gamma^\nu) \frac{i(\not{p}_1 - \not{q}_5 + m)}{(p_1 - q_5)^2 - m^2} (-ie\gamma^\mu) u(p_1)$ 8
+
+\subsubsection{2. Cancellazione dei Termini Lineari in $(1 - \xi)$}
+
+Il propagatore di uno dei due fotoni (diciamo quello con momento $q_5$ e indice $\mu$) contiene la parte longitudinale di gauge:
+
+$D_{\mu\rho}(q_5) \supset \frac{i(1 - \xi)}{q_5^4} q_{5\mu} q_{5\rho}$ 1, 4
+
+Dobbiamo dimostrare che contraendo l'ampiezza con il quadrimpulso $q_{5\mu}$, la somma delle due ampiezze si annulla:
+
+$q_{5\mu} (\Gamma_A^{\mu\nu} + \Gamma_B^{\mu\nu}) = 0$
+
+Analizziamo ciascun termine separatamente:
+
+\paragraph{Termine del Diagramma A}
+
+Contriamo con $q_{5\mu}$ il primo vertice:
+
+$\bar{u}(p_3) \not{q}_5 (\not{p}_3 + \not{q}_5 + m)$
+
+Scriviamo $\not{q}_5 = (\not{p}_3 + \not{q}_5 - m) - (\not{p}_3 - m)$.
+
+Poiché $\bar{u}(p_3)$ è uno spinore on-shell 2, soddisfa l'equazione di Dirac $\bar{u}(p_3)(\not{p}_3 - m) = 0$ 2. Dunque:
+
+$\bar{u}(p_3) \not{q}_5 = \bar{u}(p_3) (\not{p}_3 + \not{q}_5 - m)$
+
+Moltiplicando per il numeratore del propagatore intermedio e ricordando l'identità fondamentale $(\not{P} - m)(\not{P} + m) = P^2 - m^2$:
+
+$\bar{u}(p_3) (\not{p}_3 + \not{q}_5 - m) (\not{p}_3 + \not{q}_5 + m) = \bar{u}(p_3) \left(p_3 + q_5)^2 - m^2 \right]$
+
+Il fattore cinematico $(p_3 + q_5)^2 - m^2$ cancella esattamente il polo del propagatore al denominatore 8:
+
+$q_{5\mu} \Gamma_A^{\mu\nu} \propto \bar{u}(p_3) \frac{\left(p_3 + q_5)^2 - m^2 \right]}{(p_3 + q_5)^2 - m^2} \gamma^\nu u(p_1) = \bar{u}(p_3) \gamma^\nu u(p_1)$ 8
+
+Tenendo conto della costante di accoppiamento e dei fattori $i$, otteniamo:
+
+$q_{5\mu} \Gamma_A^{\mu\nu} = -e^2 \bar{u}(p_3) \gamma^\nu u(p_1)$
+
+\paragraph{Termine del Diagramma B}
+
+Nel diagramma con fotoni scambiati, contraiamo $q_{5\mu}$ con il secondo vertice 8:
+
+$(\not{p}_1 - \not{q}_5 + m) \not{q}_5 u(p_1)$
+
+Scriviamo $\not{q}_5 = (\not{p}_1 + m) - (\not{p}_1 - \not{q}_5 + m)$.
+
+Poiché $u(p_1)$ è on-shell, soddisfa $(\not{p}_1 - m)u(p_1) = 0$, ovvero $(\not{p}_1 + m)u(p_1) = 2m u(p_1)$, ma riscrivendo direttamente:
+
+$\not{q}_5 u(p_1) = (\not{p}_1 - (\not{p}_1 - \not{q}_5)) u(p_1) = (m - (\not{p}_1 - \not{q}_5)) u(p_1) = - (\not{p}_1 - \not{q}_5 - m) u(p_1)$
+
+Moltiplicando per il propagatore fermionico a sinistra:
+
+$(\not{p}_1 - \not{q}_5 + m) -(\not{p}_1 - \not{q}_5 - m) = - (p_1 - q_5)^2 - m^2$
+
+Anche qui il numeratore cancella in modo esatto il denominatore del propagatore fermionico, lasciando un \textbf{segno meno relativo} 8:
+
+$q_{5\mu} \Gamma_B^{\mu\nu} \propto \bar{u}(p_3) \gamma^\nu \frac{-(p_1 - q_5)^2 - m^2}{(p_1 - q_5)^2 - m^2} u(p_1) = - \bar{u}(p_3) \gamma^\nu u(p_1)$ 8
+
+Quindi:
+
+$q_{5\mu} \Gamma_B^{\mu\nu} = +e^2 \bar{u}(p_3) \gamma^\nu u(p_1)$
+
+\paragraph{Somma dei Due Diagrammi per il Termine $(1 - \xi)$}
+
+Sommando i contributi dei diagrammi (a) e (b) contratti con la componente longitudinale $q_5$:
+
+$q_{5\mu} (\Gamma_A^{\mu\nu} + \Gamma_B^{\mu\nu}) = -e^2 \bar{u}(p_3) \gamma^\nu u(p_1) + e^2 \bar{u}(p_3) \gamma^\nu u(p_1) = 0$ 8
+
+Questo dimostra che \textbf{tutti i contributi lineari in $(1 - \xi)$ si cancellano identicamente a zero} 1, 8.
+
+\subsubsection{3. Cancellazione dei Termini Quadratici in $(1 - \xi)^2$}
+
+Cosa succede se prendiamo la parte di gauge da \textbf{entrambi i propagatori fotonici} contemporaneamente 1?
+
+In questo caso, contraiamo sia l'indice $\mu$ con $q_{5\mu}$ sia l'indice $\nu$ con $q_{6\nu}$ 1:
+
+$q_{5\mu} q_{6\nu} (\Gamma_A^{\mu\nu} + \Gamma_B^{\mu\nu})$
+
+Usando i risultati ottenuti al punto precedente:
+
+\begin{itemize}
+  \item Per il diagramma A:
+  \item $q_{5\mu} \Gamma_A^{\mu\nu} = -e^2 \bar{u}(p_3) \gamma^\nu u(p_1)$
+  \item Contraendo ora con $q_{6\nu}$:
+  \item $q_{5\mu} q_{6\nu} \Gamma_A^{\mu\nu} = -e^2 \bar{u}(p_3) \not{q}_6 u(p_1)$
+  \item Per il diagramma B:
+  \item $q_{5\mu} \Gamma_B^{\mu\nu} = +e^2 \bar{u}(p_3) \gamma^\nu u(p_1)$
+  \item Contraendo con $q_{6\nu}$:
+  \item $q_{5\mu} q_{6\nu} \Gamma_B^{\mu\nu} = +e^2 \bar{u}(p_3) \not{q}_6 u(p_1)$
+\end{itemize}
+
+Sommando i due termini:
+
+$q_{5\mu} q_{6\nu} (\Gamma_A^{\mu\nu} + \Gamma_B^{\mu\nu}) = -e^2 \bar{u}(p_3) \not{q}_6 u(p_1) + e^2 \bar{u}(p_3) \not{q}_6 u(p_1) = 0$
+
+Anche il termine proporzionale a $(1 - \xi)^2$ si annulla in modo identico e indipendente 1.
+
+\subsection{4. Il Caso a Singolo Fotone (Tree-Level a Ordine Minimo $e^- e^- \to e^- e^-$)}
+
+Nelle dispense viene mostrato anche il caso elementare a scambio di un singolo fotone a livello albero (ordine $e^2$) 2:
+
+L'ampiezza contiene la corrente fermionica superiore $\bar{u}(p_3)\gamma^\mu u(p_1)$ contratta con il momento del fotone scambiato $q^\mu = (p_1 - p_3)^\mu$ 2:
+
+$\bar{u}(p_3) \not{q} u(p_1) = \bar{u}(p_3) (\not{p}_1 - \not{p}_3) u(p_1)$ 2
+
+Usando l'equazione di Dirac per gli spinori on-shell $\not{p}_1 u(p_1) = m u(p_1)$ e $\bar{u}(p_3)\not{p}_3 = m \bar{u}(p_3)$ 2:
+
+$\bar{u}(p_3) (\not{p}_1 - \not{p}_3) u(p_1) = m \bar{u}(p_3)u(p_1) - m \bar{u}(p_3)u(p_1) = 0$ 2, 8
+
+\begin{itemize}
+  \item \textbf{Significato Fisico Generale}:
+  \item A ordine minimo (1 fotone), la cancellazione di $\xi$ avviene \textbf{su ogni singolo diagramma} perché la corrente di Dirac libera è conservata da sola 2.
+  \item A ordini superiori (come in Fig. 1 con 2 fotoni scambiati), il singolo diagramma non è invariante di gauge da solo 8: \textbf{l'invarianza di gauge emerge solo dalla somma coerente di tutti i diagrammi topologicamente ammessi allo stesso ordine perturbativo} (in questo caso box diretto + box incrociato) 1, 8.
+\end{itemize}
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}\begin{verbatim}
+========================================================================================
+
+                      INDIPENDENZA DA GAUGE IN QED (PROBLEMA 3)
+
+========================================================================================
+
+
+
+1\. ORIGINE DELLA DIPENDENZA DA ξ
+
+   Propagatore fotone: D_μν(q) = (i / q²) [ -g_μν + (1 - ξ) (q_μ q_ν / q²) ]
+
+   Tutti i termini fisici devono avere dipendenza zero da (1 - ξ) e (1 - ξ)².
+
+
+
+2\. IL MECCANISMO ALGEBRICO (LINEA FERMIONICA)
+
+   q/ = (p/₃ + q/ - m) - (p/₃ - m)
+
+   - Agendo su u-bar(p₃) on-shell:  u-bar(p₃)(p/₃ - m) = 0
+
+   - Moltiplicando il propagatore: (p/₃ + q/ - m)(p/₃ + q/ + m) = (p₃ + q)² - m²
+
+   ===> Il numeratore cancella esattamente il polo del propagatore fermionico!
+
+
+
+3\. CANCELLAZIONE TRA I DIAGRAMMI (FIG. 1)
+
+   - Diagramma A (Box diretto):    q_{5μ} Γ_A^μν = -e² u-bar(p₃) γ^ν u(p₁)
+
+   - Diagramma B (Crossed box):    q_{5μ} Γ_B^μν = +e² u-bar(p₃) γ^ν u(p₁)
+
+   ----------------------------------------------------------------------
+
+   Somma Totale:                   q_{5μ} (Γ_A^μν + Γ_B^μν) = 0
+
+
+
+   * Vale sia per il termine lineare (1 - ξ) sia per il termine quadratico (1 - ξ)².
+
+========================================================================================
+\end{verbatim}
+
+Abbiamo terminato anche questo punto. Possiamo ora procedere con la \textbf{Domanda 2.4: Identità cinetico-algebriche (teorema di Wick, tracce di matrici gamma e variabili di Mandelstam)} oppure passare direttamente al calcolo completo di \textbf{Bhabha scattering ($e^+ e^- \to e^+ e^-$) \& PROBLEMA 5}!

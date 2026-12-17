@@ -1,0 +1,200 @@
+\section{3.1 Teorema di Lehmann}
+Inauguriamo il \textbf{MODULO 3: Rinormalizzazione, Regolarizzazione e Gruppo di Rinormalizzazione in QED (Dispense Parte 2)}.
+
+Con la \textbf{Domanda 3.1} facciamo un salto concettuale fondamentale: passiamo dalle teorie libere (o calcolate al semplice livello albero) alla descrizione \textbf{esatta e non perturbativa} di una teoria di campo interagente 1, 2.
+
+Come sempre, per rispettare le tue preferenze di studio, tutte le formule matematiche sono scritte rigorosamente con il delimitatore \$.
+
+\subsection{Quadro Concettuale Intuitivo: Che cos'è il Propagatore "Completo"?}
+
+Nei moduli precedenti abbiamo usato il propagatore libero di Feynman per un campo scalare:
+
+$\Delta_F(p) = \frac{i}{p^2 - m_0^2 + i\epsilon}$
+
+dove $m_0$ è la massa che compare nella Lagrangiana classica (detta \textbf{massa nuda}). In una teoria libera, quando il campo $\phi(x)$ agisce sul vuoto $|0\rangle$, crea \textbf{esclusivamente una singola particella libera} con massa $m_0$.
+
+In una \textbf{teoria interagente}, però, succede qualcosa di molto più ricco e complesso:
+
+1.  Il campo quantistico interagente $\phi(x)$ \textbf{non} crea soltanto particelle singole, ma può creare una particella circondata da una "nuvola" di particelle virtuali, oppure stati a 2 particelle, 3 particelle, o stati legati! 1-3
+2.  Se misuriamo l'ampiezza di propagazione tra due punti dello spaziotempo:
+3.  $\Delta_{\text{full}}(x - y) \equiv \langle \Omega | T\phi(x)\phi(y) | \Omega \rangle$
+4.  dobbiamo tenere conto che tra $y$ e $x$ possono propagarsi non solo particelle singole, ma \textbf{qualsiasi stato intermedio permesso dalla cinematica e dalle simmetrie della teoria} 1-3.
+
+La \textbf{rappresentazione spettrale di Källén-Lehmann} è un risultato non perturbativo esatto che ci dice:
+
+*Qualunque sia l'interazione (anche forte o complicatissima), il propagatore completo di una particella interagente può sempre essere scritto come una combinazione lineare (integrale pesato) di propagatori liberi di massa variabile $M^2$, pesati da una densità di probabilità chiamata\textit{ }\textbf{densità spettrale}\textit{ }$\rho(M^2)$* 2, 4.
+
+\subsection{1. Derivazione Passo-Passo della Rappresentazione di Källén-Lehmann}
+
+Seguiamo rigorosamente lo sviluppo riportato nelle dispense del corso (\textit{QFT\_Notes\_Part\_2.pdf, pagg. 34-39}).
+
+Partiamo dal propagatore completo a due punti ordinato nel tempo per un campo scalare reale auto-interagente:
+
+$\Delta_{\text{full}}(x - y) = \langle \Omega | T\phi(x)\phi(y) | \Omega \rangle = \theta(x^0 - y^0)\langle \Omega | \phi(x)\phi(y) | \Omega \rangle + \theta(y^0 - x^0)\langle \Omega | \phi(y)\phi(x) | \Omega \rangle$ 1
+
+Concentriamoci sul primo termine con $x^0 > y^0$:
+
+$\langle \Omega | \phi(x)\phi(y) | \Omega \rangle$ 1
+
+\subsubsection{Passo 1: Inserimento della Relazione di Completezza degli Stati Fisici}
+
+Inseriamo l'operatore identità $\mathbb{I} = \sum_n |n\rangle \langle n|$ tra i due operatori di campo, dove la somma corre su \textbf{tutti gli stati fisici esatti dell'Hamiltoniana interagente}:
+
+$\langle \Omega | \phi(x)\phi(y) | \Omega \rangle = \sum_n \langle \Omega | \phi(x) | n \rangle \langle n | \phi(y) | \Omega \rangle$ 1
+
+Classifichiamo gli stati $|n\rangle$ dello spazio di Hilbert 1, 3:
+
+1.  \textbf{Il vuoto fisico $|\Omega\rangle$}: non contribuisce perché $\langle \Omega | \phi(x) | \Omega \rangle = 0$ (assumendo che il campo non abbia valore di aspettazione sul vuoto, o sottraendolo) 3.
+2.  \textbf{Stati a 1 particella fisica a riposo $|\lambda_0\rangle = |1\rangle$}: stati a singola particella con massa fisica misurabile $m$ 3, 4.
+3.  \textbf{Stati a multi-particelle $|\lambda, \vec{p}\rangle$}: stati contenenti 2 o più particelle libere asintotiche con quadrimpulso totale $p^\mu = (E_p(\lambda), \vec{p})$ e massa invariante continua $M^2 = p^2 \ge (2m)^2 = 4m^2$ 3. (Se la teoria ammette stati legati stabili, essi compaiono come ulteriori poli discreti appena sotto la soglia $4m^2$) 2, 4.
+
+La relazione di completezza si scrive esplicitamente integrando su tutti i possibili impulsi totali $\vec{p}$ 3:
+
+$\mathbb{I} = |\Omega\rangle\langle\Omega| + \sum_\lambda \int \frac{d^3p}{(2\pi)^3 2E_p(\lambda)} |\lambda_{\vec{p}}\rangle \langle \lambda_{\vec{p}}|$ 3
+
+dove la sommatoria $\sum_\lambda$ include sia lo stato discreto a 1 particella sia il continuo degli stati a più particelle 3.
+
+\subsubsection{Passo 2: Traslazioni Spaziotemporali}
+
+Usando l'operatore unitario di traslazione $P^\mu$:
+
+$\phi(x) = e^{iP\cdot x} \phi(0) e^{-iP\cdot x}$ 5
+
+Poiché il vuoto è invariante sotto traslazioni ($P^\mu |\Omega\rangle = 0$) e gli stati intermedi sono autostati del quadrimpulso ($P^\mu |\lambda_{\vec{p}}\rangle = p^\mu |\lambda_{\vec{p}}\rangle$), l'elemento di matrice diventa:
+
+$\langle \Omega | \phi(x) | \lambda_{\vec{p}} \rangle = \langle \Omega | e^{iP\cdot x} \phi(0) e^{-iP\cdot x} | \lambda_{\vec{p}} \rangle = e^{-ip\cdot x} \langle \Omega | \phi(0) | \lambda_{\vec{p}} \rangle$ 5
+
+Applicando un boost di Lorentz che porta lo stato dal sistema a riposo $|\lambda_0\rangle$ al sistema con momento $\vec{p}$, l'invarianza relativistica garantisce che per particelle scalari:
+
+$\langle \Omega | \phi(0) | \lambda_{\vec{p}} \rangle = \langle \Omega | \phi(0) | \lambda_0 \rangle$ 5
+
+cioè l'ampiezza non dipende dal momento spaziale $\vec{p}$ 5.
+
+Sostituendo dentro la correlazione:
+
+$\langle \Omega | \phi(x)\phi(y) | \Omega \rangle = \sum_\lambda |\langle \Omega | \phi(0) | \lambda_0 \rangle|^2 \int \frac{d^3p}{(2\pi)^3 2E_p(\lambda)} e^{-ip\cdot(x-y)}$ 5
+
+\subsubsection{Passo 3: Rappresentazione Integrale della Funzione a Gradino $\theta(x^0 - y^0)$}
+
+Nelle dispense viene usata l'identità analitica nel piano complesso per la funzione $\theta$ 5:
+
+$\theta(x^0 - y^0) \frac{e^{-iE_p(\lambda)(x^0 - y^0)}}{2E_p(\lambda)} = \theta(x^0 - y^0) \int_{-\infty}^\infty \frac{dp^0}{2\pi} \frac{i e^{-ip^0(x^0 - y^0)}}{p^2 - m_\lambda^2 + i\epsilon}$ 5
+
+(dove chiudendo il cammino di integrazione nel semipiano inferiore per $x^0 - y^0 > 0$, il residuo al polo $p^0 = E_p(\lambda) - i\epsilon$ riproduce esattamente il fattore $e^{-iE_p(x^0-y^0)}/(2E_p)$) 5.
+
+Combinando il differenziale temporale $dp^0$ con la misura spaziale $d^3p$, la misura diventa quadridimensionale:
+
+$\frac{dp^0 d^3p}{(2\pi)^4} = \frac{d^4p}{(2\pi)^4}$ 5
+
+Ripetendo il calcolo simmetrico per il secondo termine $\theta(y^0 - x^0)\langle \Omega | \phi(y)\phi(x) | \Omega \rangle$ e sommando i due contributi (sfruttando $\theta(x^0 - y^0) + \theta(y^0 - x^0) = 1$), otteniamo la sintesi formale nello spazio delle coordinate:
+
+$\Delta_{\text{full}}(x - y) = \sum_\lambda |\langle \Omega | \phi(0) | \lambda_0 \rangle|^2 \Delta_F(x - y; m_\lambda^2)$ 4, 5
+
+dove $\Delta_F(x - y; m_\lambda^2)$ è il propagatore libero standard di Feynman per una particella di massa $m_\lambda$ 4, 5.
+
+\subsection{2. La Densità Spettrale $\rho(M^2)$ e la Formula Finale}
+
+Definiamo formalmente la \textbf{funzione di densità spettrale} $\rho(M^2)$ introducendo una delta di Dirac sulla massa invariante 4:
+
+$\rho(M^2) \equiv 2\pi \sum_\lambda \delta(M^2 - m_\lambda^2) |\langle \Omega | \phi(0) | \lambda_0 \rangle|^2$ 4
+
+Separando esplicitamente il contributo dello \textbf{stato a 1 particella fisica} (con massa invariante fissa $m_\lambda^2 = m^2$) da quello degli stati a multi-particelle ($M^2 \ge 4m^2$) 4:
+
+$\rho(M^2) = 2\pi Z \, \delta(M^2 - m^2) + \text{contributi con } M^2 \ge 4m^2$ 4
+
+dove abbiamo introdotto la costante fondamentale di rinormalizzazione della funzione d'onda $Z$ 4:
+
+$Z \equiv |\langle \Omega | \phi(0) | 1 \rangle|^2$ 4
+
+Sostituendo questa scomposizione nell'integrale, otteniamo la celebre \textbf{Rappresentazione di Källén-Lehmann nello Spazio delle Coordinate} 4:
+
+$\Delta_{\text{full}}(x - y) = Z \Delta_F(x - y; m^2) + \int_{4m^2}^\infty \frac{dM^2}{2\pi} \, \rho(M^2) \Delta_F(x - y; M^2)$ 4
+
+Passando allo \textbf{spazio degli impulsi} tramite trasformata di Fourier:
+
+$\Delta_{\text{full}}(p) = \frac{i Z}{p^2 - m^2 + i\epsilon} + \int_{4m^2}^\infty \frac{dM^2}{2\pi} \rho(M^2) \frac{i}{p^2 - M^2 + i\epsilon}$ 2
+
+Questa è l'equazione cardine del Modulo 3 (\textit{formula a pag. 39 delle dispense Parte 2}) 2.
+
+\subsection{3. Struttura Analitica nel Piano Complesso $p^2$: Poli Fisici vs Tagli di Ramo}
+
+Esaminiamo il propagatore $\Delta_{\text{full}}(p)$ come funzione analitica della variabile complessa $s \equiv p^2$. La formula di Källén-Lehmann ci mostra in modo trasparente l'architettura delle sue singolarità nel piano complesso 2:\begin{verbatim}
+Im(p²)
+▲
+│
+│                    Soglia a 2 particelle
+│                          (4m²)
+───○─────────────┼───────────────────────────●════════════════════► Re(p²)
+p²=0           │            Polo           │   TAGLIO DI RAMO
+a 1 particella │   (Branch Cut a multi-corpi)
+p² = m²        │
+│
+\end{verbatim}
+\subsubsection{A. Il Polo Fisico Isolato ($p^2 = m^2$)}
+
+\begin{itemize}
+  \item \textbf{Da dove viene}: dal primo termine della rappresentazione di Källén-Lehmann 2.
+  \item \textbf{Significato Fisico}: corrisponde all'esistenza di una \textbf{singola particella asintotica stabile} nello spettro della teoria 2.
+  \item \textbf{Posizione del Polo}: il polo si trova esattamente in $p^2 = m^2$, dove $m$ è la \textbf{massa fisica (o misurata sperimentalmente)} della particella, non la massa nuda $m_0$ della Lagrangiana classica 2.
+  \item \textbf{Il Residuo al Polo ($Z$)}:
+  \item In una teoria libera il residuo è banalmente $i$, cioè $Z = 1$.In una teoria interagente, $Z = |\langle \Omega | \phi(0) | 1 \rangle|^2$ rappresenta la probabilità quantistica che l'operatore di campo $\phi(0)$, agendo sul vuoto interagente $|\Omega\rangle$, crei \textbf{esattamente lo stato puro a singola particella} 2, 4.Poiché parte della probabilità viene "assorbita" dalla creazione di stati a multi-particelle, vale rigorosamente il teorema:
+  \item $0 < Z < 1$ 2
+  \item All'orale questo è fondamentale: \textbf{$Z$ misura la frazione di particella singola contenuta nel campo interagente $\phi$}. Se riscaliamo il campo (rinormalizzazione della funzione d'onda $\phi_R \equiv \phi / \sqrt{Z}$), imponiamo che il propagatore rinormalizzato abbia residuo esattamente pari a $i$ 5, 6.
+\end{itemize}
+
+\subsubsection{B. La Soglia di Produzione e il Taglio di Ramo a Molti Corpi ($p^2 \ge 4m^2$)}
+
+\begin{itemize}
+  \item \textbf{Da dove viene}: dal secondo termine (l'integrale su $dM^2$) 2, 4.
+  \item \textbf{Perché non ci sono poli isolati ma un taglio continuo?}Quando creiamo due particelle di massa $m$, ciascuna ha un proprio impulso: $\vec{p}_1$ e $\vec{p}_2$.Il loro impulso totale è $\vec{p} = \vec{p}_1 + \vec{p}_2$, ma il loro impulso relativo $\vec{p}*{\text{rel}} = \vec{p}_1 - \vec{p}_2$ \textbf{è una variabile continua e del tutto arbitraria} 2!Di conseguenza, la massa invariante totale del sistema a due particelle:
+  \item $M^2 = (p_1 + p_2)^2 \ge (m + m)^2 = 4m^2$ 3
+  \item non assume un valore fisso discreto, ma varia con continuità su tutti i valori reali da $4m^2$ fino all'infinito 2, 3.
+  \item \textbf{Cosa genera l'integrale nel piano complesso?}Stiamo sommando una successione continua e infinita di poli infinitesimali $\frac{1}{p^2 - M^2 + i\epsilon}$ per ogni $M^2 \in [4m^2, \infty)$ 2.In analisi complessa, una linea continua di poli si fonde originando una linea di discontinuità non analitica: un \textbf{taglio di ramo (branch cut)} lungo l'asse reale positivo che parte dal punto di diramazione (soglia cinematica) $p^2 = 4m^2$ e va a $+\infty$ 2.
+  \item \textbf{La Parte Immaginaria e l'Unitarietà}:Usando la celebre formula di Sochockij-Plemelj sui denominatori con $i\epsilon$:
+  \item $\frac{1}{p^2 - M^2 + i\epsilon} = \text{P.V.} \left( \frac{1}{p^2 - M^2} \right) - i\pi \delta(p^2 - M^2)$Se calcoliamo la parte immaginaria (o discontinuità attraverso il taglio) per $p^2 > 4m^2$:
+  \item $\text{Im}\Delta_{\text{full}}(p^2) = - \frac{1}{2} \rho(p^2)$La parte immaginaria del propagatore è diversa da zero \textbf{se e solo se siamo sopra la soglia fisica di produzione di particelle reali}! Questo è il riflesso dell'\textbf{unitarietà della matrice S} (Teorema Ottico): quando l'energia virtuale $p^2$ supera $4m^2$, le particelle virtuali nel loop possono propagarsi "on-shell" come particelle fisiche reali capaci di decadere o essere prodotte 7-9.
+\end{itemize}
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}\begin{verbatim}
+========================================================================================
+
+                  RAPPRESENTAZIONE DI KÄLLÉN-LEHMANN (DOMANDA 3.1)
+
+========================================================================================
+
+
+
+1\. FORMULA FONDAMENTALE (SPAZIO DEGLI IMPULSI)
+
+   Δ_full(p) = [ i Z / (p² - m² + iε) ] + ∫_{4m²}^∞ (dM² / 2π) ρ(M²) [ i / (p² - M² + iε) ]
+
+
+
+2\. STRUTTURA SPETTRALE DEL PIANO COMPLESSO p²
+
+   - Polo Isolato in p² = m²:      Rappresenta la particella fisica stabile (massa m).
+
+   - Residuo Z (0 < Z < 1):        Probabilità di creare lo stato a 1 particella:
+
+                                   Z = |<Ω| φ(0) |1>|² (wavefunction renormalization).
+
+   - Taglio di Ramo (p² ≥ 4m²):    Stati intermedi a 2 o più particelle. L'arbitrarietà
+
+                                   del momento relativo crea un continuo di massa invariante.
+
+
+
+3\. SIGNIFICATO FISICO PER L'ESAME
+
+   - Teorema NON perturbativo (vale a tutti gli ordini e oltre la teoria perturbativa).
+
+   - Collega la struttura analitica del propagatore direttamente con gli stati fisici
+
+     asintotici dell'esperimento (particelle stabili vs produzione di multi-corpi).
+
+   - La parte immaginaria (discontinuità sul taglio) si attiva solo per p² > 4m²
+
+     (soglia cinematica di creazione reale, Teorema Ottico).
+
+========================================================================================
+\end{verbatim}

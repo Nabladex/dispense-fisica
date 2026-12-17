@@ -1,0 +1,134 @@
+\section{6.4.1 Simmetria Spontanea}
+Rifacciamo tutto il \textbf{Punto 6.4 (Problema 15)} da zero, passo dopo passo e usando \textbf{solo \$ e \$\$} per le formule così riesci a leggerle bene.
+
+\subsection{L'idea intuitiva: che cosa stiamo facendo?}
+
+Nel \textbf{Problema 15} studiamo il caso più semplice possibile di Rottura Spontanea di Simmetria (SSB): un \textbf{singolo campo scalare complesso} $\phi(x)$ con Lagrangiana 1:
+
+$$
+\mathcal{L} = \partial_\mu \phi^* \partial^\mu \phi + m^2 \phi^* \phi - \frac{\lambda}{2} (\phi^* \phi)^2
+$$
+
+dove $m^2 > 0$ e $\lambda > 0$ 1.
+
+Prima di fare qualsiasi conto, guarda due cose fondamentali:
+
+1.  \textbf{La simmetria $U(1)$:} la Lagrangiana dipende solo da $\phi^*\phi = |\phi|^2$, quindi se moltiplichi il campo per una fase globale $\phi(x) \to e^{i\alpha}\phi(x)$ non cambia nulla.
+2.  \textbf{Perché c'è il segno $+$ davanti a $m^2\phi^*\phi$?}Ricorda che $\mathcal{L} = T - V$, quindi il potenziale è:
+3.  $$V(\phi) = -m^2 \phi^* \phi + \frac{\lambda}{2}(\phi^* \phi)^2$$
+4.  Siccome $m^2 > 0$, il termine quadratico nel potenziale ha il \textbf{segno meno}! Questo vuol dire che nell'origine ($\phi = 0$) il potenziale \textbf{non} ha un minimo, ma un \textbf{massimo locale} (come la punta al centro di un "cappello messicano"). Allontanandoti dall'origine, il termine quartico $+\frac{\lambda}{2}|\phi|^4$ fa risalire il potenziale, creando tutto attorno un "fossato" circolare di minimi alla stessa energia.
+
+Se provassimo a fare teoria perturbativa espandendo attorno a $\phi = 0$, saremmo su un punto instabile (e avremmo una massa quadrata negativa $-m^2$). Dobbiamo quindi \textbf{scendere nel minimo} e riscrivere la Lagrangiana espandendo attorno a uno dei punti del fossato 1, 2.
+
+\subsection{Risoluzione passo passo del Problema 15}
+
+\subsubsection{Passo 1: Passare a due campi reali $\chi_1$ e $\psi$}
+
+Un campo complesso $\phi$ contiene due gradi di libertà reali. Il testo ci chiede di scriverlo come 1:
+
+$$
+\phi = \frac{\chi_1 + i\psi}{\sqrt{2}}
+$$
+
+dove $\chi_1(x)$ e $\psi(x)$ sono due campi scalari reali 1 (il fattore $\frac{1}{\sqrt{2}}$ serve solo a far venire il solito $\frac{1}{2}$ davanti ai termini cinetici). Calcoliamo subito i due pezzi che compaiono nella Lagrangiana:
+
+$$
+\phi^* \phi = \left(\frac{\chi_1 - i\psi}{\sqrt{2}}\right)\left(\frac{\chi_1 + i\psi}{\sqrt{2}}\right) = \frac{\chi_1^2 + \psi^2}{2}
+$$
+
+$$
+\partial_\mu \phi^* \partial^\mu \phi = \frac{1}{2}\left(\partial_\mu \chi_1 \partial^\mu \chi_1 + \partial_\mu \psi \partial^\mu \psi\right)
+$$
+
+Sostituendo nella Lagrangiana di partenza otteniamo:
+
+$$
+\mathcal{L} = \frac{1}{2}\partial_\mu\chi_1\partial^\mu\chi_1 + \frac{1}{2}\partial_\mu\psi\partial^\mu\psi + \frac{m^2}{2}(\chi_1^2 + \psi^2) - \frac{\lambda}{8}(\chi_1^2 + \psi^2)^2
+$$
+
+*(Nota il coefficiente quartico: $\frac{\lambda}{2} \cdot \left(\frac{1}{2}\right)^2 = \frac{\lambda}{8}$.)*
+
+\subsubsection{Passo 2: Espandere attorno al vuoto ($\chi_1 = v + \chi$)}
+
+Scegliamo un punto sul cerchio dei minimi, per comodità lungo l'asse reale $\chi_1$, e chiamiamo $v$ (un numero reale costante) la posizione del minimo 1. Quindi sostituiamo 1:
+
+$$
+\chi_1(x) = v + \chi(x)
+$$
+
+dove $\chi(x)$ è la piccola fluttuazione attorno al vuoto 1, mentre $\psi(x)$ resta così com'è (cioè il vuoto sta a $\chi_1 = v, \psi = 0$).
+
+Sostituiamo $\chi_1 = v + \chi$ un pezzo alla volta per non sbagliare nessun conto:
+
+1.  \textbf{Parte cinetica:} siccome $v$ è una costante, $\partial_\mu\chi_1 = \partial_\mu(v + \chi) = \partial_\mu\chi$. Quindi non cambia nulla:
+2.  $$\mathcal{L}_{\text{kin}} = \frac{1}{2}\partial_\mu\chi\partial^\mu\chi + \frac{1}{2}\partial_\mu\psi\partial^\mu\psi$$
+3.  \textbf{Termine in $m^2$:}
+4.  \[\frac{m^2}{2}\left(v + \chi)^2 + \psi^2\right] = \frac{m^2 v^2}{2} + m^2 v \chi + \frac{m^2}{2}\chi^2 + \frac{m^2}{2}\psi^2\]
+5.  \textbf{Termine in $\lambda$:} sviluppiamo prima $\chi_1^2 + \psi^2 = v^2 + (2v\chi + \chi^2 + \psi^2)$ e poi facciamo il quadrato:
+6.  \[\left[v^2 + (2v\chi + \chi^2 + \psi^2)\right]^2 = v^4 + 2v^2(2v\chi + \chi^2 + \psi^2) + (2v\chi + \chi^2 + \psi^2)^2\]
+7.  Espandiamo anche l'ultimo quadrato:
+8.  $$(2v\chi + \chi^2 + \psi^2)^2 = 4v^2\chi^2 + 4v\chi(\chi^2 + \psi^2) + (\chi^2 + \psi^2)^2$$
+9.  Mettiamo tutto insieme e moltiplichiamo per $-\frac{\lambda}{8}$:
+10. $$-\frac{\lambda}{8}(\chi_1^2 + \psi^2)^2 = -\frac{\lambda v^4}{8} - \frac{\lambda v^3}{2}\chi - \frac{3}{4}\lambda v^2 \chi^2 - \frac{\lambda v^2}{4}\psi^2 - \frac{\lambda v}{2}\chi(\chi^2 + \psi^2) - \frac{\lambda}{8}(\chi^2 + \psi^2)^2$$
+
+*(Controlla il coefficiente di $\chi^2$: abbiamo $2v^2\chi^2 + 4v^2\chi^2 = 6v^2\chi^2$, che moltiplicato per $-\frac{\lambda}{8}$ dà $-\frac{6}{8}\lambda v^2\chi^2 = -\frac{3}{4}\lambda v^2\chi^2$.)*
+
+Ora sommiamo tutti i pezzi ordinandoli per potenze dei campi $\chi$ e $\psi$:
+
+$$
+\mathcal{L} = \left(\frac{m^2 v^2}{2} - \frac{\lambda v^4}{8}\right) + v\left(m^2 - \frac{\lambda v^2}{2}\right)\chi + \frac{1}{2}\partial_\mu\chi\partial^\mu\chi + \left(\frac{m^2}{2} - \frac{3}{4}\lambda v^2\right)\chi^2 + \frac{1}{2}\partial_\mu\psi\partial^\mu\psi + \left(\frac{m^2}{2} - \frac{\lambda v^2}{4}\right)\psi^2 - \frac{\lambda v}{2}\chi(\chi^2 + \psi^2) - \frac{\lambda}{8}(\chi^2 + \psi^2)^2
+$$
+
+\subsubsection{Passo 3: Eliminare i termini lineari in $\chi$ (trovare $v$)}
+
+Perché il testo ci chiede di trovare $v$ in modo che spariscano i termini lineari in $\chi$ 1?Perché un termine lineare in $\chi$ è proprio $-\frac{\partial V}{\partial \chi_1}\chi$: farlo sparire significa mettersi in un \textbf{punto stazionario} del potenziale (cioè nel minimo!).
+
+Poniamo uguale a zero il coefficiente di $\chi$:
+
+$$
+v\left(m^2 - \frac{\lambda v^2}{2}\right) = 0
+$$
+
+La soluzione $v = 0$ corrisponde al massimo instabile nell'origine, quindi la scartiamo. La soluzione del minimo è:
+
+$$
+v^2 = \frac{2m^2}{\lambda} \implies v = \sqrt{\frac{2}{\lambda}}\,m
+$$
+
+*(Possiamo scegliere il segno $+$ senza perdita di generalità.)*
+
+\subsubsection{Passo 4: Scrivere $\mathcal{L}$ finale e leggere le masse}
+
+Adesso sostituiamo $v^2 = \frac{2m^2}{\lambda}$ e $v = \sqrt{\frac{2}{\lambda}}\,m$ nei vari coefficienti:
+
+\begin{itemize}
+  \item \textbf{Termine costante:} $\frac{m^2}{2}\left(\frac{2m^2}{\lambda}\right) - \frac{\lambda}{8}\left(\frac{4m^4}{\lambda^2}\right) = \frac{m^4}{\lambda} - \frac{m^4}{2\lambda} = \frac{m^4}{2\lambda}$ (è una costante che non influisce sulle equazioni del moto e si può trascurare).
+  \item \textbf{Coefficiente di $\chi^2$:} $\frac{m^2}{2} - \frac{3}{4}\lambda\left(\frac{2m^2}{\lambda}\right) = \frac{m^2}{2} - \frac{3}{2}m^2 = -m^2$.
+  \item \textbf{Coefficiente di $\psi^2$:} $\frac{m^2}{2} - \frac{\lambda}{4}\left(\frac{2m^2}{\lambda}\right) = \frac{m^2}{2} - \frac{m^2}{2} = 0$.
+  \item \textbf{Vertice cubico:} $-\frac{\lambda}{2}\left(\sqrt{\frac{2}{\lambda}}\,m\right) = -\sqrt{\frac{\lambda}{2}}\,m$.
+\end{itemize}
+
+La Lagrangiana riscritta in termini di $\chi$ e $\psi$ è quindi:
+
+$$
+\mathcal{L} = \frac{1}{2}\partial_\mu\chi\partial^\mu\chi - m^2\chi^2 + \frac{1}{2}\partial_\mu\psi\partial^\mu\psi - \sqrt{\frac{\lambda}{2}}\,m\,\chi(\chi^2 + \psi^2) - \frac{\lambda}{8}(\chi^2 + \psi^2)^2 + \frac{m^4}{2\lambda}
+$$
+
+Adesso leggiamo subito le \textbf{masse delle due particelle} confrontando con il termine di massa standard di un campo scalare reale, che è $-\frac{1}{2}M^2\varphi^2$:
+
+1.  \textbf{Particella $\chi$ (oscillazione radiale, su e giù lungo le pareti del cappello messicano):}Confrontiamo $-\frac{1}{2}m_\chi^2\chi^2$ con $-m^2\chi^2$:
+2.  $$\frac{1}{2}m_\chi^2 = m^2 \implies m_\chi = \sqrt{2}\,m$$
+3.  \textbf{Particella $\psi$ (oscillazione angolare, lungo il fondo piatto del fossato):}Il termine quadratico in $\psi^2$ è sparito del tutto! Quindi:
+4.  $$m_\psi = 0$$
+5.  La particella $\psi$ è il \textbf{bosone di Nambu–Goldstone} a massa nulla associato alla rottura spontanea della simmetria globale $U(1)$.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{Lagrangiana (Eq. 26):} $\mathcal{L} = \partial_\mu\phi^*\partial^\mu\phi + m^2\phi^*\phi - \frac{\lambda}{2}(\phi^*\phi)^2$ con $m^2 > 0, \lambda > 0$ 1.
+  \item \textbf{Scomposizione reale:} $\phi = \frac{\chi_1 + i\psi}{\sqrt{2}}$ e shift $\chi_1 = v + \chi$ 1.
+  \item \textbf{Rimozione del termine lineare in $\chi$:} $v\left(m^2 - \frac{\lambda v^2}{2}\right) = 0 \implies v = \sqrt{\frac{2}{\lambda}}\,m$.
+  \item \textbf{\textbf{Spettro di massa finale:}}
+  \item Campo $\chi$: $m_\chi = \sqrt{2}\,m$ (massivo).
+  \item Campo $\psi$: $m_\psi = 0$ (1 bosone di Nambu–Goldstone senza massa).
+\end{itemize}

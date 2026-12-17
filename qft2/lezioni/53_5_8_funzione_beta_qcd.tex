@@ -1,0 +1,154 @@
+\section{5.8 Funzione Beta QCD}
+Nella lezione precedente abbiamo già trovato le costanti di rinormalizzazione dei quark $Z_2$ e del vertice quark–gluone $Z_1$ in gauge di Feynman ($\xi = 1$) nello schema $\text{MS}$ 1-3:
+
+$$
+Z_2 = 1 - \frac{\alpha_s C_F}{4\pi\epsilon}, \qquad Z_1 = 1 - \frac{\alpha_s}{4\pi\epsilon}(C_F + C_A)
+$$
+
+Poiché il legame tra l'accoppiamento nudo e quello rinormalizzato è $\alpha_{sB} = \alpha_s \mu^{2\epsilon} \frac{Z_1^2}{Z_2^2 Z_3}$ 4, per calcolare la funzione $\beta$ della QCD ci manca ormai un solo ingrediente: \textbf{$Z_3$\textbf{, cioè la rinormalizzazione a 1-loop del }propagatore del gluone\textbf{ (}Sezione III.18}) 3.
+
+\subsection{1. Rinormalizzazione del propagatore del gluone ($Z_3$)}
+
+All'ordine $g^2$ ci sono \textbf{quattro diagrammi} 1PI che correggono il propagatore del gluone, più il controtermine generato da $-\frac{Z_3}{4}(\partial_\mu A_\nu^a - \partial_\nu A_\mu^a)^2$ 3, 5, 6.
+
+Dall'identità di Ward in QCD $q_\mu q_\nu \Pi^{\mu\nu}_{ab}(q) = 0$ ci aspettiamo che la somma abbia la struttura trasversa $(q^2 g_{\mu\nu} - q_\mu q_\nu)\Pi_{ab}(q^2)$, ma non la imponiamo a priori: la vediamo emergere direttamente dal conto 3.
+
+\subsubsection{I 4 diagrammi a 1-loop (in gauge di Feynman $\xi = 1$)}
+
+1.  \textbf{Loop di quark} 3, 7:È l'analogo esatto della polarizzazione del vuoto in QED 3. Basta moltiplicare il risultato della QED per il fattore di colore $\text{Tr}t^a t^b = T_F \delta^{ab}$ e per il numero $n_f$ di sapori di quark 3, 7:
+2.  $$\text{Loop di quark} = -i\frac{\alpha_s}{3\pi\epsilon} n_f T_F \delta^{ab}(q^2 g_{\mu\nu} - q_\mu q_\nu) + \text{finito}$$
+3.  \textbf{Loop di gluoni (due vertici a 3 gluoni)} 7, 8:Ha un fattore di simmetria $\frac{1}{2}$ (perché nel loop girano due gluoni identici) e il fattore di colore $f^{acd}f^{bcd} = \text{Tr}T_A^a T_A^b = C_A \delta^{ab}$ 7.Dopo aver applicato la parametrizzazione di Feynman e lo shift $\ell \to \ell - xq$, compare un termine proporzionale a $\ell^2 g_{\mu\nu}$ che produce una funzione $\Gamma(1 - d/2)$ (divergenza quadratica a $d=2$) 8-10. Espandendo attorno a $d = 4 - 2\epsilon$ e integrando su $x$, il polo $1/\epsilon$ vale 8:
+4.  \[\text{Loop di gluoni} = i\frac{\alpha_s}{4\pi\epsilon} C_A \delta^{ab} \left[\frac{11}{6}(q^2 g_{\mu\nu} - q_\mu q_\nu) - \frac{1}{4} q^2 g_{\mu\nu} \right] + \text{finito}\]
+5.  \textbf{Fai attenzione a quel pezzo $-\frac{1}{4}q^2 g_{\mu\nu}$:} da solo non è trasverso (cioè non si annulla contraendo con $q^\mu$) 8!
+6.  \textbf{Tadpole del gluone (vertice a 4 gluoni)} 11:Dà un integrale senza alcuna scala di massa del tipo $\int \frac{d^d\ell}{(2\pi)^d} \frac{1}{\ell^2}$ 11. Poiché dovrebbe avere dimensione $\text{massa}^2$ ma non c'è nessuna massa nell'integrale, in Regolarizzazione Dimensionale in $d=4$ fa \textbf{zero} 11, 12. *(Ha però un polo a $d=2$ 12.)*
+7.  \textbf{Loop di ghost} 12, 13:Qui il loop di ghost è \textbf{chiuso}, quindi bisogna mettere il fattore \textbf{$(-1)$} delle variabili di Grassmann 12. Il fattore di colore è $f^{cad}f^{dbc} = -C_A\delta^{ab}$ 12. Espandendo attorno a $d = 4$ otteniamo 13:
+8.  \[\text{Loop di ghost} = i\frac{\alpha_s}{4\pi\epsilon} C_A \delta^{ab} \left[\frac{1}{4} q^2 g_{\mu\nu} - \frac{1}{6}(q^2 g_{\mu\nu} - q_\mu q_\nu) \right] + \text{finito}\]
+
+\subsubsection{La cancellazione chiave e il risultato per $Z_3$}
+
+Guarda cosa succede quando sommiamo il \textbf{loop di gluoni} e il \textbf{loop di ghost}: il termine non trasverso $-\frac{1}{4}q^2 g_{\mu\nu}$ del loop di gluoni \textbf{si cancella esattamente} con il $+\frac{1}{4}q^2 g_{\mu\nu}$ del loop di ghost 8, 13!Rimane quindi una struttura perfettamente trasversa 6, 13:
+
+$$
+\text{Gluoni + Ghost} = i\frac{\alpha_s}{4\pi\epsilon} C_A \delta^{ab} \frac{5}{3}(q^2 g_{\mu\nu} - q_\mu q_\nu) + \text{finito}
+$$
+
+*(Nota: anche le eventuali divergenze quadratiche a $d=2$ si cancellano esattamente combinando i termini dominanti $\ell \gg q$ di gluoni, tadpole e ghost prima dell'integrazione su $\ell$, grazie a un prefattore $(d-2)^2$ 6, 14.)*
+
+Aggiungendo il loop di quark e il controtermine $-i(Z_3 - 1)\delta^{ab}(q^2 g_{\mu\nu} - q_\mu q_\nu)$ 6, imponiamo che il polo $1/\epsilon$ sparisca e troviamo:
+
+$$
+Z_3 = 1 + \frac{\alpha_s}{4\pi\epsilon} \left( \frac{5}{3} C_A - \frac{4}{3} n_f T_F \right)
+$$
+
+Nota già un fatto fisicamente decisivo: \textbf{gluoni ($+\frac{5}{3}C_A$) e quark ($-\frac{4}{3}n_f T_F$) contribuiscono con segni opposti} 6.
+
+\subsection{2. Indipendenza dalla gauge $\xi$}
+
+Se rifacessimo tutti i conti in una gauge covariante arbitraria $\xi$, tutte e tre le costanti $Z_1, Z_2, Z_3$ dipenderebbero da $(1-\xi)$ 14, 15:
+
+$$
+Z_1 = 1 - \frac{\alpha_s}{4\pi\epsilon}\left[C_F + C_A - (1-\xi)C_F - \frac{1}{4}(1-\xi)C_A \right]
+$$
+
+$$
+Z_2 = 1 - \frac{\alpha_s}{4\pi\epsilon}\left[C_F - (1-\xi)C_F \right]
+$$
+
+$$
+Z_3 = 1 + \frac{\alpha_s}{4\pi\epsilon}\left[\frac{5}{3} C_A - \frac{4}{3} n_f T_F + \frac{1}{2}(1-\xi)C_A \right]
+$$
+
+Non è un problema che i singoli $Z_i$ dipendano da $\xi$, perché non sono quantità misurabili 15. Ma quando formiamo la combinazione fisica $\frac{Z_1^2}{Z_2^2 Z_3}$ per il coupling, \textbf{tutti i termini proporzionali a $(1-\xi)$ si cancellano esattamente} 4, 15!
+
+\subsection{3. Calcolo della funzione $\beta(\alpha_s)$ a 1-loop}
+
+Il procedimento è identico a quello già visto in QED (Sez. II.19) 15. Partiamo dalla relazione tra il coupling nudo $\alpha_{sB}$ (che non dipende dalla scala arbitraria $\mu$) e il coupling rinormalizzato $\alpha_s$ 4:
+
+$$
+\alpha_{sB} = \alpha_s \mu^{2\epsilon} \frac{Z_1^2}{Z_2^2 Z_3}
+$$
+
+Imponiamo che la derivata logaritmica rispetto a $\ln \mu^2$ sia nulla 4:
+
+$$
+\frac{d \ln \alpha_{sB}}{d \ln \mu^2} = 0 \implies \epsilon + \left( \frac{1}{\alpha_s} + 2\frac{d \ln Z_1}{d \alpha_s} - 2\frac{d \ln Z_2}{d \alpha_s} - \frac{d \ln Z_3}{d \alpha_s} \right) \frac{d\alpha_s}{d \ln \mu^2} = 0
+$$
+
+Espandiamo $\ln Z_i$ per piccoli $\alpha_s$ e deriviamo rispetto ad $\alpha_s$ 4:
+
+\begin{itemize}
+  \item Il termine $C_F$ in $2\ln Z_1$ cancella esattamente $-2\ln Z_2$ (proprio come in QED con $Z_1 = Z_2$) 4.
+  \item Resta solo il contributo in $C_A$ da $Z_1$ (cioè $-\frac{2C_A}{4\pi\epsilon}$) sommato a $-\ln Z_3$ (cioè $-\frac{1}{4\pi\epsilon}\left(\frac{5}{3}C_A - \frac{4}{3}n_f T_F\right)$) 3, 4, 6.
+  \item Sommando i coefficienti di $C_A$: $2 + \frac{5}{3} = \frac{11}{3}$, quindi $\frac{11}{3 \cdot 4\pi} = \frac{11}{12\pi}$ 16.
+\end{itemize}
+
+L'equazione diventa quindi 16:
+
+$$
+\epsilon + \left( \frac{1}{\alpha_s} - \frac{11 C_A - 4 n_f T_F}{12\pi\epsilon} \right) \frac{d\alpha_s}{d \ln \mu^2} = 0
+$$
+
+Cerchiamo la soluzione espansa in potenze di $\alpha_s$: $\frac{d\alpha_s}{d\ln\mu^2} = \beta_1 \alpha_s + \beta_2 \alpha_s^2 + \dots$ 16. Sostituendo nell'equazione 16:
+
+$$
+\epsilon + \beta_1 + \left( \beta_2 - \frac{\beta_1}{\epsilon} \frac{11 C_A - 4 n_f T_F}{12\pi} \right)\alpha_s + \mathcal{O}(\alpha_s^2) = 0
+$$
+
+Uguagliando a zero termine per termine troviamo $\beta_1 = -\epsilon$ e $\beta_2 = -\frac{11 C_A - 4 n_f T_F}{12\pi}$ 16.
+
+Mandando infine $\epsilon \to 0$, otteniamo la celebre \textbf{funzione $\beta$ della QCD a 1-loop} 16:
+
+$$
+\beta(\alpha_s) \equiv \frac{d\alpha_s}{d\ln\mu^2} = -\frac{11 C_A - 4 n_f T_F}{12\pi}\alpha_s^2
+$$
+
+\subsection{4. Segno negativo ($\beta_0 < 0$), Libertà Asintotica e Running Coupling $\alpha_s(\mu)$}
+
+In QCD abbiamo $C_A = N_c = 3$ e $T_F = \frac{1}{2}$ 16. Finché il numero di sapori attivi è $n_f < 17$ (in natura conosciamo $6$ sapori di quark), la funzione $\beta$ è \textbf{negativa} 16! Definiamo il coefficiente positivo $b$ 17:
+
+$$
+b \equiv \frac{11 C_A - 4 n_f T_F}{12\pi} = \frac{11 N_c - 2 n_f}{12\pi} > 0
+$$
+
+così che $\frac{d\alpha_s}{d\ln\mu^2} = -b\alpha_s^2$ (spesso indicato con $\beta_0 < 0$ per sottolineare il segno meno rispetto alla QED) 16, 17.
+
+\subsubsection{Perché ha il segno opposto alla QED?}
+
+\begin{itemize}
+  \item In \textbf{QED}, le coppie virtuali $e^+e^-$ \textbf{schermano} (\textit{screening}) la carica elettrica: avvicinandosi alla carica si vede una carica effettiva maggiore, quindi $\beta_{\text{QED}} > 0$ e $\alpha$ cresce con l'energia 18, 19.
+  \item In \textbf{QCD}, i quark virtuali schermano la carica di colore (termine $-2n_f$), ma i \textbf{gluoni virtuali producono un effetto di anti-schermaggio} (\textit{antiscreening}) molto più forte (termine $+11 N_c$) 16.
+\end{itemize}
+
+\subsubsection{Il running coupling $\alpha_s(Q^2)$ e $\Lambda_{\text{QCD}}$}
+
+Integriamo l'equazione differenziale $\frac{d\alpha_s}{\alpha_s^2} = -b\, d\ln\mu^2$ tra una scala di riferimento $\mu^2$ e una scala $Q^2$ 17:
+
+$$
+\alpha_s(Q^2) = \frac{\alpha_s(\mu^2)}{1 + b\alpha_s(\mu^2)\ln(Q^2/\mu^2)}
+$$
+
+Possiamo anche assorbire la costante di integrazione definendo la scala dimensionale $\Lambda_{\text{QCD}}$ 17:
+
+$$
+\alpha_s(Q^2) = \frac{1}{b\ln(Q^2/\Lambda_{\text{QCD}}^2)}
+$$
+
+*(Nota concettuale importante: siamo partiti da una Lagrangiana con quark senza massa, quindi priva di qualsiasi scala dimensionale, e dopo la rinormalizzazione è comparsa una scala fisica $\Lambda_{\text{QCD}} \simeq 200\text{ MeV}$ 20!)*
+
+\subsubsection{Le due conseguenze fisiche fondamentali}
+
+1.  \textbf{Libertà Asintotica (alte energie / piccole distanze, $Q^2 \gg \Lambda_{\text{QCD}}^2$):}Al crescere dell'energia, $\alpha_s(Q^2)$ \textbf{diminuisce} logaritmicamente e tende lentamente a zero ($\alpha_s(1\text{ GeV}) \simeq 0.4$, $\alpha_s(10\text{ GeV}) \simeq 0.2$, $\alpha_s(100\text{ GeV}) \simeq 0.1$, con misura precisa alla massa dello $Z$ di $\alpha_s(M_Z) = 0.118$) 17, 20. Questo permette di usare la teoria delle perturbazioni alle alte energie e spiega perché nel DIS a grandi $Q^2$ i quark dentro il protone si comportino come particelle quasi libere (modello a partoni ed evoluzione logaritmica delle PDF) 17.
+2.  \textbf{Regime non perturbativo e confinamento (basse energie / grandi distanze, $\mu \sim \Lambda_{\text{QCD}} \simeq 200\text{ MeV}$):}Quando ci si avvicina a $\Lambda_{\text{QCD}}$, l'accoppiamento diventa grande ($\mathcal{O}(1)$) e la serie perturbativa non funziona più: bisogna ricorrere a metodi non perturbativi (come la \textit{lattice QCD}) 17, 20. Questo è pienamente coerente col fatto sperimentale che quark e gluoni isolati non esistono 17.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{$Z_3$ in gauge di Feynman ($\xi=1$):}
+  \item Loop di quark: $-\frac{4}{3}n_f T_F$ 6, 7.
+  \item Loop di gluoni + loop di ghost (con $-1$ per il ghost): cancellano il pezzo non trasverso $-\frac{1}{4}q^2 g_{\mu\nu}$ e danno $+\frac{5}{3}C_A$ 6, 8, 12, 13.
+  \item Tadpole (4 gluoni): $0$ in DR a $d=4$ 11, 12.
+  \item Totale: $Z_3 = 1 + \frac{\alpha_s}{4\pi\epsilon}\left(\frac{5}{3}C_A - \frac{4}{3}n_f T_F\right)$ 6.
+  \item \textbf{Cancellazione di $\xi$:} nella combinazione $\frac{Z_1^2}{Z_2^2 Z_3}$ la dipendenza da $(1-\xi)$ sparisce esattamente 4.
+  \item \textbf{Funzione $\beta$ a 1-loop:} $\beta(\alpha_s) = \frac{d\alpha_s}{d\ln\mu^2} = -b\alpha_s^2$, con $b = \frac{11 N_c - 2 n_f}{12\pi} > 0$ (per $n_f < 17$) 16, 17.
+  \item \textbf{Running coupling:} $\alpha_s(Q^2) = \frac{\alpha_s(\mu^2)}{1 + b\alpha_s(\mu^2)\ln(Q^2/\mu^2)} = \frac{1}{b\ln(Q^2/\Lambda_{\text{QCD}}^2)}$ ($\Lambda_{\text{QCD}} \simeq 200\text{ MeV}$) 17, 20.
+\end{itemize}

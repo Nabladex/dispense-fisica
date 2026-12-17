@@ -1,0 +1,160 @@
+\section{5.1 Fisica della QCD}
+Con questo punto inizia la \textbf{Parte B} del Capitolo III: passiamo dagli strumenti matematici (gli integrali sui cammini) alla fisica vera delle interazioni forti. Prima di scrivere la Lagrangiana della \textbf{QCD (Cromodinamica Quantistica)}, il professore nella \textbf{Sezione III.9} raccoglie le prove sperimentali e i paradossi teorici che hanno convinto i fisici che la QCD fosse la teoria giusta 1.
+
+\subsection{1. Il problema Spin-Statistica e il "Colore" (il paradosso della $\Delta^{++}$)}
+
+Per mettere ordine nella giungla degli adroni osservati agli acceleratori, nacque il \textbf{modello a quark}: gli adroni sono stati legati di particelle più elementari chiamate \textbf{quark}, i cui tre sapori più leggeri ($u, d, s$) hanno tutti \textbf{spin $1/2$}, numero barionico $B = 1/3$ e cariche elettriche frazionarie ($e_u = +2/3$, $e_d = e_s = -1/3$) 1, 2. Per garantire che gli adroni osservati abbiano sempre carica elettrica intera, la differenza tra il numero di quark e il numero di antiquark deve essere un multiplo di $3$ 2.
+
+Nel modello a quark, barioni come quelli del \textbf{decupletto} (rappresentazione $\mathbf{10}$ di $SU(3)$ di sapore) hanno ai tre vertici stati composti da tre quark identici: $\Delta^-(ddd)$, $\Delta^{++}(uuu)$ e $\Omega^-(sss)$ 2.
+
+\textbf{Dov'è il paradosso?}
+
+Prendiamo la $\Delta^{++}(uuu)$ nel suo stato fondamentale:
+
+\begin{itemize}
+  \item Poiché è nello stato fondamentale, il momento angolare orbitale è nullo ($L = 0$), quindi la parte spaziale della funzione d'onda è \textbf{simmetrica} 2.
+  \item Scegliamo lo stato con proiezione dello spin massima $J_z = 3/2$: tutti e tre i quark $u$ devono avere lo spin allineato verso l'alto 2, 3:
+  \item $$
+|\Delta^{++}; 3/2\rangle = |u\uparrow\rangle |u\uparrow\rangle |u\uparrow\rangle
+$$
+  \item Anche la parte di spin e quella di sapore sono quindi completamente \textbf{simmetriche} 3.
+\end{itemize}
+
+Ma questo è un disastro! I quark hanno spin $1/2$, quindi sono \textbf{fermioni}, e per il principio di Pauli la loro funzione d'onda totale \textit{deve} essere \textbf{antisimmetrica} nello scambio di due quark 3.
+
+\textbf{La soluzione: il Colore}
+
+L'unica via d'uscita è introdurre un nuovo grado di libertà interno per i quark, chiamato \textbf{colore}, rispetto al quale la funzione d'onda possa essere antisimmetrica 3. Con $3$ possibili colori ($i, j, k \in \{1, 2, 3\}$, diciamo rosso, verde e blu), possiamo scrivere 3, 4:
+
+$$
+|\Delta^{++}; 3/2\rangle = \frac{1}{\sqrt{6}} \sum_{i,j,k=1}^3 \epsilon_{ijk} |u_i\uparrow\rangle |u_j\uparrow\rangle |u_k\uparrow\rangle
+$$
+
+dove $\epsilon_{ijk}$ è il tensore completamente antisimmetrico 3. Così la funzione d'onda totale diventa antisimmetrica come richiesto per i fermioni 3.
+
+Poiché questo grado di libertà non si osserva mai direttamente negli adroni, tutti gli adroni fisici devono essere \textbf{incolori} (\textit{colorless}), ovvero \textbf{singoletti} sotto trasformazioni di $SU(3)$ di colore 3. Questo spiega anche perché in natura esistano solo stati legati di $3$ quark (barioni, perché $\mathbf{3} \otimes \mathbf{3} \otimes \mathbf{3}$ contiene un singoletto) o di quark-antiquark (mesoni, perché $\mathbf{3} \otimes \bar{\mathbf{3}}$ contiene un singoletto), e non quark isolati 3.
+
+\subsection{2. Il Rapporto $R_\gamma$ in $e^+ e^- \to \text{adroni}$ (La prova che i colori sono $N_c = 3$)}
+
+Come facciamo a misurare sperimentalmente che i colori sono proprio $3$ e non un altro numero? Guardiamo le collisioni elettrone-positrone ad alta energia 5, 6.
+
+Nel processo $e^+ e^- \to \text{adroni}$, l'elettrone e il positrone si annichilano in un fotone virtuale, che poi produce una coppia quark-antiquark ($q\bar{q}$) 5. Solo in un secondo momento (su scale temporali molto più lunghe), questi quark si frammentano e formano gli adroni rivelati 5.
+
+Se misuriamo la \textbf{sezione d'urto totale} (senza selezionare un adrone specifico nello stato finale), tutta la fisica complicata dell'adronizzazione avviene troppo tardi per influenzare la probabilità del processo: conta solo la creazione iniziale della coppia $q\bar{q}$ 5.
+
+Ma il diagramma di Feynman a \textit{tree-level} per $e^+ e^- \to q\bar{q}$ è \textbf{identico} a quello di QED per $e^+ e^- \to \mu^+ \mu^-$ 5! Cambiano solo due cose 5, 6:
+
+1.  Al vertice finale, invece della carica del muone ($-1$), c'è la carica elettrica frazionaria $e_f$ del quark di sapore $f$ (quindi l'ampiezza quadra prende un fattore $e_f^2$) 5, 6.
+2.  Dobbiamo sommare su tutti i sapori $f$ accessibili a quell'energia e moltiplicare per il numero di colori $N_c$ possibili per ogni coppia $q\bar{q}$ 5, 6.
+
+Dividendo le due sezioni d'urto, tutti i fattori cinematici ed elettromagnetici si cancellano e resta il famoso \textbf{rapporto $R_\gamma$} 5, 6:
+
+$$
+R_\gamma \equiv \frac{\sigma(e^+ e^- \to \text{adroni})}{\sigma(e^+ e^- \to \mu^+ \mu^-)} = N_c \sum_f e_f^2
+$$
+
+Vediamo i numeri confrontati con gli esperimenti 6:
+
+\begin{itemize}
+  \item \textbf{Con $3$ sapori attivi} ($u, d, s$):
+  \item $$
+R_\gamma = N_c \left[\left(\frac{2}{3}\right)^2 + \left(-\frac{1}{3}\right)^2 + \left(-\frac{1}{3}\right)^2 \right] = \frac{N_c}{9}(4 + 1 + 1) = \frac{2}{3} N_c
+$$
+  \item \textbf{Superate le soglie per charm ($c$) e bottom ($b$)} ($5$ sapori attivi: $u, d, s, c, b$):
+  \item $$
+R_\gamma = \frac{N_c}{9}(4 + 1 + 1 + 4 + 1) = \frac{11}{9} N_c
+$$
+\end{itemize}
+
+I dati sperimentali sono compatibili \textbf{solo} con \textbf{$N_c = 3$} (con $N_c = 1$ i valori sarebbero tre volte più piccoli) 6. Ad esempio, sopra la soglia del $b\bar{b}$ (e sotto quella del $t\bar{t}$), la stima con $N_c=3$ dà $\frac{11}{3} \simeq 3.7$, mentre i dati danno $R_\gamma \simeq 3.9$ 6. Quel piccolo scarto positivo in più è spiegato proprio dalle correzioni perturbative di QCD all'ordine successivo (un loop di gluone), che moltiplicano $R_\gamma$ per $(1 + \alpha_s/\pi)$ 6.
+
+\subsection{3. Deep Inelastic Scattering ($e^- p$) e Bjorken Scaling}
+
+Il terzo pilastro sperimentale viene dallo scattering profondamente anelastico elettrone-protone (\textbf{DIS}), studiato da Bjorken e Feynman 7.
+
+\textbf{Il modello a partoni}
+
+L'idea è che il protone non sia una pallina elementare, ma un sacchetto composto da costituenti puntiformi detti \textbf{partoni}: alcuni sono elettricamente carichi (quark e antiquark) e altri sono neutri elettricamente (servono a tenere legati i quark) 7.
+
+Quando un elettrone ad alta energia spara un fotone molto energetico (cioè a piccola lunghezza d'onda) dentro il protone, il fotone "vede" e colpisce un singolo quark 7.
+
+\begin{itemize}
+  \item A livello del singolo partone, l'urto $e^- q \to e^- q$ è \textbf{elastico} 7.
+  \item A livello del protone, l'urto è \textbf{anelastico} perché il quark colpito scappa via, scambia impulsi soffici con i compagni e si trasforma in un getto (\textit{jet}) di adroni collineare alla sua direzione, rompendo il protone 7.
+\end{itemize}
+
+\subsubsection{Cinematica e Sezione d'Urto Partonica}
+
+Consideriamo l'urto $e^-(k) + q(p) \to e^-(k') + q(p+q)$, dove $q = k - k'$ è il quadrimpulso del fotone scambiato, e trascuriamo le masse di elettrone e quark 8. Definiamo le variabili di Mandelstam a livello partonico 8:
+
+$$
+\hat{s} = (p + k)^2, \qquad \hat{t} = (k' - k)^2 = q^2 \equiv -Q^2 < 0
+$$
+
+(nel centro di massa $\hat{t} = -\hat{s}\sin^2(\theta/2)$ è sempre negativo, quindi si definisce $Q^2 = -q^2 > 0$ per lavorare con una quantità positiva) 8.
+
+Calcolando in QED lo scattering elastico tra un elettrone e un quark puntiforme di carica $e_f$, l'ampiezza quadra mediata sugli spin iniziali e sommata su quelli finali è 8:
+
+$$
+\frac{1}{4}\sum_{\text{spins}} |\mathcal{M}|^2 = 2 e_f^2 e^4 \frac{\hat{s}^2 + (\hat{s} + \hat{t})^2}{\hat{t}^2}
+$$
+
+Da questa si ricava subito la sezione d'urto differenziale in $Q^2$ 8:
+
+$$
+\frac{d\sigma}{dQ^2} = \frac{2\pi\alpha^2 e_f^2}{\hat{s}^2 Q^4} \left[\hat{s}^2 + (\hat{s} - Q^2)^2 \right]
+$$
+
+\subsubsection{Il collegamento con il protone: la variabile $x$ di Bjorken}
+
+Noi però non conosciamo l'impulso $p$ del singolo quark: in laboratorio conosciamo solo l'impulso $P$ del protone e $s = (P+k)^2$ 8, 9.
+
+Nell'ipotesi più semplice (valida ad altissime energie, nel sistema a momento infinito $P \gg M$), assumiamo che il partone colpito porti una frazione $\xi$ del quadrimpulso totale del protone 9:
+
+$$
+p = \xi P \quad \Longrightarrow \quad \hat{s} = (\xi P + k)^2 \simeq 2\xi P \cdot k = \xi s
+$$
+
+Come determiniamo $\xi$? Imponendo che il quark uscente di impulso $p + q = \xi P + q$ sia (quasi) \textit{on-shell} e privo di massa 9:
+
+$$
+0 = (\xi P + q)^2 \simeq 2\xi P \cdot q - Q^2 \quad \Longrightarrow \quad \xi = \frac{Q^2}{2 P \cdot q} \equiv x
+$$
+
+Questa quantità \textbf{$x$} (detta \textit{variabile di Bjorken}) è un invariante di Lorentz misurabile dai soli dati di elettrone e protone, e coincide esattamente con la frazione di quadrimpulso del protone portata dal quark colpito 9.
+
+\subsubsection{Le PDF e il Bjorken Scaling}
+
+Non sappiamo calcolare analiticamente la dinamica interna del protone, quindi introduciamo le \textbf{Parton Distribution Functions (PDF)} $f_f(x)$: $f_f(x)\,dx$ è la probabilità di trovare dentro il protone un partone di sapore $f$ che porta una frazione di impulso compresa tra $x$ e $x+dx$ 10.
+
+Sostituendo $\hat{s} = xs$ e sommando su tutti i sapori $f$, otteniamo la sezione d'urto differenziale del processo $e^- p$ 10:
+
+$$
+\frac{d\sigma}{dx\, dQ^2} = \sum_f f_f(x) e_f^2 \, \frac{2\pi\alpha^2}{Q^4} \left[1 + \left(1 - \frac{Q^2}{xs}\right)^2 \right]
+$$
+
+\begin{itemize}
+  \item \textbf{Bjorken scaling:} Negli esperimenti storici SLAC-MIT (con $1 \lesssim Q^2 \lesssim 20\text{ GeV}^2$), si osservò che il fattore adronico $\sum_f f_f(x) e_f^2$ risultava \textbf{indipendente da $Q^2$} con buona precisione (circa il $10\%$) 10, 11. Questo fenomeno, chiamato \textit{Bjorken scaling}, confermava che il fotone stava urtando costituenti puntiformi quasi liberi 10-12.
+  \item \textbf{Violazioni dello scaling:} Aumentando ulteriormente $Q^2$, si scoprì però una leggera dipendenza logaritmica da $Q^2$ 11, 12. Definendo la funzione di struttura $F_2 = \sum_f e_f^2 x f_f(x)$, si misurò ad esempio $F_2(x=0.5, Q^2=10) = 0.1$ contro $F_2(x=0.5, Q^2=100) = 0.07$, che corrisponde a $\frac{d\ln F_2}{d\ln Q^2} \simeq -0.16$ 11. Una variazione così grande non può venire dall'elettromagnetismo, ma è causata dalle \textbf{interazioni forti} (che in QCD sono abbastanza deboli ad alti $Q^2$ da permettere di calcolare questa evoluzione logaritmica in teoria perturbativa!) 11, 12.
+\end{itemize}
+
+\subsection{4. La "Momentum Sum Rule" (L'indizio dei Gluoni)}
+
+Integrando su $x$ le PDF misurate negli esperimenti di DIS, si ottiene la \textbf{regola di somma dell'impulso} (\textit{momentum sum rule}) 4:
+
+$$
+\int_0^1 dx \, x \sum_f f_f(x) \simeq 0.5
+$$
+
+Cosa ci dice questo $0.5$? Che \textbf{tutti i quark e antiquark messi insieme portano solo metà dell'impulso totale del protone} 4. L'altra metà dell'impulso deve quindi essere portata da altri partoni che non interagiscono né elettromagneticamente né debolmente 4, 13: i \textbf{gluoni} 13.
+
+\subsection{Riassunto dei 6 punti chiave (Sez. III.9)}
+
+Mettendo insieme tutte queste evidenze, il quadro fisico che porta alla QCD è completo 4, 13:
+
+1.  Gli adroni sono composti da particelle di spin $1/2$ e carica frazionaria chiamate \textbf{quark} 4.
+2.  I quark possiedono un grado di libertà aggiuntivo chiamato \textbf{colore} ($3$ colori e $3$ anticolori) 4.
+3.  Deve esistere una simmetria sotto trasformazioni di colore, cioè il gruppo di gauge \textbf{$SU(3)$} 4.
+4.  I quark sentono un'interazione forte 13.
+5.  Nel protone ci sono altri partoni (i gluoni) che non interagiscono né elettromagneticamente né debolmente 13.
+6.  L'interazione forte diventa \textbf{debole a brevi distanze} (ovvero ad alti momenti $Q^2$, la cosiddetta \textit{libertà asintotica}), spiegando perché il modello a partoni funzioni nel DIS 12, 13.

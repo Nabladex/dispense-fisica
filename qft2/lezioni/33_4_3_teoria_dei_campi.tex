@@ -1,0 +1,226 @@
+\section{4.3 Teoria dei Campi}
+In questa lezione facciamo il grande salto dalla meccanica quantistica alla \textbf{Teoria Quantistica dei Campi (QFT)} 1. Prenderemo tutto quello che abbiamo visto per l'oscillatore armonico (una particella con posizione $q(t)$ che dipende solo dal tempo $t$) e lo estenderemo a un \textbf{campo scalare reale} $\phi(x)$ che vive nello spaziotempo a 4 dimensioni 1.
+
+Alla fine risolveremo passo dopo passo il \textbf{Problema 11} e vedremo come dall'integrale sui cammini nascano da soli i \textbf{diagrammi di Feynman} (connessi e sconnessi) e i loro fattori di simmetria 2-4.
+
+\subsection{1. Il Campo Scalare Libero: $Z_0J$ (Sez. III.6)}
+
+Consideriamo la Lagrangiana di un campo scalare reale libero di massa $m$ 1:
+
+$$
+\mathcal{L}*{\text{free}} = \frac{1}{2}\partial_\mu\phi\partial^\mu\phi - \frac{1}{2}m^2\phi^2
+$$
+
+Come passiamo dall'oscillatore armonico al campo? Il trucco è immediato: sostituiamo il tempo $t$ con le 4 coordinate spazio-temporali $x$, e la posizione $q(t)$ con il campo $\phi(x)$ 1.
+
+1.  \textbf{Scrittura del Funzionale Generatore Libero $Z_0J$:}
+2.  Aggiungiamo la solita prescrizione $+i\epsilon$ per proiettare sul vuoto e far convergere l'integrale, e accoppiamo il campo a una sorgente esterna $J(x)$ 1:
+3.  \[Z_0J = \int \mathcal{D}\phi \exp\left[i \int d^4x \left( \mathcal{L}_{\text{free}} + \frac{i\epsilon}{2}\phi^2 + J(x)\phi(x) \right) \right]\]
+4.  \textbf{\textbf{Integrazione per parti (IBP) nel termine cinetico:}}
+5.  Proprio come avevamo fatto con $\frac{1}{2}\dot{q}^2 \to -\frac{1}{2}q\frac{d^2}{dt^2}q$, integriamo per parti $\frac{1}{2}\partial_\mu\phi\partial^\mu\phi \to -\frac{1}{2}\phi\square\phi$ (i termini al bordo all'infinito si annullano) 1:
+6.  \[Z_0J = \int \mathcal{D}\phi \exp\left[i \int d^4x \left( -\frac{1}{2}\phi(\square + m^2 - i\epsilon)\phi + J(x)\phi \right) \right]\]
+7.  \textbf{\textbf{Integrazione gaussiana funzionale:}}
+8.  È esattamente lo stesso integrale gaussiano infinito-dimensionale dell'oscillatore armonico 1. Svolgendolo (e normalizzando in modo che $Z_0 = 1$), otteniamo 1:
+9.  \[Z_0J = \exp\left[-\frac{1}{2} \int d^4x\, d^4x' \, J(x) \Delta_F(x - x') J(x') \right]\]
+10. dove $\Delta_F(x - x')$ è l'\textbf{inversa dell'operatore quadratico} (cioè la sua funzione di Green) 1, 5:
+11. $$(\square_x + m^2 - i\epsilon)\Delta_F(x - x') = -i\delta^{(4)}(x - x')$$
+12. Passando nello spazio dei momenti tramite trasformata di Fourier ($\square_x \to -k^2$), troviamo proprio il \textbf{propagatore di Feynman} 5:
+13. $$\Delta_F(x) = \int \frac{d^4k}{(2\pi)^4} \frac{i e^{-ik\cdot x}}{k^2 - m^2 + i\epsilon}$$
+14. Infatti, derivando due volte rispetto a $J$ e ponendo $J=0$, ritroviamo la funzione a 2 punti 5:
+15. \[\langle \Omega | T \phi(x_1)\phi(x_2) | \Omega \rangle = (-i)^2 \left. \frac{\delta^2 Z_0J}{\delta J(x_1)\delta J(x_2)} \right|_{J=0} = \Delta_F(x_1 - x_2)\]
+
+\subsection{2. Risoluzione del PROBLEMA 11: Teoria Interagente $\lambda\phi^4$}
+
+Ora accendiamo le interazioni!
+
+\textbf{Testo del Problema 11:}
+
+Consideriamo un campo scalare reale auto-interagente descritto dalla Lagrangiana 6:
+
+$$
+\mathcal{L} = \frac{1}{2}\partial_\mu\phi\partial^\mu\phi - \frac{m^2}{2}\phi^2 - \frac{\lambda}{4\!}\phi^4 \equiv \mathcal{L}*{\text{free}} + \mathcal{L}*{\text{int}} \qquad (15)
+$$
+
+Vogliamo dimostrare che il funzionale generatore della teoria interagente è dato da 6, 7:
+
+$$
+ZJ = N \exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left( -i\frac{\delta}{\delta J(x)} \right) \right] Z_0J \qquad (16)
+$$
+
+dove $N$ è una costante irrilevante indipendente da $J$ e $Z_0J$ è il funzionale generatore della teoria libera 7.
+
+\subsubsection{Dimostrazione Passo-Passo}
+
+L'idea è geniale e semplicissima: trasformiamo il campo $\phi(x)$ dentro $\mathcal{L}_{\text{int}}(\phi)$ in un operatore di derivata funzionale rispetto alla sorgente $J(x)$, così da poterlo \textbf{portare fuori} dall'integrale sui cammini!
+
+1.  Scriviamo il funzionale generatore completo $ZJ$ della teoria interagente (assorbendo eventuali costanti di normalizzazione in $N$):
+2.  \[ZJ = N \int \mathcal{D}\phi \exp\left[i \int d^4x \left( \mathcal{L}_{\text{free}} + \frac{i\epsilon}{2}\phi^2 + \mathcal{L}_{\text{int}}(\phi(x)) + J(x)\phi(x) \right) \right]\]
+3.  Separiamo l'esponenziale della parte di interazione da quella libera:
+4.  \[ZJ = N \int \mathcal{D}\phi \, \exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}(\phi(x)) \right] \exp\left[i \int d^4y \left( \mathcal{L}_{\text{free}} + \frac{i\epsilon}{2}\phi^2 + J(y)\phi(y) \right) \right]\]
+5.  Osserviamo cosa succede quando applichiamo l'operatore derivata funzionale $-i\frac{\delta}{\delta J(x)}$ al termine con la sorgente $\exp\left[i \int d^4y \, J(y)\phi(y) \right]$:
+6.  \[-i\frac{\delta}{\delta J(x)} \exp\left[i \int d^4y \, J(y)\phi(y) \right] = (-i)(i\phi(x)) \exp\left[i \int d^4y \, J(y)\phi(y) \right] = \phi(x) \exp\left[i \int d^4y \, J(y)\phi(y) \right]\]
+7.  Se deriviamo $n$ volte, tiriamo giù $(\phi(x))^n$! Quindi, per qualunque funzione espandibile in serie di potenze come $\exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}(\phi(x))\right]$, vale l'identità:
+8.  \[\exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}(\phi(x)) \right] \exp\left[i \int d^4y \, J(y)\phi(y) \right] = \exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left(-i\frac{\delta}{\delta J(x)}\right) \right] \exp\left[i \int d^4y \, J(y)\phi(y) \right]\]
+9.  Poiché l'operatore $\exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left(-i\frac{\delta}{\delta J(x)}\right) \right]$ agisce \textbf{solo su $J$} e non contiene più il campo di integrazione $\phi$, possiamo \textbf{portarlo fuori} dall'integrale funzionale $\int \mathcal{D}\phi$:
+10. \[ZJ = N \exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left(-i\frac{\delta}{\delta J(x)}\right) \right] \underbrace{\int \mathcal{D}\phi \exp\left[i \int d^4y \left( \mathcal{L}_{\text{free}} + \frac{i\epsilon}{2}\phi^2 + J(y)\phi(y) \right) \right]}_{=\, Z_0J}\]
+11. Riconoscendo dentro l'integrale proprio la definizione di $Z_0J$, otteniamo esattamente la formula (16) cercata 5, 6:
+12. \[ZJ = N \exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left( -i\frac{\delta}{\delta J(x)} \right) \right] Z_0J\]
+
+*(Nota: nel caso specifico $\mathcal{L}_{\text{int}} = -\frac{\lambda}{4\!}\phi^4$, poiché $(-i)^4 = +1$, l'esponente diventa semplicemente $-\frac{i\lambda}{4\!}\int d^4x \frac{\delta^4}{\delta J^4(x)}$ 8).*
+
+\subsection{3. Diagrammi Connessi e Sconnessi: Il Funzionale $WJ = \ln ZJ$ (Sez. III.6)}
+
+Quando calcoliamo le funzioni a $n$-punti derivando $ZJ$, otteniamo \textbf{tutti} i diagrammi possibili, inclusi quelli \textbf{sconnessi} (diagrammi fatti da due o più pezzi separati che non si toccano, o che contengono "bolle di vuoto" fluttuanti) 9.
+
+Per isolare \textbf{solo i diagrammi connessi} (che sono quelli che servono davvero per la fisica dello scattering), il professore introduce un nuovo funzionale, chiamato \textbf{funzionale generatore connesso} $WJ$ 9:
+
+$$
+W_0J = \ln Z_0J, \qquad WJ = \ln ZJ
+$$
+
+Ad esempio, nella teoria libera 9:
+
+$$
+W_0J = -\frac{1}{2} \int d^4x \, d^4x' \, J(x)\Delta_F(x - x')J(x')
+$$
+
+che è quadratico in $J$ e quindi genera un solo diagramma connesso: il propagatore $\Delta_F(x - x')$ 9.
+
+\subsection{4. Calcolo Perturbativo di $WJ$ all'Ordine $\lambda$ in $\lambda\phi^4$ (Sez. III.6)}
+
+Vediamo ora il calcolo chiave svolto dal professore alle pagg. 122–124 delle dispense: calcolare $WJ$ al \textbf{prim'ordine in $\lambda$} 8, 9.
+
+Per comodità definiamo l'operatore differenziale del vertice 8:
+
+$$
+\Lambda \equiv -\frac{i\lambda}{4\!} \int d^4z \frac{\delta^4}{\delta J^4(z)}
+$$
+
+Così $ZJ = N e^{\Lambda} Z_0J = N e^{\Lambda} e^{W_0J}$ 8.
+
+Vogliamo calcolare $WJ = \ln ZJ$ sviluppando al prim'ordine in $\lambda$ (cioè tenendo solo i termini lineari in $\Lambda$, usando $e^\Lambda \simeq 1 + \Lambda$ e $\ln(1 + x) \simeq x$) 8:
+
+$$
+WJ = \ln N + \ln\left(e^{\Lambda} e^{W_0}\right) \simeq \ln N + \ln\left(e^{W_0} + \Lambda e^{W_0}\right) = \ln N + W_0 + \ln\left(1 + e^{-W_0}\Lambda e^{W_0}\right)
+$$
+
+$$
+WJ \simeq \ln N + W_0 + e^{-W_0}\Lambda e^{W_0}
+$$
+
+Calcoliamo dunque $e^{-W_0}\Lambda e^{W_0}$, cioè applichiamo 4 volte la derivata funzionale $\frac{\delta}{\delta J(z)}$ a $e^{W_0J}$ 8. Per prima cosa calcoliamo la derivata di $W_0J$ 8:
+
+$$
+\frac{\delta W_0J}{\delta J(z)} = -\int d^4y \, J(y)\Delta_F(y - z)
+$$
+
+(il fattore $-\frac{1}{2}$ si cancella perché $W_0$ contiene due fattori $J$ e il propagatore è simmetrico: $\Delta_F(y - z) = \Delta_F(z - y)$). Inoltre, se deriviamo una seconda volta rispetto a $J(z)$, otteniamo:
+
+$$
+\frac{\delta}{\delta J(z)} \left( -\int d^4y \, J(y)\Delta_F(y - z) \right) = -\Delta_F(0)
+$$
+
+Adesso applichiamo le \textbf{4 derivate} una dopo l'altra su $e^{W_0}$ usando la regola del prodotto 8, 10:
+
+1.  \textbf{\textbf{Prima derivata:}}
+2.  $$\frac{\delta}{\delta J(z)} e^{W_0} = \left( -\int d^4y \, J(y)\Delta_F(y - z) \right) e^{W_0}$$
+3.  \textbf{Seconda derivata:} (può colpire l'integrale davanti, oppure colpire $e^{W_0}$)
+4.  \[\frac{\delta^2}{\delta J^2(z)} e^{W_0} = \left[\left( -\int d^4y \, J(y)\Delta_F(y - z) \right)^2 - \Delta_F(0) \right] e^{W_0}\]
+5.  \textbf{\textbf{Terza derivata:}}
+6.  \[\frac{\delta^3}{\delta J^3(z)} e^{W_0} = \left[\left( -\int d^4y \, J(y)\Delta_F(y - z) \right)^3 + 3\Delta_F(0) \int d^4y \, J(y)\Delta_F(y - z) \right] e^{W_0}\]
+7.  \textbf{(Controllo del fattore $3$: arriva un $2$ derivando il quadrato davanti, e un $+1$ derivando $e^{W_0}$ nel termine $-\Delta_F(0)e^{W_0}$).}
+8.  \textbf{\textbf{Quarta derivata:}}
+9.  \[\frac{\delta^4}{\delta J^4(z)} e^{W_0} = \left[\left( -\int d^4y \, J(y)\Delta_F(y - z) \right)^4 - 6\Delta_F(0)\left( \int d^4y \, J(y)\Delta_F(y - z) \right)^2 + 3\Delta_F^2(0) \right] e^{W_0}\]
+
+Adesso moltiplichiamo per $e^{-W_0}$ (così $e^{-W_0}e^{W_0} = 1$ sparisce!) e rimettiamo davanti $-\frac{i\lambda}{4\!}\int d^4z$ 10. Riscriviamo anche ogni fattore $\int J\Delta_F$ inserendo una $i$ dentro (ricordando che $i^4 = 1$ e $i^2 = -1$, per cui $-6 = +6 i^2$) 10:
+
+$$
+e^{-W_0}\Lambda e^{W_0} = -i\lambda \int d^4z \left[\frac{1}{4\!} \left( i\int d^4y \, J(y)\Delta_F(y - z) \right)^4 + \frac{6}{4\!}\Delta_F(0)\left( i\int d^4y \, J(y)\Delta_F(y - z) \right)^2 + \frac{3}{4\!}\Delta_F^2(0) \right]
+$$
+
+Guarda i tre numeri davanti ai termini 2:
+
+\begin{itemize}
+  \item $\frac{1}{4\!} \implies$ \textbf{fattore di simmetria $S = 4\!$} (corrisponde a una croce a 4 braccia con 4 sorgenti $J$ attaccate).
+  \item $\frac{6}{4\!} = \frac{1}{4} = \frac{1}{2^2} \implies$ \textbf{fattore di simmetria $S = 2^2$} (un vertice con un cappio $\Delta_F(0)$ chiuso su sé stesso e 2 sorgenti $J$).
+  \item $\frac{3}{4\!} = \frac{1}{8} = \frac{1}{2^3} \implies$ \textbf{fattore di simmetria $S = 2^3$} (un diagramma a "otto" tutto chiuso con due cappi $\Delta_F^2(0)$ e \textbf{nessuna} sorgente $J$).
+\end{itemize}
+
+\subsubsection{Le Regole di Feynman nello Spazio delle Coordinate e le Bolle di Vuoto}
+
+Il professore ci fa notare che da questa espressione leggiamo direttamente le regole di Feynman nello spazio delle coordinate 2:
+
+\begin{itemize}
+  \item Ogni vertice vale $-i\lambda \int d^4z$ 2.
+  \item Ogni "blob" (sorgente esterna) vale $i \int d^4y \, J(y)$ 2.
+  \item Ogni linea vale $\Delta_F(y - z)$ 2.
+\end{itemize}
+
+E che facciamo dell'ultimo termine, quello con $3\Delta_F^2(0)$? \textbf{Non contiene la sorgente $J$\textbf{! È un diagramma sconnesso chiuso su sé stesso (}bolla di vuoto} o \textit{bubble diagram}) 2, 3. Se lo lasciassimo lì, per $J=0$ avremmo $W \neq 0$, violando la normalizzazione $Z = 1$ 2, 8.
+
+Ma noi abbiamo ancora la costante $\ln N$ davanti a $WJ$! Imponendo $W = 0$, scegliamo 3, 8:
+
+$$
+\ln N = \frac{i\lambda}{8} \int d^4z \, \Delta_F^2(0)
+$$
+
+che \textbf{cancella esattamente la bolla di vuoto} 3. In generale, normalizzare $Z=1$ (cioè $W=0$) serve proprio a eliminare tutte le bolle di vuoto a qualsiasi ordine perturbativo 3.
+
+\subsubsection{Estrazione delle Funzioni di Green Connesse}
+
+Alla fine resta il funzionale connesso normalizzato fino all'ordine $\lambda$ (la somma di $W_0$ e dei primi due termini trovati) 3. Ora per avere le funzioni di Green connesse basta derivare con $-i\frac{\delta}{\delta J(x)}$ (che sostituisce il blob $i\int d^4y J(y)$ con una delta di Dirac $\delta^{(4)}(x - y)$) e porre $J=0$ 3:
+
+1.  \textbf{Funzione connessa a 2 punti} (propagatore a 1-loop) 3:
+2.  $$\langle \Omega | T \phi(x_1)\phi(x_2) | \Omega \rangle_{\text{conn}} = \Delta_F(x_1 - x_2) - \frac{i\lambda}{2}\Delta_F(0) \int d^4z \, \Delta_F(x_1 - z)\Delta_F(x_2 - z)$$
+3.  \textbf{(Nota: il fattore $\frac{1}{2}$ è il fattore di simmetria $S=2$ del diagramma "tadpole" a cappio singolo 3; derivando due volte rispetto a $J$ il termine con $S = 2^2 = 4$, ci sono $2\! = 2$ modi di scegliere le derivate, quindi $\frac{2}{4} = \frac{1}{2}$.)}
+4.  \textbf{Funzione connessa a 4 punti} (vertice a tree-level) 4:
+5.  $$\langle \Omega | T \phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4) | \Omega \rangle_{\text{conn}} = -i\lambda \int d^4z \, \Delta_F(x_1 - z)\Delta_F(x_2 - z)\Delta_F(x_3 - z)\Delta_F(x_4 - z)$$
+6.  \textbf{(Qui derivando 4 volte rispetto a $J$ ci sono $4\!$ modi, che cancellano esattamente il $4\!$ al denominatore!)}
+
+Tutte le funzioni connesse con più di 4 punti si annullano all'ordine $\lambda$ 4.
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}\begin{verbatim}
+========================================================================================
+
+              CAMPI SCALARI: Z₀[J], TEORIA λφ⁴ (PROB. 11) E W[J] (SEZ. III.6)
+
+========================================================================================
+
+
+
+1\. CAMPO SCALARE LIBERO Z₀[J]
+
+   - IBP su L_free:   Z₀[J] = ∫ Dφ exp[ i ∫ d⁴x ( -(1/2)φ(□ + m² - iε)φ + Jφ ) ]
+
+   - Gaussiana:       Z₀[J] = exp[ -(1/2) ∫ d⁴x d⁴x' J(x) Δ_F(x - x') J(x') ]
+
+   - Propagatore:     (□_x + m² - iε) Δ_F(x - x') = -i δ^(4)(x - x')
+
+
+
+2\. PROBLEMA 11: FUNZIONALE INTERAGENTE Z[J]
+
+   - Trucco:          φ(x) exp[i ∫ Jφ] = (-i δ/δJ(x)) exp[i ∫ Jφ]
+
+   - Risultato:       Z[J] = N exp[ i ∫ d⁴x L_int(-i δ/δJ(x)) ] Z₀[J]
+
+
+
+3\. FUNZIONALE CONNESSO W[J] = ln Z[J] IN λφ⁴ (ORDINE λ)
+
+   - W[J] genera SOLO diagrammi connessi (Z[J] include anche quelli sconnessi).
+
+   - Sviluppo:        W[J] ≃ ln N + W₀ + e^(-W₀) Λ e^(W₀),  con Λ = (-iλ/4!) ∫ d⁴z δ⁴/δJ⁴(z)
+
+   - Normalizzazione: W = 0  ===>  ln N = (iλ/8) ∫ d⁴z Δ_F²(0) cancella le bolle di vuoto!
+
+   - Risultati:
+
+     * 2-punti conn.: Δ_F(x₁-x₂) - (iλ/2) Δ_F(0) ∫ d⁴z Δ_F(x₁-z) Δ_F(x₂-z)
+
+     * 4-punti conn.: -iλ ∫ d⁴z Δ_F(x₁-z) Δ_F(x₂-z) Δ_F(x₃-z) Δ_F(x₄-z)
+
+========================================================================================
+\end{verbatim}
+
+Adesso che sappiamo gestire i campi scalari (bosoni, numeri che commutano), nel \textbf{Punto 4.4} vedremo come estendere l'integrale sui cammini ai \textbf{fermioni} introducendo le \textbf{variabili di Grassmann} (numeri che anticommutano) e risolveremo il \textbf{PROBLEMA 12}!

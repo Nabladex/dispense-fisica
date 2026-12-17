@@ -1,0 +1,176 @@
+\section{6.2 Simmetrie Quantistiche}
+In questa lezione (\textbf{Sezioni IV.4 e IV.7} delle dispense e \textbf{Problema 16}) vediamo come le cariche conservate $Q_i$ e $Q_{5i}$ lavorano concretamente come \textbf{operatori generatori} nella teoria quantistica, e impariamo un trucco velocissimo per calcolare come trasformano i bilineari fermionici 1-3.
+
+\subsection{1. Le cariche come generatori quantistici (Sez. IV.4)}
+
+Classicamente, una simmetria agisce sui campi moltiplicandoli per una matrice (es. $q_L \to e^{i\vec{\alpha}_L\cdot\vec{\tau}/2} q_L$) 4, 5. A livello quantistico, però, i campi sono \textbf{operatori}, quindi la trasformazione di simmetria è realizzata da un operatore unitario $U = e^{i\vec{\alpha}_L\cdot\vec{Q}_L}$ costruito con la carica conservata 6:
+
+$$
+q_L \to e^{-i\vec{\alpha}_L\cdot\vec{Q}_L}\, q_L\, e^{i\vec{\alpha}_L\cdot\vec{Q}_L}
+$$
+
+dove la carica sinistra è l'integrale spaziale della componente $0$ della corrente 1:
+
+$$
+Q_{iL} = \int d^3y \, q_L^\dagger(\mathbf{y}, t) \frac{\tau_i}{2} q_L(\mathbf{y}, t)
+$$
+
+Se espandiamo per parametri infinitesimi ($\vec{\alpha}_L \ll 1$), otteniamo 5:
+
+$$
+e^{-i\vec{\alpha}_L\cdot\vec{Q}_L}\, q_L\, e^{i\vec{\alpha}_L\cdot\vec{Q}_L} \simeq q_L - i\vec{\alpha}_L\cdot\vec{Q}_L,\, q_L + \dots
+$$
+
+Affinché questo coincida con la trasformazione classica $q_L + i\vec{\alpha}_L\cdot\frac{\vec{\tau}}{2} q_L$, il commutatore deve essere 5, 6:
+
+$$
+Q_{iL},\, q_L(\mathbf{x}, t) = -\frac{\tau_i}{2} q_L(\mathbf{x}, t), \qquad Q_{iL},\, \bar{q}_L(\mathbf{x}, t) = \bar{q}_L(\mathbf{x}, t)\frac{\tau_i}{2}
+$$
+
+(mentre $Q_{iL}, q_R = Q_{iL}, \bar{q}_R = 0$) 6.
+
+\textbf{Come si dimostra in pratica?} Usando l'identità algebrica $AB, C = A\{B, C\} - \{A, C\}B$ e le relazioni di anticommutazione a tempi uguali dei campi di Dirac $\{q_\delta^{b\dagger}(\mathbf{y},t), q_{\beta'}^a(\mathbf{x},t)\} = \delta^{ab}\delta_{\delta\beta'}\delta^{(3)}(\mathbf{x}-\mathbf{y})$ 1, 6, 7. Con lo stesso metodo si verifica che le cariche soddisfano l'algebra di $SU(2)$ 8:
+
+$$
+Q_{iL},\, Q_{jL} = i\varepsilon_{ijk} Q_{kL}
+$$
+
+E questo vale anche quando $m \neq 0$ (solo che per $m \neq 0$ la Lagrangiana non è invariante) 8.
+
+\subsection{2. Il modello $\sigma$ con fermioni (Sez. IV.7)}
+
+Nel modello $\sigma$ con fermioni accoppiamo i due quark leggeri $q = (u, d)^T$ (senza massa) a un tripletto di scalari $\phi_i$ ($i=1,2,3$) e a uno scalare $\sigma$ tramite un'interazione di Yukawa 9, 10:
+
+$$
+\mathcal{L} = \mathcal{L}_{\phi+\sigma} + \bar{q}i\gamma^\mu\partial_\mu q - g\left(\bar{q}q\sigma + i\bar{q}\gamma^5 \vec{\tau}\cdot\vec{\phi}\, q\right)
+$$
+
+Sotto trasformazioni vettoriali ($\vec{\theta}$) e assiali ($\vec{\xi}$) di $SU(2)_L \otimes SU(2)_R$, i campi trasformano così 10-12:
+
+\begin{itemize}
+  \item \textbf{Vettoriali:} $\delta\phi_i = \varepsilon_{ijk}\theta_j\phi_k$, $\delta\sigma = 0$, $\delta q = -i\vec{\theta}\cdot\frac{\vec{\tau}}{2}q$
+  \item \textbf{Assiali:} $\delta\phi_i = \xi_i\sigma$, $\delta\sigma = -\vec{\xi}\cdot\vec{\phi}$, $\delta q = -i\vec{\xi}\cdot\frac{\vec{\tau}}{2}\gamma^5 q$
+\end{itemize}
+
+Poiché il termine di Yukawa non contiene derivate dei campi, le correnti conservate si ottengono semplicemente sommando il contributo dei quark e quello degli scalari 2:
+
+$$
+J_i^\mu = \bar{q}\gamma^\mu \frac{\tau_i}{2} q + \varepsilon_{ijk}\phi_j\partial^\mu\phi_k \implies Q_i = \int d^3x \, J_i^0
+$$
+
+$$
+J_{5i}^\mu = \bar{q}\gamma^\mu\gamma^5 \frac{\tau_i}{2} q + \sigma\partial^\mu\phi_i - \phi_i\partial^\mu\sigma \implies Q_{5i} = \int d^3x \, J_{5i}^0
+$$
+
+Per il settore puramente bosonico, sappiamo già che i commutatori con $Q_i$ e $Q_{5i}$ riproducono le trasformazioni infinitesime di $\phi_j$ e $\sigma$ 13:
+
+$$
+Q_i, \phi_j = i\varepsilon_{ijk}\phi_k, \qquad Q_i, \sigma = 0, \qquad Q_{5i}, \phi_j = -i\delta_{ij}\sigma, \qquad Q_{5i}, \sigma = i\phi_i
+$$
+
+Nel \textbf{Problema 16} vogliamo trovare le stesse identiche relazioni per i \textbf{bilineari di quark} $\bar{q}q$ e $i\bar{q}\gamma^5\tau_j q$ 3, 14, 15!
+
+\subsection{3. Svolgimento guidato del PROBLEMA 16}
+
+\subsubsection{Parte A: La formula generale del commutatore tra bilineari (Eq. 27)}
+
+Vogliamo dimostrare che, per due matrici generiche $\Gamma_1, \Gamma_2$ con indici interni (es. sapore/colore $a,b$) e di Dirac ($\alpha, \beta$), vale a tempi uguali 14:
+
+$$
+\left[q^\dagger(\mathbf{x}, t)\Gamma_1 q(\mathbf{x}, t),\, q^\dagger(\mathbf{y}, t)\Gamma_2 q(\mathbf{y}, t)\right] = q^\dagger(\mathbf{x}, t)\Gamma_1, \Gamma_2q(\mathbf{x}, t)\,\delta^{(3)}(\mathbf{x} - \mathbf{y})
+$$
+
+dove $q^\dagger \Gamma q \equiv \Gamma_{\alpha\beta}^{ab} q_\alpha^{a\dagger} q_\beta^b$ 14.
+
+\textbf{Dimostrazione passo passo:}Partiamo dall'identità di commutazione per quattro operatori fermionici $q_1, q_2, q_3, q_4$ (usando il fatto che $\{q_2, q_4\} = 0$ e $\{q_1^\dagger, q_3^\dagger\} = 0$) 8:
+
+$$
+q_1^\dagger q_2,\, q_3^\dagger q_4 = q_1^\dagger q_2, q_3^\dagger q_4 + q_1^\dagger, q_3^\dagger q_4q_2 = q_1^\dagger \{q_2, q_3^\dagger\} q_4 - q_3^\dagger \{q_4, q_1^\dagger\} q_2
+$$
+
+Applichiamola al nostro caso scrivendo esplicitamente tutti gli indici:
+
+$$
+\left[q^\dagger(\mathbf{x}, t)\Gamma_1 q(\mathbf{x}, t),\, q^\dagger(\mathbf{y}, t)\Gamma_2 q(\mathbf{y}, t)\right] = (\Gamma_1)_{\alpha\beta}^{ab} (\Gamma_2)_{\gamma\delta}^{cd} \left[q_\alpha^{a\dagger}(\mathbf{x}, t) q_\beta^b(\mathbf{x}, t),\, q_\gamma^{c\dagger}(\mathbf{y}, t) q_\delta^d(\mathbf{y}, t)\right]
+$$
+
+Sostituendo l'identità di sopra e ricordando le relazioni di anticommutazione canoniche a tempi uguali $\{q_\beta^b(\mathbf{x},t), q_\gamma^{c\dagger}(\mathbf{y},t)\} = \delta^{bc}\delta_{\beta\gamma}\delta^{(3)}(\mathbf{x}-\mathbf{y})$ 7:
+
+1.  \textbf{\textbf{Primo termine:}}
+2.  \[(\Gamma_1)_{\alpha\beta}^{ab} (\Gamma_2)_{\gamma\delta}^{cd}\, q_\alpha^{a\dagger}(\mathbf{x}, t)\left[\delta^{bc}\delta_{\beta\gamma}\delta^{(3)}(\mathbf{x}-\mathbf{y})\right] q_\delta^d(\mathbf{y}, t) = (\Gamma_1\Gamma_2)_{\alpha\delta}^{ad}\, q_\alpha^{a\dagger}(\mathbf{x}, t) q_\delta^d(\mathbf{x}, t)\,\delta^{(3)}(\mathbf{x}-\mathbf{y})\]
+3.  (dove la $\delta^{(3)}(\mathbf{x}-\mathbf{y})$ ci permette di sostituire $\mathbf{y} \to \mathbf{x}$ nel campo $q_\delta^d$).
+4.  \textbf{\textbf{Secondo termine:}}
+5.  \[-(\Gamma_1)_{\alpha\beta}^{ab} (\Gamma_2)_{\gamma\delta}^{cd}\, q_\gamma^{c\dagger}(\mathbf{y}, t)\left[\delta^{da}\delta_{\delta\alpha}\delta^{(3)}(\mathbf{x}-\mathbf{y})\right] q_\beta^b(\mathbf{x}, t) = -(\Gamma_2\Gamma_1)_{\gamma\beta}^{cb}\, q_\gamma^{c\dagger}(\mathbf{x}, t) q_\beta^b(\mathbf{x}, t)\,\delta^{(3)}(\mathbf{x}-\mathbf{y})\]
+
+Sommando i due termini otteniamo esattamente il risultato richiesto 14:
+
+$$
+\left[q^\dagger(\mathbf{x}, t)\Gamma_1 q(\mathbf{x}, t),\, q^\dagger(\mathbf{y}, t)\Gamma_2 q(\mathbf{y}, t)\right] = q^\dagger(\mathbf{x}, t)\Gamma_1, \Gamma_2q(\mathbf{x}, t)\,\delta^{(3)}(\mathbf{x} - \mathbf{y})
+$$
+
+\textbf{Perché è così potente?} Perché trasforma un commutatore tra operatori di campo (con integrali e funzioni $\delta$) in un semplice \textbf{commutatore tra matrici $\Gamma_1, \Gamma_2$}!
+
+\subsubsection{Parte B: I quattro commutatori del modello $\sigma$ (Eqs. 28–31)}
+
+Poiché i campi scalari ($\phi_i, \sigma$) commutano con i campi fermionici ($q, \bar{q}$) a tempi uguali, nei commutatori con i bilineari di quark conta \textbf{solo la parte fermionica} delle cariche $Q_i$ e $Q_{5i}$ 2. Ricordando che $\bar{q}\gamma^0 = q^\dagger \gamma^0 \gamma^0 = q^\dagger$ (e quindi $\bar{q} M q = q^\dagger \gamma^0 M q$), possiamo scrivere tutto nella forma $q^\dagger \Gamma q$:
+
+\begin{itemize}
+  \item \textbf{Carica vettoriale ($Q_i^{\text{ferm}}$):} $\displaystyle Q_i^{\text{ferm}} = \int d^3x\, q^\dagger \frac{\tau_i}{2} q \implies \Gamma_{Q_i} = \frac{\tau_i}{2}$ 2
+  \item \textbf{Carica assiale ($Q_{5i}^{\text{ferm}}$):} $\displaystyle Q_{5i}^{\text{ferm}} = \int d^3x\, q^\dagger \gamma^5\frac{\tau_i}{2} q \implies \Gamma_{Q_{5i}} = \gamma^5\frac{\tau_i}{2}$ 2
+  \item \textbf{Bilineare scalare ($\bar{q}q$):} $\bar{q}q = q^\dagger \gamma^0 q \implies \Gamma_S = \gamma^0$
+  \item \textbf{Bilineare pseudoscalare ($i\bar{q}\gamma^5\tau_j q$):} $i\bar{q}\gamma^5\tau_j q = q^\dagger (i\gamma^0\gamma^5\tau_j) q \implies \Gamma_{P_j} = i\gamma^0\gamma^5\tau_j$
+\end{itemize}
+
+Integrando l'equazione (27) su $d^3x$ (per formare $Q_i$ o $Q_{5i}$), la $\delta^{(3)}(\mathbf{x}-\mathbf{y})$ sparisce e ci basta calcolare i quattro commutatori di matrici $\Gamma_1, \Gamma_2$! Ricordiamo tre regole base:
+
+1.  Le matrici di sapore $\tau_i$ \textbf{commutano} con le matrici di Dirac ($\gamma^0, \gamma^5$).
+2.  $\{\gamma^5, \gamma^0\} = 0$, quindi $\gamma^5\gamma^0 = -\gamma^0\gamma^5$, e $(\gamma^5)^2 = 1$ 4, 16.
+3.  $\tau_i, \tau_j = 2i\varepsilon_{ijk}\tau_k$ e $\{\tau_i, \tau_j\} = 2\delta_{ij}$ 2, 12.
+
+Calcoliamoli uno per uno:
+
+\begin{itemize}
+  \item \textbf{Equazione (28): $Q_i, \bar{q}q = 0$} 14\[\left[\frac{\tau_i}{2},\, \gamma^0\right] = 0 \implies Q_i, \bar{q}q = 0\]
+  \item \textbf{Equazione (29): $Q_{5i}, \bar{q}q = i(i\bar{q}\gamma^5\tau_i q)$} 14\[\left[\gamma^5\frac{\tau_i}{2},\, \gamma^0\right] = \frac{\tau_i}{2}\gamma^5, \gamma^0 = \frac{\tau_i}{2}(2\gamma^5\gamma^0) = -\gamma^0\gamma^5\tau_i = i\left(i\gamma^0\gamma^5\tau_i\right)\]
+  \item Inserendo tra $q^\dagger$ e $q$ otteniamo:
+  \item $$
+Q_{5i}, \bar{q}q = i\left(i\bar{q}\gamma^5\tau_i q\right)
+$$
+  \item \textbf{Equazione (30): $Q_i, i\bar{q}\gamma^5\tau_j q = i\varepsilon_{ijk}(i\bar{q}\gamma^5\tau_k q)$} 14\[\left[\frac{\tau_i}{2},\, i\gamma^0\gamma^5\tau_j\right] = i\gamma^0\gamma^5\,\frac{1}{2}\tau_i, \tau_j = i\gamma^0\gamma^5\,(i\varepsilon_{ijk}\tau_k) = i\varepsilon_{ijk}\left(i\gamma^0\gamma^5\tau_k\right)\]
+  \item Inserendo tra $q^\dagger$ e $q$ otteniamo:
+  \item $$
+Q_i, i\bar{q}\gamma^5\tau_j q = i\varepsilon_{ijk}\left(i\bar{q}\gamma^5\tau_k q\right)
+$$
+  \item \textbf{Equazione (31): $Q_{5i}, i\bar{q}\gamma^5\tau_j q = -i\delta_{ij}\bar{q}q$} 15Qui dobbiamo stare attenti perché $\gamma^5$ anticommute con $\gamma^0$ e le $\tau$ non commutano tra loro:
+  \item Primo ordine: $\left(\gamma^5\frac{\tau_i}{2}\right)(i\gamma^0\gamma^5\tau_j) = i(\gamma^5\gamma^0\gamma^5)\frac{\tau_i\tau_j}{2} = -i\gamma^0\frac{\tau_i\tau_j}{2}$ (perché $\gamma^5\gamma^0\gamma^5 = -\gamma^0(\gamma^5)^2 = -\gamma^0$).
+  \item Secondo ordine: $(i\gamma^0\gamma^5\tau_j)\left(\gamma^5\frac{\tau_i}{2}\right) = i\gamma^0(\gamma^5)^2\frac{\tau_j\tau_i}{2} = +i\gamma^0\frac{\tau_j\tau_i}{2}$.
+  \item Sottraendo i due ordini compare l'\textbf{anticommutatore} delle matrici di Pauli:
+  \item $$
+\left[\gamma^5\frac{\tau_i}{2},\, i\gamma^0\gamma^5\tau_j\right] = -i\gamma^0\,\frac{\tau_i\tau_j + \tau_j\tau_i}{2} = -i\gamma^0\,\frac{\{\tau_i, \tau_j\}}{2} = -i\gamma^0\,\frac{2\delta_{ij}}{2} = -i\delta_{ij}\gamma^0
+$$
+  \item Inserendo tra $q^\dagger$ e $q$ otteniamo:
+  \item $$
+Q_{5i}, i\bar{q}\gamma^5\tau_j q = -i\delta_{ij} q^\dagger\gamma^0 q = -i\delta_{ij}\bar{q}q
+$$
+\end{itemize}
+
+\subsection{4. Significato fisico: perché abbiamo fatto questi conti?}
+
+Confronta i quattro commutatori appena dimostrati con quelli dei campi scalari $\sigma$ e $\phi_j$ visti sopra 3, 13:
+
+\begin{itemize}
+  \item $\bar{q}q$ si comporta esattamente come $\sigma$ (invariante sotto $Q_i$, trasformato in $i\bar{q}\gamma^5\tau_i q$ da $Q_{5i}$) 2, 3;
+  \item $i\bar{q}\gamma^5\tau_j q$ si comporta esattamente come $\phi_j$ (ruota come un vettore di isospin sotto $Q_i$, e torna in $-\bar{q}q$ sotto $Q_{5i}$) 2, 3.
+\end{itemize}
+
+Ecco perché la combinazione $\bar{q}q\sigma + i\bar{q}\gamma^5\vec{\tau}\cdot\vec{\phi}\,q$ nell'interazione di Yukawa trasforma come $\sigma^2 + \vec{\phi}^2$, rendendo automaticamente il modello $\sigma$ con fermioni invariante sotto $SU(2)_L \otimes SU(2)_R$ 2!
+
+\subsection{Schema di Sintesi Rapido per il Ripasso}
+
+\begin{itemize}
+  \item \textbf{Cariche come generatori (Sez. IV.4):} $q_L \to e^{-i\vec{\alpha}_L\cdot\vec{Q}_L}q_L e^{i\vec{\alpha}_L\cdot\vec{Q}L} \implies Q_{iL}, q_L = -\frac{\tau_i}{2}q_L$ e $Q_{iL}, Q_{jL} = i\varepsilon{ijk}Q_{kL}$ 5, 6, 8.
+  \item \textbf{\textbf{Formula chiave del Problema 16 (Eq. 27):}}
+  \item \[q^\dagger(\mathbf{x}, t)\Gamma_1 q(\mathbf{x}, t),\, q^\dagger(\mathbf{y}, t)\Gamma_2 q(\mathbf{y}, t) = q^\dagger(\mathbf{x}, t)\Gamma_1, \Gamma_2q(\mathbf{x}, t)\,\delta^{(3)}(\mathbf{x} - \mathbf{y})\] 14
+  \item \textbf{Traduzione in matrici $\Gamma$:} $\Gamma_{Q_i} = \frac{\tau_i}{2}$, $\Gamma_{Q_{5i}} = \gamma^5\frac{\tau_i}{2}$, $\Gamma_S = \gamma^0$, $\Gamma_{P_j} = i\gamma^0\gamma^5\tau_j$.
+  \item \textbf{I 4 commutatori (Eqs. 28–31):} $\bar{q}q \leftrightarrow \sigma$ e $i\bar{q}\gamma^5\tau_j q \leftrightarrow \phi_j$ 2, 3.
+\end{itemize}

@@ -1,0 +1,117 @@
+\section{5.3 Fisica dei Ghost}
+Alla fine del punto precedente avevamo risolto il problema della divergenza dell'integrale sui cammini isolando il volume delle trasformazioni di gauge ridondanti e arrivando al path integral di Faddeev-Popov 1:
+
+$$
+Z = \int \mathcal{D}A \, e^{i S_{\text{YM}}A} \, \delta(G(A)) \, \Delta[A]
+$$
+
+con il determinante funzionale $\Delta[A] = \det\left(\frac{1}{g}\partial^\mu D_\mu^{ac}\right)$ nella gauge di Lorentz $G^a(A) = \partial^\mu A_\mu^a$ 1, 2.
+
+A differenza della QED, in QCD questo determinante $\Delta[A]$ dipende dal campo gluonico $A_\mu^a$ e non si può buttare via 1. Tuttavia, così com'è scritto (al numeratore, fuori dall'esponenziale, insieme alla $\delta(G(A))$), contiene interazioni molto complicate da trattare direttamente 1, 3. Nelle \textbf{Sezioni III.12 e III.13} vediamo i due trucchi per portare sia $\Delta[A]$ sia $\delta(G(A))$ \textbf{dentro l'esponente}, trasformandoli in pezzi di una Lagrangiana locale da cui ricavare propagatori e regole di Feynman 1.
+
+\subsection{1. Il trucco dei Ghost di Faddeev-Popov (Sez. III.12)}
+
+Il determinante $\Delta[A]$ compare al \textbf{numeratore} del path integral 3. Ma nella Parte A (Sez. III.7) abbiamo imparato una formula magica: un determinante al numeratore è esattamente il risultato di un integrale gaussiano su \textbf{variabili di Grassmann} (anticommutanti) 3-5!
+
+Introduciamo quindi due campi scalari indipendenti che \textbf{anticommutano}, chiamati \textbf{ghost} $c^a(x)$ e \textbf{antighost} $\bar{c}^a(x)$ (con indice di colore $a = 1, 2, \dots, N_c^2 - 1$), e riscriviamo il determinante così 3, 6:
+
+$$
+\Delta[A] = \det\left(\frac{1}{g}\partial^\mu D_\mu\right) = \int \mathcal{D}c\,\mathcal{D}\bar{c} \, \exp\left[i \int d^4x \, \bar{c}\left(-\partial^\mu D_\mu\right)c \right]
+$$
+
+*(Nota sul fattore $1/(ig)$: per far comparire esattamente $i(-\partial^\mu D_\mu)$ all'esponente al posto di $\frac{1}{g}\partial^\mu D_\mu$, si assorbe un fattore $\frac{1}{ig}$ in una ridefinizione del campo $c$; la costante moltiplicativa che ne deriva nella misura $\mathcal{D}c\,\mathcal{D}\bar{c}$ viene scartata perché influisce solo sulla normalizzazione globale 3.)*
+
+Adesso scriviamo esplicitamente gli indici di colore ricordando dalla Sezione III.11 che la derivata covariante nella rappresentazione aggiunta è $D_\mu^{ac} = \partial_\mu \delta^{ac} + g f^{abc} A_\mu^b$ 7:
+
+$$
+\mathcal{L}*{\text{ghost}} = -\bar{c}^a \square c^a - g f^{abc} \bar{c}^a \partial_\mu (A^{b\mu} c^c), \qquad a = 1, 2, \dots, N_c^2 - 1
+$$
+
+Questa è la \textbf{Lagrangiana dei ghost} 6.
+
+\subsubsection{Perché si chiamano "fantasmi" (e il paradosso spin-statistica)?}
+
+Guarda il termine cinetico $-\bar{c}^a \square c^a$ (che, integrando per parti, diventa $\partial^\mu \bar{c}^a \partial_\mu c^a$): è il termine cinetico di un \textbf{campo scalare a massa nulla (spin 0)}, eppure $c^a$ e $\bar{c}^a$ \textbf{anticommutano} come se fossero fermioni 6! Questo viola il normale legame tra spin e statistica 6.
+
+Come mai la teoria non si rompe? Perché i ghost sono campi puramente ausiliari: \textbf{non compaiono mai come particelle esterne} (entranti o uscenti) in nessun processo fisico di scattering 6. Tuttavia, poiché in $\mathcal{L}*{\text{ghost}}$ c'è un termine di interazione con il gluone $A_\mu^b$, essi \textbf{devono comparire come linee interne (loop)} nei diagrammi di Feynman (e sono essenziali per cancellare i contributi non fisici delle polarizzazioni non trasverse dei gluoni) 6, 8.
+
+A questo punto il nostro path integral è diventato 9:
+
+$$
+Z = \int \mathcal{D}A\,\mathcal{D}c\,\mathcal{D}\bar{c} \, e^{i S_{\text{YM}}A + i S_{\text{gh}}A} \, \delta(G(A))
+$$
+
+\subsection{2. Regole di Feynman per i Ghost (Sez. III.12)}
+
+Dalla Lagrangiana $\mathcal{L}_{\text{ghost}}$ leggiamo subito le regole di Feynman del settore dei ghost (rappresentati da una linea tratteggiata orientata da una freccia) 9, 10:
+
+\begin{itemize}
+  \item \textbf{Propagatore del ghost:} viene dal termine cinetico $-\bar{c}^a \square c^a$ (nello spazio dei momenti $\square \to -p^2$, quindi il propagatore è l'inverso con la solita prescrizione $+i\epsilon$) 9, 10:
+  \item $$
+\frac{i\delta^{ab}}{p^2 + i\epsilon}
+$$
+  \item \textbf{Vertice ghost–antighost–gluone ($\bar{c}^a A_\mu^b c^c$):} viene dal termine $-g f^{abc}\bar{c}^a \partial_\mu(A^{b\mu} c^c)$ 6. Integrando per parti per spostare $\partial_\mu$ su $\bar{c}^a$, la derivata tira giù il momento \textbf{$p^\mu$ del ghost uscente} dal vertice 9, 11, 12:
+  \item $$
+-g f^{abc} p^\mu
+$$
+  \item *(Nota importante: la costante di accoppiamento $g$ è la stessa che compare nei vertici a 3 e 4 gluoni 9.)*
+  \item \textbf{Loop chiuso di ghost:} esattamente come per i loop fermionici, ogni loop chiuso di ghost porta un fattore \textbf{$(-1)$} (dovuto alla natura anticommutante delle variabili di Grassmann) 9, 10.
+\end{itemize}
+
+\subsection{3. Eliminare la $\delta(G(A))$ e trovare il Propagatore del Gluone (Sez. III.13)}
+
+Adesso ci resta da sistemare solo la $\delta(G(A))$ dentro $Z$ 9. Usiamo un trucco molto elegante (il trucco di 't Hooft): invece di fissare $\partial_\mu A^{a\mu} = 0$, scegliamo una condizione di gauge leggermente generalizzata 9:
+
+$$
+G^a(A) = \partial_\mu A^{a\mu} - \omega^a(x)
+$$
+
+dove $\omega^a(x)$ è una funzione arbitraria indipendente da $A$ e da $\Lambda$ 9. Siccome $\omega^a(x)$ non dipende da $\Lambda$, la derivata funzionale $\frac{\delta G^a(A^\Lambda)}{\delta \Lambda^c}$ non cambia minimamente: tutto il calcolo di Faddeev-Popov e il determinante $\Delta[A]$ restano identici 9.
+
+Poiché il path integral (e la fisica) non dipende dalla particolare funzione $\omega^a(x)$ scelta, possiamo moltiplicare $Z$ per una gaussiana in $\omega^a(x)$ e integrare su tutte le possibili funzioni $\omega^a(x)$ 9, 13:
+
+$$
+Z = \int \mathcal{D}A\,\mathcal{D}c\,\mathcal{D}\bar{c}\,\mathcal{D}\omega \, \exp\left( -i \int d^4x \, \frac{\omega^a \omega^a}{2\xi} + i S_{\text{YM}} + i S_{\text{gh}} \right) \delta(\partial_\mu A^{a\mu} - \omega^a)
+$$
+
+*(Questo aggiunge solo una costante globale dipendente da $\xi$ davanti a $Z$, che viene assorbita nella normalizzazione 13.)*
+
+Ora l'integrale su $\mathcal{D}\omega$ è immediato grazie alla $\delta(\partial_\mu A^{a\mu} - \omega^a)$: basta sostituire $\omega^a \to \partial_\mu A^{a\mu}$ 13! Arriviamo così al path integral definitivo della QCD in gauge covariante 13:
+
+$$
+Z = \int \mathcal{D}A\,\mathcal{D}c\,\mathcal{D}\bar{c} \, e^{i S_{\text{YM}} + i S_{\text{gf}} + i S_{\text{gh}}}
+$$
+
+dove la \textbf{Lagrangiana di gauge-fixing} è 13:
+
+$$
+\mathcal{L}*{\text{gf}} = -\frac{1}{2\xi} (\partial_\mu A^{a\mu})^2
+$$
+
+Esattamente come abbiamo visto in QED nella Parte I/II, questo termine modifica la parte quadratica della Lagrangiana del gluone rendendo l'operatore cinetico finalmente \textbf{invertibile} 13. Invertendolo nello spazio dei momenti e applicando la prescrizione $+i\epsilon$, otteniamo il \textbf{propagatore del gluone} in una generica gauge covariante 10, 13:
+
+$$
+D_{\mu\nu}^{ab}(k) = -\frac{i\delta^{ab}}{k^2 + i\epsilon} \left( g_{\mu\nu} - (1 - \xi)\frac{k_\mu k_\nu}{k^2} \right)
+$$
+
+È praticamente identico al propagatore del fotone in QED, con la sola aggiunta della delta di colore $\delta^{ab}$ 13. La differenza enorme tra QED e QCD in gauge covariante sta tutta nella presenza dei \textbf{ghost} 13. *(In particolare, per $\xi = 1$ abbiamo la\textit{ }\textbf{gauge di Feynman}\textbf{, $D_{\mu\nu}^{ab}(k) = -\frac{i\delta^{ab} g_{\mu\nu}}{k^2 + i\epsilon}$, che è la più usata nei calcoli a loop 14-16.)*}
+
+\subsection{4. Riepilogo Completo: Regole di Feynman della QCD in Gauge Covariante}
+
+Per avere tutto pronto in un unico posto per l'esame, ecco tutte le regole di Feynman della QCD in gauge covariante (con tutti i momenti entranti nei vertici puramente gluonici, e $p$ momento del ghost uscente nel vertice ghost–gluone) 9, 10, 12, 13, 17:
+
+Elemento,Formula
+
+"Propagatore del gluone ($a,\mu \leftrightarrow b,\nu$, momento $k$)","$-\frac{i\delta^{ab}}{k^2 + i\epsilon} \left( g_{\mu\nu} - (1 - \xi)\frac{k_\mu k_\nu}{k^2} \right)$ 10, 13"
+
+"Propagatore del ghost ($a \to b$, momento $p$)","$\frac{i\delta^{ab}}{p^2 + i\epsilon}$ 9, 10"
+
+Vertice quark–antiquark–gluone ($q\bar{q}g$),"$ig\gamma^\mu t^a$ 10, 17"
+
+"Vertice ghost–antighost–gluone ($c\bar{c}g$, $p$ ghost uscente)","$-g f^{abc} p^\mu$ 9, 10, 12"
+
+"Vertice a 3 gluoni ($ggg$: $(a,\mu,k)$, $(b,\nu,p)$, $(c,\rho,q)$ entranti)","$g f^{abc} \left[g^{\mu\nu}(k - p)^\rho + g^{\nu\rho}(p - q)^\mu + g^{\rho\mu}(q - k)^\nu \right]$ 10, 17"
+
+"Vertice a 4 gluoni ($gggg$: $(a,\mu), (b,\nu), (c,\rho), (d,\sigma)$)","$-ig^2 \big[f^{abe}f^{cde}(g^{\mu\rho}g^{\nu\sigma} - g^{\mu\sigma}g^{\nu\rho}) + f^{ace}f^{bde}(g^{\mu\nu}g^{\rho\sigma} - g^{\mu\sigma}g^{\nu\rho}) + f^{ade}f^{bce}(g^{\mu\nu}g^{\rho\sigma} - g^{\mu\rho}g^{\nu\sigma}) \big]$ 10, 17"
+
+Loop chiusi,"$(-1)$ per loop di ghost (e $(-1)$ per loop di quark) 9, 10"

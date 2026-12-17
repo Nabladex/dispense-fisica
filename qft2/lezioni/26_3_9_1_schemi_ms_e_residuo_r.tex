@@ -1,0 +1,114 @@
+\section{3.9.1 Schemi MS e Residuo R}
+Nessun problema, fermiamoci subito. Quando vedi spuntare residui $R$, scale $\mu$, costanti di Eulero-Mascheroni $\gamma_E$ e schemi $\overline{\text{MS}}$, è facilissimo sentirsi sopraffatti se non si capisce \textbf{il motivo pratico e intuitivo} per cui i fisici teorici si sono complicati la vita in questo modo.
+
+Mettiamo da parte per un momento i dettagli matematici e guardiamo la storia dall'alto: \textbf{qual è il problema reale}, \textbf{qual è il trucco}, e \textbf{cosa devi dire all'esame per far capire al professore che hai afferrato il concetto}.
+
+\subsection{1. Il Problema di Partenza: Perché lo Schema On-Shell a un certo punto "fallisce"?}
+
+Finora abbiamo usato lo schema \textbf{On-Shell}. L'idea sembrava perfetta:
+
+\begin{itemize}
+  \item Vogliamo che la massa dell'elettrone $m$ sia la massa vera misurata a riposo ($p^2 = m^2$).
+  \item Vogliamo che il fotone abbia polo a $q^2 = 0$.
+  \item Vogliamo che la carica $e$ sia quella classica misurata a bassissima energia.
+\end{itemize}
+
+Perché non continuiamo a usare sempre e solo questo schema? Per tre motivi molto concreti:
+
+1.  \textbf{Il problema delle alte energie (i "grandi logaritmi")}:Se calcoli un processo a energie gigantesche (ad esempio al CERN, dove le particelle collidono con momento $p^2$ enorme rispetto alla loro massa a riposo $m^2$), nello schema On-Shell compaiono inevitabilmente termini del tipo:
+2.  $$\alpha \ln\left(\frac{p^2}{m^2}\right)$$
+3.  Se l'energia è altissima, il logaritmo diventa un numero enorme. Moltiplicato per l'accoppiamento, questo termine correttivo quantistico diventa grande quanto (o più grande del) termine classico! La teoria delle perturbazioni, che si basa sull'idea che ogni correzione successiva sia più piccola della precedente, salta per aria.
+4.  \textbf{Il problema delle particelle senza massa (infrarosso)}:Poiché il fotone ha massa zero, calcolare le derivate On-Shell proprio nel punto $p^2 = m^2$ fa esplodere i conti (la divergenza infrarossa). Abbiamo dovuto inventarci la massa fittizia del fotone $m_\gamma$ solo per tenere in piedi lo schema On-Shell.
+5.  \textbf{Il problema insormontabile della QCD}:Tra poco studieremo la Cromodinamica Quantistica (l'interazione forte). I quark e i gluoni sono intrappolati dentro i protoni e i neutroni: \textbf{non esistono particelle libere isolate sul loro "guscio di massa"}! Definire una "massa on-shell" per un quark che non può mai viaggiare libero nello spazio non ha senso fisico.
+
+Ci serviva quindi un modo alternativo di rinormalizzare che non dipendesse dal punto fisico On-Shell.
+
+\subsection{2. L'Idea Furba: Gli Schemi di Sottrazione Minima (MS e $\overline{\text{MS}}$)}
+
+Quando calcoli un loop in Regolarizzazione Dimensionale ($d = 4 - 2\epsilon$), l'integrale sputa fuori sempre la stessa identica struttura:
+
+$$
+\frac{1}{\epsilon} + \ln 4\pi - \gamma_E + \text{termini fisici finiti che dipendono da } p^2 \text{ e } m^2\text{}
+$$
+
+A questo punto 't Hooft e Veltman hanno detto:
+
+\textit{"Perché dobbiamo ammattire a calcolare i controtermini in modo che cancellino esattamente le derivate nei punti fisici? Facciamo la cosa più semplice, pigra ed universale possibile: usiamo i controtermini} *\textbf{SOLO per cancellare l'infinito}\textbf{, e lasciamo stare tutto il resto!"*}
+
+\begin{itemize}
+  \item \textbf{Schema MS (Minimal Subtraction)}:Il controtermine cancella \textbf{soltanto} il polo divergente $\frac{1}{\epsilon}$. Tutto il resto rimane intatto.
+  \item \textbf{Schema $\overline{\text{MS}}$ (MS-bar, Modified Minimal Subtraction)}:Siccome ogni volta che c'è $\frac{1}{\epsilon}$ compaiono a rimorchio sempre le stesse due costanti numeriche noiose ($\ln 4\pi$ e la costante di Eulero $\gamma_E \approx 0.577$), nello schema $\overline{\text{MS}}$ si decide per pura comodità estetica di cancellare sia l'infinito sia quelle due costanti:
+  \item $$
+\text{Controtermine } \propto \left( \frac{1}{\epsilon} + \ln 4\pi - \gamma_E \right)
+$$
+\end{itemize}
+
+Tutto qui! Nessuna derivata complicata, nessuna condizione sul guscio di massa. I controtermini sono costanti pulite e facilissime da calcolare.
+
+\subsection{3. Il Prezzo da Pagare: Le Gambe Esterne e il Residuo $R$}
+
+Questa comodità ha però una conseguenza matematica immediata.
+
+Nello schema On-Shell, avevamo costretto con la forza il propagatore dell'elettrone ad avere residuo pari a $i$ sul polo:
+
+$$
+S(p) \simeq \frac{i}{\not{p} - m}
+$$
+
+In questo modo, quando usavamo la formula di riduzione LSZ per calcolare un'ampiezza di scattering, i fattori di normalizzazione delle linee esterne valevano esattamente $1$.
+
+Nello schema $\overline{\text{MS}}$, invece, i controtermini hanno cancellato solo l'infinito, \textbf{senza aggiustare i termini finiti}.Di conseguenza, vicino al polo, il propagatore fermionico rinormalizzato assume la forma:
+
+$$
+S(p) \simeq \frac{i R}{\not{p} - m}
+$$
+
+dove \textbf{$R$ è un numero diverso da $1$\textbf{, chiamato }residuo del propagatore}.
+
+\subsubsection{Come si calcola $R$?}
+
+L'inverso del propagatore è:
+
+$$
+i S^{-1}(p) = \not{p} - m - \Sigma_R(p)
+$$
+
+Derivando rispetto a $\not{p}$ sul polo $\not{p} = m$, troviamo che:
+
+$$
+R^{-1} = 1 - \Sigma_R'(\not{p} = m) \implies R \simeq 1 + \Sigma_R'(\not{p} = m)
+$$
+
+Se calcoli esplicitamente questo numero a 1-loop, trovi:
+
+$$
+R = \frac{Z_2^{\text{OS}}}{Z_2^{\overline{\text{MS}}}} \simeq 1 - \frac{\alpha}{4\pi} \left[\ln\left(\frac{\mu^2}{m^2}\right) + 4 - 2\ln\left(\frac{m^2}{m_\gamma^2}\right) \right]
+$$
+
+Guarda questo risultato:
+
+1.  \textbf{$R$ è totalmente finito dal punto di vista ultravioletto} (non c'è più traccia di $1/\epsilon$). È semplicemente il fattore di conversione tra lo schema On-Shell e lo schema $\overline{\text{MS}}$.
+2.  C'è dentro una scala ausiliaria $\mu$: è la scala di energia arbitraria introdotta dalla regolarizzazione dimensionale.
+3.  C'è dentro la divergenza infrarossa $\ln(m_\gamma)$: compare perché abbiamo valutato il propagatore sul guscio di massa reale, dove il fotone senza massa si fa sentire.
+
+\subsection{4. La Regola Pratica per l'Esame: Cosa si fa con questo $R$?}
+
+La formula di riduzione LSZ dice che, per calcolare un'ampiezza di scattering fisica $\mathcal{M}$, \textbf{ogni particella che entra o esce dal diagramma (ogni linea esterna) deve essere moltiplicata per la radice quadrata del suo residuo}:
+
+$$
+\mathcal{M} = (\sqrt{R})^{N_{\text{est}}} \mathcal{M}_{\text{amputata}}
+$$
+
+Quindi, se all'esame il professore ti chiede:
+
+*"Cosa cambia nel calcolo di un'ampiezza di scattering se rinormalizzo in $\overline{\text{MS}}$ anziché On-Shell?"*
+
+La tua risposta sintetica e vincente è:
+
+1.  \textbf{Nello schema On-Shell}: il residuo sul polo è imposto pari a $1$ ($R = 1$), quindi le linee esterne non richiedono nessun fattore correttivo.
+2.  \textbf{Nello schema $\overline{\text{MS}}$}: i controtermini tolgono solo i poli divergenti $1/\epsilon$ e le costanti universali ($\ln 4\pi - \gamma_E$), lasciando i termini finiti invariati. Quindi il propagatore ha un residuo $R \neq 1$.
+3.  Per la formula LSZ, \textbf{dobbiamo moltiplicare l'ampiezza amputata per un fattore $\sqrt{R}$ per ciascuna linea fermionica esterna}.
+4.  I pezzi finiti che non avevamo sottratto nei controtermini rientrano così in gioco tramite questi fattori $\sqrt{R}$, e alla fine \textbf{l'ampiezza fisica finale misurabile coincide esattamente con quella calcolata con lo schema On-Shell} (la fisica reale non dipende dallo schema matematico scelto!).
+5.  La divergenza infrarossa residua presente in $R$ si cancellerà al 100\% quando sommeremo l'emissione di fotoni reali soffici nello stato finale (bremsstrahlung).
+
+Dimmi se spiegato in questi termini, togliendo il labirinto algebrico e focalizzandoci sul "perché esiste", il concetto del residuo $R$ e dello schema $\overline{\text{MS}}$ ti risulta finalmente chiaro!

@@ -25,6 +25,7 @@ DRIVE_CACHE_DIR = Path("/tmp/qft2_drive_cache")
 
 BASELINE_PATH = REPO_ROOT / "qft2" / "scripts" / "drive_baseline.json"
 REPORT_PATH = REPO_ROOT / "qft2" / "audit_report.md"
+LEZIONI_DIR = REPO_ROOT / "qft2" / "lezioni"
 
 LATEX_STRUCTURAL_CMDS = (
     r"part|chapter|section|subsection|subsubsection|paragraph|subparagraph|"
@@ -300,6 +301,111 @@ def generate_report(drive_lessons: list[dict], zip_files: list[dict], zip_sectio
     }
 
 
+def inspect_lezioni() -> dict[str, dict]:
+    """Inspect modularized qft2/lezioni/*.tex files in sorted filename order."""
+    lezioni = {}
+    if not LEZIONI_DIR.exists():
+        return lezioni
+
+    for path in sorted(LEZIONI_DIR.glob("*.tex")):
+        content = path.read_text(encoding="utf-8", errors="replace")
+        lines = content.splitlines()
+        sec_title = ""
+        body_start = 0
+        for idx, line in enumerate(lines):
+            m_sec = re.match(r"^\s*\\section\*?\{(.+?)\}\s*$", line)
+            if m_sec:
+                sec_title = m_sec.group(1).strip()
+                body_start = idx + 1
+                break
+        if not sec_title:
+            continue
+        body = "\n".join(lines[body_start:])
+        words = strip_markup_plain_words(body, is_tex=True)
+        lesson_id = extract_lesson_id(sec_title)
+        lezioni[lesson_id] = {
+            "lesson_id": lesson_id,
+            "filename": path.name,
+            "section_title": sec_title,
+            "word_count": len(words),
+            "char_count": len(body),
+            "raw_body": body,
+        }
+    return lezioni
+
+
+def compare_lezioni_vs_zip(zip_sections: dict[str, dict], lezioni: dict[str, dict]) -> dict:
+    """Compare qft2/lezioni/*.tex against QFT2_Lezioni_Compilabile.tex (net of filtered chat filler)."""
+    from build_qft2 import is_chat_filler
+
+    with zipfile.ZipFile(ZIP_PATH, "r") as zf:
+        tex_content = zf.read("QFT2_Lezioni_Compilabile.tex").decode("utf-8", errors="replace")
+    tex_lines = tex_content.splitlines()
+
+    per_lesson = []
+    total_zip_raw_words = 0
+    total_zip_net_words = 0
+    total_lez_words = 0
+    exact_matches = 0
+
+    for lid in sorted(zip_sections.keys(), key=natural_lesson_key):
+        z = zip_sections[lid]
+        l = lezioni.get(lid)
+        # Reconstruct zip section body lines and compute net body (excluding edge chat filler)
+        sec_lines = tex_lines[z["line_start"] - 1 : z["line_end"]]
+        body_lines = []
+        for ln in sec_lines[1:]:
+            if re.match(r"^\s*\\chapter\*?\{", ln) or re.match(r"^\s*\\end\{document\}", ln):
+                break
+            body_lines.append(ln)
+        non_empty = [i for i, ln in enumerate(body_lines) if ln.strip()]
+        to_remove = set()
+        for i in non_empty[:2] + non_empty[-2:]:
+            if is_chat_filler(body_lines[i]):
+                to_remove.add(i)
+        net_lines = [ln for i, ln in enumerate(body_lines) if i not in to_remove]
+        while net_lines and not net_lines[-1].strip():
+            net_lines.pop()
+        net_body = "\n".join(net_lines)
+        net_words = len(strip_markup_plain_words(net_body, is_tex=True))
+
+        zw_raw = z["word_count"]
+        lw = l["word_count"] if l else 0
+        total_zip_raw_words += zw_raw
+        total_zip_net_words += net_words
+        total_lez_words += lw
+
+        is_verbatim_match = bool(l and l["raw_body"].rstrip("\n") == net_body)
+        if is_verbatim_match:
+            exact_matches += 1
+
+        delta_net = ((lw - net_words) / net_words * 100.0) if net_words > 0 else 0.0
+        per_lesson.append({
+            "lesson_id": lid,
+            "filename": l["filename"] if l else "MISSING",
+            "zip_raw_words": zw_raw,
+            "zip_net_words": net_words,
+            "lez_words": lw,
+            "delta_net_pct": delta_net,
+            "verbatim_match": is_verbatim_match,
+        })
+
+    total_delta_raw = ((total_lez_words - total_zip_raw_words) / total_zip_raw_words * 100.0) if total_zip_raw_words > 0 else 0.0
+    total_delta_net = ((total_lez_words - total_zip_net_words) / total_zip_net_words * 100.0) if total_zip_net_words > 0 else 0.0
+
+    return {
+        "lezioni_count": len(lezioni),
+        "zip_count": len(zip_sections),
+        "verbatim_matches": exact_matches,
+        "total_zip_raw_words": total_zip_raw_words,
+        "total_zip_net_words": total_zip_net_words,
+        "total_lez_words": total_lez_words,
+        "total_delta_raw_pct": total_delta_raw,
+        "total_delta_net_pct": total_delta_net,
+        "per_lesson": per_lesson,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description="Audit QFT2 Drive vs Zip sources")
     parser.add_argument("--offline", action="store_true", help="Use cached drive_baseline.json instead of querying Drive")
@@ -308,6 +414,37 @@ def main():
     drive_lessons = load_or_fetch_drive(offline=args.offline)
     zip_files, zip_sections, chapters = inspect_zip()
     summary = generate_report(drive_lessons, zip_files, zip_sections, chapters)
+
+    if args.offline:
+        lezioni = inspect_lezioni()
+        if lezioni:
+            lez_vs_zip = compare_lezioni_vs_zip(zip_sections, lezioni)
+            drive_by_id = {d["lesson_id"]: d for d in drive_lessons}
+            total_drive_words = sum(d["word_count"] for d in drive_lessons)
+            total_lez_words = lez_vs_zip["total_lez_words"]
+            lez_vs_drive_delta = ((total_lez_words - total_drive_words) / total_drive_words * 100.0) if total_drive_words > 0 else 0.0
+            lez_vs_drive_gt2 = sum(
+                1 for lid, l in lezioni.items()
+                if lid in drive_by_id and drive_by_id[lid]["word_count"] > 0
+                and abs((l["word_count"] - drive_by_id[lid]["word_count"]) / drive_by_id[lid]["word_count"] * 100.0) > 2.0
+            )
+            summary["lezioni_vs_zip"] = {
+                "lezioni_count": lez_vs_zip["lezioni_count"],
+                "zip_count": lez_vs_zip["zip_count"],
+                "verbatim_matches": lez_vs_zip["verbatim_matches"],
+                "total_zip_raw_words": lez_vs_zip["total_zip_raw_words"],
+                "total_zip_net_words": lez_vs_zip["total_zip_net_words"],
+                "total_lez_words": total_lez_words,
+                "total_delta_raw_pct": round(lez_vs_zip["total_delta_raw_pct"], 4),
+                "total_delta_net_pct": round(lez_vs_zip["total_delta_net_pct"], 4),
+            }
+            summary["lezioni_vs_drive"] = {
+                "total_drive_words": total_drive_words,
+                "total_lez_words": total_lez_words,
+                "total_delta_pct": round(lez_vs_drive_delta, 2),
+                "scostamento_gt_2pct": lez_vs_drive_gt2,
+            }
+
     print(json.dumps(summary, indent=2))
 
 
