@@ -4,9 +4,11 @@
 
 Finora abbiamo incontrato tre costanti di rinormalizzazione diverse in QED 1:
 
-1.  $Z_2$: la rinormalizzazione della funzione d'onda dell'elettrone ($\psi_B = \sqrt{Z_2}\psi$), che sistema il propagatore del fermione 2, 3.
-2.  $Z_3$: la rinormalizzazione della funzione d'onda del fotone ($A_B^\mu = \sqrt{Z_3}A^\mu$), che sistema il propagatore del fotone 3.
-3.  $Z_1$: la rinormalizzazione del \textbf{vertice di interazione} tra elettrone e fotone 3, 4.
+\begin{enumerate}
+  \item $Z_2$: la rinormalizzazione della funzione d'onda dell'elettrone ($\psi_B = \sqrt{Z_2}\psi$), che sistema il propagatore del fermione 2, 3.
+  \item $Z_3$: la rinormalizzazione della funzione d'onda del fotone ($A_B^\mu = \sqrt{Z_3}A^\mu$), che sistema il propagatore del fotone 3.
+  \item $Z_1$: la rinormalizzazione del \textbf{vertice di interazione} tra elettrone e fotone 3, 4.
+\end{enumerate}
 
 Se guardiamo la Lagrangiana nuda di QED, l'interazione è governata dalla carica nuda $e_B$:
 
@@ -25,6 +27,15 @@ $e_B Z_2 \sqrt{Z_3} \equiv e Z_1 \implies e_B = \frac{Z_1}{Z_2 \sqrt{Z_3}} e$ 3,
 Se la carica nuda dipendesse dal rapporto $Z_1/Z_2$, e se $Z_1$ e $Z_2$ dipendessero dalla specifica particella (per esempio dalla massa dell'elettrone vs quella del muone), allora la carica elettrica dell'elettrone e quella del muone riceverebbero correzioni radiative diverse 7!
 
 Nella realtà, la carica elettrica è rigorosamente identica per elettroni, muoni e quark (a meno dei fattori razionali fissati dai gruppi di gauge).
+
+\begin{osservazione}[Il paradosso della carica elettrica: elettrone vs muone]
+Consideriamo due particelle con masse molto diverse: l'\textbf{elettrone} ($m_e \approx 0.511\text{ MeV}$) e il \textbf{muone} ($m_\mu \approx 106\text{ MeV}$, oltre 200 volte più pesante). Sperimentalmente la loro carica elettrica è identica ($-e$), eppure a livello quantistico le loro ``nuvole'' di fotoni virtuali sono completamente diverse a causa della grande differenza di massa. Quando una particella carica interagisce con un fotone competono due effetti quantistici distinti, entrambi dipendenti dalla massa del fermione:
+\begin{itemize}
+  \item \textbf{l'effetto sulla linea fermionica ($Z_2$)}: la particella si veste della propria nube di fotoni virtuali, modificando la normalizzazione della funzione d'onda;
+  \item \textbf{l'effetto sul vertice ($Z_1$)}: mentre assorbe o emette il fotone esterno, la particella scambia un fotone virtuale tra prima e dopo il vertice (il diagramma a triangolo $\Lambda^\mu$).
+\end{itemize}
+Poiché nella relazione $e_B = \frac{Z_1}{Z_2\sqrt{Z_3}}e$ compare il rapporto $Z_1/Z_2$, se $Z_1$ e $Z_2$ fossero indipendenti ogni specie di fermione finirebbe con una carica fisica leggermente diversa.
+\end{osservazione}
 
 Cosa garantisce l'universalità della carica elettrica?
 
@@ -48,7 +59,7 @@ $-ie\gamma^\mu$ 4, 9
 
 A 1-loop, l'elettrone può emettere un fotone virtuale di momento $k$ prima del vertice e riassorbirlo dopo 4. Questo diagramma a triangolo è denotato con $-ie\Lambda^\mu(p', p)$ 4:
 
-$-ie\Gamma^\mu(p', p) = -ie \gamma^\mu + \Lambda^\mu(p', p)$ 4
+$-ie\Gamma^\mu(p', p) = -ie\bigl[\gamma^\mu + \Lambda^\mu(p', p)\bigr]$ 4
 
 Scrivendo l'integrale di Feynman in gauge di Feynman ($\xi = 1$) 10:
 
@@ -130,7 +141,7 @@ Le due espressioni sono identiche 16. L'identità è dimostrata 16.
 
 \subsection{3. La Relazione Fondamentale: $\Lambda^\mu(p, p) = -\frac{\partial \Sigma_2(p)}{\partial p_\mu}$}
 
-Sostituamo l'identità differenziale nell'integrale di $\Lambda^\mu(p, p)$, ponendo $P = p - k$ 10, 16:
+Sostituiamo l'identità differenziale nell'integrale di $\Lambda^\mu(p, p)$, ponendo $P = p - k$ 10, 16:
 
 Poiché $\frac{\partial}{\partial p_\mu} = \frac{\partial}{\partial P_\mu}$, possiamo portare la derivata \textbf{fuori dall'integrale rispetto a $k$} 16:
 
@@ -146,10 +157,9 @@ Otteniamo così la celebre \textbf{identità di Ward a livello di diagrammi} 16:
 
 $\Lambda^\mu(p, p) = - \frac{\partial \Sigma_2(p)}{\partial p_\mu}$ 16
 
-\begin{itemize}
-  \item \textbf{Il significato fisico:}La correzione al vertice a momento trasferito nullo ($q = 0$) non è una quantità indipendente: \textbf{è la derivata esatta dell'auto-energia dell'elettrone rispetto all'impulso} 16!
-  \item Questo accade perché attaccare un fotone esterno a momento nullo lungo una linea fermionica equivale a differenziare il propagatore rispetto al suo momento (un'inserzione di corrente conservata a frequenza zero misura la variazione cinematica della particella).
-\end{itemize}
+\begin{osservazione}[Il senso fisico dell'identità di Ward: conservazione della corrente]
+La simmetria di gauge $U(1)$ implica che la corrente elettrica si conserva localmente, punto per punto nello spaziotempo. A livello quantistico, questa conservazione impone un vincolo ferreo tra ciò che fa la particella mentre si propaga da sola ($\Sigma_2(p)$) e ciò che fa quando incontra un fotone a energia nulla ($\Lambda^\mu(p, p)$): la correzione al vertice a $q = 0$ non è una quantità nuova e indipendente, ma \textbf{coincide esattamente con la variazione dell'auto-energia rispetto all'impulso}. Attaccare un fotone esterno a momento nullo lungo una linea fermionica equivale infatti a differenziare il propagatore rispetto al suo quadrimpulso.
+\end{osservazione}
 
 \subsection{4. Dimostrazione Rigorosa di $Z_1 = Z_2$ a 1-Loop}
 
@@ -167,9 +177,9 @@ Poiché $\frac{\partial \not{p}}{\partial p_\mu} = \gamma^\mu$ e $\frac{\partial
 
 $\frac{\partial \Sigma_2(p)}{\partial p_\mu} = A(p^2)\gamma^\mu + 2p^\mu \not{p} A'(p^2) + 2p^\mu m B'(p^2)$ 16
 
-Inseriamo questa derivata tra gli spinori on-shell $\bar{u}_r(p)$ e $u_r(p)$ (dove $p^2 = m^2$ e $\not{p} u(p) = m u(p)$) 8, 16:*
+Inseriamo questa derivata tra gli spinori on-shell $\bar{u}_r(p)$ e $u_r(p)$ (dove $p^2 = m^2$ e $\not{p} u(p) = m u(p)$) 8, 16:
 
-*$\bar{u}r(p) \frac{\partial \Sigma_2(p)}{\partial p\mu} u_r(p) = A_* \bar{u}(p)\gamma^\mu u(p) + 2p^\mu m A'_* \bar{u}(p)u(p) + 2p^\mu m B'_* \bar{u}(p)u(p)$ 8, 16
+$\bar{u}_r(p) \frac{\partial \Sigma_2(p)}{\partial p_\mu} u_r(p) = A_* \bar{u}(p)\gamma^\mu u(p) + 2p^\mu m A'_* \bar{u}(p)u(p) + 2p^\mu m B'_* \bar{u}(p)u(p)$ 8, 16
 
 dove $A_* \equiv A(m^2)$, $A'_* \equiv A'(m^2)$ e $B'_* \equiv B'(m^2)$ 8, 19.
 
@@ -177,17 +187,17 @@ Usiamo le relazioni sugli spinori on-shell: $\bar{u}(p)\gamma^\mu u(p) = 2p^\mu$
 
 $\bar{u}_r(p) \frac{\partial \Sigma_2(p)}{\partial p_\mu} u_r(p) = 2p^\mu A_* + 2p^\mu m A'_* (2m) + 2p^\mu m B'_* (2m)$ 8
 
-$= 2p^\mu A_* + 2m^2(A'_* + B'_*)$ 8
+$= 2p^\mu \bigl[A_* + 2m^2(A'_* + B'_*)\bigr]$ 8
 
 Poiché $\Lambda^\mu(p, p) = - \frac{\partial \Sigma_2(p)}{\partial p_\mu}$, abbiamo 8, 16:
 
-$\bar{u}_r(p) \Lambda^\mu(p, p) u_r(p) = -2p^\mu A_* + 2m^2(A'_* + B'_*)$ 8
+$\bar{u}_r(p) \Lambda^\mu(p, p) u_r(p) = -2p^\mu \bigl[A_* + 2m^2(A'_* + B'_*)\bigr]$ 8
 
 Confrontiamo ora questa espressione con quanto trovato al Punto 3.2 per la costante di normalizzazione del campo fermionico $Z_2$ 3, 8:
 
 Dalla condizione on-shell sul residuo del propagatore fermionico abbiamo ricavato 3, 19:
 
-$Z_2 - 1 = \left. \frac{d\Sigma_2}{d\not{p}} \right|*{\not{p}=m} = A_* + 2m^2(A'_* + B'_*)$ 3, 19
+$Z_2 - 1 = \left. \frac{d\Sigma_2}{d\not{p}} \right|_{\not{p}=m} = A_* + 2m^2(A'_* + B'_*)$ 3, 19
 
 Sostituendo questa espressione:
 
@@ -205,6 +215,14 @@ $$\mathbf{Z_1 = Z_2}$$ 8
 
 La costante di rinormalizzazione del vertice $Z_1$ coincide con la costante di rinormalizzazione della funzione d'onda fermionica $Z_2$ 7, 8.
 
+\begin{osservazione}[Perché le nuvole personali si elidono al 100\%]
+L'uguaglianza esatta $Z_1 = Z_2$ fa sì che il rapporto $Z_1/Z_2 = 1$ scompaia dalla rinormalizzazione della carica ($e_B = e/\sqrt{Z_3}$):
+\begin{itemize}
+  \item le nuvole di fotoni virtuali proprie di ciascuna specie fermionica ($Z_1$ e $Z_2$) si cancellano a vicenda al 100\%, rendendo la massa dell'elettrone, del muone o di qualsiasi altro fermione del tutto irrilevante per la rinormalizzazione della carica;
+  \item l'unico contributo alla schermatura della carica proviene dalla polarizzazione del vuoto del fotone ($Z_3$), che è identica per tutte le particelle cariche: è così garantita l'\textbf{universalità della carica elettrica}.
+\end{itemize}
+\end{osservazione}
+
 \subsection{5. L'Identità di Ward-Takahashi Generale per $q \neq 0$}
 
 L'identità di Ward $\Lambda^\mu(p, p) = -\partial \Sigma / \partial p_\mu$ è valida solo per momento del fotone nullo ($q = 0$) 8, 16.
@@ -221,7 +239,7 @@ $S^{(0)}(p)^{-1} = \frac{\not{p} - m}{i} = -i(\not{p} - m)$ 20
 
 Se calcoliamo la differenza tra l'inverso a momento $p + q$ e a momento $p$ 20:
 
-$S^{(0)}(p + q)^{-1} - S^{(0)}(p)^{-1} = -i(\not{p} + \not{q} - m) - -i(\not{p} - m) = -i\not{q}$ 20
+$S^{(0)}(p + q)^{-1} - S^{(0)}(p)^{-1} = -i(\not{p} + \not{q} - m) - \bigl[-i(\not{p} - m)\bigr] = -i\not{q}$ 20
 
 Moltiplicando a sinistra per $S^{(0)}(p + q)$ e a destra per $S^{(0)}(p)$ 20:
 
@@ -231,19 +249,19 @@ Questa formula mostra che contrarre un vertice di emissione fotonica $-ie\not{q}
 
 \subsubsection{L'Identità di Ward-Takahashi per le Funzioni di Green Connesse}
 
-Applicando questa proprietà a tutti i diagrammi di Feynman lungo una linea fermionica (come mostrato graficamente nelle dispense, Sezione II.11, pagg. 60–62), i termini intermedi a "cancello" si elidono a due a due in una somma telescopica, lasciando solo i due estremi 24, 25:
+Applicando questa proprietà a tutti i diagrammi di Feynman lungo una linea fermionica (come mostrato graficamente nelle dispense, Sezione II.11, pagg. 60--62), i termini intermedi a ``cancello'' si elidono a due a due in una somma telescopica, lasciando solo i due estremi 24, 25:
 
 Per il vertice 1PI completo $\Gamma^\mu(p+q, p)$ e il propagatore fermionico completo $S(p)$, l'identità di Ward-Takahashi recita 4, 26:
 
 $$q_\mu \Gamma^\mu(p + q, p) = S^{-1}(p + q) - S^{-1}(p)$$ 26, 27
 
 \begin{itemize}
-  \item \textbf{Il limite $q \to 0$}:Se dividiamo per $q_\mu$ e prendiamo il limite $q \to 0$ 4, 10:
-  \item $\lim_{q \to 0} \frac{S^{-1}(p + q) - S^{-1}(p)}{q_\mu} = \frac{\partial S^{-1}(p)}{\partial p_\mu}$
+  \item \textbf{Il limite $q \to 0$}: se dividiamo per $q_\mu$ e prendiamo il limite $q \to 0$ 4, 10:
+  $$\lim_{q \to 0} \frac{S^{-1}(p + q) - S^{-1}(p)}{q_\mu} = \frac{\partial S^{-1}(p)}{\partial p_\mu}$$
   \item Poiché $i S^{-1}(p) = \not{p} - m - \Sigma(p)$, derivando otteniamo 16, 19:
-  \item $i \frac{\partial S^{-1}(p)}{\partial p_\mu} = \gamma^\mu - \frac{\partial \Sigma(p)}{\partial p_\mu}$ 16
+  $$i \frac{\partial S^{-1}(p)}{\partial p_\mu} = \gamma^\mu - \frac{\partial \Sigma(p)}{\partial p_\mu}$$ 16
   \item che riproduce l'identità differenziale di Ward 10, 16:
-  \item $\Gamma^\mu(p, p) = \gamma^\mu - \frac{\partial \Sigma(p)}{\partial p_\mu} \implies \Lambda^\mu(p, p) = - \frac{\partial \Sigma(p)}{\partial p_\mu}$ 4, 16
+  $$\Gamma^\mu(p, p) = \gamma^\mu - \frac{\partial \Sigma(p)}{\partial p_\mu} \implies \Lambda^\mu(p, p) = - \frac{\partial \Sigma(p)}{\partial p_\mu}$$ 4, 16
 \end{itemize}
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}
@@ -257,7 +275,7 @@ $$q_\mu \Gamma^\mu(p + q, p) = S^{-1}(p + q) - S^{-1}(p)$$ 26, 27
 
 
 
-1\. IL VERTICE CORRETTO E LA CONDIZIONE ON-SHELL
+1. IL VERTICE CORRETTO E LA CONDIZIONE ON-SHELL
 
    - Γ_R^μ(p', p) = γ^μ + Λ^μ(p', p) + (Z₁ - 1)γ^μ
 
@@ -267,7 +285,7 @@ $$q_\mu \Gamma^\mu(p + q, p) = S^{-1}(p + q) - S^{-1}(p)$$ 26, 27
 
 
 
-2\. L'IDENTITÀ DIFFERENZIALE DI WARD
+2. L'IDENTITÀ DIFFERENZIALE DI WARD
 
    - Proprietà del propagatore:  S(p) γ^μ S(p) = - ∂S(p)/∂p_μ
 
@@ -277,7 +295,7 @@ $$q_\mu \Gamma^\mu(p + q, p) = S^{-1}(p + q) - S^{-1}(p)$$ 26, 27
 
 
 
-3\. DIMOSTRAZIONE DI Z₁ = Z₂ (A 1-LOOP)
+3. DIMOSTRAZIONE DI Z₁ = Z₂ (A 1-LOOP)
 
    - u-bar(p) [∂Σ₂/∂p_μ] u(p) = 2p^μ [A* + 2m²(A'* + B'*)] = 2p^μ (Z₂ - 1)
 
@@ -285,7 +303,7 @@ $$q_\mu \Gamma^\mu(p + q, p) = S^{-1}(p + q) - S^{-1}(p)$$ 26, 27
 
 
 
-4\. CONSEGUENZA FISICA FONDAMENTALE: UNIVERSALITÀ DELLA CARICA
+4. CONSEGUENZA FISICA FONDAMENTALE: UNIVERSALITÀ DELLA CARICA
 
    - e_B = [Z₁ / (Z₂ √Z₃)] e  ===>  Poiché Z₁ = Z₂, si ha:  e_B = e / √Z₃
 
@@ -297,7 +315,7 @@ $$q_\mu \Gamma^\mu(p + q, p) = S^{-1}(p + q) - S^{-1}(p)$$ 26, 27
 
 
 
-5\. IDENTITÀ DI WARD-TAKAHASHI GENERALE (q ≠ 0)
+5. IDENTITÀ DI WARD-TAKAHASHI GENERALE (q ≠ 0)
 
    - q_μ Γ^μ(p + q, p) = S⁻¹(p + q) - S⁻¹(p)
 

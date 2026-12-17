@@ -15,17 +15,17 @@ Fisicamente, $\Delta_F(x)$ rappresenta l'\textbf{ampiezza di probabilità quanti
 
 \subsection{1. Risoluzione Guidata del PROBLEMA 7}
 
-\textbf{Testo del Problema 7 (dal foglio "Problems and Topics"):}
+\textbf{Testo del Problema 7 (dal foglio ``Problems and Topics''):}
 
-*Consider a free real scalar field with mass $m$ in $d$ dimensions 1.*
+\textit{Consider a free real scalar field with mass $m$ in $d$ dimensions} 1.
 
 \textit{(i) Calculate the propagator in coordinate space, that is:}
 
 $\Delta_F(x) = \langle \Omega | T\phi(x)\phi(0) | \Omega \rangle = \int \frac{d^d k}{(2\pi)^d} \frac{i e^{-ik\cdot x}}{k^2 - m^2 + i\epsilon}$ 1
 
-*(ii) Take $d = 4$ and find the limiting expressions of the propagator $\Delta_F(x)$ in the cases $m\sqrt{|x^2|} \ll 1$ and $m\sqrt{|x^2|} \gg 1$ 1.*
+\textit{(ii) Take $d = 4$ and find the limiting expressions of the propagator $\Delta_F(x)$ in the cases $m\sqrt{|x^2|} \ll 1$ and $m\sqrt{|x^2|} \gg 1$} 1.
 
-*(iii) Using the answer obtained in (i), calculate the corresponding propagator $S_F(x) = \langle \Omega | T\psi(x)\bar{\psi}(0) | \Omega \rangle$ for a fermion field with mass $m$ 1, 5.*
+\textit{(iii) Using the answer obtained in (i), calculate the corresponding propagator $S_F(x) = \langle \Omega | T\psi(x)\bar{\psi}(0) | \Omega \rangle$ for a fermion field with mass $m$} 1, 5.
 
 \subsubsection{Punto (i): Calcolo di $\Delta_F(x)$ in $d$ dimensioni tramite Rotazione di Wick e Parametrizzazione di Schwinger}
 
@@ -47,7 +47,7 @@ $k_0 \to i k_E^0, \qquad x_0 \to -i x_E^0$
 
 In questo modo:
 
-$k^2 = k_0^2 - \vec{k}^2 = -(k_E^0)^2 - \vec{k}^2 = -k_E^2$
+$k^2 = k_0^2 - \vec{k}^2 = (ik_E^0)^2 - \vec{k}^2 = -\bigl((k_E^0)^2 + \vec{k}^2\bigr) = -k_E^2$
 
 $k \cdot x = k_0 x_0 - \vec{k}\cdot\vec{x} = (i k_E^0)(-i x_E^0) - \vec{k}\cdot\vec{x} = k_E^0 x_E^0 - \vec{k}\cdot\vec{x} \equiv -k_E \cdot x_E$ (con metrica euclidea positiva $x_E^2 = (x_E^0)^2 + \vec{x}^2$)
 
@@ -59,9 +59,17 @@ Sostituendo nell'integrale:
 
 $\Delta_F(x) = \int \frac{i \, d^d k_E}{(2\pi)^d} \frac{i e^{i k_E \cdot x_E}}{-k_E^2 - m^2} = \int \frac{d^d k_E}{(2\pi)^d} \frac{e^{i k_E \cdot x_E}}{k_E^2 + m^2}$
 
+\begin{osservazione}[Rotazione di Wick: da oscillazioni a smorzamenti]
+Nello spaziotempo di Minkowski i segni tra tempo e spazio sono opposti ($k^2 = k_0^2 - \vec{k}^2$): gli integrali contengono esponenziali oscillanti $e^{-ik\cdot x} = e^{-ik_0 t + i\vec{k}\cdot\vec{x}}$ e denominatori con poli reali $k_0 = \pm\sqrt{\vec{k}^2 + m^2}$. La prescrizione $+i\epsilon$ di Feynman sposta i poli leggermente fuori dall'asse reale, consentendo di ruotare l'asse di integrazione di $90^\circ$ in senso antiorario senza attraversare alcun polo. In metrica euclidea il denominatore diventa definito positivo per ogni momento reale ($\frac{1}{k^2 - m^2} \to -\frac{1}{k_E^2 + m^2}$): scompaiono poli e zeri reali, e l'integrale diventa regolare e a simmetria sferica in $d$ dimensioni.
+\end{osservazione}
+
 \paragraph{Passo 2: Rappresentazione Integrale di Schwinger (Proper-Time)}
 
-Usiamo l'identità fondamentale per il denominatore euclideo (parametro di Schwinger $\alpha$):
+Per riscrivere il denominatore euclideo come esponenziale, partiamo dall'integrale elementare (valido per $A > 0$):
+
+$\int_0^\infty d\alpha \, e^{-\alpha A} = \left[-\frac{e^{-\alpha A}}{A}\right]_0^\infty = \frac{1}{A}$
+
+Ponendo $A = k_E^2 + m^2$, otteniamo l'identità fondamentale per il denominatore euclideo (parametro di Schwinger $\alpha$):
 
 $\frac{1}{k_E^2 + m^2} = \int_0^\infty d\alpha \, e^{-\alpha(k_E^2 + m^2)}$
 
@@ -69,15 +77,19 @@ Inserendo questa rappresentazione nell'integrale e scambiando l'ordine di integr
 
 $\Delta_F(x) = \int_0^\infty d\alpha \, e^{-\alpha m^2} \int \frac{d^d k_E}{(2\pi)^d} e^{-\alpha k_E^2 + i k_E \cdot x_E}$
 
-L'integrale su $k_E$ è un classico \textbf{integrale gaussiano multidimensionale a $d$ dimensioni}. Completando il quadrato all'esponente:
+\begin{osservazione}[Parametrizzazione di Schwinger e tempo proprio]
+Gli integrali di funzioni razionali multivariati sono scomodi, mentre gli integrali gaussiani si valutano esattamente completando il quadrato: l'identità di Schwinger converte il denominatore polinomiale $\frac{1}{k_E^2+m^2}$ in un esponenziale gaussiano in $k_E$. Fisicamente, il parametro $\alpha$ ha le dimensioni di una lunghezza al quadrato (o di un tempo) ed è detto \textbf{tempo proprio di Schwinger} (\textit{proper-time}): si può interpretare come il ``tempo fittizio'' lungo il quale la particella virtuale percorre la propria linea di universo.
+\end{osservazione}
+
+L'integrale su $k_E$ è un classico \textbf{integrale gaussiano multidimensionale a $d$ dimensioni}, con un termine quadratico e uno lineare in $k_E$ all'esponente. Applicando il completamento del quadrato $a y^2 + b y = a\left(y + \frac{b}{2a}\right)^2 - \frac{b^2}{4a}$ con $a = \alpha$ e $b = -i x_E$:
 
 $-\alpha k_E^2 + i k_E \cdot x_E = -\alpha \left( k_E - \frac{i x_E}{2\alpha} \right)^2 - \frac{x_E^2}{4\alpha}$
 
-Traslando la variabile di integrazione $k'_E = k_E - \frac{i x_E}{2\alpha}$:
+Traslando la variabile di integrazione $k'_E = k_E - \frac{i x_E}{2\alpha}$ (che lascia invariata la misura), il fattore $e^{-x_E^2/(4\alpha)}$ non dipende più da $k_E$ ed esce dall'integrale; rimane il prodotto di $d$ integrali gaussiani standard $\int_{-\infty}^\infty dk \, e^{-\alpha k^2} = \sqrt{\frac{\pi}{\alpha}}$, ossia $\left(\sqrt{\frac{\pi}{\alpha}}\right)^d = \pi^{d/2}\alpha^{-d/2}$:
 
 $\int \frac{d^d k_E}{(2\pi)^d} e^{-\alpha (k'_E)^2} = \left( \int_{-\infty}^\infty \frac{dk}{2\pi} e^{-\alpha k^2} \right)^d = \left( \frac{1}{2\pi} \sqrt{\frac{\pi}{\alpha}} \right)^d = \frac{1}{(4\pi\alpha)^{d/2}}$
 
-Raccogliendo il risultato, l'espressione per $\Delta_F(x)$ diventa un singolo integrale sul parametro $\alpha$:
+Raccogliendo il risultato, tutti i vettori di momento $k_E$ sono stati integrati e l'espressione per $\Delta_F(x)$ diventa un singolo integrale sul parametro $\alpha$:
 
 $\Delta_F(x) = \frac{1}{(4\pi)^{d/2}} \int_0^\infty d\alpha \, \alpha^{-d/2} \exp\left( -\alpha m^2 - \frac{x_E^2}{4\alpha} \right)$
 
@@ -101,11 +113,15 @@ Sostituendo:
 
 $\Delta_F(x) = \frac{1}{(4\pi)^{d/2}} m^{d-2} \cdot 2 \left(\frac{m\sqrt{x_E^2}}{2}\right)^{-\left(\frac{d}{2}-1\right)} K_{\frac{d}{2}-1}(m\sqrt{x_E^2})$
 
-$\Delta_F(x) = \frac{2}{(4\pi)^{d/2}} \left( \frac{m}{\sqrt{x_E^2}} \right)^{\frac{d}{2}-1} \frac{1}{2^{\frac{d}{2}-1}} K_{\frac{d}{2}-1}(m\sqrt{x_E^2})$
+$\Delta_F(x) = \frac{2}{(4\pi)^{d/2}} \left( \frac{m}{\sqrt{x_E^2}} \right)^{\frac{d}{2}-1} 2^{\frac{d}{2}-1} K_{\frac{d}{2}-1}(m\sqrt{x_E^2})$
 
 Semplificando le potenze di 2 e $\pi$:
 
 $\Delta_F(x) = \frac{1}{(2\pi)^{d/2}} \left( \frac{m}{\sqrt{x_E^2}} \right)^{\frac{d}{2}-1} K_{\frac{d}{2}-1}(m\sqrt{x_E^2})$
+
+\begin{osservazione}[Perché compare la funzione di Bessel modificata $K_\nu$?]
+Dopo l'integrazione sui momenti, l'esponente dell'integrale residuo su $\alpha$ combina un termine lineare ($-\alpha m^2$) e un termine inverso ($-\frac{x_E^2}{4\alpha}$). Questo integrale non è esprimibile tramite funzioni elementari, ma coincide \textbf{per definizione} con la rappresentazione integrale della funzione di Bessel modificata di seconda specie $K_\nu(z)$ con argomento adimensionale $z = m\sqrt{x_E^2}$ e ordine $\nu = \frac{d}{2} - 1$: per giustificare il passaggio è sufficiente riconoscere questa struttura dell'esponente.
+\end{osservazione}
 
 Riportandoci in metrica di Minkowski, per separazioni di tipo spazio (spacelike) dove l'intervallo è invariante $x_E^2 = -x^2 = |\vec{x}|^2 - t^2 > 0$, poniamo $\sqrt{x_E^2} = \sqrt{-x^2}$. Il risultato generale in $d$ dimensioni è:
 
@@ -137,9 +153,9 @@ Tenendo il termine dominante $K_1(z) \sim \frac{1}{z} = \frac{1}{m\sqrt{-x^2}}$:
 
 $\Delta_F(x) \approx \frac{m}{4\pi^2 \sqrt{-x^2}} \cdot \frac{1}{m\sqrt{-x^2}} = \frac{1}{4\pi^2 (-x^2)}$
 
-\begin{itemize}
-  \item \textbf{Significato Fisico}: a piccolissime distanze, il propagatore \textbf{decade come l'inverso del quadrato della distanza nello spaziotempo} ($\sim 1/x^2$). Coincide esattamente con il propagatore di una \textbf{particella a massa nulla ($m=0$)}. Questo mostra che a scale di altissima energia tutte le masse diventano irrilevanti e la teoria riacquista invarianza conforme classica.
-\end{itemize}
+\begin{osservazione}[Significato fisico del regime ultravioletto]
+Per il principio di indeterminazione di Heisenberg, esplorare distanze microscopiche $|x| \ll 1/m$ equivale a sondare energie altissime ($E \gg m$), dove l'energia cinetica domina completamente sulla massa a riposo ($E \approx p$). A piccolissime distanze la teoria ``dimentica'' la scala di massa: il propagatore decade come l'inverso del quadrato della distanza nello spaziotempo ($\sim 1/(-x^2)$), coincidendo esattamente con il propagatore di una \textbf{particella a massa nulla ($m=0$)} e recuperando l'invarianza conforme classica.
+\end{osservazione}
 
 \paragraph{Caso B: Limite di Grandi Distanze / Bassa Energia ($m\sqrt{|x^2|} \gg 1$)}
 
@@ -155,9 +171,9 @@ $\Delta_F(x) \approx \frac{m}{4\pi^2 \sqrt{-x^2}} \cdot \sqrt{\frac{\pi}{2m\sqrt
 
 $\Delta_F(x) \approx \frac{m^{1/2}}{2 (2\pi)^{3/2} (-x^2)^{3/4}} \exp\left( -m\sqrt{-x^2} \right)$
 
-\begin{itemize}
-  \item \textbf{Significato Fisico (Causalità Quantistica)}: al di fuori del cono di luce (intervalli spacelike, $x^2 < 0$), l'ampiezza di propagazione \textbf{decade esponenzialmente} con fattore $e^{-m|\vec{x}|}$. Sebbene $\Delta_F(x)$ sia matematicamente non nullo per separazioni di tipo spazio, \textbf{le ampiezze per particella e antiparticella si cancellano esattamente nel commutatore causale $\phi(x), \phi(y) = 0$ per $(x-y)^2 < 0$}: nessun segnale o informazione classica può viaggiare più veloce della luce, preservando rigorosamente il principio di microcausalità relativistica!
-\end{itemize}
+\begin{osservazione}[Regime infrarosso, soppressione di Yukawa e microcausalità]
+Al di fuori del cono di luce (intervalli spacelike, $x^2 < 0$), l'ampiezza di propagazione subisce una forte \textbf{soppressione esponenziale} $\exp(-m\sqrt{-x^2})$, analoga a quella del potenziale di Yukawa ($e^{-mr}/r$). Sebbene la singola ampiezza $\Delta_F(x)$ sia matematicamente non nulla per separazioni di tipo spazio, nel commutatore di due campi osservabili $[\phi(x), \phi(y)]$ l'ampiezza della particella che si propaga da $x$ a $y$ e quella dell'antiparticella che si propaga da $y$ a $x$ \textbf{interferiscono distruttivamente e si cancellano identicamente}: $[\phi(x), \phi(y)] = 0$ per $(x-y)^2 < 0$. Nessun segnale superluminale può quindi trasmettersi, preservando rigorosamente il principio di microcausalità relativistica.
+\end{osservazione}
 
 \subsubsection{Punto (iii): Calcolo del Propagatore Fermionico $S_F(x)$}
 
@@ -207,6 +223,10 @@ $(i\partial\!\!/ - m) S_F(x) = -(-i\delta^{(d)}(x)) = i\delta^{(d)}(x)$ 5
 
 L'equazione di Green per il campo di Dirac è verificata in modo esatto 5.
 
+\begin{osservazione}[Il ponte bosone--fermione: perché $(i\partial\!\!/ + m)$?]
+Un campo di Dirac soddisfa l'equazione del primo ordine $(i\partial\!\!/ - m)\psi = 0$, mentre un campo scalare di Klein-Gordon soddisfa quella del secondo ordine $(\square + m^2)\phi = 0$. Grazie all'algebra di Clifford, i due operatori differenziali si fattorizzano come $(i\partial\!\!/ - m)(i\partial\!\!/ + m) = -(\square + m^2)$. Poiché $\Delta_F(x)$ è già la funzione di Green di Klein-Gordon, applicare davanti l'operatore ``fratello'' $(i\partial\!\!/ + m)$ produce automaticamente la funzione di Green di Dirac: non occorre ricalcolare da zero gli integrali sui momenti, ma basta applicare le derivate $\gamma^\mu\partial_\mu$ al risultato scalare.
+\end{osservazione}
+
 \subsection{Schema di Sintesi Rapido per il Ripasso}
 
 Oggetto / Regime,Formula / Risultato Matematico,Interpretazione Fisica per l'Esame
@@ -219,6 +239,4 @@ Limite UV ($m\sqrt{|x^2|} \ll 1$) 1,$\Delta_F(x) \approx \frac{1}{4\pi^2 (-x^2)}
 
 Limite IR ($m\sqrt{|x^2|} \gg 1$) 1,$\Delta_F(x) \sim \frac{m^{1/2}}{(-x^2)^{3/4}} e^{-m\sqrt{-x^2}}$,Decadimento esponenziale fuori dal cono di luce: microcausalità e soppressione di Yukawa a grandi distanze.
 
-"Propagatore Fermionico $S_F(x)$ 1, 5",$S_F(x) = (i\gamma^\mu \partial_\mu + m) \Delta_F(x)$ 1,Il propagatore di Dirac si ottiene agendo con l'operatore $(i\partial\!\!/ + m)$ sul propagatore scalare.
-
-Abbiamo completato l'intero \textbf{Modulo 1: Ripasso dei Campi Liberi}!
+``Propagatore Fermionico $S_F(x)$ 1, 5'',$S_F(x) = (i\gamma^\mu \partial_\mu + m) \Delta_F(x)$ 1,Il propagatore di Dirac si ottiene agendo con l'operatore $(i\partial\!\!/ + m)$ sul propagatore scalare.
