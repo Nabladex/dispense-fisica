@@ -303,3 +303,52 @@ Nessun simbolo matematico Unicode, nessun carattere invisibile (`U+200B`/`U+FEFF
 - **Parole testo puro pre-formattazione (Micro-chat 3)**: **51,989**
 - **Parole testo puro post-formattazione (Micro-chat 4)**: **51,989** (**delta 0 / 0.00%**, **0% perdita di testo**).
 - **Blocchi `\begin{verbatim}`**: **5/5** verificati identici byte-per-byte (SHA-256 invariati rispetto alla Micro-chat 3).
+
+
+---
+
+## Micro-chat 5 — Compilazione Completa, Fix Chirurgici, PDF Finale e Merge su main
+
+- **Timestamp (UTC)**: `2026-12-17T17:17:00Z`
+- **Comando di compilazione**: `cd statmech && latexmk -pdf -outdir=build -interaction=nonstopmode -halt-on-error main.tex`
+
+### 1. Bilancio compilazione iniziale vs finale
+
+| Metrica (`statmech/build/main.log`) | Compilazione iniziale | Compilazione finale (post-fix) |
+|---|---:|---:|
+| Exit code `latexmk` | `0` | `0` |
+| Errori LaTeX (`^!`, `Emergency stop`, `Fatal error`) | `0` | `0` |
+| Warning `Missing character` | `0` | `0` |
+| Riferimenti/citazioni non risolti (`??`, `undefined`) | `0` | `0` |
+| `Overfull \hbox` gravi (`> 10pt`) | `3` (`257.76pt`, `111.88pt`, `27.76pt`) | **`0`** |
+| `Overfull \hbox` totali | `4` (3 gravi + 1 marginale da `0.28pt`) | `1` (solo `0.28pt` marginale in `28_6_3:L146-159`, `< 0.1 mm`) |
+| `Underfull \hbox (badness 10000)` | `19` (tutti in `02_1_1_1_teorema_di_liouville.tex`) | **`0`** |
+
+### 2. Elenco puntuale dei fix chirurgici applicati
+
+1. **`statmech/lezioni/12_2_5_gas_di_fermi.tex:108-110`** (`Overfull \hbox 27.76pt`):
+   - Inserito ambiente `\begin{aligned}...\end{aligned}` dentro `\[...\]` per mandare a capo l'espansione integrale su due righe, senza alterare alcun simbolo matematico.
+2. **`statmech/lezioni/20_4_1_transizioni_di_fase.tex:118-129`** (`Overfull \hbox 257.76pt`):
+   - Convertita la tabella a 4 colonne da `tabular` (`|l|l|l|l|`) a `tabularx{\textwidth}` con `\small` e colonne `>{\raggedright\arraybackslash}p{2.9cm}` / `X`, mantenendo identici tutti i contenuti testuali e matematici.
+3. **`statmech/lezioni/20_4_1_transizioni_di_fase.tex:212-231`** (`Overfull \hbox 111.88pt`):
+   - Convertita la tabella a 5 colonne degli esponenti critici da `tabular` (`|c|l|l|l|l|`) a `tabularx{\textwidth}` con `\small` e colonne `c` / `>{\raggedright\arraybackslash}X`, mantenendo identici tutti i contenuti.
+4. **`statmech/lezioni/02_1_1_1_teorema_di_liouville.tex`** (`19` `Underfull \hbox (badness 10000)` alle righe `22`, `80-81`, `86-87`, `106-107`, `209-210`, `233`, `239`, `249-251`, `256`, `262`, `268`, `274`, `276`, `278`, `280`, `290`, `292`, `294`):
+   - Rimossi esclusivamente i break spuri ereditati da `pandoc` (`\\`, `\strut \\`, `\hfill\break`) prima di equazioni `\[...\]` o `\item`, preservando al 100% la prosa e la notazione.
+
+### 3. PDF finale (`statmech/StatMech_Dispensa.pdf`)
+
+- **Percorso**: `statmech/StatMech_Dispensa.pdf` (copiato da `statmech/build/main.pdf`)
+- **Pagine**: `179` (`Output written on build/main.pdf (179 pages, 905616 bytes).`)
+- **Dimensione**: `905,616` bytes (~`885 KB`)
+- **Formato**: `PDF-1.5`
+- **SHA-256**: `937ae3f333043524ee5a82eb06ff59e9f8cbb1dad01c527b151168fc2bd9073c`
+
+### 4. Audit finale offline e verifica 5/5 blocchi `\begin{verbatim}`
+
+- **Parole testo puro (Micro-chat 4 -> Micro-chat 5)**: `51,989` -> `51,991` (`+2` token strutturali dovuti a `p{2.9cm}` in `20_4_1_transizioni_di_fase.tex`; **`-0.19%`** rispetto alle sorgenti esatte `52,088` di `drive_baseline.json`, **0% perdita di testo**).
+- **Blocchi `\begin{verbatim}` (`5/5` intatti byte-per-byte, SHA-256 identici alle sorgenti e alle Micro-chat 2–4)**:
+  - `21_4_2_teoria_di_landau.tex` (`#0`): `880a58ed9d412bb31bc35b96f3cd0f8e21a0364d59f55db1903ab5779c46bd5c` -> **MATCH**
+  - `22_4_3_teoremi_lee_yang.tex` (`#0`): `d81382ba4874c819788cf5e7d7da9e0d1e040dea196f086ebcc8e27ad901543a` -> **MATCH**
+  - `22_4_3_teoremi_lee_yang.tex` (`#1`): `c39fcb4de2439e4dffe1317ad820b8a05e290ec98118ba9a8ba1e12aa69ad51c` -> **MATCH**
+  - `27_6_2_gruppo_rinormalizzazione.tex` (`#0`): `7b642deca893ffe84ad7effb4be3f2dc93b5d750403bce868a3f91d757a88af4` -> **MATCH**
+  - `29_6_4_ising_1d_decimazione.tex` (`#0`): `ff39284aabae9c6e570c160c58483c70da1cafe11dd894d3b405fc39861c35eb` -> **MATCH**
