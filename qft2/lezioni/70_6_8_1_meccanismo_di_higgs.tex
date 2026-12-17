@@ -51,7 +51,7 @@ Vediamo cosa succede ai due pezzi della Lagrangiana che contengono $\phi$:
 2.  $$V = -\frac{m^2}{2}(v+\rho)^2 + \frac{\lambda}{16}(v+\rho)^4 = m^2\rho^2 + \frac{\lambda v}{4}\rho^3 + \frac{\lambda}{16}\rho^4$$
 3.  (dove abbiamo buttato la costante $-\frac{m^4}{\lambda}$ che non cambia le equazioni del moto) 4.
 4.  \textbf{Nel termine cinetico $(D_\mu\phi)^*(D^\mu\phi)$:}Calcoliamo la derivata covariante $D_\mu\phi = (\partial_\mu - igA_\mu)\phi$ 4:
-5.  \[D_\mu\phi = \frac{1}{\sqrt{2}}\partial_\mu\big(v+\rho)e^{i\theta/v}\big] - \frac{i}{\sqrt{2}}gA_\mu(v+\rho)e^{i\theta/v}\]
+5.  \[D_\mu\phi = \frac{1}{\sqrt{2}}\partial_\mu\big[(v+\rho)e^{i\theta/v}\big] - \frac{i}{\sqrt{2}}gA_\mu(v+\rho)e^{i\theta/v}\]
 6.  Quando $\partial_\mu$ deriva l'esponenziale $e^{i\theta/v}$, tira giù $\frac{i}{v}\partial_\mu\theta$; raccogliendo $\frac{e^{i\theta/v}}{\sqrt{2}}$ otteniamo 4:
 7.  \[D_\mu\phi = \frac{e^{i\theta/v}}{\sqrt{2}}\left[\partial_\mu\rho - ig(v+\rho)\left(A_\mu - \frac{1}{gv}\partial_\mu\theta\right)\right]\]
 8.  Facendo ora il modulo quadro $(D_\mu\phi)^*(D^\mu\phi)$, l'esponenziale sparisce e i due termini dentro la parentesi quadra (uno reale e uno immaginario puro) si sommano in quadratura 5:
@@ -101,13 +101,13 @@ $$
 Vediamo ora com'è fatto il propagatore di $A_\mu$ 6. Dopo un'integrazione per parti, la parte quadratica in $A_\mu$ nell'azione è 6:
 
 $$
-\frac{1}{2}\int d^4x\, A_\mu\left(\square + M^2)g^{\mu\nu} - \partial^\mu\partial^\nu\right]A_\nu
+\frac{1}{2}\int d^4x\, A_\mu\left[(\square + M^2)g^{\mu\nu} - \partial^\mu\partial^\nu\right]A_\nu
 $$
 
 Nota una cosa importante: quando $M = 0$ non potevamo invertire questo operatore senza fissare la gauge; qui invece c'è $M^2 g^{\mu\nu}$, quindi \textbf{l'operatore è invertibile direttamente} 6! Passando nello spazio dei momenti, il propagatore $D_{\mu\nu}(k)$ soddisfa 7:
 
 $$
-\left(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu\right]D_{\mu\nu}(k) = i\delta^\rho_\nu
+\left[(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu\right]D_{\mu\nu}(k) = i\delta^\rho_\nu
 $$
 
 La soluzione è il \textbf{propagatore del bosone vettore massivo} 7:

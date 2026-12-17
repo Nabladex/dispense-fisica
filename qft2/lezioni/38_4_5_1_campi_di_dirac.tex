@@ -39,20 +39,20 @@ $$
 \int \prod_{i=1}^N d\bar{\theta}_i d\theta_i \, \exp\left( -\bar{\theta}^T A \theta + \bar{\eta}^T \theta + \bar{\theta}^T \eta \right) = \det A \cdot \exp\left( \bar{\eta}^T A^{-1} \eta \right)
 $$
 
-Per applicarla al nostro $Z_0\eta, \bar{\eta}$ senza sbagliare nemmeno un segno, \textbf{riscriviamo l'esponente di $Z_0$ esattamente nella stessa forma} $-\bar{\psi} A \psi + \bar{\eta}*{\text{eff}} \psi + \bar{\psi} \eta*{\text{eff}}$:
+Per applicarla al nostro $Z_0\eta, \bar{\eta}$ senza sbagliare nemmeno un segno, \textbf{riscriviamo l'esponente di $Z_0$ esattamente nella stessa forma} $-\bar{\psi} A \psi + \bar{\eta}_{\text{eff}} \psi + \bar{\psi} \eta_{\text{eff}}$:
 
 \begin{itemize}
   \item Il termine quadratico è $i \bar{\psi}(i\not{\partial} - m + i\epsilon)\psi = -\bar{\psi} \big]-i(i\not{\partial} - m + i\epsilon) \big[ \psi$. Quindi la nostra "matrice" $A$ è:
   \item $$
 A = -i(i\not{\partial}_x - m + i\epsilon)
 $$
-  \item I termini con le sorgenti sono $i\bar{\eta}\psi + \bar{\psi}(i\eta)$. Quindi rispetto alla formula della Sez. III.7, ogni sorgente porta con sé un fattore $i$: $\bar{\eta}*{\text{eff}} = i\bar{\eta}$ e $\eta*{\text{eff}} = i\eta$.
+  \item I termini con le sorgenti sono $i\bar{\eta}\psi + \bar{\psi}(i\eta)$. Quindi rispetto alla formula della Sez. III.7, ogni sorgente porta con sé un fattore $i$: $\bar{\eta}_{\text{eff}} = i\bar{\eta}$ e $\eta_{\text{eff}} = i\eta$.
 \end{itemize}
 
-Adesso applichiamo il risultato della formula gaussiana $\det A \cdot \exp(\bar{\eta}*{\text{eff}} A^{-1} \eta*{\text{eff}})$:
+Adesso applichiamo il risultato della formula gaussiana $\det A \cdot \exp(\bar{\eta}_{\text{eff}} A^{-1} \eta_{\text{eff}})$:
 
 1.  \textbf{Che fine fa $\det A$?} Non dipende dalle sorgenti $\eta, \bar{\eta}$, quindi è solo una costante moltiplicativa davanti a tutto. Imponendo la normalizzazione $Z_0 = 1$, lo scartiamo 2.
-2.  \textbf{Cosa resta all'esponente?} Resta $\bar{\eta}*{\text{eff}} A^{-1} \eta*{\text{eff}} = (i\bar{\eta}) A^{-1} (i\eta) = i^2 \, \bar{\eta} A^{-1} \eta = -\bar{\eta} A^{-1} \eta$.
+2.  \textbf{Cosa resta all'esponente?} Resta $\bar{\eta}_{\text{eff}} A^{-1} \eta_{\text{eff}} = (i\bar{\eta}) A^{-1} (i\eta) = i^2 \, \bar{\eta} A^{-1} \eta = -\bar{\eta} A^{-1} \eta$.
 
 Chiamiamo $S_F(x - x')$ l'inverso $A^{-1}$ dell'operatore $A$. Otteniamo così 2:
 

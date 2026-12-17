@@ -16,7 +16,7 @@ Vogliamo fare con un campo scalare $\phi(x)$ la stessa cosa che abbiamo fatto co
 Per l'oscillatore armonico avevamo una variabile $q(t)$ che dipendeva solo dal tempo $t$ 6. Ora abbiamo un campo scalare reale $\phi(x)$ che dipende da tutte e 4 le coordinate spazio-temporali $x^\mu = (t, \mathbf{x})$ 1. La sua Lagrangiana libera è:
 
 $$
-\mathcal{L}*{\text{free}} = \frac{1}{2}\partial_\mu\phi\partial^\mu\phi - \frac{1}{2}m^2\phi^2 \qquad 1
+\mathcal{L}_{\text{free}} = \frac{1}{2}\partial_\mu\phi\partial^\mu\phi - \frac{1}{2}m^2\phi^2 \qquad 1
 $$
 
 Per scrivere il funzionale generatore $Z_0J$ facciamo esattamente le stesse 3 mosse viste per l'oscillatore armonico 1:
@@ -42,7 +42,7 @@ che nello spazio dei momenti è proprio il \textbf{propagatore di Feynman} $\Del
 Ora aggiungiamo alla Lagrangiana il termine di interazione $\mathcal{L}_{\text{int}} = -\frac{\lambda}{4\!}\phi^4$ 2, 3. Il funzionale generatore diventa:
 
 $$
-ZJ = N \int \mathcal{D}\phi \exp\left[i \int d^4x \left( \mathcal{L}*{\text{free}} + \frac{i\epsilon}{2}\phi^2 + \mathcal{L}*{\text{int}}(\phi(x)) + J(x)\phi(x) \right) \right]
+ZJ = N \int \mathcal{D}\phi \exp\left[i \int d^4x \left( \mathcal{L}_{\text{free}} + \frac{i\epsilon}{2}\phi^2 + \mathcal{L}_{\text{int}}(\phi(x)) + J(x)\phi(x) \right) \right]
 $$
 
 \textbf{Il problema}: c'è $\phi^4$ all'esponente! Non è più una gaussiana, quindi \textbf{non sappiamo calcolare l'integrale}.

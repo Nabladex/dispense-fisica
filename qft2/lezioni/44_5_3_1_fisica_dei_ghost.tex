@@ -37,12 +37,12 @@ $$
 Adesso sostituiamo la derivata covariante aggiunta trovata nel Punto 5.2, cioè $D_\mu^{ac} = \partial_\mu \delta^{ac} + g f^{abc} A_\mu^b$ 9, e leggiamo la \textbf{Lagrangiana dei ghost} 8:
 
 $$
-\mathcal{L}*{\text{ghost}} = -\bar{c}^a \square c^a - g f^{abc} \bar{c}^a \partial_\mu (A^{b\mu} c^c), \qquad a = 1, 2, \dots, N_c^2 - 1
+\mathcal{L}_{\text{ghost}} = -\bar{c}^a \square c^a - g f^{abc} \bar{c}^a \partial_\mu (A^{b\mu} c^c), \qquad a = 1, 2, \dots, N_c^2 - 1
 $$
 
 \subsubsection{Perché si chiamano "fantasmi" (ghost)?}
 
-Guarda il primo termine, $-\bar{c}^a \square c^a$ (che integrando per parti è $\partial^\mu \bar{c}^a \partial_\mu c^a$): è il termine cinetico di un \textbf{campo scalare a massa nulla (spin $0$)} 8. Eppure $c^a$ e $\bar{c}^a$ \textbf{anticommutano} come se fossero fermioni 8!Questo viola la normale relazione spin-statistica, ma la teoria resta sana perché i ghost sono solo un trucco matematico: \textbf{non compaiono mai come particelle esterne} (entranti o uscenti) in nessun processo fisico di scattering 8. Tuttavia, siccome in $\mathcal{L}*{\text{ghost}}$ c'è il termine di interazione con il gluone $-g f^{abc}\bar{c}^a \partial_\mu(A^{b\mu}c^c)$, \textbf{devono comparire come linee interne (loop)} nei diagrammi di Feynman 8.
+Guarda il primo termine, $-\bar{c}^a \square c^a$ (che integrando per parti è $\partial^\mu \bar{c}^a \partial_\mu c^a$): è il termine cinetico di un \textbf{campo scalare a massa nulla (spin $0$)} 8. Eppure $c^a$ e $\bar{c}^a$ \textbf{anticommutano} come se fossero fermioni 8!Questo viola la normale relazione spin-statistica, ma la teoria resta sana perché i ghost sono solo un trucco matematico: \textbf{non compaiono mai come particelle esterne} (entranti o uscenti) in nessun processo fisico di scattering 8. Tuttavia, siccome in $\mathcal{L}_{\text{ghost}}$ c'è il termine di interazione con il gluone $-g f^{abc}\bar{c}^a \partial_\mu(A^{b\mu}c^c)$, \textbf{devono comparire come linee interne (loop)} nei diagrammi di Feynman 8.
 
 A questo punto il path integral è diventato 5:
 
@@ -90,7 +90,7 @@ $$
 dove la \textbf{Lagrangiana di gauge-fixing} è 6:
 
 $$
-\mathcal{L}*{\text{gf}} = -\frac{1}{2\xi} (\partial_\mu A^{a\mu})^2
+\mathcal{L}_{\text{gf}} = -\frac{1}{2\xi} (\partial_\mu A^{a\mu})^2
 $$
 
 Esattamente come abbiamo visto in QED nella Parte I/II, questo termine modifica la parte quadratica di $A_\mu^a$ rendendo l'operatore cinetico finalmente \textbf{invertibile} 6. Invertendolo nello spazio dei momenti e mettendo $+i\epsilon$, otteniamo il \textbf{propagatore del gluone} in gauge covariante 6, 10:

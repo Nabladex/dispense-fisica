@@ -41,7 +41,7 @@ Sostituiamo questa parametrizzazione nei due pezzi della Lagrangiana che conteng
 2.  $$V = -\frac{m^2}{2}(v+\rho)^2 + \frac{\lambda}{16}(v+\rho)^4 = m^2\rho^2 + \frac{\lambda v}{4}\rho^3 + \frac{\lambda}{16}\rho^4$$
 3.  dove abbiamo scartato la costante additiva $-m^4/\lambda$ 5.
 4.  \textbf{Nel termine cinetico $|D_\mu\phi|^2$:} calcoliamo prima la derivata covariante $D_\mu\phi$ 5:
-5.  \[D_\mu\phi = \frac{1}{\sqrt{2}}\partial_\mu\big(v+\rho)e^{i\theta/v}\big] - \frac{i}{\sqrt{2}}g A_\mu (v+\rho)e^{i\theta/v} = \frac{e^{i\theta/v}}{\sqrt{2}} \left[\partial_\mu\rho - i g(v+\rho)\left(A_\mu - \frac{1}{gv}\partial_\mu\theta\right) \right]\]
+5.  \[D_\mu\phi = \frac{1}{\sqrt{2}}\partial_\mu\big[(v+\rho)e^{i\theta/v}\big] - \frac{i}{\sqrt{2}}g A_\mu (v+\rho)e^{i\theta/v} = \frac{e^{i\theta/v}}{\sqrt{2}} \left[\partial_\mu\rho - i g(v+\rho)\left(A_\mu - \frac{1}{gv}\partial_\mu\theta\right) \right]\]
 6.  Prendendone il modulo quadro $(D_\mu\phi)^*(D^\mu\phi)$, l'esponenziale $e^{i\theta/v}$ sparisce e resta 7:
 7.  $$(D_\mu\phi)^*(D^\mu\phi) = \frac{1}{2}\partial_\mu\rho\partial^\mu\rho + \frac{g^2}{2}(v+\rho)^2\left(A_\mu - \frac{1}{gv}\partial_\mu\theta\right)^2$$
 
@@ -94,13 +94,13 @@ Il grado di libertà del NGB $\theta$ non è sparito nel nulla: si dice che \tex
 Vediamo com'è fatto il propagatore di $A_\mu$ in gauge unitaria 3. Dopo una integrazione per parti, la parte quadratica in $A_\mu$ nell'azione è 3:
 
 $$
-\frac{1}{2}\int d^4x \, A_\mu \left(\square + M^2)g^{\mu\nu} - \partial^\mu\partial^\nu \right] A_\nu
+\frac{1}{2}\int d^4x \, A_\mu \left[(\square + M^2)g^{\mu\nu} - \partial^\mu\partial^\nu \right] A_\nu
 $$
 
 Invertendo questo operatore (nota che \textbf{non serve aggiungere un termine di gauge-fixing}, perché il termine $M^2 g^{\mu\nu}$ rende la matrice invertibile!), in spazio dei momenti otteniamo l'equazione 3, 8:
 
 $$
-\left(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu \right] D_{\mu\nu}(k) = i\delta^\rho_\nu
+\left[(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu \right] D_{\mu\nu}(k) = i\delta^\rho_\nu
 $$
 
 la cui soluzione è il \textbf{propagatore del bosone vettore massivo} in gauge unitaria 8:

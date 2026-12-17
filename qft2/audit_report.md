@@ -194,3 +194,54 @@ Lo scostamento positivo rispetto a `drive_baseline.json` è dovuto esclusivament
 | 74 | 6.10.1 Modello Georgi-Glashow | L15100 | Dimmi se adesso con le formule scritte con \$ e \$\$ e questi passaggi il \textbf{modello di Georgi–Glashow} è chiaro, oppure se c'è un passaggio preciso che vuoi rivedere prima di passare all'ultimo punto (\textbf{6.11}, la teoria elettrodebole). |
 | 75 | 6.11 Bosoni ed Higgs | L15302 | Con questo punto abbiamo completato tutto il \textbf{Capitolo IV} e l'intero programma delle dispense! Vuoi che ti prepari una serie di domande stile esame orale su tutto il Capitolo IV per metterti alla prova, oppure vuoi rivedere qualche passaggio specifico? |
 | 76 | 6.11.1 Simmetria Elettrodebole | L15523 | Dimmi se adesso con le formule a \$ e \$\$ i passaggi ti tornano tutti! Quando vuoi posso farti qualche domanda di simulazione d'esame orale sul Capitolo IV per fissare bene i concetti. |
+
+## Sanitizzazione Sintattica LaTeX Deterministica (`qft2/scripts/sanitize_latex.py`)
+
+- **File analizzati**: 76
+- **File modificati**: 32
+- **Totale fix applicati**: 105
+  - `broken_subscript_star`: 74
+  - `left_right_delimiters`: 31
+  - `double_scripts`: 0
+  - `inverted_slash_macros`: 0
+  - `unescaped_text_specials`: 0
+  - `unicode_replaced`: 0
+- **Errori ambigui rilevati**: 0
+- **Verifica audit offline post-sanitizzazione (`python3 qft2/scripts/audit_sources.py --offline`)**:
+  - `total_lez_words`: 131,491 / 131,491 (`total_delta_net_pct`: **0.0%** rispetto al commit precedente e allo Zip netto filler; `-0.81%` rispetto a `drive_baseline.json`)
+
+### Righe Ambigue Segnalate
+
+Nessuna riga ambigua rilevata.
+
+### Inventario Blocchi `verbatim` (27)
+
+| # | File | Righe | Prime 2 righe non vuote |
+|---|---|---|---|
+| 01 | `06_1_5_1_guida_problema_sette.tex` | L43–L127 | `======================================================================================== / CASSETTINO MATEMATICO (PRO...` |
+| 02 | `08_2_1_calcoli_qed.tex` | L178–L220 | `======================================================================================== / SCHEDA DI SINTESI: FEYNMAN...` |
+| 03 | `09_2_2_sezione_d_urto.tex` | L236–L282 | `======================================================================================== / SPAZIO DELLE FASI A 2 CORP...` |
+| 04 | `10_2_3_indipendenza_di_gauge.tex` | L168–L212 | `======================================================================================== / INDIPENDENZA DA GAUGE IN Q...` |
+| 05 | `11_2_4_bhabha_scattering.tex` | L250–L298 | `======================================================================================== / BHABHA SCATTERING (PROBLEM...` |
+| 06 | `12_2_5_fisica_qed.tex` | L256–L294 | `======================================================================================== / COMPTON AD ALTE ENERGIE & ...` |
+| 07 | `13_3_1_teorema_di_lehmann.tex` | L121–L132 | `Im(p²) / ▲` |
+| 08 | `13_3_1_teorema_di_lehmann.tex` | L158–L200 | `======================================================================================== / RAPPRESENTAZIONE DI KÄLLÉN...` |
+| 09 | `14_3_2_campi_e_rinormalizzazione.tex` | L218–L264 | `======================================================================================== / FORMULA LSZ, RISOMMAZIONE ...` |
+| 10 | `16_3_3_polarizzazione_vuoto.tex` | L462–L512 | `======================================================================================== / POLARIZZAZIONE DEL VUOTO A...` |
+| 11 | `17_3_4_auto_energia_elettrone.tex` | L251–L299 | `======================================================================================== / AUTO-ENERGIA DELL'ELETTRON...` |
+| 12 | `19_3_5_identita_di_ward.tex` | L248–L304 | `======================================================================================== / CORREZIONE AL VERTICE, IDE...` |
+| 13 | `21_3_6_teorema_di_furry.tex` | L290–L342 | `======================================================================================== / TEOREMA DI FURRY & RISOLUZ...` |
+| 14 | `23_3_7_rinormalizzazione_qed.tex` | L214–L264 | `======================================================================================== / GRADO SUPERFICIALE S E RIN...` |
+| 15 | `24_3_8_teorie_efficaci.tex` | L291–L353 | `======================================================================================== / INTERAZIONI CON ACCOPPIAME...` |
+| 16 | `25_3_9_schemi_di_rinormalizzazione.tex` | L205–L259 | `======================================================================================== / SCHEMI MINIMALI (MS, MS-ba...` |
+| 17 | `27_3_10_gruppo_rinormalizzazione.tex` | L325–L387 | `======================================================================================== / GRUPPO DI RINORMALIZZAZION...` |
+| 18 | `28_3_11_gruppo_rinormalizzazione_qcd.tex` | L361–L421 | `======================================================================================== / RISOLUZIONE INTEGRALE DEL ...` |
+| 19 | `29_4_1_path_integrals.tex` | L49–L51 | `======================================================================================== INTEGRALE SUI CAMMINI IN MEC...` |
+| 20 | `31_4_2_oscillatore_armonico.tex` | L28–L32 | `======================================================================================== OSCILLATORE ARMONICO CON IL ...` |
+| 21 | `33_4_3_teoria_dei_campi.tex` | L182–L224 | `======================================================================================== / CAMPI SCALARI: Z₀[J], TEOR...` |
+| 22 | `35_4_4_campi_di_grassmann.tex` | L234–L276 | `======================================================================================== / VARIABILI DI GRASSMANN, BE...` |
+| 23 | `37_4_5_campi_di_dirac.tex` | L113–L155 | `======================================================================================== / QUANTIZZAZIONE FUNZIONALE ...` |
+| 24 | `38_4_5_1_campi_di_dirac.tex` | L118–L160 | `======================================================================================== / QUANTIZZAZIONE FUNZIONALE ...` |
+| 25 | `41_5_2_teoria_della_qcd.tex` | L204–L246 | `======================================================================================== / YANG-MILLS, TENSORE F^a_μν...` |
+| 26 | `47_5_5_identita_di_ward_in_qcd.tex` | L137–L183 | `======================================================================================== / IDENTITÀ DI WARD IN QCD: P...` |
+| 27 | `49_5_6_simmetria_brst.tex` | L151–L199 | `======================================================================================== / SIMMETRIA BRST E COOMOLOGI...` |
