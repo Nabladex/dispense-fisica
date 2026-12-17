@@ -1,5 +1,7 @@
 \section{Unità 2.6 — Condensazione di Bose-Einstein (Gas Ideale)}
+
 \subsection{Intuizione Fisica: Che Cos'è la Condensazione di Bose-Einstein (BEC)?}
+
 Nel gas di Fermi (Unità 2.4 e 2.5), il Principio di Esclusione di Pauli impedisce ai fermioni di addensarsi nello stesso stato: a basse temperature essi formano una colonna di stati occupati fino all'energia di Fermi $\varepsilon_F$. Per i \textbf{bosoni ideali} (atomi a spin intero come $^{4}\text{He}$, $^{87}\text{Rb}$, $^{23}\text{Na}$), invece, non c'è alcun limite di occupazione per singolo livello quantistico.
 
 Quando la temperatura di un gas di bosoni scende al di sotto di un valore critico $T_c$:
@@ -19,9 +21,11 @@ Quando la temperatura di un gas di bosoni scende al di sotto di un valore critic
 Questo fenomeno, teorizzato da Bose (1924) ed Einstein (1925), costituisce una \textbf{transizione di fase puramente statistico-quantistica}, che si verifica anche in un gas ideale in totale assenza di forze attrattive intermolecolari. A differenza della condensazione ordinaria vapore-liquido (che avviene nello spazio reale), la BEC è una \textbf{condensazione nello spazio dei momenti}.
 
 \subsection{Le Funzioni Speciali di Bose $g_\nu(z)$}
+
 Nell'Insieme Gran Canonico per bosoni, la grandezza che regola le sommatorie termodinamiche è la famiglia delle \textbf{funzioni di Bose-Einstein} (o polilogaritmi) $g_\nu(z)$, con $\nu > 0$.
 
 \subsubsection*{Definizione integrale e serie di potenze}
+
 Per un gas tridimensionale, introducendo la variabile adimensionale $x = \beta \varepsilon$, le funzioni di Bose sono definite da:
 
 \[
@@ -34,7 +38,9 @@ Espandendo la frazione in serie geometrica per $z e^{-x} < 1$ ed integrando term
 \[
 g_\nu(z) = \sum_{l=1}^\infty \frac{z^l}{l^\nu} = z + \frac{z^2}{2^\nu} + \frac{z^3}{3^\nu} + \dots
 \]
+
 \subsubsection*{Proprietà matematiche fondamentali per l'esame:}
+
 \begin{itemize}
   \item \textbf{Relazione di ricorrenza differenziale:} Derivando rispetto al logaritmo della fugacità:
   \[
@@ -53,7 +59,9 @@ g_\nu(z) = \sum_{l=1}^\infty \frac{z^l}{l^\nu} = z + \frac{z^2}{2^\nu} + \frac{z
   \lim_{z \to 1^-} g'_{3/2}(z) = \lim_{z \to 1^-} \frac{1}{z} g_{1/2}(z) = \infty
   \]
 \end{itemize}
+
 \subsection{Il "Paradosso" dell'Integrale Standard e l'Estrazione dello Stato $\mathbf{k}=0$}
+
 Scriviamo l'equazione per il numero medio totale di particelle $\langle N \rangle$ nel Gran Canonico sommando sui singoli livelli quantistici $\mathbf{k}$:
 
 \[
@@ -66,7 +74,9 @@ Nel limite termodinamico ($V \to \infty$), la procedura convenzionale consiste n
 \[
 N_{\text{int}} = \int_0^\infty g(\varepsilon) \frac{1}{z^{-1} e^{\beta \varepsilon} - 1} \, d\varepsilon = \frac{V}{\lambda^3} g_{3/2}(z)
 \]
+
 \subsubsection*{Perché questa formula fallisce a basse temperature?}
+
 Osserviamo attentamente cosa accade all'integrale:
 
 \begin{enumerate}
@@ -77,7 +87,9 @@ Osserviamo attentamente cosa accade all'integrale:
   \item Se a volume $V$ fissato abbassiamo la temperatura ($T \to 0$), la lunghezza d'onda termica $\lambda \propto T^{-1/2}$ diverge, e la quantità $\frac{V}{\lambda^3} \zeta(3/2)$ \textbf{tende inesorabilmente a zero}.
   \item Se abbiamo preparato il nostro sistema con un numero fisso di particelle (ad esempio $N = 10^{23}$), l'integrale a basse temperature non è in grado di contare più di una frazione piccolissima di particelle: \textbf{dove sono finite le particelle mancanti?}
 \end{enumerate}
+
 \subsubsection*{L'errore matematico nascosto:}
+
 La densità degli stati contiene il fattore $\sqrt{\varepsilon}$ derivante dal volume sferico nello spazio delle fasi ($d^3k \propto k^2 dk \propto \sqrt{\varepsilon} d\varepsilon$). Valutata per lo stato fondamentale $\mathbf{k} = 0$ ($\varepsilon = 0$):
 
 \[
@@ -89,7 +101,9 @@ La conversione da sommatoria a integrale continuo \textbf{assegna peso nullo all
   \item Per i fermioni questo non crea problemi, perché un singolo stato può ospitare al più 1 particella ($1/V \to 0$ nel limite termodinamico).
   \item Per i bosoni, invece, un singolo stato a $\mathbf{k} = 0$ può ospitare una frazione macroscopica dell'intero sistema ($N_0 \sim 10^{23}$ atomi). L'integrale calcola correttamente \textbf{solo le particelle presenti negli stati eccitati} ($\mathbf{k} \neq 0$), ma ignora totalmente il livello fondamentale!
 \end{itemize}
+
 \subsubsection*{La cura analitica: estrazione dello stato $\mathbf{k}=0$}
+
 Per risolvere l'incongruenza, dobbiamo \textbf{estrarre esplicitamente il termine a momento nullo dalla sommatoria prima di trasformare il resto in integrale}:
 
 \[
@@ -119,7 +133,9 @@ dove:
   \item $n_0 \equiv N_0 / V$ è la \textbf{densità del condensato} nel livello $\mathbf{k} = 0$.
   \item $n_{\text{ecc}} \equiv \frac{1}{\lambda^3} g_{3/2}(z)$ è la \textbf{densità delle particelle negli stati termicamente eccitati}.
 \end{itemize}
+
 \subsection{Densità Critica $n_c$ e Temperatura Critica $T_c$}
+
 Poiché la funzione $g_{3/2}(z)$ è limitata superiormente da $\zeta(3/2)$, gli stati eccitati non possono accogliere una densità di particelle superiore a una soglia limite: la \textbf{densità critica} $n_c(T)$:
 
 \[
@@ -128,6 +144,7 @@ n_c(T) = \frac{1}{\lambda^3} g_{3/2}(1) = \frac{\zeta(3/2)}{\lambda^3} = \left( 
 \textit{(se le particelle possiedono spin $s$, si moltiplica per la degenerazione $g_s = 2s + 1$, che per bosoni a spin nullo vale $g_s = 1$)}.
 
 \subsubsection*{I due regimi termodinamici:}
+
 \begin{enumerate}
   \item \textbf{Regime a densità inferiore alla soglia ($n < n_c(T)$ oppure $T > T_c$):} Gli stati eccitati hanno capienza sufficiente per contenere tutte le particelle del sistema. L'equazione $n = \frac{1}{\lambda^3} g_{3/2}(z)$ ammette una soluzione con fugacità strettamente minore di 1 ($z < 1 \implies \mu < 0$). Il termine dello stato fondamentale vale:
   \[
@@ -153,7 +170,9 @@ Sostituendo $\zeta(3/2) \approx 2.612$, il coefficiente numerico vale:
 \[
 T_c \approx 3.313 \, \frac{\hbar^2}{m k_B} n^{2/3}
 \]
+
 \subsubsection*{Volume Critico $V_c$ (Problema tipico del compito scritto):}
+
 Nel compito d'esame del docente (foto 20200122\_112915.jpg, Esercizio 4) si chiede:
 
 \textit{"For fixed values of temperature, number of particles, and mass, what is the critical volume below which BEC occurs? And if the temperature is doubled, by which factor should the volume be reduced?"}
@@ -169,7 +188,9 @@ Nel compito d'esame del docente (foto 20200122\_112915.jpg, Esercizio 4) si chie
   \]
   \item Il volume deve essere ridotto di un fattore $2^{3/2} = 2\sqrt{2} \approx 2.83$.
 \end{enumerate}
+
 \subsection{La Frazione di Condensato per $T < T_c$}
+
 Quando la temperatura scende al di sotto di $T_c$ ($T < T_c$), la fugacità rimane ancorata al suo valore critico unitario nel limite termodinamico ($z \approx 1$, ossia $\mu \approx 0$). Il numero di particelle che gli stati eccitati riescono a ospitare è rigidamente determinato dalla temperatura $T$:
 
 \[
@@ -192,8 +213,11 @@ La \textbf{frazione di condensato} varia dunque come:
   \frac{N_0}{N} \approx \frac{3}{2} \left( \frac{T_c - T}{T_c} \right) \quad (T \to T_c^-)
   \]
 \end{itemize}
+
 \subsection{Termodinamica della Fase Condensata ($T < T_c$)}
+
 \subsubsection*{1. Pressione di Vapore e Isoterma Piatta}
+
 Nel Gran Canonico, la pressione è data da $P = \frac{k_B T}{\lambda^3} g_{5/2}(z)$. Per $T < T_c$, poiché $z = 1$, la pressione diventa:
 
 \[
@@ -207,7 +231,9 @@ P(T) = \frac{k_B T}{\lambda^3} \zeta(5/2) = \zeta(5/2) \left( \frac{2\pi m}{h^2}
   \]
   \item Le isoterme nel piano $(P, V)$ presentano un \textbf{tratto perfettamente orizzontale (piatto)}, analogo alla zona di transizione di fase liquido-vapore di prima specie.
 \end{itemize}
+
 \subsubsection*{2. Calore Specifico a Volume Costante $C_V$}
+
 L'energia interna totale per $T < T_c$ deriva unicamente dagli stati eccitati:
 
 \[
@@ -228,7 +254,9 @@ superiore al valore classico del gas ideale $\frac{3}{2} N k_B$.
 \begin{itemize}
   \item Il calore specifico $C_V(T)$ è continuo in $T_c$, ma la sua derivata prima rispetto alla temperatura presenta un salto discontinuo (una \textbf{cuspide} a forma di $\Lambda$).
 \end{itemize}
+
 \subsection{Sintesi per l'esame: formule e concetti da ricordare}
+
 \begin{enumerate}
   \item \textbf{Funzioni di Bose:} $g_\nu(z) = \sum_{l=1}^\infty \frac{z^l}{l^\nu}$; $g_\nu(1) = \zeta(\nu)$. Per la densità serve $\zeta(3/2) \approx 2.612$, per la pressione $\zeta(5/2) \approx 1.341$.
   \item \textbf{Perché estrarre $\mathbf{k}=0$:} La densità degli stati $g(\varepsilon) \propto \sqrt{\varepsilon}$ si annulla per $\varepsilon = 0$, non assegnando peso allo stato fondamentale e rendendo l'integrale incapace di contare le particelle condensate.

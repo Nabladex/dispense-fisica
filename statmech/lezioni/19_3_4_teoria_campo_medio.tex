@@ -1,7 +1,9 @@
 \section{Unità 3.4 — Teoria di Campo Medio per la Condensazione dei Gas Reali}
+
 \textit{(Fonti: Kardar pag. 145–148, Pathria pag. 407–409)}
 
 \subsection{Intuizione Fisica: Perché il Campo Medio (\textit{Mean Field})?}
+
 Nelle Unità 3.1 e 3.2 abbiamo visto come l'espansione a cluster di Mayer descriva rigorosamente le deviazioni dall'idealità a bassa densità. Tuttavia, quando un gas reale viene raffreddato o compresso, le molecole si attraggono reciprocamente fino a condensare in una fase liquida densa.
 
 Trattare esattamente le interazioni microscopiche a molti corpi durante una transizione di fase è un problema analiticamente intrattabile. L'idea della \textbf{Teoria di Campo Medio} consiste nel semplificare drasticamente la complessità del sistema separando nettamente i due effetti fisici del potenziale intermolecolare $u(r)$:
@@ -13,6 +15,7 @@ Trattare esattamente le interazioni microscopiche a molti corpi durante una tran
 Questo approccio ci permetterà di calcolare in modo trasparente l'\textbf{energia libera di Helmholtz $F(T, V, N)$} e di ricavare direttamente sia l'equazione di stato di Van der Waals sia le condizioni per la condensazione liquido-gas.
 
 \subsection{Trattazione Variazionale dell'Energia Libera di Helmholtz}
+
 Consideriamo l'Hamiltoniana classica di $N$ particelle identiche di massa $m$ in un volume $V$:
 
 \[
@@ -33,7 +36,9 @@ con la funzione di partizione canonica che si separa nella parte cinetica (legat
 \[
 Q_N(V, T) = \frac{1}{N! \lambda^{3N}} Z_N(V, T), \qquad Z_N(V, T) = \int_V d^{3N}r \, e^{-\beta U}
 \]
+
 \subsubsection*{1. Il termine di volume escluso (repulsione sterica)}
+
 Consideriamo prima particelle con solo nocciolo duro repulsivo (hard-core) di volume escluso $b$. La prima particella ha a disposizione l'intero volume $V$. La seconda ha a disposizione un volume efficace $V - b$. La $k$-esima particella vede un volume disponibile pari a $V - (k-1)b$. Nel limite di densità non troppo elevata, possiamo approssimare il volume medio accessibile a ciascuna molecola come:
 
 \[
@@ -44,7 +49,9 @@ L'integrazione sulle coordinate spaziali, tenendo conto dell'esclusione sterica 
 \[
 Z_N^{(0)} \approx (V - N b)^N
 \]
+
 \subsubsection*{2. Il potenziale attrattivo di campo medio}
+
 Aggiungiamo ora la coda attrattiva a lungo raggio del potenziale $u_{\text{att}}(r)$. In approssimazione di campo medio, assumiamo che la densità di particelle $\rho = N/V$ sia \textbf{spazialmente uniforme e omogenea}. L'energia potenziale media sentita da una singola particella posta in $\mathbf{r}_i$ a causa dell'attrazione di tutte le altre $N-1 \approx N$ particelle è:
 
 \[
@@ -62,7 +69,9 @@ L'energia potenziale attrattiva totale del sistema si ottiene sommando su tutte 
 \[
 \langle U \rangle_{\text{attr}} = \frac{1}{2} \sum_{i=1}^N \bar{u}_i = \frac{1}{2} N \left( -2 a \frac{N}{V} \right) = -a \frac{N^2}{V}
 \]
+
 \subsubsection*{3. Calcolo esplicito della funzione di partizione e di $F(T, V, N)$}
+
 Sotto l'ipotesi di campo medio, il fattore di Boltzmann attrattivo $e^{-\beta U}$ è costante nello spazio e si fattorizza fuori dall'integrale configurazionale:
 
 \[
@@ -88,7 +97,9 @@ Raggruppando i termini logaritmici:
 \[
 F(T, V, N) = -N k_B T \left[\ln\left( \frac{V - Nb}{N \lambda^3} \right) + 1 \right] - \frac{a N^2}{V}
 \]
+
 \subsection{Derivazione dell'Equazione di Stato di Van der Waals}
+
 La pressione termodinamica si ottiene derivando l'energia libera rispetto al volume a temperatura e numero di particelle fissati:
 
 \[
@@ -124,6 +135,7 @@ In termini del volume specifico (o volume per particella) $v \equiv V/N$:
 Questa è l'\textbf{equazione di stato di Van der Waals}, derivata qui per via puramente termodinamica dall'approssimazione di campo medio!
 
 \subsection{Risoluzione Dettagliata dell'Esercizio d'Esame 9 (Compito 22.01.2020)}
+
 Nel compito del professor Potestio (foto 20200122\_112926.jpg, Esercizio 9), compare il seguente problema:
 
 \textit{"A gas is described by the following free energy in the mean field approximation:}
@@ -139,6 +151,7 @@ F(T, V, N) = -N k_B T \ln(V - N b) - a \frac{N^2}{V} + q(N, T)
 Risolviamolo con precisione e chiarezza.
 
 \subsubsection*{Punto 1: Equazione di Stato}
+
 La pressione è:
 
 \[
@@ -159,7 +172,9 @@ Riscrivendola nella forma standard:
 \[
 \left( P + \frac{a N^2}{V^2} \right) (V - Nb) = N k_B T \iff \left( P + \frac{a}{v^2} \right)(v - b) = k_B T
 \]
+
 \subsubsection*{Punto 2: Espressione Esplicita per $q(N, T)$}
+
 Confrontiamo la forma data dal testo del problema con l'energia libera microscopica derivata nella Sezione 2:
 
 \[
@@ -188,7 +203,9 @@ q(N, T) = N k_B T \left[\ln N - \frac{3}{2} \ln(2\pi m k_B T) + 3 \ln h - 1 \rig
 \begin{itemize}
   \item \textbf{Significato fisico di $q(N, T)$:} È il contributo puramente \textbf{cinetico e quantistico di Gibbs} all'energia libera. Dipende solo dalla temperatura e dalla massa attraverso il volume nello spazio delle fasi (la costante di Planck $h$), ed è essenziale per garantire la corretta dimensionalità dell'argomento del logaritmo e l'estensività dell'energia libera.
 \end{itemize}
+
 \subsubsection*{Punto 3: Energia Libera Ridotta $f(T, v) \equiv F/N$}
+
 Definiamo il volume specifico per particella $v \equiv V/N$. Prendiamo l'energia libera totale e dividiamo per $N$:
 
 \[
@@ -217,9 +234,11 @@ f(T, v) = -k_B T \ln(v - b) - \frac{a}{v} + \phi(T)
 dove $\phi(T) = k_B T [\ln(\lambda^3) - 1]$ è una funzione della sola temperatura.
 
 \subsection{Il Punto Critico di Condensazione e la Costruzione di Maxwell}
+
 La teoria di campo medio ci fornisce un quadro analitico completo della transizione di fase vapore-liquido:
 
 \subsubsection*{1. Il Punto Critico $(T_c, P_c, v_c)$}
+
 Nel piano $(P, v)$, per temperature alte le isoterme sono monotone decrescenti. Sotto una certa temperatura critica $T_c$, l'isoterma di Van der Waals sviluppa una regione con derivata positiva $\left(\frac{\partial P}{\partial v}\right)_T > 0$, che corrisponderebbe a una comprimibilità isoterma negativa (instabilità meccanica: il gas collassa spontaneamente).
 
 Il \textbf{punto critico} è il punto di flesso a tangente orizzontale dell'isoterma:
@@ -248,7 +267,9 @@ k_B T_c = \frac{2a (2b)^2}{(3b)^3} = \frac{8 a b^2}{27 b^3} \implies k_B T_c = \
 \[
 P_c = \frac{k_B T_c}{2b} - \frac{a}{(3b)^2} = \frac{4a}{27b^2} - \frac{3a}{27b^2} \implies P_c = \frac{a}{27b^2}
 \]
+
 \subsubsection*{2. Il fattore di comprimibilità critico universale:}
+
 Calcoliamo il valore del rapporto adimensionale al punto critico:
 
 \[
@@ -257,6 +278,7 @@ Z_c \equiv \frac{P_c v_c}{k_B T_c} = \frac{\left(\frac{a}{27b^2}\right) (3b)}{\f
 Questo valore è un \textbf{numero puro universale}, indipendente dai parametri microscopici specifici $a$ e $b$ del gas considerato!
 
 \subsubsection*{3. La Costruzione di Maxwell e la Coesistenza di Fase}
+
 Per $T < T_c$, la porzione dell'isoterma analitica tra il minimo e il massimo locale non è fisicamente accessibile. Come studiato nell'Unità 1.6 con la trasformata di Legendre-Fenchel, la vera energia libera deve essere una funzione convessa del volume. La transizione reale di condensazione avviene a una \textbf{pressione di vapore saturo costante $P_{\text{vap}}(T)$} lungo un segmento orizzontale che unisce il volume del liquido $v_L$ al volume del gas $v_G$. La pressione di equilibrio è determinata dalla celebre \textbf{regola delle aree uguali di Maxwell}:
 
 \[
@@ -265,6 +287,7 @@ Per $T < T_c$, la porzione dell'isoterma analitica tra il minimo e il massimo lo
 che garantisce l'uguaglianza del potenziale chimico nelle due fasi: $\mu_L(T, P) = \mu_G(T, P)$.
 
 \subsection{Sintesi per l'esame: formule e concetti-chiave da ricordare}
+
 \begin{itemize}
   \item \textbf{Energia libera di campo medio:}
   \[

@@ -1,5 +1,7 @@
 \section{Unità 1.3 — Ipotesi Ergodica, Microcanonico ed Entropia di Boltzmann}
+
 \subsection{L'Intuizione Fisica: Dalla Traiettoria nel Tempo alla Media Statistica}
+
 Negli esperimenti di laboratorio su sistemi macroscopici non possiamo scattare una fotografia istantanea dei singoli atomi. Quando misuriamo una quantità termodinamica osservabile $A$ (come la pressione esercitata sulle pareti di un contenitore da un gas o la magnetizzazione di un solido), il nostro apparato sperimentale possiede un tempo di risposta macroscopico finito $\Delta t$ (tipicamente da frazioni di millisecondo a molti secondi), mentre i moti molecolari avvengono su scale temporali di $10^{-14} - 10^{-12}$ secondi.
 
 Quello che il laboratorio misura sperimentalmente è dunque la \textbf{media temporale} lungo l'orbita fisica $x(t) = (q(t), p(t))$ tracciata dal singolo sistema:
@@ -20,6 +22,7 @@ dove $a(q, p)$ è lo stimatore microscopico associato all'osservabile.
 \textit{(Nota rigorosa per l'esame: per sistemi hamiltoniani generici a molti corpi, una traiettoria continua non può riempire punto per punto una varietà ipersferica continua senza auto-intersecarsi. Si parla quindi di \textbf{ipotesi quasi-ergodica}: la traiettoria passa arbitrariamente vicina a ogni punto dell'ipersuperficie di energia costante).}
 
 \subsection{L'Insieme Microcanonico: Postulato dell'Eguale Probabilità a Priori}
+
 Consideriamo un sistema classico isolato dal resto dell'universo:
 
 \begin{itemize}
@@ -43,7 +46,9 @@ dove $\Omega_{\text{raw}}(E)$ è la costante di normalizzazione determinata dall
 \[
 \Omega_{\text{raw}}(E) = \int_\Gamma \delta(H(q, p) - E) \, d^{3N}q \, d^{3N}p
 \]
+
 \subsection{Densità degli Stati $\Omega(E)$ e Volume dello Spazio delle Fasi $\Sigma(E)$}
+
 In fisica quantistica i livelli energetici sono quantizzati e discreti. Definire un'energia classica infinitamente sottile $H(q, p) = E$ crea una singolarità matematica. Consideriamo allora un guscio energetico sottile di spessore macroscopico $\Delta E$ compreso tra $E$ ed $E + \Delta E$ (con $\Delta E \ll E$).
 
 Definiamo anzitutto il \textbf{volume cumulativo dello spazio delle fasi} $\Sigma(E)$, che misura tutti i microstati con energia minore o uguale a $E$:
@@ -54,6 +59,7 @@ Definiamo anzitutto il \textbf{volume cumulativo dello spazio delle fasi} $\Sigm
 dove $\Theta(x)$ è la funzione gradino di Heaviside.
 
 \subsubsection*{L'origine dei fattori di correzione quantistica:}
+
 \begin{enumerate}
   \item \textbf{Il quanto d'azione $h^{3N}$:} Dal principio di indeterminazione di Heisenberg, una celletta elementare dello spazio delle fasi per una singola particella 3D ha volume minimo indivisibile $h^3$ (dove $h$ è la costante di Planck). Per $N$ particelle, il volume elementare è $h^{3N}$, rendendo $\Sigma(E)$ e $\Omega(E)$ numeri puri adimensionali.
   \item \textbf{Il fattore $N!$ (Indistinguibilità di Gibbs):} Scambiare due particelle identiche non crea un nuovo stato fisico distinguibile. Dividere per $N!$ elimina il sovra-conteggio ed evita il celebre \textit{Paradosso di Gibbs} per l'estensività dell'entropia.
@@ -68,7 +74,9 @@ Il numero effettivo di microstati quantistici contenuti nel guscio energetico $[
 \[
 \Omega(E, V, N) \equiv g(E) \, \Delta E = \frac{\Delta E}{N! \, h^{3N}} \int_\Gamma \delta(H(q, p) - E) \, d^{3N}q \, d^{3N}p
 \]
+
 \subsubsection*{Perché lo spessore $\Delta E$ è irrilevante nel limite termodinamico?}
+
 Questa è una domanda classica d'esame. Per un sistema di $N$ particelle libere in $d$ dimensioni, l'integrale sui momenti equivale al calcolo del volume di un'ipersfera a $3N$ dimensioni con raggio $R \propto \sqrt{2mE}$. Dunque:
 
 \[
@@ -92,6 +100,7 @@ Mentre il primo termine cresce proporzionalmente al numero di particelle, $\ln \
 I microstati di un sistema a molti corpi sono concentrati per la quasi totalità sulla crosta esterna dell'ipersfera: il volume racchiuso $\Sigma(E)$ e la superficie del guscio $\Omega(E)$ conducono alla medesima termodinamica.
 
 \subsection{Il Ponte tra Meccanica e Termodinamica: L'Entropia di Boltzmann}
+
 Boltzmann stabilì la connessione tra la molteplicità microscopica $\Omega$ e l'entropia termodinamica $S$ attraverso la formula fondamentale incisa sulla sua tomba:
 
 \[
@@ -114,7 +123,9 @@ dove $k_B = 1.3806 \times 10^{-23} \, \text{J/K}$ è la costante di Boltzmann.
   f(\Omega_A \times \Omega_B) = f(\Omega_A) + f(\Omega_B) \implies f(\Omega) \propto \ln \Omega
   \]
 \end{itemize}
+
 \subsection{Contatto Termico ed Emergenza della Temperatura: $\beta = 1/k_B T$}
+
 Mostriamo ora analiticamente come la temperatura termodinamica emerga in modo naturale studiando lo scambio di energia tra due sottosistemi all'equilibrio.
 
 Immaginiamo due sistemi macroscopici, $S_1$ e $S_2$:
@@ -135,7 +146,9 @@ Poiché i due sistemi interagiscono solo attraverso la superficie di contatto mi
 \[
 E_{\text{tot}} = E_1 + E_2 = \text{costante} \implies E_2 = E_{\text{tot}} - E_1
 \]
+
 \subsubsection*{Calcolo della distribuzione congiunta:}
+
 Il numero di microstati accessibili al sistema composito con energia totale $E_{\text{tot}}$ è dato dalla somma su tutte le possibili ripartizioni dell'energia:
 
 \[
@@ -154,6 +167,7 @@ L'integrale diventa:
 Poiché $S_1$ e $S_2$ sono grandezze estensive (proporzionali a $N_1, N_2 \sim 10^{23}$), l'argomento dell'esponenziale è un numero positivo dell'ordine di $10^{23}$. Di conseguenza, l'integrando non è una curva piatta, ma ha un picco stretto attorno al suo valore massimo.
 
 \subsubsection*{Massimizzazione (Condizione di Sella):}
+
 Applichiamo il metodo di Laplace (punto di sella): l'integrale è dominato dal valore $E_1^*$ che rende massimo l'esponente. Poniamo la derivata prima rispetto a $E_1$ uguale a zero:
 
 \[
@@ -182,7 +196,9 @@ La condizione di equilibrio statistico si scrive in modo compatto come:
 \[
 \beta_1 = \beta_2
 \]
+
 \subsubsection*{Connessione con il Primo e Secondo Principio della Termodinamica:}
+
 Dalla termodinamica classica, la relazione fondamentale per l'energia interna $dE = T dS - P dV + \mu dN$ implica:
 
 \[
@@ -198,7 +214,9 @@ La condizione di equilibrio per contatto termico $\beta_1 = \beta_2$ coincide co
 \[
 T_1 = T_2
 \]
+
 \subsection{Relazioni Termodinamiche Complete nel Microcanonico}
+
 Una volta calcolato il volume dello spazio delle fasi $\Omega(E, V, N)$, il potenziale termodinamico naturale dell'insieme microcanonico è l'\textbf{Entropia} $S(E, V, N)$. Differenziando $S$ ricaviamo tutte le grandezze intensive di stato:
 
 \begin{enumerate}
@@ -215,7 +233,9 @@ Una volta calcolato il volume dello spazio delle fasi $\Omega(E, V, N)$, il pote
   -\frac{\mu}{T} = \left( \frac{\partial S}{\partial N} \right)_{E, V} = k_B \left( \frac{\partial \ln \Omega}{\partial N} \right)_{E, V} \implies \mu = -T \left( \frac{\partial S}{\partial N} \right)_{E, V}
   \]
 \end{enumerate}
+
 \subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+
 \begin{enumerate}
   \item \textbf{Ipotesi Ergodica:} Uguaglianza formale tra medie temporali continue su un singolo sistema e medie statiche pesate su un ensemble infinito di microstati.
   \item \textbf{Equiprobabilità a priori:} Nel microcanonico, tutti i microstati sull'ipersuperficie a energia costante $H(q, p) = E$ hanno la stessa densità di probabilità uniforme.

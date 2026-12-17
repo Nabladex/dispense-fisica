@@ -1,5 +1,7 @@
 \section{Unità 2.2 — Formalismo di Seconda Quantizzazione}
+
 \subsection{Intuizione Fisica: Perché Serve la Seconda Quantizzazione?}
+
 In prima quantizzazione, per descrivere un sistema di $N$ particelle identiche dobbiamo definire una funzione d'onda nello spazio delle coordinate:
 
 \[
@@ -22,6 +24,7 @@ La \textbf{Seconda Quantizzazione} risolve entrambi i problemi con un cambio di 
 Non etichettiamo più \textit{"la particella $1$, la particella $2$, ..., la particella $N$"}, ma \textbf{etichettiamo i singoli stati quantistici a una particella} $|\alpha\rangle$ e specifichiamo semplicemente \textbf{quante particelle occupano ciascuno stato}: il set dei \textbf{numeri di occupazione} $\{n_\alpha\}$.
 
 \subsection{Lo Spazio di Fock}
+
 Lo \textbf{Spazio di Fock} $\mathcal{F}$ è definito come la somma diretta infinita degli spazi di Hilbert a $N$ corpi simmetrizzati (bosoni) o antisimmetrizzati (fermioni) per tutti i possibili valori di $N \ge 0$:
 
 \[
@@ -41,7 +44,9 @@ Lo \textbf{Spazio di Fock} $\mathcal{F}$ è definito come la somma diretta infin
   N = \sum_\alpha n_\alpha
   \]
 \end{itemize}
+
 \subsection{Operatori di Creazione e Annichilazione: Bosoni}
+
 Per i bosoni, qualsiasi numero di particelle può occupare il medesimo stato a una particella $\alpha$ ($n_\alpha = 0, 1, 2, \dots, \infty$).
 
 Definiamo per ciascuno stato $\alpha$ gli operatori di \textbf{creazione} $\hat{a}_\alpha^\dagger$ e \textbf{annichilazione} $\hat{a}_\alpha$:
@@ -66,7 +71,9 @@ Definiamo per ciascuno stato $\alpha$ gli operatori di \textbf{creazione} $\hat{
   \]
   \item I fattori $\sqrt{n_\alpha!}$ al denominatore garantiscono l'esatta normalizzazione dello stato simmetrico.
 \end{enumerate}
+
 \subsubsection*{Relazioni di Commutazione Canoniche Bosoniche (CCR)}
+
 Poiché lo scambio di due particelle bosonizzate non genera alcun cambio di segno (la funzione d'onda è totalmente simmetrica), gli operatori associati a stati diversi commutano tra loro:
 
 \[
@@ -75,7 +82,9 @@ Poiché lo scambio di due particelle bosonizzate non genera alcun cambio di segn
 \[
 [\hat{a}_{\alpha}, \hat{a}_{\beta}] = 0, \qquad [\hat{a}_{\alpha}^\dagger, \hat{a}_{\beta}^\dagger] = 0
 \]
+
 \subsection{Operatori di Creazione e Annichilazione: Fermioni}
+
 Per i fermioni vige il \textbf{Principio di Esclusione di Pauli}: ciascuno stato a singola particella può essere o vuoto ($n_\alpha = 0$) o occupato da una sola particella ($n_\alpha = 1$):
 
 \[
@@ -86,14 +95,18 @@ Per incorporare l'antisimmetria intrinseca della funzione d'onda direttamente ne
 \[
 [\hat{A}, \hat{B}]_+ \equiv \{\hat{A}, \hat{B}\} \equiv \hat{A}\hat{B} + \hat{B}\hat{A}
 \]
+
 \subsubsection*{Relazioni di Anticommutazione Canoniche Fermioniche (CAR)}
+
 \[
 \{\hat{c}_{\alpha}, \hat{c}_{\beta}^\dagger\} \equiv \hat{c}_{\alpha} \hat{c}_{\beta}^\dagger + \hat{c}_{\beta}^\dagger \hat{c}_{\alpha} = \delta_{\alpha\beta}
 \]
 \[
 \{\hat{c}_{\alpha}, \hat{c}_{\beta}\} = 0, \qquad \{\hat{c}_{\alpha}^\dagger, \hat{c}_{\beta}^\dagger\} = 0
 \]
+
 \subsubsection*{Conseguenze fondamentali dell'algebra fermionica:}
+
 \begin{enumerate}
   \item Ponendo $\alpha = \beta$ nelle relazioni di annichilazione e creazione:
   \[
@@ -115,7 +128,9 @@ Per incorporare l'antisimmetria intrinseca della funzione d'onda direttamente ne
   \hat{c}_{\lambda} |n_1, \dots, n_{\lambda}, \dots\rangle = n_\lambda \, (-1)^{\sum_{j < \lambda} n_j} \, |n_1, \dots, n_\lambda = 0, \dots\rangle
   \]
 \end{enumerate}
+
 \subsection{L'Operatore Numero di Particelle}
+
 Per entrambe le statistiche, definiamo l'\textbf{operatore numero del livello $\alpha$} come:
 
 \[
@@ -139,7 +154,9 @@ L'\textbf{operatore numero totale di particelle} sull'intero spazio di Fock è l
 \[
 \hat{N} = \sum_\alpha \hat{a}_{\alpha}^\dagger \hat{a}_{\alpha}
 \]
+
 \subsection{Operatori a 1 Corpo in Seconda Quantizzazione}
+
 Un'osservabile a \textbf{un corpo} è una grandezza fisica data dalla somma di contributi individuali indipendenti per ciascuna particella del sistema (es. energia cinetica, momento lineare totale, potenziale esterno applicato):
 
 \[
@@ -148,6 +165,7 @@ Un'osservabile a \textbf{un corpo} è una grandezza fisica data dalla somma di c
 dove $\hat{f}_1$ è un operatore hermitiano che agisce sul singolo spazio di Hilbert a una particella $\mathcal{H}_1$.
 
 \subsubsection*{Rappresentazione generale in seconda quantizzazione}
+
 Sia $\{|\alpha\rangle\}$ una base arbitraria di $\mathcal{H}_1$. Gli elementi di matrice dell'operatore a un corpo su questa base sono:
 
 \[
@@ -165,7 +183,9 @@ In seconda quantizzazione, l'operatore corrispondente valido sull'intero spazio 
   \hat{F} = \sum_\alpha \epsilon_\alpha \, \hat{a}_{\alpha}^\dagger \hat{a}_{\alpha} = \sum_\alpha \epsilon_\alpha \, \hat{n}_\alpha
   \]
 \end{itemize}
+
 \subsubsection*{Esempi fondamentali d'esame:}
+
 \begin{enumerate}
   \item \textbf{Energia Cinetica nella base dei momenti coniugati $|\mathbf{k}\rangle$:} Poiché le onde piane sono autostati dell'operatore impulso con autovalori $\mathbf{p} = \hbar \mathbf{k}$ e l'energia cinetica a una particella è $\epsilon_\mathbf{k} = \frac{\hbar^2 k^2}{2m}$:
   \[
@@ -189,7 +209,9 @@ In seconda quantizzazione, l'operatore corrispondente valido sull'intero spazio 
   \]
   \item dove $\hat{n}(\mathbf{r}) = \hat{\psi}^\dagger(\mathbf{r}) \hat{\psi}(\mathbf{r})$ è l'\textbf{operatore densità di particelle locale}.
 \end{enumerate}
+
 \subsection{Operatori a 2 Corpi in Seconda Quantizzazione}
+
 Le interazioni fisiche microscopiche tra particelle (es. repulsione coulombiana tra elettroni o potenziale a due corpi di Lennard-Jones) agiscono a coppie:
 
 \[
@@ -198,6 +220,7 @@ Le interazioni fisiche microscopiche tra particelle (es. repulsione coulombiana 
 dove $\hat{v}_2$ è un operatore a due particelle che agisce sullo spazio prodotto $\mathcal{H}_1 \otimes \mathcal{H}_1$.
 
 \subsubsection*{Rappresentazione generale nello spazio di Fock}
+
 Siano $\{|\alpha\rangle, |\beta\rangle, |\gamma\rangle, |\delta\rangle\}$ stati a una particella. L'elemento di matrice a due corpi è:
 
 \[
@@ -208,12 +231,16 @@ In seconda quantizzazione, l'operatore a due corpi assume la forma rigorosa:
 \[
 \hat{V} = \frac{1}{2} \sum_{\alpha, \beta, \gamma, \delta} \langle \alpha \beta | \hat{v}_2 | \gamma \delta \rangle \, \hat{a}_{\alpha}^\dagger \hat{a}_{\beta}^\dagger \hat{a}_{\gamma} \hat{a}_\delta
 \]
+
 \subsubsection*{Dettagli da ricordare per l'esame:}
+
 \begin{enumerate}
   \item \textbf{Il fattore $1/2$:} serve a evitare di contare due volte la stessa coppia interagente $(i, j)$ e $(j, i)$.
   \item \textbf{L'ordine inverso degli operatori di annichilazione (Normal Ordering):} Nota la sequenza degli indici: prima compaiono le creazioni $\hat{a}_\alpha^\dagger \hat{a}_\beta^\dagger$, e poi le annichilazioni in \textbf{ordine scambiato} $\hat{a}_\gamma \hat{a}_\delta$! \textit{Perché questo ordine è obbligatorio?} Se il sistema contiene una sola particella ($N=1$), l'energia di interazione tra coppie deve essere rigorosamente nulla (una particella non interagisce con se stessa). Applicando $\hat{a}_\gamma \hat{a}_\delta$ a uno stato a una particella $|\psi_1\rangle$: il primo operatore di annichilazione riduce lo stato al vuoto $|0\rangle$, e il secondo applicato al vuoto restituisce 0. Se gli operatori non fossero in questo ordine normale (o se usassimo $\hat{n}_\alpha \hat{n}_\beta$), comparirebbe un'autointerazione spuria non fisica.
 \end{enumerate}
+
 \subsubsection*{Rappresentazioni classiche dell'interazione a due corpi:}
+
 \begin{itemize}
   \item \textbf{Nello spazio delle posizioni (tramite operatori di campo):} Per un potenziale dipendente solo dalla distanza $V(\mathbf{r}_1 - \mathbf{r}_2)$:
   \[
@@ -225,7 +252,9 @@ In seconda quantizzazione, l'operatore a due corpi assume la forma rigorosa:
   \]
   \item \textit{Interpretazione fisica:} due particelle con momenti iniziali $\mathbf{k}$ e $\mathbf{k}'$ collidono scambiandosi un impulso $\hbar \mathbf{q}$ e finendo negli stati finali $\mathbf{k}+\mathbf{q}$ e $\mathbf{k}'-\mathbf{q}$, conservando rigorosamente l'impulso totale: $\mathbf{k} + \mathbf{k}' = (\mathbf{k}+\mathbf{q}) + (\mathbf{k}'-\mathbf{q})$.
 \end{itemize}
+
 \subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+
 \begin{enumerate}
   \item \textbf{Spazio di Fock:} Somma diretta $\mathcal{F} = \bigoplus_{N=0}^\infty \mathcal{H}_N$, necessaria per trattare sistemi a numero di particelle variabile (Gran Canonico).
   \item \textbf{Bosoni:} $[\hat{a}_\alpha, \hat{a}_\beta^\dagger] = \delta_{\alpha\beta}$; occupazioni illimitate $n_\alpha \in \{0, 1, 2, \dots\}$.

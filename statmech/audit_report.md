@@ -251,3 +251,55 @@ Nessun simbolo matematico Unicode, nessun carattere invisibile (`U+200B`/`U+FEFF
 - **Parole testo puro pre-sanitizzazione (Micro-chat 2)**: **51,987**
 - **Parole testo puro post-sanitizzazione (Micro-chat 3)**: **51,989** (**+2** token dovuti alla separazione sintattica di `\leftf'(H)` in `\left[ f'(H)` su 2 occorrenze in `02_1_1_1_teorema_di_liouville.tex`, **+0.0038%**, **0% perdita di testo**).
 
+
+---
+
+## Micro-chat 4 — Preamble, Layout e Smoke-test pdflatex
+
+- **Timestamp (UTC)**: `2026-12-17T17:01:35Z`
+- **Script di formattazione strutturale**: `statmech/scripts/format_layout.py`
+
+### 1. Creazione `statmech/preamble.tex` e aggiornamento `statmech/main.tex`
+
+- **`statmech/preamble.tex`**: replicato fedelmente lo stile editoriale verificato di `qft2/preamble.tex` (`book` `11pt,a4paper,openany,oneside`, `mathpazo` + `helvet` + `courier`, `microtype`, `geometry`, `\emergencystretch=1.5em`, `amsmath`/`amssymb`/`amsfonts`/`mathtools`/`bm`/`mathrsfs`/`slashed`/`graphicx`, `booktabs`/`longtable`/`array`/`tabularx`/`enumitem`, `fancyhdr`, `titlesec`, box `tcolorbox` per `definizione`/`teorema`/`osservazione`/`esempio`, `fvextra` + `tcolorboxenvironment{verbatim}`).
+  - **Adattamento a Statistical Mechanics**: prefisso palette cromatica `sm*` (stessi valori esadecimali di `qft2`), metadati `hyperref` aggiornati (`pdftitle={Dispense di Statistical Mechanics}`, `pdfsubject={Dispense di Fisica Teorica --- Statistical Mechanics}`).
+  - **Copertura completa dei 13 codepoint Unicode residui**: `à`, `è`, `é`, `ò`, `ù`, `ì`, `È`, `Ù`, `ö`, `Å` coperti nativamente da `[utf8]{inputenc}` + `[T1]{fontenc}`; `–` (`U+2013`), `—` (`U+2014`) e `°` (`U+00B0`, tramite `\ifmmode^\circ\else\textdegree\fi`) mappati esplicitamente via `\DeclareUnicodeCharacter`.
+- **`statmech/main.tex`**: aggiornato sul modello di `qft2/main.tex` con `\input{preamble.tex}`, `\frontmatter`, `titlepage` (`Dispense di Statistical Mechanics`, sottotitolo e tabella dei 6 Moduli, `Raccolta integrale e strutturata delle 29 lezioni`), `\tableofcontents`, `\mainmatter`, e la sequenza completa dei `6` `\chapter{...}` e `29` `\input{lezioni/...}`.
+
+### 2. Verifica puntuale riga ambigua `02_1_1_1_teorema_di_liouville.tex:L211`
+
+- Confrontata `statmech/lezioni/02_1_1_1_teorema_di_liouville.tex:L211-213` con `statmech/sources_raw/lezioni_gemini/1.1.1_Teorema_di_Liouville.md:L96`:
+  `\\\\\[ i\\hbar \\frac{\\partial \\hat{\\rho}}{\\partial t} \= \\hat{H}, \\hat{\\rho} \\iff \\frac{\\partial \\hat{\\rho}}{\\partial t} \= \-\\frac{1}{i\\hbar}\\hat{\\rho}, \\hat{H} \\\\\]`
+- **Esito**: le parentesi quadre `[` `]` del commutatore mancavano già nel `.md` sorgente (non mangiate da `pandoc`). Come da regola di non alterazione della notazione sorgente, la riga è stata **lasciata intatta**.
+
+### 3. Formattazione strutturale (`format_layout.py`) e test di idempotenza
+
+- **Esecuzione 1 (`python3 statmech/scripts/format_layout.py`)**:
+  - `files_processed`: `29`
+  - `files_modified`: `28` (invariata `02_1_1_1_teorema_di_liouville.tex`, già formattata da `pandoc`)
+  - `heading_spacing_fixed`: `567` (normalizzazione righe vuote attorno a `\section` / `\subsection` / `\subsubsection` / `\paragraph`)
+  - `blank_lines_collapsed`: `7`
+  - `inline_verbatim_detached`: `0`
+  - `tcolorbox_wrapped`: `0` (le 2 occorrenze rilevate di `\textbf{Teorema...}` erano rispettivamente dentro `enumerate` in `02_1_1_1` e seguita da formula in display math in `07_1_6`, quindi lasciate intatte per sicurezza sintattica)
+  - `long_paragraphs_split`: `0`
+  - `content_integrity_failures`: `0`
+- **Test di idempotenza (`python3 statmech/scripts/format_layout.py --check`)**: **SUPERATO** (`files_modified = 0`, `exit code = 0`).
+
+### 4. Smoke-test `pdflatex` in `/tmp/`
+
+- Compilato in `/tmp/statmech_smoke/` (rimosso al termine) un documento di test con `\input{preamble.tex}` su:
+  1. `02_1_1_1_teorema_di_liouville.tex`
+  2. `22_4_3_teoremi_lee_yang.tex` (contiene 2 blocchi `verbatim`)
+  3. Sezione dedicata con tutti i `13` caratteri Unicode residui (`à è é ò – — ù ì È ° Ù ö Å`).
+- **Esito (2 passate `pdflatex -halt-on-error`)**:
+  - `exit code`: `0`
+  - Errori LaTeX: `0`
+  - Warning `Missing character`: `0`
+  - `Overfull \hbox` / `Package Warning` / `LaTeX Warning`: `0`
+  - Nota per Micro-chat 5: rilevati alcuni `Underfull \hbox (badness 10000)` in `02_1_1_1_teorema_di_liouville.tex` dovuti a `\\` / `\strut \\` ereditati da `pandoc` prima di equazioni `\[...\]` (innocui ai fini della compilazione).
+
+### 5. Audit offline parole e integrità blocchi `\begin{verbatim}`
+
+- **Parole testo puro pre-formattazione (Micro-chat 3)**: **51,989**
+- **Parole testo puro post-formattazione (Micro-chat 4)**: **51,989** (**delta 0 / 0.00%**, **0% perdita di testo**).
+- **Blocchi `\begin{verbatim}`**: **5/5** verificati identici byte-per-byte (SHA-256 invariati rispetto alla Micro-chat 3).

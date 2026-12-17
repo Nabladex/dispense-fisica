@@ -1,5 +1,7 @@
 \section{Unità 1.1 — Spazio delle Fasi, Densità d'Ensemble e Teorema di Liouville}
+
 \subsection{Intuizione Fisica: Dal Microstato all'Insieme Statistico (Ensemble)}
+
 Consideriamo un sistema classico costituito da $N$ particelle identiche prive di struttura interna (ad esempio un gas nobile monoatomico) vincolate a muoversi all'interno di un contenitore di volume $V$.
 
 In meccanica classica, lo stato microscopico del sistema a un istante fissato $t$ — detto \textbf{microstato} — è specificato in modo completo ed esaustivo assegnando le posizioni tridimensionali e i momenti coniugati di tutte le particelle:
@@ -35,7 +37,9 @@ La misura sperimentale di una qualsiasi osservabile macroscopica $A$ associata a
 \[
 \langle A \rangle(t) = \int_\Gamma a(q, p) \, \rho(q, p; t) \, d^{3N}q \, d^{3N}p
 \]
+
 \subsection{Dinamica nello Spazio delle Fasi ed Equazione di Continuità}
+
 Ciascun membro dell'ensemble evolve deterministicamente nel tempo secondo le \textbf{equazioni canoniche di Hamilton}:
 
 \[
@@ -80,7 +84,9 @@ Poiché il volume di integrazione $\omega$ è del tutto arbitrario, l'integrando
 \[
 \frac{\partial \rho}{\partial t} + \nabla_\Gamma \cdot (\rho \mathbf{v}) = 0
 \]
+
 \subsection{Divergenza Nulla del Campo di Velocità (Incomprimibilità)}
+
 Sviluppiamo la divergenza del prodotto nell'equazione di continuità applicando la regola di Leibniz:
 
 \[
@@ -122,6 +128,7 @@ d\Gamma_t = d\Gamma_0 \iff J(t) \equiv \det \left( \frac{\partial (q(t), p(t))}{
 (l'evoluzione temporale classica hamiltoniana è una trasformazione canonica continua, con determinante Jacobiano identicamente pari a 1).
 
 \subsection{La Derivazione del Teorema di Liouville: $d\rho / dt = 0$}
+
 Sostituendo la divergenza nulla $\nabla_\Gamma \cdot \mathbf{v} = 0$ nell'equazione di continuità, il termine proporzionale a $\rho$ scompare, lasciando:
 
 \[
@@ -139,7 +146,9 @@ Questo risultato costituisce l'enunciato del \textbf{Teorema di Liouville}:
 \[
 \rho(q(t), p(t); t) = \rho(q(0), p(0); 0)
 \]
+
 \subsection{L'Equazione di Liouville e la Condizione di Equilibrio Statistico}
+
 Riscriviamo l'equazione di continuità esplicitando la derivata parziale temporale $\frac{\partial \rho}{\partial t}$ (detta \textit{visione euleriana}, in cui ci posizioniamo in un punto geometrico fisso dello spazio delle fasi e osserviamo come varia la densità del fluido che vi transita):
 
 \[
@@ -160,7 +169,9 @@ La sommatoria al secondo membro coincide con la parentesi di Poisson tra $\rho$ 
 \[
 \frac{\partial \rho}{\partial t} = -\{\rho, H\}_{PB} \iff \frac{\partial \rho}{\partial t} + \{\rho, H\}_{PB} = 0
 \]
+
 \subsubsection*{Attenzione all'insidia d'esame sul segno:}
+
 Per una generica grandezza osservabile esplicita $A(q, p; t)$, la derivata temporale lungo le traiettorie è data da:
 
 \[
@@ -176,7 +187,9 @@ La presenza del segno meno riflette la struttura delle equazioni di continuità.
 \[
 i\hbar \frac{\partial \hat{\rho}}{\partial t} = [\hat{H}, \hat{\rho}] \iff \frac{\partial \hat{\rho}}{\partial t} = -\frac{1}{i\hbar}[\hat{\rho}, \hat{H}]
 \]
+
 \subsection{La Condizione di Equilibrio Termodinamico}
+
 Un sistema si trova all'\textbf{equilibrio macroscopico (ensemble stazionario)} quando la distribuzione di probabilità non varia esplicitamente nel tempo:
 
 \[
@@ -223,7 +236,9 @@ Come si realizza questa condizione matematica?
   \item Se scegliamo $f(H) \propto e^{-\beta H(q, p)}$, otteniamo l'\textbf{Insieme Canonico}.
   \item \textbf{$\rho$ dipende da ulteriori costanti del moto globali:} Se il sistema possiede altre grandezze conservate $I_k(q, p)$ in involuzione con l'Hamiltoniana ($\{I_k, H\}_{PB} = 0$, come il momento lineare totale per invarianza traslazionale o il momento angolare per invarianza rotazionale), $\rho$ può essere una funzione generica $f(H, I_1, I_2, \dots)$.
 \end{itemize}
+
 \subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+
 \begin{enumerate}
   \item \textbf{Teorema di Liouville:} $\frac{d\rho}{dt} = 0$ lungo le traiettorie hamiltoniane.
   \item \textbf{Incomprimibilità del volume di fase:} $\nabla_\Gamma \cdot \mathbf{v} = 0 \iff d\Gamma_t = d\Gamma_0$ (le trasformazioni temporali hamiltoniane sono canoniche e hanno Jacobiano $J = 1$).

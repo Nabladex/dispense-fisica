@@ -1,5 +1,7 @@
 \section{Unità 2.4 — Gas di Fermi a $T = 0$ e Superficie di Fermi}
+
 \subsection{L'Intuizione Fisica: Il Principio di Pauli a Temperatura Zero}
+
 Cosa succede a un sistema di particelle quando abbassiamo la temperatura fino allo zero assoluto ($T \to 0$, ossia $\beta = \frac{1}{k_B T} \to \infty$)?
 
 \begin{itemize}
@@ -17,6 +19,7 @@ Se versiamo progressivamente $N$ fermioni all'interno di una scatola di volume $
 A $T = 0$, il gas di Fermi forma una struttura compatta nello spazio degli impulsi nota come \textbf{Mare di Fermi} (\textit{Fermi Sea}). Anche allo zero assoluto, a causa del solo principio di Pauli, le particelle più energetiche si muovono a velocità enormi (la velocità di Fermi $v_F \sim 10^6 \text{ m/s}$ negli elettroni di un metallo): il sistema possiede un'\textbf{energia di punto zero} e sviluppa una formidabile \textbf{pressione di degenerazione} puramente quantistica.
 
 \subsection{La Funzione di Distribuzione a $T = 0$ e l'Emergenza della Superficie di Fermi}
+
 Dall'Unità 2.3, l'occupazione media di un livello di singola particella con energia $\varepsilon$ è data dalla distribuzione di Fermi-Dirac:
 
 \[
@@ -44,7 +47,9 @@ Nel limite $T \to 0$, la curva di Fermi-Dirac diventa una \textbf{funzione a gra
 \[
 \langle n(\varepsilon) \rangle_{T=0} = \Theta(\varepsilon_F - \varepsilon) = \begin{cases} 1 & \text{se } \varepsilon \le \varepsilon_F \\ 0 & \text{se } \varepsilon > \varepsilon_F \end{cases}
 \]
+
 \subsubsection*{La Superficie di Fermi}
+
 Per particelle non relativistiche libere di massa $m$ in un volume $V$, l'energia di singola particella è puramente cinetica:
 
 \[
@@ -60,6 +65,7 @@ La condizione che separa gli stati completamente occupati ($\langle n \rangle = 
 Nello spazio reciproco dei vettori d'onda $\mathbf{k}$, l'insieme degli stati occupati riempie una sfera tridimensionale di raggio $k_F$: la \textbf{Sfera di Fermi}. Il bordo geometrico che delimita questa sfera a 3 dimensioni prende il nome di \textbf{Superficie di Fermi}.
 
 \subsection{La Densità degli Stati $g(\varepsilon)$ nello Spazio Tridimensionale}
+
 Consideriamo il gas confinato in una scatola cubica di lato $L$ e volume $V = L^3$ con condizioni al contorno periodiche (o onde stazionarie in scatola rigida).
 
 I valori ammessi per il vettore d'onda $\mathbf{k} = (k_x, k_y, k_z)$ sono quantizzati:
@@ -112,6 +118,7 @@ g(\varepsilon) = C \, V \sqrt{\varepsilon}, \qquad \text{con } C = \frac{g_s}{4\
 \textit{(Negli appunti del corso di Lorenzoni p2, la ritrovi scritta in forma identica raccogliendo le costanti: $g(\varepsilon) = g_s \frac{V}{\sqrt{2}\pi^2} \left( \frac{m}{\hbar^2} \right)^{3/2} \sqrt{\varepsilon}$)}.
 
 \subsection{Calcolo Analitico del Momento di Fermi $k_F$ e dell'Energia di Fermi $\varepsilon_F$}
+
 Il numero totale di fermioni $N$ nel sistema a $T = 0$ si ottiene integrando la densità degli stati fino al livello massimo occupato $\varepsilon_F$:
 
 \[
@@ -147,7 +154,9 @@ Per fermioni a spin $1/2$ ($g_s = 2$):
 \[
 \varepsilon_F = \frac{\hbar^2}{2m} (3\pi^2 n)^{2/3}
 \]
+
 \subsubsection*{Proprietà fondamentale d'esame sulla scala energetica:}
+
 A differenza del gas classico dove l'energia dipende linearmente dalla temperatura ($k_B T$), \textbf{l'energia di Fermi $\varepsilon_F$ dipende unicamente dalla densità del gas $n$}.
 
 Definiamo la \textbf{Temperatura di Fermi} $T_F$ come la scala termica equivalente:
@@ -163,6 +172,7 @@ Nei metalli ordinari (come rame, argento o sodio), la densità elettronica è $n
 Poiché la temperatura ambiente ($T \approx 300 \text{ K}$) è enormemente più piccola di $T_F$ ($\frac{T}{T_F} \sim 10^{-2} \ll 1$), \textbf{gli elettroni di conduzione nei metalli a temperatura ambiente si trovano in uno stato di degenerazione quantistica quasi perfetta}!
 
 \subsection{Energia di Punto Zero dello Stato Fondamentale $E_0$}
+
 Calcoliamo l'energia interna totale $E_0$ del gas di Fermi a $T = 0$ sommando le energie di tutti i singoli stati occupati:
 
 \[
@@ -200,7 +210,9 @@ Esprimendo $E_0$ in funzione esplicita del volume $V$ e del numero totale $N$ (p
 \[
 E_0(N, V) = \frac{3}{5} N \left[\frac{\hbar^2}{2m} \left( \frac{6\pi^2}{g_s} \right)^{2/3} \left( \frac{N}{V} \right)^{2/3} \right] = \frac{3 \hbar^2}{10m} \left( \frac{6\pi^2}{g_s} \right)^{2/3} \frac{N^{5/3}}{V^{2/3}}
 \]
+
 \subsection{La Pressione di Degenerazione di Pauli ($P_0$)}
+
 A $T = 0$, l'entropia del sistema si annulla ($S = 0$) in perfetto accordo con il Terzo Principio della Termodinamica (il Mare di Fermi è un unico microstato fondamentale antisimmetrizzato, $\Omega = 1 \implies S = k_B \ln 1 = 0$).
 
 Pertanto, l'energia libera di Helmholtz coincide con l'energia interna:
@@ -235,12 +247,16 @@ E sostituendo l'espressione di $\varepsilon_F$ in funzione della densità $n$:
 \[
 P_0 = \frac{2}{5} n \left[\frac{\hbar^2}{2m} \left( \frac{6\pi^2}{g_s} \right)^{2/3} n^{2/3} \right] = \frac{\hbar^2}{5m} \left( \frac{6\pi^2}{g_s} \right)^{2/3} n^{5/3} \propto n^{5/3}
 \]
+
 \subsubsection*{Perché questa pressione è straordinaria?}
+
 \begin{itemize}
   \item \textbf{Origine quantistica:} Questa pressione non deriva da forze repulsive o da collisioni termiche (abbiamo ipotizzato un gas ideale senza interazione coulombiana), ma \textbf{unicamente dal principio di esclusione di Pauli e dal confinamento cinematico}. Per questo viene chiamata \textbf{Pressione di Pauli (o pressione di degenerazione)}.
   \item \textbf{Astrofisica teorica:} La pressione di degenerazione elettronica $P_0 \propto n^{5/3}$ è la forza fisica che contrasta il collasso gravitazionale e garantisce la stabilità idrostatica delle \textbf{stelle nane bianche} (limite di Chandrasekhar). Nelle \textbf{stelle di neutroni}, la gravità è invece bilanciata dalla pressione di degenerazione dei neutroni.
 \end{itemize}
+
 \subsection{Esercizio d'Esame: Il Pistone Mobile con Due Gas di Fermi a Spin Diverso}
+
 Nel compito d'esame del professor Potestio (foto 20200122\_112915.jpg, Esercizio 5) compare il seguente problema:
 
 \textit{"A cylinder is divided in two sections, separated by a freely moving piston. Two Fermi gases, labelled 1 and 2, are placed each in one of the two compartments. Particles in section 1 have spin $1/2$, particles in section 2 have spin $3/2$. All particles have the same mass. Find the relative equilibrium density for the two gases at $T = 0$ and $T = \infty$."}
@@ -248,6 +264,7 @@ Nel compito d'esame del professor Potestio (foto 20200122\_112915.jpg, Esercizio
 Risolviamolo applicando le formule appena derivate:
 
 \subsubsection*{1. Caso $T = 0$ (Degenerazione Quantistica)}
+
 Il pistone mobile è libero di muoversi: all'equilibrio meccanico le pressioni esercitate dai due gas sulle due facce del pistone devono essere uguali:
 
 \[
@@ -284,7 +301,9 @@ Dunque il rapporto tra le densità all'equilibrio a $T = 0$ è:
 \[
 \left( \frac{n_1}{n_2} \right)_{T=0} = \left( \frac{2}{4} \right)^{2/5} = \left( \frac{1}{2} \right)^{2/5} = 2^{-2/5} \approx 0.758
 \]
+
 \subsubsection*{2. Caso $T = \infty$ (Limite Classico di Maxwell-Boltzmann)}
+
 Ad altissima temperatura, i gas quantistici convergono al comportamento del gas ideale classico di Boltzmann:
 
 \[
@@ -298,6 +317,7 @@ n_1 k_B T = n_2 k_B T \implies \left( \frac{n_1}{n_2} \right)_{T=\infty} = 1
 \textit{Interpretazione fisica:} Nel limite classico lo spin influenza soltanto l'entropia attraverso la costante additiva $\ln(2s+1)$, ma scompare completamente dall'equazione di stato meccanica. A $T = 0$, invece, una particella con spin maggiore ($s=3/2$) ha più "canali interni" a disposizione per livello d'impulso (4 invece di 2), e quindi per occupare lo stesso volume di spazio reale richiede un'energia di Fermi inferiore, permettendo al gas 2 di avere una densità maggiore a parità di pressione ($n_2 > n_1$).
 
 \subsection{Sintesi per l'esame: formule e concetti da ricordare}
+
 \begin{enumerate}
   \item \textbf{Distribuzione a $T=0$:} $\langle n(\varepsilon) \rangle = \Theta(\varepsilon_F - \varepsilon)$ (stati completamente pieni per $\varepsilon \le \varepsilon_F$, vuoti sopra).
   \item \textbf{Momento e Vettore d'Onda di Fermi:} $k_F = \left( \frac{6\pi^2 n}{g_s} \right)^{1/3}$ ($k_F = (3\pi^2 n)^{1/3}$ per spin $1/2$).

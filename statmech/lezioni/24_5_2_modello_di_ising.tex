@@ -1,7 +1,9 @@
 \section{Unità 5.2 — Lunghezza di Correlazione e Assenza di Transizione di Fase in 1D}
+
 \textit{(Fonti: Pathria pag. 451–454 / 476–479, Huang pag. 341–346, Compito d'esame 22.01.2020: Esercizio 12 parte 2 in 20200122\_112952.jpg ed Esercizio 13 in 20200122\_113005.jpg)}
 
 \subsection{Intuizione Fisica: Cosa Misura il Correlatore Spin-Spin?}
+
 Nell'Unità 5.1 abbiamo risolto la funzione di partizione del modello di Ising 1D tramite la \textbf{matrice di trasferimento $P$}, trovando i due autovalori a campo nullo ($h = 0$):
 
 \[
@@ -27,7 +29,9 @@ A campo esterno nullo ($h = 0$), per la simmetria di inversione $\sigma \to -\si
   \item \textbf{Se $G(r) \xrightarrow{r \to \infty} m_0^2 > 0$:} Esiste \textbf{ordine a lungo raggio} (\textit{long-range order}), indice inequivocabile di una fase ferromagnetica con magnetizzazione spontanea non nulla $m_0$.
   \item \textbf{Se $G(r) \sim e^{-r/\xi} \xrightarrow{r \to \infty} 0$:} L'influenza decade esponenzialmente a zero su una scala caratteristica $\xi$, detta \textbf{lunghezza di correlazione}. Il sistema è disordinato (paramagnetico).
 \end{itemize}
+
 \subsection{Calcolo Esplicito di $G(r) = \langle \sigma_i \sigma_{i+r} \rangle$ con la Matrice di Trasferimento}
+
 Consideriamo la catena periodica di $N$ spin ($\sigma_{N+1} \equiv \sigma_1$). Per definizione di media canonica:
 
 \[
@@ -58,7 +62,9 @@ Raggruppando tutti i fattori da $i$ a $i+r$ (che contengono $r$ matrici $P$) e d
 \[
 \langle \sigma_i \sigma_{i+r} \rangle = \frac{1}{Z_N} \text{Tr}\left( \sigma_z P^r \sigma_z P^{N-r} \right)
 \]
+
 \subsection{Diagonalizzazione e Valutazione della Traccia}
+
 Ricordiamo che a campo nullo ($h = 0$) la matrice di trasferimento è:
 
 \[
@@ -119,7 +125,9 @@ Dividendo per $Z_N = \lambda_+^N + \lambda_-^N$:
 \[
 \langle \sigma_i \sigma_{i+r} \rangle = \frac{\lambda_+^r \lambda_-^{N-r} + \lambda_-^r \lambda_+^{N-r}}{\lambda_+^N + \lambda_-^N} = \frac{\left(\frac{\lambda_-}{\lambda_+}\right)^r + \left(\frac{\lambda_-}{\lambda_+}\right)^{N-r}}{1 + \left(\frac{\lambda_-}{\lambda_+}\right)^N}
 \]
+
 \subsection{Il Limite Termodinamico e la Derivazione di $\xi(T)$}
+
 Prendiamo ora il \textbf{limite termodinamico} $N \to \infty$, mantenendo la distanza di separazione tra gli spin $r$ fissa e finita. Poiché $\lambda_- < \lambda_+$, il rapporto è strettamente minore di 1:
 
 \[
@@ -147,10 +155,13 @@ Otteniamo la formula fondamentale e rigorosa per la \textbf{lunghezza di correla
 \[
 \mathbf{\xi(T) = \frac{1}{\ln\left( \frac{\lambda_+}{\lambda_-} \right)} = \frac{1}{\ln\left[\coth(\beta J) \right]} = -\frac{1}{\ln\left[\tanh\left(\frac{J}{k_B T}\right) \right]}}
 \]
+
 \subsection{Dimostrazione Rigorosa dell'Assenza di Transizione a $T > 0$}
+
 Analizziamo il comportamento di $G(r)$ e di $\xi(T)$ al variare della temperatura $T$.
 
 \subsubsection*{A. A qualsiasi temperatura finita $T > 0$}
+
 \begin{itemize}
   \item Poiché $T > 0$, l'argomento $\beta J = \frac{J}{k_B T}$ è un numero reale finito e strettamente positivo.
   \item La funzione tangente iperbolica soddisfa:
@@ -166,7 +177,9 @@ Analizziamo il comportamento di $G(r)$ e di $\xi(T)$ al variare della temperatur
   \lim_{r \to \infty} \langle \sigma_i \sigma_{i+r} \rangle = \lim_{r \to \infty} e^{-r/\xi} = 0
   \]
 \end{itemize}
+
 \subsubsection*{Conclusione fisica:}
+
 Il correlatore a due punti decade a zero per grandi distanze: due spin sufficientemente lontani nella catena sono completamente disaccoppiati e orientati a caso. La magnetizzazione spontanea è rigorosamente nulla:
 
 \[
@@ -175,6 +188,7 @@ m_0 = \lim_{r \to \infty} \sqrt{\langle \sigma_i \sigma_{i+r} \rangle} = 0 \quad
 \textbf{Non può esistere alcuna fase ferromagnetica, né rottura spontanea di simmetria, né alcuna transizione di fase a temperatura finita in una dimensione!}
 
 \subsubsection*{B. Il limite a temperatura zero ($T \to 0^+$, cioè $\beta \to \infty$)}
+
 Cosa accade se raffreddiamo il sistema verso lo zero assoluto?
 
 Per $x \equiv \beta J \to \infty$:
@@ -206,7 +220,9 @@ La lunghezza di correlazione \textbf{diverge a infinito con legge esponenziale e
   T_c = 0
   \]
 \end{itemize}
+
 \subsection{L'Argomento Intuitivo di Peierls: Perché le Fluttuazioni Distruggono l'Ordine in 1D}
+
 \textit{(Domanda classica gettonatissima agli esami orali: "Mi spieghi intuitivamente dal punto di vista termodinamico perché in 1D non c'è transizione e in 2D sì?")}
 
 Consideriamo la catena a $T = 0$, in cui tutti gli $N$ spin sono allineati:
@@ -250,6 +266,7 @@ Nel limite termodinamico ($N \to \infty$):
 \textit{(In 2 dimensioni, invece, creare una parete di dominio chiusa attorno a una goccia di spin ribaltati di raggio $L$ costa un'energia proporzionale al perimetro $\Delta E \propto L$, che per gocce macroscopiche scala all'infinito e riesce a resistere al disordine termico fino a una temperatura critica finita $k_B T_c \approx 2.269 J$)}.
 
 \subsection{Risoluzione dell'Esercizio d'Esame 13 (Compito 22.01.2020)}
+
 Nel compito del professor Potestio (foto 20200122\_113005.jpg, Esercizio 13/15), compare letteralmente questa domanda:
 
 \textit{"1. Express the correlator $G^{(2)}(r)$ in terms of the correlation length $\xi$ and show that the 1D Ising model does not admit a phase transition at any finite temperature. 2. Show that $\xi$ diverges at $T = 0$."}
@@ -288,7 +305,9 @@ Ecco la risposta formale e impeccabile da scrivere al compito:
   \]
   \item La lunghezza di correlazione diverge esponenzialmente solo allo zero assoluto, che rappresenta l'unico punto critico del sistema ($T_c = 0$).
 \end{enumerate}
+
 \subsection{Sintesi per l'esame: formule e passaggi-chiave da ricordare}
+
 \begin{enumerate}
   \item \textbf{Correlatore a campo nullo:}
   \[

@@ -1,7 +1,9 @@
 \section{Unità 6.1 — Ipotesi di Scaling di Widom e Relazioni tra Esponenti Critici}
+
 \textit{(Fonti: Pathria Cap. 12, pag. 446–450, 456–460; Cap. 14, pag. 540–543, dispense del corso STATISTICAL MECHANICS lecture notes.pdf pag. 94–102, Tuckerman pag. 637–640)}
 
 \subsection{Intuizione Fisica: Perché Serviva l'Ipotesi di Scaling?}
+
 Nei moduli precedenti abbiamo incontrato una situazione apparentemente paradossale:
 
 \begin{enumerate}
@@ -24,12 +26,15 @@ Perché accade questo? Nel 1965 Benjamin Widom propose una spiegazione geniale: 
 Questo implica che \textbf{dei 6 esponenti critici ($\alpha, \beta, \gamma, \delta, \nu, \eta$), solo 2 sono indipendenti}! Gli altri 4 si ricavano per via puramente algebrica.
 
 \subsection{Proprietà di Omogeneità dell'Energia Libera Singolare}
+
 Dividiamo la densità di energia libera per spin (o per particella) $\psi(t, h) = \frac{F}{N k_B T}$ in una parte regolare (che non dà singolarità) e in una \textbf{parte singolare $\psi_s(t, h)$} che governa la transizione di fase:
 
 \[
 \psi(t, h) = \psi_{\text{reg}}(t, h) + \psi_s(t, h)
 \]
+
 \subsubsection*{L'ipotesi di omogeneità di Widom}
+
 Una funzione $f(x, y)$ si dice \textbf{omogenea generalizzata} se, riscalando le variabili di scala con un fattore arbitrario $\ell > 0$, la funzione riscala moltiplicandosi per una potenza globale di $\ell$:
 
 \[
@@ -41,7 +46,9 @@ dove:
   \item $d$ è la dimensionalità spaziale del sistema.
   \item $y_t$ e $y_h$ sono due numeri caratteristici (gli esponenti di scaling termico e magnetico, che nel Gruppo di Rinormalizzazione si riveleranno essere gli autovalori degli operatori rilevanti).
 \end{itemize}
+
 \subsubsection*{Riduzione da due variabili a una sola variabile di scala}
+
 Poiché la relazione deve valere per \textbf{qualsiasi} fattore di dilatazione $\ell > 0$, scegliamo un valore furbo di $\ell$ che elimini la dipendenza esplicita da $t$. Poniamo:
 
 \[
@@ -74,7 +81,9 @@ dove abbiamo identificato l'esponente di testa con il calore specifico:
 \[
 2 - \alpha \equiv \frac{d}{y_t} \implies \alpha = 2 - \frac{d}{y_t}
 \]
+
 \subsection{Derivazione delle Grandezze Termodinamiche dall'Energia Libera}
+
 Tutte le grandezze termodinamiche macroscopiche sono derivate prime o seconde di $\psi_s(t, h)$:
 
 \begin{enumerate}
@@ -124,13 +133,17 @@ Tutte le grandezze termodinamiche macroscopiche sono derivate prime o seconde di
   \mathbf{\delta = \frac{\Delta}{\beta}}
   \]
 \end{enumerate}
+
 \subsection{Derivazione delle Prime Due Leggi di Scala Termodinamiche}
+
 Mettiamo insieme le espressioni ricavate sopra:
 
 \[
 \begin{cases} \beta = 2 - \alpha - \Delta \\ \gamma = 2\Delta + \alpha - 2 \\ \delta = \frac{\Delta}{\beta} \end{cases}
 \]
+
 \subsubsection*{1. La Relazione di Rushbrooke: $\alpha + 2\beta + \gamma = 2$}
+
 Dalla prima equazione ricaviamo $\Delta$:
 
 \[
@@ -150,7 +163,9 @@ Portando tutti gli esponenti a sinistra:
   \item \textbf{Verifica Campo Medio:} $0 + 2(1/2) + 1 = 2$. Vale esattamente!
   \item \textbf{Verifica Ising 2D:} $0 + 2(1/8) + 7/4 = 1/4 + 7/4 = 8/4 = 2$. Vale esattamente!
 \end{itemize}
+
 \subsubsection*{2. La Relazione di Widom: $\gamma = \beta(\delta - 1)$}
+
 Dalla relazione di $\delta$ abbiamo:
 
 \[
@@ -180,7 +195,9 @@ Raccogliendo $\beta$:
   \item \textbf{Verifica Campo Medio:} $\beta(\delta - 1) = \frac{1}{2}(3 - 1) = \frac{1}{2}(2) = 1 = \gamma$. Perfetto!
   \item \textbf{Verifica Ising 2D:} $\beta(\delta - 1) = \frac{1}{8}(15 - 1) = \frac{14}{8} = \frac{7}{4} = \gamma$. Perfetto!
 \end{itemize}
+
 \subsection{Scaling della Funzione di Correlazione e Relazione di Fisher}
+
 Consideriamo ora la funzione di correlazione a due punti $G(r; t) = \langle \sigma(0) \sigma(r) \rangle - \langle \sigma \rangle^2$ a campo nullo. Ricordiamo le definizioni degli esponenti spaziali dell'Unità 4.1:
 
 \begin{itemize}
@@ -190,7 +207,9 @@ Consideriamo ora la funzione di correlazione a due punti $G(r; t) = \langle \sig
   G(r; 0) \propto \frac{1}{r^{d - 2 + \eta}}
   \]
 \end{itemize}
+
 \subsubsection*{L'ipotesi di scaling spaziale}
+
 In prossimità del punto critico, l'unica scala di lunghezza rilevante nel sistema è $\xi(t)$. Pertanto, la distanza $r$ deve entrare nella funzione di correlazione \textbf{esclusivamente attraverso il rapporto adimensionale $r/\xi$}:
 
 \[
@@ -199,6 +218,7 @@ G(r; t) = \frac{1}{r^{d - 2 + \eta}} \, \mathcal{D}\left( \frac{r}{\xi} \right) 
 dove $\mathcal{D}(y)$ è una funzione universale che vale $1$ per $y \to 0$ e decade esponenzialmente per $y \gg 1$ ($\mathcal{D}(y) \sim e^{-y}$).
 
 \subsubsection*{Il Teorema di Fluttuazione-Dissipazione per la suscettività}
+
 Dalla termodinamica statistica sappiamo che la suscettività magnetica è l'integrale su tutto lo spazio della funzione di correlazione:
 
 \[
@@ -226,10 +246,13 @@ Ma per definizione di esponente critico sappiamo che $\chi(t) \propto |t|^{-\gam
   \item \textbf{Verifica Campo Medio:} $(2 - 0)(1/2) = 2 \cdot (1/2) = 1 = \gamma$. Perfetto!
   \item \textbf{Verifica Ising 2D:} $(2 - 1/4) \cdot 1 = \frac{7}{4} \cdot 1 = \frac{7}{4} = \gamma$. Perfetto!
 \end{itemize}
+
 \subsection{Relazione di Hyperscaling di Josephson: $d\nu = 2 - \alpha$}
+
 Fino a questo momento, le relazioni (Rushbrooke, Widom, Fisher) non contengono esplicitamente la \textbf{dimensionalità spaziale $d$}. Esiste però una relazione fondamentale che coinvolge direttamente $d$, detta \textbf{relazione di hyperscaling} (introdotta da Brian Josephson nel 1967).
 
 \subsubsection*{L'argomento fisico dei volumi di correlazione}
+
 Immaginiamo il sistema vicino a $T_c$. Le fluttuazioni formano domini cooperativi correlati di estensione lineare pari alla lunghezza di correlazione $\xi$. Il volume caratteristico di ciascun blocco o dominio correlato in $d$ dimensioni è:
 
 \[
@@ -256,7 +279,9 @@ Uguagliando i due comportamenti in potenza:
 \[
 |t|^{2 - \alpha} \sim |t|^{d\nu} \implies \mathbf{d\nu = 2 - \alpha} \qquad \text{\textbf{(Legge di Josephson / Hyperscaling)}}
 \]
+
 \subsection{Quando Vale l'Hyperscaling? Il Limite della Dimensione Critica Superiore ($d_u = 4$)}
+
 Attenzione a un punto cruciale per l'esame orale!
 
 \begin{itemize}
@@ -270,7 +295,9 @@ Questo ci rivela un segreto profondo della fisica teorica:
   \item Per \textbf{$d > 4$}: lo spazio ha così tante dimensioni/vicini che le fluttuazioni si mediano via; l'hyperscaling convenzionale si rompe (sostituito dalla presenza di operatori "irrilevanti pericolosi" nel Gruppo di Rinormalizzazione) e gli esponenti si congelano per sempre sui valori classici di Landau.
   \item La dimensione \textbf{$d_u = 4$} è detta \textbf{dimensione critica superiore (Upper Critical Dimension)}.
 \end{itemize}
+
 \subsection{Sintesi per l'esame: le 4 leggi di scala da memorizzare}
+
 \begin{enumerate}
   \item \textbf{Rushbrooke:}
   \[

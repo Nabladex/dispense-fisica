@@ -1,7 +1,9 @@
 \section{Unità 6.2 — Concetti Fondamentali del Gruppo di Rinormalizzazione (Kadanoff \& Wilson)}
+
 \textit{(Fonti: Pathria Cap. 14, pag. 543–548 / 517–523, Tuckerman Cap. 15, pag. 640–648, dispense del corso STATISTICAL MECHANICS lecture notes.pdf pag. 94–102, Esercizi 14 e 15 del compito scritto 20200122\_113005.jpg e 20200122\_113019.jpg)}
 
 \subsection{Intuizione Fisica: Perché il Metodo Tradizionale Fallisce al Punto Critico?}
+
 In un gas ordinario o in un cristallo lontano dalla transizione, le particelle interagiscono solo a cortissimo raggio (pochi Ångström). Per descriverli macroscopicamente basta fare una media locale.
 
 Al \textbf{punto critico} accade invece qualcosa di catastrofico per i metodi di calcolo classici:
@@ -18,13 +20,13 @@ Negli anni '60 e '70, \textbf{Leo Kadanoff} e \textbf{Kenneth Wilson} (Premio No
 Questa idea è la nascita del \textbf{Gruppo di Rinormalizzazione (RG)}: una macchina teorica che zooma all'indietro sul sistema, sfocando i dettagli irrilevanti e trattenendo solo la fisica universale.
 
 \subsection{Il Blocco di Spin di Kadanoff (Coarse-Graining Spaziale)}
+
 Immaginiamo un reticolo di spin in $d$ dimensioni con costante reticolare (distanza minima tra primi vicini) pari ad \textbf{$a$}. L'Hamiltoniana è descritta da un insieme di costanti di accoppiamento adimensionali $K = \beta J, h = \beta B, \dots$:
 
 \[
 -\beta H = K \sum_{\langle i, j \rangle} \sigma_i \sigma_j + h \sum_i \sigma_i
 \]
 Kadanoff (1966) propose una procedura geometrica divisa in \textbf{3 passi fondamentali}:
-
 
 \begin{verbatim}
 PASSO 1: Reticolo originale (passo a)   PASSO 2: Raggruppamento in blocchi (l a)
@@ -39,13 +41,17 @@ PASSO 3: Riscalamento (zoom out di fattore l) -> Nuovo reticolo identico (passo 
                                    *       *
                                    *       *
 \end{verbatim}
+
 \subsubsection*{Passo 1: Costruzione dei Blocchi}
+
 Raggruppiamo gli spin originali $\sigma_i$ in celle o blocchi di lato lineare \textbf{$L = \ell \cdot a$} (con $\ell > 1$, tipicamente $\ell = 2$ o $3$). In $d$ dimensioni, ogni blocco conterrà:
 
 \[
 N_b = \ell^d \quad \text{spin microscopici}
 \]
+
 \subsubsection*{Passo 2: Definizione dello Spin di Blocco (Decimazione / Regola di Maggioranza)}
+
 Assegniamo a ciascun blocco $I$ una singola variabile di spin efficace $\sigma'_I = \pm 1$, calcolata mediando sui gradi di libertà interni al blocco:
 
 \begin{itemize}
@@ -56,7 +62,9 @@ Assegniamo a ciascun blocco $I$ una singola variabile di spin efficace $\sigma'_
   \]
   \item Questo passaggio matematico è il vero \textbf{Coarse-Graining} (\textit{sgrossamento}): abbiamo cancellato le fluttuazioni a lunghezza d'onda corta (minore di $\ell a$).
 \end{itemize}
+
 \subsubsection*{Passo 3: Riscalamento Spaziale (\textit{Rescaling})}
+
 Il nuovo reticolo formato dagli spin di blocco $\sigma'_I$ ha ora una distanza tra vicini pari a $\ell a$. Per poterlo confrontare direttamente con il reticolo di partenza, \textbf{riscaliamo tutte le lunghezze dello spazio di un fattore $\ell$}:
 
 \[
@@ -67,7 +75,9 @@ In questo modo la nuova costante reticolare torna a essere pari ad $a$. Abbiamo 
 \[
 K \longrightarrow K' = \mathcal{R}(K)
 \]
+
 \subsection{La Trasformazione di Rinormalizzazione e le Equazioni di Flusso}
+
 La procedura appena descritta definisce una mappa non lineare, indicata con \textbf{$\mathcal{R}_\ell$}, che agisce nello \textbf{spazio dei parametri di accoppiamento} (lo spazio vettoriale i cui assi sono $K, h, \dots$):
 
 \[
@@ -81,12 +91,15 @@ Se applichiamo la trasformazione una seconda volta con fattore $\ell_2$, equival
 \textit{(Nota matematica: questa operazione soddisfa la composizione associativa e ammette l'identità $\ell=1$, ma non ammette inverso univoco perché integrando via i gradi di libertà abbiamo perso informazione microscopica. Per questo formalmente è un \textbf{semigruppo}, anche se storicamente si chiama "Gruppo" di Rinormalizzazione)}.
 
 \subsubsection*{Il concetto di "Flusso" (RG Flow):}
+
 Ripetendo la trasformazione infinite volte ($K \to K' \to K'' \to \dots$), i valori degli accoppiamenti si muovono nello spazio dei parametri tracciando delle traiettorie orientate, chiamate \textbf{linee di flusso del Gruppo di Rinormalizzazione}.
 
 \subsection{Come Cambiano le Grandezze Fisiche sotto RG?}
+
 Vediamo come si trasformano la lunghezza di correlazione e l'energia libera quando applichiamo la mappa $\mathcal{R}_\ell$.
 
 \subsubsection*{A. Trasformazione della Lunghezza di Correlazione $\xi$}
+
 La lunghezza di correlazione reale $\xi$ è una distanza fisica misurata in metri. Poiché al Passo 3 abbiamo contratto tutte le lunghezze di un fattore $\ell$ ($x' = x/\ell$), la nuova lunghezza di correlazione misurata in unità del nuovo reticolo è \textbf{inevitabilmente ridotta di un fattore $\ell$}:
 
 \[
@@ -102,7 +115,9 @@ Questo risultato elementare porta a una conseguenza filosofica spettacolare:
   \]
   \item Dunque, \textbf{al punto critico la lunghezza di correlazione non cambia sotto trasformazione di scala: il sistema è invariante di scala (self-similare)}!
 \end{itemize}
+
 \subsubsection*{B. Trasformazione dell'Energia Libera Singolare}
+
 Poiché la funzione di partizione totale si conserva durante la decimazione (abbiamo solo riorganizzato la somma):
 
 \[
@@ -121,6 +136,7 @@ Semplificando $N$, troviamo la legge di trasformazione esatta per la densità di
 Questa è \textbf{esattamente l'ipotesi di omogeneità di Widom} che avevamo introdotto fenomenologicamente nell'Unità 6.1! Il Gruppo di Rinormalizzazione non è un'ipotesi ad hoc: è il meccanismo microscopico che genera naturalmente l'omogeneità di Widom.
 
 \subsection{Punti Fissi del Flusso di Rinormalizzazione ($K^*$)}
+
 Un \textbf{punto fisso} $K^*$ dell'equazione di flusso è un punto nello spazio degli accoppiamenti che viene trasformato esattamente in se stesso:
 
 \[
@@ -132,7 +148,6 @@ Valutiamo la relazione $\xi(K) = \ell \, \xi(K')$ in corrispondenza di un punto 
 \xi(K^*) = \ell \, \xi(K^*) \implies (1 - \ell) \xi(K^*) = 0
 \]
 Poiché per ipotesi $\ell > 1$ (abbiamo ingrandito i blocchi), questa equazione ammette \textbf{solo due soluzioni fisiche possibili}:
-
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
@@ -164,7 +179,9 @@ Poiché per ipotesi $\ell > 1$ (abbiamo ingrandito i blocchi), questa equazione 
   \item \textbf{$T = 0$ ($K = \infty$):} punto fisso a temperatura zero. Gli spin sono rigidamente congelati nello stato fondamentale. È un attrattore per la fase ordinata.
   \item \textbf{Punti Fissi Critici: $\xi(K^*) = \infty$} Si trovano a temperatura intermedia finita \textbf{$0 < K^* < \infty$}. Questo punto fisso corrisponde matematicamente alla \textbf{temperatura critica reale $T_c$} della transizione di fase continua! Un punto fisso critico è un punto di sella instabile: se perturberai la temperatura anche solo di un'infinitesima frazione verso l'alto ($T > T_c$), il flusso RG fuggirà verso il punto fisso banale $T = \infty$; se la perturberai verso il basso ($T < T_c$), fuggirà verso $T = 0$.
 \end{itemize}
+
 \subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+
 \begin{itemize}
   \item \textbf{Idea di Kadanoff:} Dividere il reticolo in blocchi di lato $\ell a$ contenenti $\ell^d$ spin, sostituire ogni blocco con un unico spin efficace medio e riscalare le distanze di $\ell$ ($x' = x/\ell$).
   \item \textbf{Equazioni di flusso:} $K' = \mathcal{R}_\ell(K)$.

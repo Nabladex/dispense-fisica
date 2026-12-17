@@ -1,7 +1,9 @@
 \section{Unità 5.3 — Modello di Ising 2D: Cenni Essenziali e Dualità di Kramers-Wannier}
+
 \textit{(Fonti: Pathria pag. 457–468, 490–495, Huang pag. 341–346, dispense del corso STATISTICAL MECHANICS lecture notes.pdf pag. 77–78, 86–90)}
 
 \subsection{Intuizione Fisica: Perché la Dimensionalità Spaziale Salva la Transizione di Fase?}
+
 Nell'Unità 5.2 abbiamo dimostrato analiticamente che una catena lineare di spin (Ising 1D) non può sostenere alcuna magnetizzazione spontanea a temperatura finita: le fluttuazioni termiche creano pareti di dominio libere a costo energetico trascurabile, distruggendo l'ordine macroscopico.
 
 Cosa cambia radicalmente passando da 1 dimensione a \textbf{2 dimensioni} (un reticolo quadrato di spin)?
@@ -13,6 +15,7 @@ Cosa cambia radicalmente passando da 1 dimensione a \textbf{2 dimensioni} (un re
 Questa semplice differenza geometrica ribalta la competizione termodinamica tra energia ed entropia nell'energia libera $\Delta F = \Delta E - T \Delta S$, consentendo all'ordine ferromagnetico di sopravvivere fino a una temperatura critica finita e non nulla $T_c > 0$.
 
 \subsection{L'Argomento Euristico di Peierls in 2 Dimensioni}
+
 L'argomento di Peierls (1936) dimostra in modo geometrico e intuitivo perché a basse temperature il reticolo quadrato bidimensionale possiede una magnetizzazione spontanea non nulla.
 
 Immaginiamo il sistema a temperatura molto bassa, partendo dallo stato fondamentale in cui tutti gli $N$ spin puntano verso l'alto ($\sigma_i = +1$). Le eccitazioni termiche consistono in isole di spin capovolti verso il basso ($\sigma_i = -1$). Il confine tra spin $+1$ e spin $-1$ forma un \textbf{guscio chiuso di perimetro $L$} (misurato in unità di passo reticolare) tracciato sui legami del reticolo duale.
@@ -63,6 +66,7 @@ Esaminiamo il segno di $\Delta F$ al variare della temperatura:
 L'argomento di Peierls dimostra rigorosamente che in 2D la temperatura critica è finita e non nulla: $\mathbf{T_c > 0}$.
 
 \subsection{La Trasformazione di Dualità di Kramers-Wannier}
+
 Sapendo che in 2D esiste una transizione di fase a temperatura finita, come possiamo determinare il valore esatto di $T_c$ senza dover calcolare la complicatissima soluzione esatta di Onsager? La risposta è la \textbf{Dualità di Kramers-Wannier} (1941).
 
 L'idea matematica consiste nel confrontare due espansioni esatte della funzione di partizione del reticolo quadrato:
@@ -71,7 +75,9 @@ L'idea matematica consiste nel confrontare due espansioni esatte della funzione 
   \item L'espansione ad \textbf{alta temperatura} (High-T expansion).
   \item L'espansione a \textbf{bassa temperatura} (Low-T expansion).
 \end{enumerate}
+
 \subsubsection*{A. L'espansione ad Alta Temperatura (High-T Expansion)}
+
 Consideriamo il reticolo quadrato originale $\Lambda$ con $N$ siti e $\mathcal{N} = 2N$ legami (poiché ogni sito ha coordinazione $q=4$, $\mathcal{N} = \frac{1}{2} q N = 2N$). La funzione di partizione a campo nullo è:
 
 \[
@@ -109,6 +115,7 @@ Z_N(K) = 2^N (\cosh K)^{2N} \sum_{r} n(r) \, v^r
 dove $n(r)$ è il \textbf{numero di grafi chiusi di perimetro totale $r$} tracciabili sul reticolo quadrato.
 
 \subsubsection*{B. L'espansione a Bassa Temperatura (Low-T Expansion)}
+
 A bassissima temperatura ($T \to 0$, $K \to \infty$), il sistema è quasi interamente allineato nello stato fondamentale con tutti gli spin paralleli ($E_0 = -J \mathcal{N} = -2NJ$). Le eccitazioni consistono in gruppi di spin capovolti. Come visto con Peierls, ogni legame che unisce due spin opposti giace su un segmento del \textbf{reticolo duale $\Lambda^*$} (il reticolo i cui vertici sono situati al centro delle celle del reticolo originale). I legami disallineati formano \textbf{linee chiuse (perimetri) sul reticolo duale}.
 
 Se una data configurazione possiede $r$ legami antiparalleli, la sua energia è:
@@ -129,6 +136,7 @@ Z_N(K) = 2 \, e^{2NK} \sum_{r} m(r) \, \big( e^{-2K} \big)^r
 dove $m(r)$ è il \textbf{numero di insiemi di poligoni chiusi di perimetro totale $r$ tracciabili sul reticolo duale}.
 
 \subsubsection*{C. La Relazione Esatta di Dualità}
+
 Confrontiamo i coefficienti combinatori delle due espansioni:
 
 \begin{itemize}
@@ -153,6 +161,7 @@ Usando l'identità trigonometrica $\sinh(2x) = \frac{2\tanh x}{1 - \tanh^2 x}$, 
 Questa è la \textbf{Relazione di Dualità di Kramers-Wannier}.
 
 \subsection{Determinazione Esatta della Temperatura Critica $T_c$}
+
 Analizziamo il comportamento della mappa di dualità $\sinh(2K) \sinh(2K^*) = 1$:
 
 \begin{itemize}
@@ -164,7 +173,9 @@ La trasformazione di Kramers-Wannier stabilisce un ponte speculare esatto tra la
 \[
 T \longleftrightarrow T^* \qquad (\text{fase paramagnetica } \longleftrightarrow \text{fase ferromagnetica})
 \]
+
 \subsubsection*{Il principio di auto-dualità per trovare $T_c$:}
+
 Se la funzione di partizione presenta \textbf{un'unica singolarità (un solo punto critico)} tra $T = 0$ e $T = \infty$ — come dimostrato dai teoremi di Lee-Yang — allora tale punto critico deve necessariamente corrispondere al punto fisso della trasformazione di dualità, dove il sistema coincide con il suo duale:
 
 \[
@@ -180,7 +191,9 @@ Poiché per temperature fisiche $K > 0$, scartiamo la radice negativa e otteniam
 \[
 \mathbf{\sinh(2K_c) = 1}
 \]
+
 \subsubsection*{Calcolo esplicito del valore numerico di $T_c$:}
+
 Risolviamo analiticamente l'equazione $\sinh(2K_c) = 1$ per ricavare $K_c$:
 
 \[
@@ -214,6 +227,7 @@ K_c = \frac{J}{k_B T_c} \implies \mathbf{k_B T_c = \frac{2J}{\ln(\sqrt{2} + 1)} 
 \textit{(Confronto fondamentale per l'orale: la teoria di campo medio rozza con coordinazione $q=4$ prediceva $k_B T_c^{\text{MF}} = qJ = 4J$; il valore esatto di Kramers-Wannier e Onsager è $k_B T_c \approx 2.27 J$. Il campo medio sovrastima la temperatura critica di quasi il 75\% perché ignora completamente le fluttuazioni termiche locali!)}.
 
 \subsection{Quadro dei Risultati Esatti di Onsager (1944) per Ising 2D}
+
 Anche se all'esame non è richiesta la derivazione dell'integrale di Onsager, è indispensabile conoscere a memoria il quadro degli esponenti critici e le singolarità esatte:
 
 \begin{enumerate}
@@ -235,7 +249,9 @@ Anche se all'esame non è richiesta la derivazione dell'integrale di Onsager, è
   \xi \propto |T - T_c|^{-1} \implies \mathbf{\nu = 1}, \qquad G(r)|_{T_c} \propto \frac{1}{r^{1/4}} \implies \mathbf{\eta = \frac{1}{4} = 0.25}
   \]
 \end{enumerate}
+
 \subsection{Sintesi per l'esame: concetti e formule-chiave da ricordare}
+
 \begin{enumerate}
   \item \textbf{Perché in 2D c'è transizione e in 1D no?} Per l'\textbf{argomento di Peierls}: in 2D la parete di dominio che isola un'isola ribaltata è una curva chiusa il cui costo energetico scala con il perimetro $L$ ($\Delta E = 2JL$). A basse temperature questo costo vince sull'entropia ($\Delta S \approx k_B L \ln z$), sopprimendo le fluttuazioni macroscopiche e garantendo $T_c > 0$.
   \item \textbf{Dualità di Kramers-Wannier:} Mappa l'espansione ad alta temperatura del reticolo quadrato originale (grafi chiusi con peso $\tanh K$) nell'espansione a bassa temperatura del reticolo duale (pareti chiuse con peso $e^{-2K}$).

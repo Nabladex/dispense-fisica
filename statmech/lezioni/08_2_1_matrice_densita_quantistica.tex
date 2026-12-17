@@ -1,5 +1,7 @@
 \section{Unità 2.1 — Matrice Densità ed Equazione di Liouville-von Neumann}
+
 \subsection{Intuizione Fisica: Perché la Meccanica Quantistica Ordinaria non Basta?}
+
 In meccanica quantistica standard, lo stato di un sistema fisico è descritto da un vettore di stato (o ket) normalizzato $|\psi\rangle$ appartenente a uno spazio di Hilbert $\mathcal{H}$. Se conosciamo $|\psi\rangle$, diciamo che il sistema si trova in uno \textbf{stato puro}.
 
 In meccanica quantistica, anche conoscendo perfettamente il vettore di stato $|\psi\rangle$, il risultato della misura di un'osservabile $\hat{A}$ non è deterministico: esiste un'\textbf{incertezza quantistica intrinseca} descritta dalle ampiezze di probabilità:
@@ -22,6 +24,7 @@ Ci troviamo quindi di fronte a \textbf{due livelli distinti di probabilità}:
 Un sistema siffatto non può essere descritto da un singolo vettore di stato $|\psi\rangle$. Si trova in una \textbf{miscela statistica} (o \textit{stato misto}). Lo strumento matematico introdotto da von Neumann e Landau per trattare sia l'incertezza quantistica sia quella statistica in un unico formalismo è l'\textbf{operatore densità} (o \textbf{matrice densità}) $\hat{\rho}$.
 
 \subsection{Definizione dell'Operatore Densità: Stati Puri vs Miscele Statistiche}
+
 Consideriamo un ensemble statistico di sistemi fisici identici. Supponiamo che una frazione $p_k$ dei sistemi si trovi nello stato quantistico normalizzato $|\psi_k\rangle$ (con $k = 1, 2, \dots$). Le probabilità classiche $p_k$ devono soddisfare le condizioni canoniche:
 
 \[
@@ -34,7 +37,9 @@ Definiamo l'\textbf{operatore densità} $\hat{\rho}$ come la combinazione conves
 \[
 \hat{\rho} \equiv \sum_k p_k |\psi_k\rangle \langle \psi_k|
 \]
+
 \subsubsection*{Stato Puro vs Stato Misto:}
+
 \begin{itemize}
   \item \textbf{Stato Puro:} abbiamo massima informazione sul sistema; esiste un unico stato $|\psi\rangle$ con probabilità $p = 1$ (tutti gli altri $p_k = 0$). L'operatore densità coincide con un semplice proiettore unidimensionale:
   \[
@@ -42,7 +47,9 @@ Definiamo l'\textbf{operatore densità} $\hat{\rho}$ come la combinazione conves
   \]
   \item \textbf{Stato Misto (Miscela Statistica):} la distribuzione $\{p_k\}$ non è concentrata su un solo stato. Non esiste alcun vettore ket nello spazio di Hilbert che possa rappresentare il sistema.
 \end{itemize}
+
 \subsection{Valore di Aspettazione di un'Osservabile e Traccia Unitaria}
+
 Calcoliamo il valore medio macroscopico misurato sperimentalmente per un'osservabile rappresentata da un operatore autoaggiunto $\hat{A}$.
 
 Per ciascun singolo stato quantistico $|\psi_k\rangle$, il valore di aspettazione quantistico standard è:
@@ -78,6 +85,7 @@ La somma degli elementi diagonali di un operatore su una base ortonormale è, pe
 Questo risultato è universale: \textbf{qualunque misura media in meccanica statistica quantistica si calcola come la traccia del prodotto tra la matrice densità e l'osservabile}.
 
 \subsection{Proprietà Fondamentali dell'Operatore Densità}
+
 Ogni operatore densità fisico $\hat{\rho}$ soddisfa quattro proprietà matematiche inderogabili:
 
 \begin{itemize}
@@ -110,10 +118,13 @@ Ogni operatore densità fisico $\hat{\rho}$ soddisfa quattro proprietà matemati
   \]
   \item \textit{(Se lo spazio di Hilbert ha dimensione $d$, il minimo valore possibile per uno stato totalmente disordinato $\hat{\rho} = \frac{1}{d}\hat{\mathbb{I}}$ è $\text{Tr}(\hat{\rho}^2) = 1/d$)}.
 \end{itemize}
+
 \subsection{Evoluzione Temporale: Derivazione dell'Equazione di Liouville-von Neumann}
+
 Vogliamo ora determinare come evolve nel tempo l'operatore densità $\hat{\rho}(t)$ quando il sistema è governato dall'Hamiltoniana quantistica autoaggiunta $\hat{H}$.
 
 \subsubsection*{Passo 1: Evoluzione dei singoli stati quantistici}
+
 Ciascuno stato costituente $|\psi_k(t)\rangle$ evolve nel tempo secondo l'\textbf{equazione di Schrödinger dipendente dal tempo}:
 
 \[
@@ -124,7 +135,9 @@ Prendendo l'aggiunto hermitiano (ricordando che $\hat{H}^\dagger = \hat{H}$):
 \[
 -i\hbar \frac{\partial}{\partial t} \langle \psi_k(t)| = \langle \psi_k(t)| \hat{H} \implies \frac{\partial}{\partial t} \langle \psi_k(t)| = \frac{i}{\hbar} \langle \psi_k(t)| \hat{H}
 \]
+
 \subsubsection*{Passo 2: Derivata temporale della matrice densità}
+
 Le probabilità statistiche di preparazione classica $p_k$ rimangono costanti nel tempo durante l'evoluzione hamiltoniana deterministica. Deriviamo rispetto al tempo $\hat{\rho}(t) = \sum_k p_k |\psi_k(t)\rangle \langle \psi_k(t)|$ applicando la regola del prodotto di Leibniz:
 
 \[
@@ -155,7 +168,9 @@ Moltiplicando ambo i membri per $i\hbar$, otteniamo la celebre \textbf{Equazione
 \[
 i\hbar \frac{\partial \hat{\rho}}{\partial t} = [\hat{H}, \hat{\rho}] \iff \frac{\partial \hat{\rho}}{\partial t} = -\frac{1}{i\hbar} [\hat{\rho}, \hat{H}]
 \]
+
 \subsection{Confronto Rigoroso tra Classico e Quantistico (Attenzione all'Orale!)}
+
 All'esame orale il docente spesso chiede di mettere a confronto l'equazione di Heisenberg per le osservabili, l'equazione di Liouville classica e l'equazione di Liouville-von Neumann per la matrice densità:
 
 \begin{enumerate}
@@ -178,7 +193,9 @@ All'esame orale il docente spesso chiede di mettere a confronto l'equazione di H
   \]
   \item Riotteniamo esattamente l'\textbf{Equazione di Liouville classica} derivata nell'Unità 1.1!
 \end{enumerate}
+
 \subsection{Condizione di Equilibrio Termodinamico Quantistico}
+
 Un sistema quantistico si trova all'\textbf{equilibrio statistico macroscopico (ensemble stazionario)} quando la matrice densità non varia esplicitamente nel tempo:
 
 \[
@@ -200,7 +217,9 @@ Da questo principio discendono gli insiemi statistici quantistici:
   \item \textbf{Canonico:} $\hat{\rho} = \frac{e^{-\beta \hat{H}}}{Z} \implies Z = \text{Tr}(e^{-\beta \hat{H}})$.
   \item \textbf{Gran Canonico:} $\hat{\rho} = \frac{e^{-\beta (\hat{H} - \mu \hat{N})}}{\mathcal{Z}} \implies \mathcal{Z} = \text{Tr}(e^{-\beta (\hat{H} - \mu \hat{N})})$.
 \end{itemize}
+
 \subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+
 \begin{enumerate}
   \item \textbf{Operatore Densità:} $\hat{\rho} = \sum p_k |\psi_k\rangle \langle \psi_k|$, con $p_k \ge 0$ e $\sum p_k = 1$.
   \item \textbf{Proprietà obbligatorie:} Hermitiano ($\hat{\rho}^\dagger = \hat{\rho}$), Traccia unitaria ($\text{Tr}(\hat{\rho}) = 1$), Positivo semidefinito ($\langle \phi | \hat{\rho} | \phi \rangle \ge 0$).

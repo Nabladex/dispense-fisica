@@ -1,5 +1,7 @@
 \section{Unità 1.4 — Insieme Canonico e Gran Canonico}
+
 \subsection{L'Intuizione Fisica: Perché Servono Nuovi Insiemi?}
+
 Nel microcanonico il sistema è rigidamente isolato: l'energia $E$ e il numero di particelle $N$ sono fissati in modo esatto.
 
 Nella realtà fisica sperimentale, tuttavia:
@@ -17,7 +19,9 @@ Per questo motivo Gibbs ha introdotto:
 Nel limite termodinamico ($N, V \to \infty$), vedremo che le fluttuazioni relative di energia e di particelle tendono a zero come $1/\sqrt{N}$: tutti gli insiemi predicono esattamente la medesima termodinamica.
 
 \subsection{L'Insieme Canonico e il Fattore di Boltzmann $e^{-\beta E}$}
+
 \subsubsection*{Modello del Bagno Termico}
+
 Immaginiamo il nostro sistema fisico $S$ (avente microstato $x$ con energia $E_s = H(x)$, volume $V$ e $N$ particelle fissati) a contatto diatermico con un enorme serbatoio termico (o \textit{reservoir}) $R$.
 
 Il sistema complessivo (Universo) $U = S \cup R$ è un sistema \textbf{totalmente isolato}, descritto quindi dall'\textbf{Insieme Microcanonico} con energia totale rigidamente conservata:
@@ -28,6 +32,7 @@ E_{\text{tot}} = E_s + E_R = \text{costante} \implies E_R = E_{\text{tot}} - E_s
 Poiché il serbatoio è macroscopico rispetto al sottosistema ($E_s \ll E_{\text{tot}}$), il serbatoio può scambiare qualunque quantità di calore con $S$ senza che la sua temperatura subisca variazioni misurabili.
 
 \subsubsection*{Derivazione analitica della probabilità di microstato}
+
 Nel microcanonico dell'Universo vale il postulato di \textbf{equiprobabilità a priori}: tutti i microstati accessibili dell'Universo con energia totale $E_{\text{tot}}$ sono equiprobabili.
 
 Se fissiamo il sistema $S$ in uno specifico microstato $s$ con energia $E_s$, l'Universo ha a disposizione tanti microstati quanti sono i microstati accessibili al solo serbatoio $R$ con la restante energia $E_R = E_{\text{tot}} - E_s$:
@@ -60,7 +65,9 @@ Il primo fattore $\exp(S_R(E_{\text{tot}})/k_B)$ è una costante indipendente da
 \[
 P(s) \propto e^{-\beta E_s}
 \]
+
 \subsubsection*{La Funzione di Partizione Canonica $Z_N$}
+
 Imponendo la condizione di normalizzazione della probabilità $\sum_s P(s) = 1$:
 
 \[
@@ -79,7 +86,9 @@ dove la costante di normalizzazione è la \textbf{Funzione di Partizione Canonic
   \]
   \item dove abbiamo inserito i corretti fattori di conteggio quantistico indivisibile ($h^{3N}$) e di indistinguibilità per particelle identiche ($N!$).
 \end{itemize}
+
 \subsection{Connessione Termodinamica: L'Energia Libera di Helmholtz $F$}
+
 Nel Canonico, la grandezza microscopica che fluttua è l'energia. L'\textbf{energia interna macroscopica} $U$ è data dalla media d'insieme dell'Hamiltoniana:
 
 \[
@@ -116,8 +125,11 @@ P = -\left( \frac{\partial F}{\partial V} \right)_{T, N} = k_B T \left( \frac{\p
 \[
 \mu = \left( \frac{\partial F}{\partial N} \right)_{T, V} = -k_B T \left( \frac{\partial \ln Z_N}{\partial N} \right)_{T, V}
 \]
+
 \subsection{L'Insieme Gran Canonico: Il Fattore di Gibbs $z^N e^{-\beta E}$}
+
 \subsubsection*{Modello del Bagno Termico e di Particelle}
+
 Consideriamo ora un sistema $S$ che può scambiare con un serbatoio gigante $R$ sia \textbf{energia} che \textbf{particelle} (attraverso una parete permeabile e diatermica).
 
 L'Universo isolato $U = S \cup R$ ha vincoli microcanonici globali rigidi:
@@ -131,6 +143,7 @@ N_{\text{tot}} = N_s + N_R = \text{costante} \implies N_R = N_{\text{tot}} - N_s
 con la condizione che il serbatoio sia dominante: $E_s \ll E_{\text{tot}}$ e $N_s \ll N_{\text{tot}}$.
 
 \subsubsection*{Derivazione analitica}
+
 La probabilità di trovare il sistema $S$ in un microstato $s$ caratterizzato da $N_s$ particelle ed energia $E_s$ è proporzionale al numero di microstati del serbatoio:
 
 \[
@@ -176,7 +189,9 @@ il peso statistico assume la forma compatta:
 \[
 P(s, N) \propto z^N e^{-\beta E_s}
 \]
+
 \subsubsection*{La Gran Funzione di Partizione $\mathcal{Z}$}
+
 Normalizzando la distribuzione sommando su tutti i possibili numeri di particelle $N = 0, 1, 2, \dots, \infty$ e su tutti i microstati $s$ a $N$ fissato:
 
 \[
@@ -190,16 +205,21 @@ dove $\mathcal{Z}$ è la \textbf{Gran Funzione di Partizione}:
 \begin{itemize}
   \item \textbf{Significato matematico:} La gran funzione di partizione non è altro che la \textbf{trasformata discreta di Laplace} (o funzione generatrice nei termini della fugacità $z$) delle funzioni di partizione canoniche $Z_N$!
 \end{itemize}
+
 \subsection{Il Gran Potenziale Termodinamico: Dimostrazione di $\Omega = -PV$}
+
 Questo è uno dei passaggi più gettonati e amati dai docenti durante gli esami: \textbf{dimostrare formalmente perché il potenziale gran canonico coincide rigorosamente con $-PV$}.
 
 \subsubsection*{Passo 1: Definizione microscopica del Gran Potenziale $\Omega$}
+
 In analogia con il canonico (dove $F = -k_B T \ln Z_N$), definiamo il potenziale termodinamico associato a $\mathcal{Z}$ (chiamato talvolta \textit{q-potenziale di Kramers} o semplicemente \textbf{Gran Potenziale} $\Omega$ o $\Phi_G$):
 
 \[
 \Omega(\mu, V, T) \equiv -k_B T \ln \mathcal{Z}(\mu, V, T)
 \]
+
 \subsubsection*{Passo 2: Derivazione termodinamica via Trasformata di Legendre}
+
 Partiamo dall'energia libera di Helmholtz $F(T, V, N)$, le cui variabili naturali sono $T$, $V$ e $N$. Il suo differenziale è:
 
 \[
@@ -227,7 +247,9 @@ Questo differenziale conferma che le variabili naturali del gran potenziale sono
 \[
 S = -\left( \frac{\partial \Omega}{\partial T} \right)_{V, \mu}, \quad P = -\left( \frac{\partial \Omega}{\partial V} \right)_{T, \mu}, \quad N = -\left( \frac{\partial \Omega}{\partial \mu} \right)_{T, V}
 \]
+
 \subsubsection*{Passo 3: La Relazione di Eulero e la conclusione $\Omega = -PV$}
+
 Ora entra in gioco una proprietà fondamentale della termodinamica: l'\textbf{estensività}.
 
 L'energia interna $U(S, V, N)$ è una funzione omogenea di grado 1 rispetto a tutte le sue variabili estensive: se raddoppiamo le dimensioni del sistema ($S \to \lambda S$, $V \to \lambda V$, $N \to \lambda N$), anche l'energia raddoppia:
@@ -268,6 +290,7 @@ Uguagliando le due espressioni, otteniamo la celebre identità:
 Nel Gran Canonico non c'è bisogno di fare derivate per trovare la pressione! Calcolare il logaritmo della Gran Funzione di Partizione ci fornisce \textbf{immediatamente l'equazione di stato termodinamica del sistema}!
 
 \subsection{Ricettario Operativo per il Calcolo Gran Canonico}
+
 Quando all'esame scritto ti viene chiesto di risolvere un problema nel Gran Canonico (come per il gas ideale classico, i fermioni o i bosoni), lo schema risolutivo è sempre lo stesso:
 
 \begin{enumerate}
@@ -283,7 +306,9 @@ Quando all'esame scritto ti viene chiesto di risolvere un problema nel Gran Cano
   \item \textbf{Inverti la relazione per eliminare la fugacità $z$:}
   \item Esprimi $z$ in funzione della densità volumetrica $n = \langle N \rangle / V$ e sostituiscila nell'espressione di $P$: ottieni direttamente l'\textbf{Equazione di Stato} $P = P(n, T)$!
 \end{enumerate}
+
 \subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+
 \begin{enumerate}
   \item \textbf{Bagno termico (Canonico):} Sviluppo di $S_R(E_{\text{tot}} - E)$ attorno a $E_{\text{tot}}$ $\implies P(E) \propto e^{-\beta E}$ con $\beta = 1/k_B T$.
   \item \textbf{Funzione di Partizione Canonica:} $Z_N = \sum e^{-\beta E_s}$; potenziale di Helmholtz $F = -k_B T \ln Z_N$.

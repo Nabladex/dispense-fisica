@@ -1,5 +1,7 @@
 \section{Unità 1.2 — Il Paradosso dell'Irreversibilità e il Coarse-Graining di Gibbs}
+
 \subsection{L'Enigma dell'Irreversibilità (Il Paradosso di Loschmidt)}
+
 Nel blocco precedente abbiamo derivato il \textbf{Teorema di Liouville}: il campo di velocità nello spazio delle fasi è solenoidale (a divergenza nulla) e, lungo le traiettorie hamiltoniane, la densità di probabilità si conserva nel tempo:
 
 \[
@@ -19,6 +21,7 @@ Da questo fatto nasce una contraddizione all'apparenza insormontabile, storicame
 Come può nascere l'irreversibilità macroscopica da una dinamica microscopica strettamente reversibile? Per rispondere, dobbiamo innanzitutto calcolare come si comporta l'entropia statistica definita da Gibbs.
 
 \subsection{L'Entropia di Gibbs "a Grana Fine" (Fine-Grained Entropy)}
+
 Gibbs propose di definire l'entropia statistica di un ensemble fuori dall'equilibrio a partire dalla densità di fase esatta $\rho(q, p; t)$:
 
 \[
@@ -27,6 +30,7 @@ S_{\text{fine}}(t) \equiv -k_B \int_\Gamma \rho(q, p; t) \ln \rho(q, p; t) \, d\
 dove $d\Gamma = d^{3N}q \, d^{3N}p$. Questa quantità prende il nome di \textbf{entropia a grana fine} (\textit{fine-grained entropy}), perché è costruita utilizzando la distribuzione esatta $\rho$, calcolata con risoluzione spaziale e temporale infinita.
 
 \subsubsection*{Teorema: Conservazione temporale dell'entropia a grana fine}
+
 Calcoliamo esplicitamente la derivata temporale di $S_{\text{fine}}(t)$ sfruttando l'equazione di Liouville:
 
 \[
@@ -77,12 +81,15 @@ Poiché la densità di probabilità fisica $\rho$ e la sua energia si annullano 
 \[
 \frac{dS_{\text{fine}}}{dt} \equiv 0 \implies S_{\text{fine}}(t) = S_{\text{fine}}(0) = \text{costante}
 \]
+
 \subsubsection*{Il paradosso si aggrava:}
+
 Questo risultato dimostra in modo inequivocabile che \textbf{l'entropia di Gibbs esatta non aumenta mai nel tempo}, nemmeno se facciamo espandere liberamente un gas o mescoliamo due fluidi a temperature diverse!
 
 L'entropia a grana fine non può quindi coincidere con l'entropia termodinamica di Clausius.
 
 \subsection{L'Intuizione Fisica di Gibbs: La Goccia d'Inchiostro e il "Mixing"}
+
 Per svelare dove risiede la soluzione, Gibbs propose una celebre analogia idrodinamica:
 
 \textit{Immagina di versare una goccia di inchiostro nero insolubile all'interno di un becher pieno d'acqua e di iniziare a mescolare con una bacchetta.}
@@ -94,6 +101,7 @@ Per svelare dove risiede la soluzione, Gibbs propose una celebre analogia idrodi
 Nello spazio delle fasi accade la stessa cosa: la densità esatta $\rho(q, p; t)$ non si allarga occupando un volume maggiore (perché violerebbe Liouville), ma si deforma sviluppando una struttura a ragnatela con ramificazioni sottilissime che invadono l'intera regione energeticamente accessibile dello spazio delle fasi.
 
 \subsection{La Risoluzione Matematica: Il Coarse-Graining}
+
 Poiché la fisica sperimentale e la termodinamica trattano unicamente quantità macroscopiche accessibili a strumenti con \textbf{risoluzione finita} (e la meccanica quantistica fissa una scala naturale minima indivisibile attraverso la costante di Planck $\Delta \omega \sim h^{3N}$), lo spazio delle fasi non può essere descritto con precisione infinita.
 
 Dividiamo lo spazio delle fasi $\Gamma$ in una partizione di cellette contigue $\{\omega_i\}$, ciascuna di volume finito:
@@ -116,7 +124,9 @@ Definiamo ora l'\textbf{Entropia a Grana Grossa (Coarse-Grained Entropy)} di Gib
 \[
 \bar{S}(t) \equiv -k_B \int_\Gamma \bar{\rho}(q, p; t) \ln \bar{\rho}(q, p; t) \, d\Gamma = -k_B \sum_i \bar{\rho}_i(t) \ln \bar{\rho}_i(t) \, \Delta \omega_i
 \]
+
 \subsection{Dimostrazione Rigorosa: $\bar{S}(t) \ge S_{\text{fine}}(t)$}
+
 Vogliamo ora dimostrare che l'entropia a grana grossa è sempre maggiore o uguale all'entropia esatta a grana fine.
 
 Consideriamo la differenza tra le due entropie:
@@ -184,6 +194,7 @@ Poiché l'integrando è strettamente positivo o nullo in ogni punto dello spazio
 L'uguaglianza si verifica se e solo se $\rho(q, p; t) = \bar{\rho}(q, p; t)$ ovunque, cioè se la densità microscopica è già perfettamente uniforme all'interno di ciascuna celletta.
 
 \subsection{Come Nasce la Freccia del Tempo Macroscopica: $\bar{S}(t) \ge \bar{S}(0)$}
+
 Ora abbiamo tutti gli elementi per comprendere come nasce l'irreversibilità termodinamica:
 
 \begin{enumerate}
@@ -206,6 +217,7 @@ Ora abbiamo tutti gli elementi per comprendere come nasce l'irreversibilità ter
 L'\textbf{entropia termodinamica è l'entropia a grana grossa $\bar{S}$}: il suo aumento nel tempo non deriva da una violazione delle leggi della meccanica classica, ma dal passaggio irreversibile di informazione dai grandi gradi di libertà macroscopici (accessibili alla misura) a correlazioni microscopiche a cortissima scala, completamente inaccessibili a qualunque osservatore termodinamico.
 
 \subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+
 \begin{enumerate}
   \item \textbf{Paradosso di Loschmidt:} La contraddizione tra reversibilità microscopica delle leggi di moto (Hamilton) e la freccia del tempo termodinamica (crescita dell'entropia).
   \item \textbf{Invarianza dell'entropia a grana fine:} Per un'evoluzione retta dall'equazione di Liouville, l'entropia di Gibbs esatta $S_{\text{fine}} = -k_B \int \rho \ln \rho \, d\Gamma$ soddisfa rigorosamente $\frac{dS_{\text{fine}}}{dt} = 0$.

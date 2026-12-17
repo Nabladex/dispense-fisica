@@ -1,7 +1,9 @@
 \section{Unità 6.4 — Applicazione Esatta d'Esame: Decimazione nel Modello di Ising 1D}
+
 \textit{(Fonti: Pathria pag. 543–546, Tuckerman pag. 643–648, dispense STATISTICAL MECHANICS lecture notes.pdf pag. 109–111, 116–118)}
 
 \subsection{Intuizione Fisica: Che Cos'è la "Decimazione"?}
+
 Nelle unità precedenti abbiamo introdotto il Gruppo di Rinormalizzazione (RG) in modo formale. Ora vediamo \textbf{la sua applicazione analitica più celebre, esatta e richiesta agli esami}: la \textbf{decimazione} (\textit{decimation}) della catena di Ising unidimensionale.
 
 Il termine storico "decimazione" richiama l'antica usanza militare romana di eliminare un soldato ogni dieci; in meccanica statistica indica una procedura di \textbf{coarse-graining spaziale esatto}:
@@ -15,6 +17,7 @@ Il termine storico "decimazione" richiama l'antica usanza militare romana di eli
 Questa procedura permette di calcolare la trasformazione di rinormalizzazione $K' = \mathcal{R}(K)$ \textbf{senza alcuna approssimazione}.
 
 \subsection{Derivazione Passo per Passo della Relazione di Ricorrenza}
+
 Consideriamo una catena di $N$ spin (con $N$ pari) a campo magnetico esterno nullo ($h = 0$), con condizioni periodiche al contorno $\sigma_{N+1} \equiv \sigma_1$. L'Hamiltoniana adimensionale è:
 
 \[
@@ -25,7 +28,9 @@ La funzione di partizione canonica è:
 \[
 Z_N(K) = \sum_{\sigma_1 = \pm 1} \sum_{\sigma_2 = \pm 1} \dots \sum_{\sigma_N = \pm 1} \prod_{i=1}^N e^{K \sigma_i \sigma_{i+1}}
 \]
+
 \subsubsection*{Passo 1: Isolare gli spin di posto pari}
+
 Raggruppiamo i termini della catena a coppie di legami adiacenti che condividono uno spin pari:
 
 \[
@@ -41,7 +46,9 @@ La funzione di partizione diventa una somma sui soli $N' = N/2$ spin dispari sup
 \[
 Z_N(K) = \sum_{\{\sigma_{\text{dispari}}\}} \prod_{j=1}^{N/2} 2 \cosh\big[K(\sigma_{2j-1} + \sigma_{2j+1}) \big]
 \]
+
 \subsubsection*{Passo 2: Imporre l'invarianza di forma dell'Hamiltoniana}
+
 Vogliamo che il contributo di ogni blocco decimato si riscriva esattamente come un nuovo legame di Ising tra i due spin dispari adiacenti $\sigma'_j \equiv \sigma_{2j-1}$ e $\sigma'_{j+1} \equiv \sigma_{2j+1}$, a meno di una costante additiva di energia di fondo $K'_0$:
 
 \[
@@ -59,7 +66,9 @@ Poiché le variabili di spin assumono solo i valori $\pm 1$, per la coppia di sp
   2 \cosh(0) = 2 \cdot 1 = e^{K'_0 - K'} \implies 2 = e^{K'_0 - K'} \qquad \text{\textbf{(Equazione 2)}}
   \]
 \end{enumerate}
+
 \subsubsection*{Passo 3: Risoluzione del sistema ed estrazione di $K'$}
+
 Abbiamo un sistema algebrico elementare di due equazioni nelle incognite $K'$ e $K'_0$:
 
 \[
@@ -83,6 +92,7 @@ Dividendo per 2 otteniamo la celebre \textbf{relazione di ricorrenza esatta di r
 \textit{(Nota di completezza: moltiplicando invece le due equazioni membro a membro troviamo la costante di riposizionamento dell'energia libera di fondo: $e^{2K'_0} = 4 \cosh(2K) \implies K'_0 = \ln 2 + \frac{1}{2}\ln\cosh(2K) = \ln 2 + K'$)}.
 
 \subsection{Punti Fissi del Flusso RG}
+
 Un punto fisso $K^*$ soddisfa la condizione di invarianza di scala:
 
 \[
@@ -103,14 +113,15 @@ Prendendo il logaritmo naturale:
 \[
 \ln \cosh(2K) < 2K \implies \mathbf{K' = \frac{1}{2} \ln \cosh(2K) < K}
 \]
+
 \subsubsection*{Conseguenza fondamentale:}
+
 Per \textbf{qualsiasi accoppiamento iniziale finito} ($0 < K < \infty$), la trasformazione di decimazione produce un nuovo accoppiamento $K'$ che è \textbf{strettamente minore di quello di partenza} ($K' < K$)! A ogni iterazione del Gruppo di Rinormalizzazione, la temperatura efficace del sistema aumenta:
 
 \[
 T' = \frac{J}{k_B K'} > T
 \]
 Vediamo ora quali sono gli unici due punti in cui l'uguaglianza può sussistere:
-
 
 \begin{verbatim}
                   FLUSSO DI RINORMALIZZAZIONE (1D ISING)
@@ -121,6 +132,7 @@ Vediamo ora quali sono gli unici due punti in cui l'uguaglianza può sussistere:
      Instabile                                              Attrattore
    (Non Fisico)                                              Stabile
 \end{verbatim}
+
 \begin{enumerate}
   \item \textbf{Punto Fisso ad Alta Temperatura: $K^* = 0$ ($T = \infty$)} Se poniamo $K = 0$:
   \[
@@ -141,10 +153,13 @@ Vediamo ora quali sono gli unici due punti in cui l'uguaglianza può sussistere:
   \]
   \item Se $K = \infty$, allora anche $K' = \infty$: $K^* = \infty$ è un punto fisso. Tuttavia, poiché a ogni passo $K$ perde una quantità finita pari a $\frac{1}{2}\ln 2 \approx 0.347$, basta allontanarsi anche di pochissimo da infinito affinché il flusso scivoli inesorabilmente verso zero. Il punto $K^* = \infty$ è un \textbf{punto fisso instabile}.
 \end{enumerate}
+
 \subsection{Dimostrazione di Irrilevanza a Qualunque Temperatura Finita}
+
 Come si dimostra formalmente che non può esistere alcuna transizione di fase a temperatura finita?
 
 \subsubsection*{A. Linearizzazione attorno al punto fisso ad alta temperatura ($K^* = 0$)}
+
 Mettiamoci vicino al punto fisso $K^* = 0$ (cioè a temperatura molto alta, $K \ll 1$). Sviluppiamo in serie di Taylor il coseno iperbolico:
 
 \[
@@ -168,6 +183,7 @@ Poiché:
 l'accoppiamento ferromagnetico $K$ è rigorosamente un \textbf{OPERATORE IRRILEVANTE attorno a $K^* = 0$}! Qualsiasi interazione microscopica iniziale tra spin viene completamente distrutta e "dimenticata" su scale macroscopiche dalle fluttuazioni termiche.
 
 \subsubsection*{B. Comportamento della Lunghezza di Correlazione $\xi$}
+
 Ricordiamo la legge di trasformazione della lunghezza di correlazione sotto un riscalamento spaziale con fattore $\ell = 2$ (avendo decimato metà degli spin):
 
 \[
@@ -187,6 +203,7 @@ Di conseguenza:
 La lunghezza di correlazione può diventare infinita \textbf{solo al punto fisso instabile $K^* = \infty$, che corrisponde rigorosamente allo zero assoluto ($T = 0$)}.
 
 \subsection{Sintesi per l'esame: formule e passaggi-chiave da ricordare}
+
 \begin{itemize}
   \item \textbf{La decimazione:} Sommare sui soli spin pari $\sigma_{2j} = \pm 1$, lasciando i dispari separati da passo reticolare doppio ($\ell = 2$).
   \item \textbf{Equazioni sui due stati (paralleli / antiparalleli):}

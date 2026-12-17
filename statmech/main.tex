@@ -1,17 +1,42 @@
-\documentclass[11pt,a4paper]{report}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[italian]{babel}
-\usepackage{amsmath,amssymb,amsfonts,mathtools}
-\usepackage{enumitem}
-\usepackage{hyperref}
-
-% Minimal skeleton generated deterministically in Micro-chat 2.
-% Full preamble.tex and titlepage will be integrated in Micro-chat 4.
+\input{preamble.tex}
 
 \begin{document}
+
+\frontmatter
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \vspace*{2.2cm}
+  {\sffamily\small\bfseries\color{smSecondary}\MakeUppercase{Dispense di Fisica Teorica}}\par
+  \vspace{0.5cm}
+  {\color{smPrimary}\rule{\textwidth}{1.6pt}}\par
+  \vspace{1.0cm}
+  {\sffamily\bfseries\fontsize{28}{34}\selectfont\color{smPrimary} Dispense di Statistical Mechanics\par}
+  \vspace{0.45cm}
+  {\sffamily\Large\color{smMuted} Fisica Statistica, Transizioni di Fase e Gruppo di Rinormalizzazione\par}
+  \vspace{0.9cm}
+  {\color{smBorder}\rule{\textwidth}{0.7pt}}\par
+  \vspace{1.4cm}
+  {\normalsize\color{smMuted}
+    \begin{tabular}{@{}l@{\quad}l@{}}
+      \textbf{Modulo 1} & Fondamenti, Ensembles e Matematica Termodinamica \\
+      \textbf{Modulo 2} & Statistiche Quantistiche, Gas Ideali e Degenerazione \\
+      \textbf{Modulo 3} & Sistemi Interagenti Classici e Metodi Approssimati \\
+      \textbf{Modulo 4} & Transizioni di Fase e Teoria di Landau \\
+      \textbf{Modulo 5} & Il Modello di Ising \\
+      \textbf{Modulo 6} & Scaling e Gruppo di Rinormalizzazione (RG) \\
+    \end{tabular}
+  }\par
+  \vfill
+  {\color{smBorder}\rule{\textwidth}{0.5pt}}\par
+  \vspace{0.4cm}
+  {\sffamily\footnotesize\color{smMuted} Raccolta integrale e strutturata delle 29 lezioni \hfill \today}
+\end{titlepage}
+
 \tableofcontents
 \clearpage
+
+\mainmatter
 
 \chapter{Modulo 1: Fondamenti, Ensembles e Matematica Termodinamica}
 \input{lezioni/01_1_1_teorema_di_liouville}

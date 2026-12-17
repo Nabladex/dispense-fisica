@@ -1,7 +1,9 @@
 \section{Unità 5.1 — Modello di Ising 1D e Metodo della Matrice di Trasferimento}
+
 \textit{(Fonti: Pathria pag. 444–451 / 476–479, Huang pag. 341–346, Appunti Lorenzoni p. 25–26, Esercizio 12 del compito scritto)}
 
 \subsection{Intuizione Fisica: Che Cos'è il Metodo della Matrice di Trasferimento?}
+
 Nelle unità precedenti abbiamo visto modelli approssimati (Mayer, campo medio di Van der Waals e Landau). Ora entriamo nel terreno delle \textbf{soluzioni analitiche esatte}.
 
 Nel modello di Ising 1D abbiamo una catena di $N$ spin, ciascuno dei quali può puntare solo in alto ($\sigma_i = +1$) oppure in basso ($\sigma_i = -1$). Il numero totale di configurazioni microscopiche possibili del sistema è:
@@ -22,7 +24,9 @@ L'idea geniale della \textbf{Matrice di Trasferimento} (introdotta da Kramers e 
   \]
   \item dove $\lambda_\pm$ sono semplicemente i due autovalori della matrice $2 \times 2$!
 \end{itemize}
+
 \subsection{L'Hamiltoniana e le Condizioni Periodiche al Contorno}
+
 Consideriamo una catena lineare di $N$ spin $\sigma_i \in \{+1, -1\}$ ($i = 1, \dots, N$) immersa in un campo magnetico esterno uniforme $h$:
 
 \[
@@ -55,7 +59,9 @@ dove $\beta = \frac{1}{k_B T}$. Poiché l'esponenziale di una somma è il prodot
 \[
 Z_N(h, T) = \sum_{\sigma_1 = \pm 1} \dots \sum_{\sigma_N = \pm 1} \prod_{i=1}^N \exp\left\{ \beta J \sigma_i \sigma_{i+1} + \frac{\beta h}{2} (\sigma_i + \sigma_{i+1}) \right\}
 \]
+
 \subsection{Costruzione della Matrice di Trasferimento $2 \times 2$}
+
 Definiamo il fattore di Boltzmann relativo al singolo legame tra il sito $i$ e il sito $i+1$ come l'elemento di matrice di un operatore $P$:
 
 \[
@@ -90,6 +96,7 @@ P = \begin{pmatrix} \langle + | P | + \rangle & \langle + | P | - \rangle \\ \la
 \textit{(Osserva che $P$ è una matrice reale, simmetrica ed a elementi strettamente positivi)}.
 
 \subsection{La Funzione di Partizione come Traccia}
+
 Sostituiamo la definizione della matrice $P$ nell'espressione di $Z_N$:
 
 \[
@@ -118,6 +125,7 @@ Z_N(h, T) = \text{Tr}\big( P^N \big)
 Questo è il cuore del metodo: \textbf{il calcolo della funzione di partizione di $N$ particelle interagenti si riduce a calcolare le potenze di una matrice $2 \times 2$}!
 
 \subsection{Calcolo Esplicito degli Autovalori $\lambda_\pm$}
+
 Poiché la traccia di un operatore è invariante per trasformazioni unitarie di similitudine (cioè non dipende dalla base scelta), se diagonalizziamo la matrice simmetrica $P$ tramite una matrice ortogonale $U$ ($P = U \operatorname{diag}(\lambda_+, \lambda_-) U^T$), avremo:
 
 \[
@@ -180,7 +188,9 @@ oppure, estraendo un fattore globale $e^{\beta J}$ dalla radice:
 \[
 \lambda_+ > \lambda_- > 0
 \]
+
 \subsection{La Funzione di Partizione e il Limite Termodinamico ($N \to \infty$)}
+
 La funzione di partizione esatta a numero $N$ finito di spin è data da:
 
 \[
@@ -206,7 +216,9 @@ Sostituendo l'espressione di $\lambda_+$:
 \[
 f(h, T) = -J - k_B T \ln \left[\cosh(\beta h) + \sqrt{\sinh^2(\beta h) + e^{-4\beta J}} \right]
 \]
+
 \subsection{Il Caso a Campo Nullo ($h = 0$): Esercizio 12 del Compito Scritto}
+
 Nel compito d'esame (20200122\_112952.jpg, Esercizio 12/15) compare il seguente problema:
 
 \textit{"Consider a 1-dimensional Ising model: $H[\{\sigma_i\}] = -\sum_{i=1}^N J \sigma_i \sigma_{i+1}$, where $\sigma_i = \pm 1$. Assume periodic boundary conditions, i.e. $\sigma_{N+1} \equiv \sigma_1$. 1. Write down explicitly the partition function of the system."}
@@ -246,7 +258,9 @@ Nel limite termodinamico $N \to \infty$:
 \[
 Z_N(T) \approx \lambda_+^N = \big[2 \cosh(\beta J) \big]^N
 \]
+
 \subsection{Sintesi per l'esame: formule da ricordare a memoria}
+
 \begin{enumerate}
   \item \textbf{Hamiltoniana 1D simmetrizzata:}
   \[

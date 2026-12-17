@@ -1,5 +1,7 @@
 \section{Unità 2.3 — Distribuzioni di Fermi-Dirac e Bose-Einstein nel Gran Canonico}
+
 \subsection{Intuizione Fisica: Perché il Gran Canonico Rende Banale il Calcolo?}
+
 Consideriamo un gas ideale quantistico: particelle identiche (bosoni o fermioni) non interagenti tra loro, soggette unicamente all'eventuale confinamento in un volume $V$.
 
 Lo stato a singola particella sia etichettato dall'indice $\alpha$ (ad esempio l'impulso $\mathbf{k}$ e la proiezione dello spin $\sigma$), con autovalore energetico $\epsilon_\alpha$.
@@ -17,7 +19,9 @@ E(\{n_\alpha\}) = \sum_\alpha n_\alpha \epsilon_\alpha, \qquad N(\{n_\alpha\}) =
   \item Questo vincolo lega tra loro i numeri di occupazione di tutti i livelli (se un livello si popola di più, gli altri devono per forza spopolarsi): la somma su $\{n_\alpha\}$ non è fattorizzabile ed è combinatoriamente complicatissima.
   \item \textbf{La potenza dell'Insieme Gran Canonico:} Rilassando il vincolo di particelle fisse e introducendo il potenziale chimico $\mu$ (o la fugacità $z = e^{\beta \mu}$), il numero totale $N$ è libero di variare da $0$ a $\infty$. Come conseguenza diretta, \textbf{ciascun livello a singola particella $\alpha$ diventa termodinamicamente indipendente da tutti gli altri}: possiamo considerare ogni singolo livello energetico $\alpha$ come un sottosistema a sé stante che scambia particelle ed energia direttamente con il bagno!
 \end{itemize}
+
 \subsection{Fattorizzazione della Gran Funzione di Partizione $\mathcal{Z}$}
+
 La Gran Funzione di Partizione è definita come:
 
 \[
@@ -51,6 +55,7 @@ in modo tale che l'intera Gran Funzione di Partizione sia semplicemente il prodo
 Ora dobbiamo soltanto eseguire la somma sui valori ammessi di $n_\alpha$, che dipendono dalla natura statistica delle particelle.
 
 \subsection{Caso Fermionico: Statistica di Fermi-Dirac}
+
 Per i fermioni, il principio di esclusione di Pauli impone che un livello possa contenere solo $0$ oppure $1$ particella:
 
 \[
@@ -71,7 +76,9 @@ e il suo logaritmo è:
 \[
 \ln \mathcal{Z}_{\text{Fermi}} = \sum_{\alpha} \ln \Big[1 + e^{-\beta (\epsilon_\alpha - \mu)} \Big]
 \]
+
 \subsection{Caso Bosonico: Statistica di Bose-Einstein}
+
 Per i bosoni, non esiste alcun limite al numero di particelle che possono occupare lo stesso livello quantistico $\alpha$:
 
 \[
@@ -87,7 +94,9 @@ Poniamo per brevità $x_\alpha \equiv e^{-\beta (\epsilon_\alpha - \mu)}$. La se
 \[
 x_\alpha < 1 \iff e^{-\beta (\epsilon_\alpha - \mu)} < 1 \iff -\beta (\epsilon_\alpha - \mu) < 0 \iff \epsilon_\alpha - \mu > 0
 \]
+
 \subsubsection*{Condizione Fondamentale sul Potenziale Chimico dei Bosoni:}
+
 Affinché la serie converga per \textbf{tutti} i livelli energetici $\alpha$, compreso lo stato fondamentale a energia minima $\epsilon_0$:
 
 \[
@@ -115,10 +124,13 @@ e il suo logaritmo è:
 \[
 \ln \mathcal{Z}_{\text{Bose}} = -\sum_{\alpha} \ln \Big[1 - e^{-\beta (\epsilon_\alpha - \mu)} \Big]
 \]
+
 \subsection{Calcolo del Numero Medio di Occupazione $\langle n_\alpha \rangle$}
+
 Calcoliamo ora l'occupazione media termodinamica del singolo livello $\alpha$.
 
 \subsubsection*{Metodo 1: Dalla probabilità del singolo livello}
+
 La probabilità che il livello $\alpha$ contenga esattamente $n_\alpha$ particelle è:
 
 \[
@@ -139,7 +151,9 @@ Dunque:
 \[
 \langle n_\alpha \rangle = -\frac{1}{\beta} \frac{1}{\mathcal{Z}_{\alpha}} \frac{\partial \mathcal{Z}_{\alpha}}{\partial \epsilon_\alpha} = -\frac{1}{\beta} \frac{\partial \ln \mathcal{Z}_{\alpha}}{\partial \epsilon_{\alpha}} = \frac{1}{\beta} \frac{\partial \ln \mathcal{Z}}{\partial \mu_\alpha}
 \]
+
 \subsubsection*{Calcolo esplicito per Fermioni:}
+
 \[
 \ln \mathcal{Z}_{\alpha}^{(F)} = \ln \Big( 1 + e^{-\beta (\epsilon_{\alpha} - \mu)} \Big)
 \]
@@ -162,7 +176,9 @@ Questa è la celebre \textbf{Distribuzione di Fermi-Dirac}.
   \]
   \item in perfetto accordo con il principio di esclusione di Pauli.
 \end{itemize}
+
 \subsubsection*{Calcolo esplicito per Bosoni:}
+
 \[
 \ln \mathcal{Z}_{\alpha}^{(B)} = -\ln \Big( 1 - e^{-\beta (\epsilon_{\alpha} - \mu)} \Big)
 \]
@@ -181,7 +197,9 @@ Questa è la celebre \textbf{Distribuzione di Bose-Einstein}.
 \begin{itemize}
   \item Quando $\epsilon_\alpha \to \mu$, il denominatore si annulla e $\langle n_\alpha \rangle \to \infty$: un singolo livello può ospitare un numero macroscopicamente infinito di bosoni.
 \end{itemize}
+
 \subsection{Formula Unificata ed Equazione di Stato}
+
 Possiamo compendiare entrambe le statistiche quantistiche in un'unica espressione compatta (usando il parametro $a = +1$ per Fermi e $a = -1$ per Bose):
 
 \[
@@ -197,7 +215,9 @@ e il numero totale medio di particelle è:
 \[
 \langle N \rangle = \sum_\alpha \langle n_\alpha \rangle = \sum_\alpha \frac{1}{e^{\beta(\epsilon_\alpha - \mu)} + a}
 \]
+
 \subsection{Il Limite Classico: Maxwell-Boltzmann}
+
 Cosa succede quando la temperatura è elevata ($T \to \infty \implies \beta \to 0$) oppure la densità è molto bassa?
 
 In questo regime (detto \textbf{limite non degenere}), il numero di stati quantistici accessibili è enormemente maggiore del numero di particelle. Di conseguenza, la probabilità che due particelle tentino di occupare lo stesso identico livello quantistico è trascurabile: la differenza tra la simmetria bosonica e l'antisimmetria fermionica svanisce.
@@ -215,6 +235,7 @@ Al denominatore delle distribuzioni quantistiche, il termine $\pm 1$ diventa del
 Riotteniamo esattamente la classica \textbf{Distribuzione di Maxwell-Boltzmann}!
 
 \subsection{Sintesi per l'esame: concetti-chiave da ricordare}
+
 \begin{enumerate}
   \item \textbf{Indipendenza dei livelli:} Nel Gran Canonico la mancanza del vincolo $\sum n_\alpha = N$ permette di fattorizzare la partizione globale nel prodotto delle partizioni dei singoli livelli: $\mathcal{Z} = \prod_\alpha \mathcal{Z}_\alpha$.
   \item \textbf{Fermioni ($n_\alpha \in \{0, 1\}$):} $\mathcal{Z}_\alpha = 1 + e^{-\beta(\epsilon_\alpha - \mu)}$, da cui $\langle n_\alpha \rangle = \frac{1}{e^{\beta(\epsilon_\alpha - \mu)} + 1} \le 1$.
