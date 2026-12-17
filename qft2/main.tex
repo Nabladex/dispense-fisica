@@ -1,9 +1,42 @@
-\input{preamble_legacy.tex}
+\input{preamble.tex}
 
 \begin{document}
-\maketitle
+
+\frontmatter
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \vspace*{2.2cm}
+  {\sffamily\small\bfseries\color{qftSecondary}\MakeUppercase{Dispense di Fisica Teorica}}\par
+  \vspace{0.5cm}
+  {\color{qftPrimary}\rule{\textwidth}{1.6pt}}\par
+  \vspace{1.0cm}
+  {\sffamily\bfseries\fontsize{30}{36}\selectfont\color{qftPrimary} Quantum Field Theory II\par}
+  \vspace{0.45cm}
+  {\sffamily\Large\color{qftMuted} Dispense di Fisica Teorica\par}
+  \vspace{0.9cm}
+  {\color{qftBorder}\rule{\textwidth}{0.7pt}}\par
+  \vspace{1.4cm}
+  {\normalsize\color{qftMuted}
+    \begin{tabular}{@{}l@{\quad}l@{}}
+      \textbf{Modulo 1} & Ripasso dei Campi Liberi \\
+      \textbf{Modulo 2} & Calcoli Tree-Level in QED \\
+      \textbf{Modulo 3} & Rinormalizzazione, Regolarizzazione e Gruppo di Rinormalizzazione in QED \\
+      \textbf{Modulo 4} & Path Integrals e Campi Fermionici \\
+      \textbf{Modulo 5} & Cromodinamica Quantistica (QCD) \\
+      \textbf{Modulo 6} & Simmetrie Continue, Rottura Spontanea di Simmetria e Meccanismo di Higgs \\
+    \end{tabular}
+  }\par
+  \vfill
+  {\color{qftBorder}\rule{\textwidth}{0.5pt}}\par
+  \vspace{0.4cm}
+  {\sffamily\footnotesize\color{qftMuted} Raccolta integrale e strutturata delle 76 lezioni \hfill \today}
+\end{titlepage}
+
 \tableofcontents
-\newpage
+\clearpage
+
+\mainmatter
 
 \chapter{Modulo 1: Ripasso dei Campi Liberi}
 \input{lezioni/01_1_1_campi_quantistici}

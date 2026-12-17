@@ -108,7 +108,6 @@ Capitoli rilevati in `QFT2_Lezioni_Compilabile.tex` (6):
 | 6.10.1 | 6.10.1 Modello Georgi-Glashow | Google Doc (exported md) | 1291 | 6.10.1 Modello Georgi-Glashow | 1320 | +2.25% | SCOSTAMENTO > 2% |
 | 6.11 | 6.11 Bosoni ed Higgs | Google Doc (exported md) | 1550 | 6.11 Bosoni ed Higgs | 1595 | +2.90% | SCOSTAMENTO > 2% |
 | 6.11.1 | 6.11.1 Simmetria Elettrodebole | Google Doc (exported md) | 1584 | 6.11.1 Simmetria Elettrodebole | 1639 | +3.47% | SCOSTAMENTO > 2% |
-
 ## Analisi delle 8 Lezioni con Scostamento Positivo (> 2%)
 
 L'ispezione via script delle 8 sezioni segnalate (`1.4`, `1.5.1`, `4.5`, `4.5.1`, `6.10`, `6.10.1`, `6.11`, `6.11.1`) conferma **0 blocchi duplicati**, **0 intestazioni extra** e **nessun contenuto estraneo**: tutto il testo presente è unico e genuino.
@@ -245,3 +244,20 @@ Nessuna riga ambigua rilevata.
 | 25 | `41_5_2_teoria_della_qcd.tex` | L204–L246 | `======================================================================================== / YANG-MILLS, TENSORE F^a_μν...` |
 | 26 | `47_5_5_identita_di_ward_in_qcd.tex` | L137–L183 | `======================================================================================== / IDENTITÀ DI WARD IN QCD: P...` |
 | 27 | `49_5_6_simmetria_brst.tex` | L151–L199 | `======================================================================================== / SIMMETRIA BRST E COOMOLOGI...` |
+
+## Preambolo Editoriale e Formattazione Strutturale (`qft2/preamble.tex`, `qft2/scripts/format_layout.py`)
+
+- **Preambolo editoriale**: creato `qft2/preamble.tex` (`\documentclass[11pt,a4paper,openany,oneside]{book}` con Palatino `mathpazo`, `helvet`, `courier`, `microtype`, `geometry`, `babel` italiano, `amsmath`/`amssymb`/`mathtools`/`bm`/`mathrsfs`/`slashed`, `booktabs`/`longtable`/`tabularx`/`enumitem`, `fancyhdr`, `titlesec`, `hyperref`, palette sobria blu ardesia/ottanio/grigio, ambienti `tcolorbox` breakable `definizione`/`teorema`/`osservazione`/`esempio`, stilizzazione `fvextra` + `tcolorbox` per i 27 blocchi `verbatim` con `breaklines=true`, e tutte le mappature `\DeclareUnicodeCharacter` ereditate da `preamble_legacy.tex`).
+- **Aggiornamento `qft2/main.tex`**: sostituito `preamble_legacy.tex` con `preamble.tex`, aggiunti `\frontmatter`, frontespizio editoriale pulito, `\tableofcontents` cliccabile e `\mainmatter`, mantenendo invariati tutti i 76 `\input{lezioni/...}` nell'ordine originale.
+- **Formattazione strutturale idempotente (`python3 qft2/scripts/format_layout.py`)**:
+  - **File analizzati**: 76
+  - **File modificati (1ª esecuzione)**: 70 (2ª esecuzione: **0**, confermata idempotenza 100%)
+  - `inline_verbatim_detached`: 27 (tutti i 27 blocchi `verbatim` separati su riga dedicata con righe vuote prima/dopo, interno intatto)
+  - `heading_spacing_fixed`: 76
+  - `blank_lines_collapsed`: 7
+  - `tcolorbox_wrapped`: 0 (nessun paragrafo presentava intestazione esplicita e univoca `\textbf{Teorema/Definizione/Osservazione/Esempio...}`)
+  - `long_paragraphs_split`: 10 (interruzioni di paragrafo inserite esclusivamente su confini di frase sicuri fuori da matematica e parentesi)
+  - `content_integrity_failures`: 0 (identità carattere-per-carattere al netto degli spazi)
+- **Smoke-test `pdflatex` in `/tmp/test_qft2/`** (`04_1_4_fermioni_e_spinori.tex` + `13_3_1_teorema_di_lehmann.tex` + 4 ambienti `tcolorbox`): **0 errori** su 2 passate (`smoke.pdf`, 14 pagine).
+- **Verifica audit offline post-formattazione (`python3 qft2/scripts/audit_sources.py --offline`)**:
+  - `total_lez_words`: **131,491 / 131,491** (`total_delta_net_pct`: **0.0%**; `lezioni_vs_drive`: **-0.81%**, 0 perdita di parole).
