@@ -8,8 +8,10 @@ $e^-(p_1) + e^+(p_2) \longrightarrow e^-(p_3) + e^+(p_4)$ 2
 
 A differenza dello scattering elettrone-elettrone ($e^- e^- \to e^- e^-$) o dello scattering $e^+ e^- \to \mu^+ \mu^-$, in Bhabha scattering abbiamo contemporaneamente \textbf{due canali fisici distinti} a livello albero (tree-level) 2, 3:
 
-1.  \textbf{Canale $s$ (Annichilazione)}: l'elettrone iniziale e il positrone iniziale si annichilano creando un singolo fotone virtuale time-like, che successivamente decade creando una nuova coppia elettrone-positrone 3.
-2.  \textbf{Canale $t$ (Diffusione o Scattering)}: l'elettrone e il positrone si scambiano un fotone virtuale space-like senza distruggersi, deflettendosi a vicenda 3.
+\begin{enumerate}
+  \item \textbf{Canale $s$ (Annichilazione)}: l'elettrone iniziale e il positrone iniziale si annichilano creando un singolo fotone virtuale time-like, che successivamente decade creando una nuova coppia elettrone-positrone 3.
+  \item \textbf{Canale $t$ (Diffusione o Scattering)}: l'elettrone e il positrone si scambiano un fotone virtuale space-like senza distruggersi, deflettendosi a vicenda 3.
+\end{enumerate}
 
 Poiché lo stato finale è assolutamente identico nei due casi, la meccanica quantistica ci impone di \textbf{sommare le due ampiezze prima di elevare al quadrato} 4, 5:
 
@@ -27,11 +29,11 @@ Definiamo le \textbf{tre variabili invarianti di Mandelstam} 2:
 
 \begin{itemize}
   \item \textbf{Canale $s$ (Energia nel centro di massa al quadrato)} 1, 2:
-  \item $s \equiv (p_1 + p_2)^2 = (p_3 + p_4)^2 = 2 p_1 \cdot p_2 = 2 p_3 \cdot p_4$
+  $$s \equiv (p_1 + p_2)^2 = (p_3 + p_4)^2 = 2 p_1 \cdot p_2 = 2 p_3 \cdot p_4$$
   \item \textbf{Canale $t$ (Momento trasferito al quadrato)} 2:
-  \item $t \equiv (p_1 - p_3)^2 = (p_2 - p_4)^2 = -2 p_1 \cdot p_3 = -2 p_2 \cdot p_4$
+  $$t \equiv (p_1 - p_3)^2 = (p_2 - p_4)^2 = -2 p_1 \cdot p_3 = -2 p_2 \cdot p_4$$
   \item \textbf{Canale $u$ (Momento trasferito incrociato)}:
-  \item $u \equiv (p_1 - p_4)^2 = (p_2 - p_3)^2 = -2 p_1 \cdot p_4 = -2 p_2 \cdot p_3$
+  $$u \equiv (p_1 - p_4)^2 = (p_2 - p_3)^2 = -2 p_1 \cdot p_4 = -2 p_2 \cdot p_3$$
 \end{itemize}
 
 Nel limite a massa nulla, la somma delle variabili di Mandelstam soddisfa l'identità fondamentale:
@@ -60,32 +62,33 @@ Calcolando i prodotti scalari quadridimensionali:
 
 \textbf{Testo del Problema 5 (dal foglio "Problems and Topics") 2:}
 
-*Consider the process $e^+e^- \to e^+e^-$. Neglect the electron mass and show that the Lorentz invariant amplitude squared $|\mathcal{M}|^2$ for unpolarized scattering (that is, averaged over initial and sum over final spins) in terms of the Mandelstam variables $s$ and $t$ is given by:*
+\textit{Consider the process $e^+e^- \to e^+e^-$. Neglect the electron mass and show that the Lorentz invariant amplitude squared $|\mathcal{M}|^2$ for unpolarized scattering (that is, averaged over initial and sum over final spins) in terms of the Mandelstam variables $s$ and $t$ is given by:}
 
-$|\mathcal{M}|^2 = 2e^4 \left[\frac{(s+t)^2 + u^2}{s^2} \right] \dots \implies |\mathcal{M}|^2 = 2e^4 \left[\frac{s^2 + u^2}{t^2} + \frac{t^2 + u^2}{s^2} + \frac{2u^2}{st} \right] = 2e^4 \left[\frac{u^2}{s^2} + \frac{u^2}{t^2} + \frac{(s+t)^2}{st} \right] = 2e^4 \left(s+t)^2 \left(\frac{1}{s} + \frac{1}{t}\right)^2 + \left(\frac{t}{s}\right)^2 + \left(\frac{s}{t}\right)^2 \right]$ \textit{(formula (7) del foglio esercizi) 2.}
+$|\mathcal{M}|^2 = 2e^4 \left[\frac{(s+t)^2 + u^2}{s^2} \right] \dots \implies |\mathcal{M}|^2 = 2e^4 \left[\frac{s^2 + u^2}{t^2} + \frac{t^2 + u^2}{s^2} + \frac{2u^2}{st} \right] = 2e^4 \left[\frac{u^2}{s^2} + \frac{u^2}{t^2} + \frac{(s+t)^2}{st} \right] = 2e^4 \left[(s+t)^2 \left(\frac{1}{s} + \frac{1}{t}\right)^2 + \left(\frac{t}{s}\right)^2 + \left(\frac{s}{t}\right)^2 \right]$ \textit{(formula (7) del foglio esercizi) 2.}
 
-*Recall that $s = (p_1+p_2)^2$ and $t = (p_1-p_3)^2$. Notice that you need to consider 2 diagrams with a negative relative sign in order to construct $\mathcal{M}$ 2.*
+\textit{Recall that $s = (p_1+p_2)^2$ and $t = (p_1-p_3)^2$. Notice that you need to consider 2 diagrams with a negative relative sign in order to construct $\mathcal{M}$ 2.}
 
-*(i) Why is the above expression symmetric under the exchange $s \leftrightarrow t$? 2*
+\textit{(i) Why is the above expression symmetric under the exchange $s \leftrightarrow t$? 2}
 
-*(ii) Let $\theta$ be the angle between the initial and final electrons in the center of mass frame and write $|\mathcal{M}|^2$ in terms of $\theta$. What happens in the limit $\theta \to 0$ and which of the two diagrams is responsible for that? 2*
+\textit{(ii) Let $\theta$ be the angle between the initial and final electrons in the center of mass frame and write $|\mathcal{M}|^2$ in terms of $\theta$. What happens in the limit $\theta \to 0$ and which of the two diagrams is responsible for that? 2}
 
 \subsubsection{Passo 1: Le Ampiezze dei Due Diagrammi e il Segno Meno di Fermi}
 
 Applicando le regole di Feynman nello spazio degli impulsi (gauge di Feynman $\xi=1$) 5, 7:
 
-1.  \textbf{Diagramma di Annichilazione (Canale $s$)}:
-2.  L'elettrone $p_1$ e il positrone $p_2$ si annichilano in un fotone di momento $q_s = p_1 + p_2$.
-3.  $i\mathcal{M}_s = \bar{v}(p_2) (-ie\gamma^\mu) u(p_1) \left( \frac{-i g_{\mu\nu}}{s} \right) \bar{u}(p_3) (-ie\gamma^\nu) v(p_4)$
-4.  $i\mathcal{M}_s = \frac{ie^2}{s} \bar{v}(p_2)\gamma^\mu u(p_1) \bar{u}(p_3)\gamma_\mu v(p_4)$
-5.  \textbf{Diagramma di Diffusione (Canale $t$)}:
-6.  L'elettrone iniziale $p_1$ si diffonde nell'elettrone finale $p_3$ scambiando un fotone di momento $q_t = p_1 - p_3$ con la linea del positrone ($p_2 \to p_4$).
-7.  $i\mathcal{M}_t = - \bar{u}(p_3) (-ie\gamma^\mu) u(p_1) \left( \frac{-i g_{\mu\nu}}{t} \right) \bar{v}(p_2) (-ie\gamma^\nu) v(p_4)$
-8.  $i\mathcal{M}_t = - \frac{ie^2}{t} \bar{u}(p_3)\gamma^\mu u(p_1) \bar{v}(p_2)\gamma_\mu v(p_4)$
+\begin{enumerate}
+  \item \textbf{Diagramma di Annichilazione (Canale $s$)}:
+  L'elettrone $p_1$ e il positrone $p_2$ si annichilano in un fotone di momento $q_s = p_1 + p_2$.
+  $$i\mathcal{M}_s = \bar{v}(p_2) (-ie\gamma^\mu) u(p_1) \left( \frac{-i g_{\mu\nu}}{s} \right) \bar{u}(p_3) (-ie\gamma^\nu) v(p_4)$$
+  $$i\mathcal{M}_s = \frac{ie^2}{s} \bar{v}(p_2)\gamma^\mu u(p_1) \bar{u}(p_3)\gamma_\mu v(p_4)$$
+  \item \textbf{Diagramma di Diffusione (Canale $t$)}:
+  L'elettrone iniziale $p_1$ si diffonde nell'elettrone finale $p_3$ scambiando un fotone di momento $q_t = p_1 - p_3$ con la linea del positrone ($p_2 \to p_4$).
+  $$i\mathcal{M}_t = - \bar{u}(p_3) (-ie\gamma^\mu) u(p_1) \left( \frac{-i g_{\mu\nu}}{t} \right) \bar{v}(p_2) (-ie\gamma^\nu) v(p_4)$$
+  $$i\mathcal{M}_t = - \frac{ie^2}{t} \bar{u}(p_3)\gamma^\mu u(p_1) \bar{v}(p_2)\gamma_\mu v(p_4)$$
+\end{enumerate}
 
 \begin{itemize}
-  \item \textbf{Perché c'è un segno meno relativo tra i due diagrammi?} 2
-  \item Nel formalismo degli operatori di campo quantizzati, scambiare l'ordine con cui i campi fermionici contraggono gli stati esterni richiede un numero dispari di anticommutazioni 1, 8. Il principio di Pauli impone che diagrammi che differiscono per lo scambio di due linee fermioniche abbiano un \textbf{segno meno relativo} 2.
+  \item \textbf{Perché c'è un segno meno relativo tra i due diagrammi?} 2 Nel formalismo degli operatori di campo quantizzati, scambiare l'ordine con cui i campi fermionici contraggono gli stati esterni richiede un numero dispari di anticommutazioni 1, 8. Il principio di Pauli impone che diagrammi che differiscono per lo scambio di due linee fermioniche abbiano un \textbf{segno meno relativo} 2.
 \end{itemize}
 
 L'ampiezza totale è:
@@ -112,19 +115,22 @@ Le somme sui prodotti di correnti si trasformano in \textbf{tracce di matrici ga
 
 \paragraph{A. Calcolo di $|\mathcal{M}_s|^2$ (Termine del canale $s$)}
 
-$|\mathcal{M}_s|^2 = \frac{e^4}{s^2} \bar{v}(p_2)\gamma^\mu u(p_1)\bar{u}(p_1)\gamma^\nu v(p_2) \bar{u}(p_3)\gamma_\mu v(p_4)\bar{v}(p_4)\gamma_\nu u(p_3)$
+\begin{multline*}
+|\mathcal{M}_s|^2 = \frac{e^4}{s^2} \bar{v}(p_2)\gamma^\mu u(p_1)\bar{u}(p_1)\gamma^\nu v(p_2) \\
+\times \bar{u}(p_3)\gamma_\mu v(p_4)\bar{v}(p_4)\gamma_\nu u(p_3)
+\end{multline*}
 
 Sommando sugli spin 7:
 
-$\frac{1}{4} \sum |\mathcal{M}_s|^2 = \frac{e^4}{4s^2} \text{Tr}\not{p}_2 \gamma^\mu \not{p}_1 \gamma^\nu \text{Tr}\not{p}_3 \gamma_\mu \not{p}_4 \gamma_\nu$
+$\frac{1}{4} \sum |\mathcal{M}_s|^2 = \frac{e^4}{4s^2} \text{Tr}[\not{p}_2 \gamma^\mu \not{p}_1 \gamma^\nu] \text{Tr}[\not{p}_3 \gamma_\mu \not{p}_4 \gamma_\nu]$
 
 Usiamo la formula fondamentale per la traccia di 4 matrici gamma:
 
-$\text{Tr}\not{a}\gamma^\mu\not{b}\gamma^\nu = 4(a^\mu b^\nu + a^\nu b^\mu - g^{\mu\nu}(a\cdot b))$
+$\text{Tr}[\not{a}\gamma^\mu\not{b}\gamma^\nu] = 4(a^\mu b^\nu + a^\nu b^\mu - g^{\mu\nu}(a\cdot b))$
 
 Contraendo i tensori di Lorentz tra le due tracce:
 
-$\text{Tr}\not{p}_2 \gamma^\mu \not{p}_1 \gamma^\nu \text{Tr}\not{p}_3 \gamma_\mu \not{p}_4 \gamma_\nu = 16 \cdot 2 \left[(p_1 \cdot p_4)(p_2 \cdot p_3) + (p_1 \cdot p_3)(p_2 \cdot p_4) \right]$
+$\text{Tr}[\not{p}_2 \gamma^\mu \not{p}_1 \gamma^\nu] \text{Tr}[\not{p}_3 \gamma_\mu \not{p}_4 \gamma_\nu] = 16 \cdot 2 \left[(p_1 \cdot p_4)(p_2 \cdot p_3) + (p_1 \cdot p_3)(p_2 \cdot p_4) \right]$
 
 Esprimiamo i prodotti scalari in termini delle variabili di Mandelstam (con $m=0$):
 
@@ -135,7 +141,7 @@ Esprimiamo i prodotti scalari in termini delle variabili di Mandelstam (con $m=0
 
 Quindi:
 
-$\text{Tr}\dots\text{Tr}\dots = 32 \left( \frac{u^2 + t^2}{4} \right) = 8(u^2 + t^2)$
+$\text{Tr}[\dots]\text{Tr}[\dots] = 32 \left( \frac{u^2 + t^2}{4} \right) = 8(u^2 + t^2)$
 
 Sostituendo il precursore $\frac{e^4}{4s^2}$:
 
@@ -145,11 +151,11 @@ $\frac{1}{4}\sum |\mathcal{M}_s|^2 = \frac{e^4}{4s^2} \cdot 8(u^2 + t^2) = 2e^4 
 
 Il calcolo di $|\mathcal{M}_t|^2$ si ottiene in modo identico scambiando i ruoli cinematici delle particelle ($p_2 \leftrightarrow -p_3$, che scambia $s \leftrightarrow t$):
 
-$\frac{1}{4}\sum |\mathcal{M}_t|^2 = \frac{e^4}{4t^2} \text{Tr}\not{p}_3 \gamma^\mu \not{p}_1 \gamma^\nu \text{Tr}\not{p}_2 \gamma_\mu \not{p}_4 \gamma_\nu$
+$\frac{1}{4}\sum |\mathcal{M}_t|^2 = \frac{e^4}{4t^2} \text{Tr}[\not{p}_3 \gamma^\mu \not{p}_1 \gamma^\nu] \text{Tr}[\not{p}_2 \gamma_\mu \not{p}_4 \gamma_\nu]$
 
 Svolgendo la traccia:
 
-$\text{Tr}\dots\text{Tr}\dots = 8(u^2 + s^2)$
+$\text{Tr}[\dots]\text{Tr}[\dots] = 8(u^2 + s^2)$
 
 Quindi:
 
@@ -159,13 +165,13 @@ $\frac{1}{4}\sum |\mathcal{M}_t|^2 = 2e^4 \left( \frac{u^2 + s^2}{t^2} \right)$
 
 Il termine incrociato coinvolge una \textbf{singola traccia fermionica chiusa a 8 matrici gamma} (dovuta al fatto che le linee di elettrone e positrone si riallacciano):
 
-$\frac{1}{4}\sum 2\text{Re}(\mathcal{M}_s \mathcal{M}_t^*) = - \frac{2e^4}{4st} \text{Re} \text{Tr}\not{p}_3 \gamma_\mu \not{p}_4 \gamma_\nu \not{p}_2 \gamma^\mu \not{p}_1 \gamma^\nu$
+$\frac{1}{4}\sum 2\text{Re}(\mathcal{M}_s \mathcal{M}_t^*) = - \frac{2e^4}{4st} \text{Re} \, \text{Tr}[\not{p}_3 \gamma_\mu \not{p}_4 \gamma_\nu \not{p}_2 \gamma^\mu \not{p}_1 \gamma^\nu]$
 
 Usando l'identità di contrazione $\gamma_\mu \not{p}_4 \gamma_\nu \dots \gamma^\mu = -2 \gamma_\nu \not{p}_4 \dots$ (regola di contrazione di Feynman):
 
 La traccia si riduce al prodotto scalare:
 
-$\text{Tr}\not{p}_3 \gamma_\mu \not{p}_4 \gamma_\nu \not{p}_2 \gamma^\mu \not{p}_1 \gamma^\nu = -32 (p_1 \cdot p_4)(p_2 \cdot p_3) = -32 \left(-\frac{u}{2}\right)\left(-\frac{u}{2}\right) = -8u^2$
+$\text{Tr}[\not{p}_3 \gamma_\mu \not{p}_4 \gamma_\nu \not{p}_2 \gamma^\mu \not{p}_1 \gamma^\nu] = -32 (p_1 \cdot p_4)(p_2 \cdot p_3) = -32 \left(-\frac{u}{2}\right)\left(-\frac{u}{2}\right) = -8u^2$
 
 Moltiplicando per il segno meno di Fermi e i prefattori:
 
@@ -185,7 +191,7 @@ Ricordando che nel limite massless $u = -(s + t)$, abbiamo $u^2 = (s + t)^2$!
 
 Sostituendo $u^2 = (s + t)^2$:
 
-$|\mathcal{M}|^2 = 2e^4 \left(s+t)^2 \left( \frac{1}{s} + \frac{1}{t} \right)^2 + \left(\frac{t}{s}\right)^2 + \left(\frac{s}{t}\right)^2 \right]$
+$|\mathcal{M}|^2 = 2e^4 \left[(s+t)^2 \left( \frac{1}{s} + \frac{1}{t} \right)^2 + \left(\frac{t}{s}\right)^2 + \left(\frac{s}{t}\right)^2 \right]$
 
 Abbiamo dimostrato esattamente la \textbf{formula (7)} del Problema 5 2.
 
@@ -219,9 +225,11 @@ $t = -s \sin^2\left(\frac{\theta}{2}\right), \qquad u = -s \cos^2\left(\frac{\th
 
 Riscriviamo i singoli pezzi dell'ampiezza divisa per $2e^4$:
 
-1.  $\frac{u^2 + t^2}{s^2} = \cos^4\left(\frac{\theta}{2}\right) + \sin^4\left(\frac{\theta}{2}\right) = \frac{1 + \cos^2\theta}{2}$ (contributo canale $s$)
-2.  $\frac{u^2 + s^2}{t^2} = \frac{s^2\cos^4(\theta/2) + s^2}{s^2\sin^4(\theta/2)} = \frac{1 + \cos^4(\theta/2)}{\sin^4(\theta/2)}$ (contributo canale $t$)
-3.  $\frac{2u^2}{st} = \frac{2s^2\cos^4(\theta/2)}{-s^2\sin^2(\theta/2)} = -\frac{2\cos^4(\theta/2)}{\sin^2(\theta/2)}$ (interferenza $s-t$)
+\begin{enumerate}
+  \item $\frac{u^2 + t^2}{s^2} = \cos^4\left(\frac{\theta}{2}\right) + \sin^4\left(\frac{\theta}{2}\right) = \frac{1 + \cos^2\theta}{2}$ (contributo canale $s$)
+  \item $\frac{u^2 + s^2}{t^2} = \frac{s^2\cos^4(\theta/2) + s^2}{s^2\sin^4(\theta/2)} = \frac{1 + \cos^4(\theta/2)}{\sin^4(\theta/2)}$ (contributo canale $t$)
+  \item $\frac{2u^2}{st} = \frac{2s^2\cos^4(\theta/2)}{-s^2\sin^2(\theta/2)} = -\frac{2\cos^4(\theta/2)}{\sin^2(\theta/2)}$ (interferenza $s-t$)
+\end{enumerate}
 
 Sommando i termini in funzione dell'angolo $\theta$:
 
@@ -234,7 +242,7 @@ Per piccoli angoli di deflessione ($\theta \to 0$), usiamo l'approssimazione $\s
 \begin{itemize}
   \item Il denominatore del canale $t$ va a zero: $t = -s\sin^2(\theta/2) \approx -\frac{s\theta^2}{4} \to 0$.
   \item Di conseguenza, il termine $|\mathcal{M}_t|^2$ diverge violentemente come:
-  \item $|\mathcal{M}|^2 \approx 2e^4 \frac{1 + 1}{(\theta/2)^4} = \frac{64 e^4}{\theta^4}$
+  $$|\mathcal{M}|^2 \approx 2e^4 \frac{1 + 1}{(\theta/2)^4} = \frac{64 e^4}{\theta^4}$$
 \end{itemize}
 
 Sostituendo nella formula della sezione d'urto differenziale (Problema 4 con $m=0$) 1:
@@ -242,9 +250,9 @@ Sostituendo nella formula della sezione d'urto differenziale (Problema 4 con $m=
 $\frac{d\sigma}{d\Omega} = \frac{|\mathcal{M}|^2}{64\pi^2 s} \approx \frac{64 e^4}{64\pi^2 s \, \theta^4} = \frac{\alpha^2}{s} \frac{16}{\theta^4}$
 
 \begin{itemize}
-  \item \textbf{Interpretazione Fisica}:Nel limite in avanti ($\theta \to 0$), la sezione d'urto \textbf{diverge come $1/\theta^4$}!
+  \item \textbf{Interpretazione Fisica}: Nel limite in avanti ($\theta \to 0$), la sezione d'urto \textbf{diverge come $1/\theta^4$}!
   \item Questa è l'esatta dipendenza angolare della celebre \textbf{formula di Rutherford per lo scattering coulombiano classico} 11.
-  \item \textbf{Quale diagramma ne è responsabile?} 2Il diagramma responsabile di questa divergenza è unicamente il \textbf{diagramma del canale $t$ (diffusione)} 2, 3.Nel canale $t$, il fotone virtuale scambiato ha momento $q_t^2 = t \approx -E^2 \theta^2$. Quando $\theta \to 0$, il fotone virtuale viaggia con quadrimpulso nullo ($q_t^2 \to 0$), finendo esattamente \textbf{sul proprio guscio di massa (on-shell)}: il propagatore fotonico $1/t$ diverge. Fisicamente, ciò accade perché il potenziale coulombiano ha raggio d'azione infinito ($1/r$). Al contrario, il canale $s$ non diverge affatto a $\theta \to 0$, poiché il suo propagatore $1/s = 1/(4E^2)$ rimane finito e indipendente dall'angolo.
+  \item \textbf{Quale diagramma ne è responsabile?} 2 Il diagramma responsabile di questa divergenza è unicamente il \textbf{diagramma del canale $t$ (diffusione)} 2, 3. Nel canale $t$, il fotone virtuale scambiato ha momento $q_t^2 = t \approx -E^2 \theta^2$. Quando $\theta \to 0$, il fotone virtuale viaggia con quadrimpulso nullo ($q_t^2 \to 0$), finendo esattamente \textbf{sul proprio guscio di massa (on-shell)}: il propagatore fotonico $1/t$ diverge. Fisicamente, ciò accade perché il potenziale coulombiano ha raggio d'azione infinito ($1/r$). Al contrario, il canale $s$ non diverge affatto a $\theta \to 0$, poiché il suo propagatore $1/s = 1/(4E^2)$ rimane finito e indipendente dall'angolo.
 \end{itemize}
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}

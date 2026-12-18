@@ -1,21 +1,28 @@
 \section{6.7 Simmetria Chirale}
 
-Nel \textbf{Punto 6.7} (\textbf{Sezioni IV.8, IV.9} delle dispense e \textbf{Problema 17}) vediamo cosa succede ai bosoni di Nambu–Goldstone quando la simmetria chirale non è perfetta, ma viene leggermente \textbf{rotta anche in modo esplicito} nella Lagrangiana 1-3. È esattamente ciò che accade nella QCD reale, dove i pioni non hanno massa zero proprio perché i quark $u$ e $d$ hanno una piccola massa 2, 4.
+Nel \textbf{Punto 6.7} (\textbf{Sezioni IV.8, IV.9} delle dispense e \textbf{Problema 17}) vediamo cosa succede ai bosoni di Nambu--Goldstone quando la simmetria chirale non è perfetta, ma viene leggermente \textbf{rotta anche in modo esplicito} nella Lagrangiana 1-3. È esattamente ciò che accade nella QCD reale, dove i pioni non hanno massa zero proprio perché i quark $u$ e $d$ hanno una piccola massa 2, 4.
 
 \subsection{1. L'idea fisica: rottura esplicita e Pseudo-Goldstone Bosons (Sez. IV.8)}
 
 Finora abbiamo visto che se una simmetria continua è \textbf{esatta} nella Lagrangiana ma si rompe spontaneamente sul vuoto, compaiono particelle esattamente a massa nulla (gli NGB) 5.
 
-Cosa succede invece se aggiungiamo al potenziale del modello $\sigma$ un piccolo termine che rompe la simmetria assiale \textbf{già nella Lagrangiana} (per esempio $-\varepsilon\sigma$, con $\varepsilon > 0$ piccolo e $\varepsilon = 3$) 1?
+\begin{osservazione}[Dalla simmetria esatta agli pseudo-bosoni di Goldstone]
+Nel punto precedente (6.6) la simmetria chirale era \textbf{esatta} nella Lagrangiana ($\partial^\mu J_{5\mu}^i = 0$) e rotta solo spontaneamente dal vuoto, generando bosoni di Nambu--Goldstone esattamente a \textbf{massa nulla} ($m_\pi = 0$). Quando invece si introduce una piccola rottura \textbf{esplicita} già nella Lagrangiana:
+\begin{itemize}
+  \item la corrente assiale \textbf{non è più conservata} ($\partial^\mu J_{5\mu}^i \neq 0$);
+  \item i pioni non hanno più massa nulla, ma acquistano una \textbf{piccola massa} (quadrata proporzionale al parametro di rottura esplicita), diventando \textbf{pseudo-Nambu--Goldstone bosons (pseudo-NGBs)}.
+\end{itemize}
+\end{osservazione}
+
+Cosa succede invece se aggiungiamo al potenziale del modello $\sigma$ un piccolo termine lineare che rompe la simmetria assiale \textbf{già nella Lagrangiana} (per esempio $-\varepsilon\sigma$, con $\varepsilon > 0$ piccolo e dimensione di massa $[\varepsilon] = 3$) 1?
 
 \begin{itemize}
   \item La simmetria vettoriale $O(3)$ che ruota i $\phi_i$ resta intatta, ma le trasformazioni assiali sono ora \textbf{rotte esplicitamente} e la carica $Q_{5i}$ non è più conservata 1.
-  \item La sfera di minimi degeneri sparisce: il potenziale si inclina e rimane un \textbf{unico minimo globale} in $\vec{\phi} = \mathbf{0}$, $\sigma = v_1 \simeq \frac{|m|}{\sqrt{\lambda}} + \frac{\varepsilon}{2|m|^2}$, mentre l'altro punto stazionario in $v_2$ diventa un punto di sella instabile 6, 7.
-  \item I tre bosoni $\phi_i$ non possono più muoversi lungo una valle completamente piatta, quindi acquistano una piccola massa 6. Vengono chiamati \textbf{pseudo-Nambu–Goldstone bosons (pseudo-NGBs)} e la loro massa quadrata è proporzionale al parametro che rompe esplicitamente la simmetria 6, 8:
-  \item $$
-m_\phi^2 = \frac{\varepsilon}{v_1} \simeq \frac{\varepsilon\sqrt{\lambda}}{|m|} \ll m_{\sigma'}^2, m_q^2
-$$
-  \item 6, 8.
+  \item La sfera di minimi degeneri sparisce: il potenziale si inclina e rimane un \textbf{unico minimo globale} in $\vec{\phi} = \mathbf{0}$, $\sigma = v_1 \simeq \frac{|m|}{\sqrt{\lambda}} + \frac{\varepsilon}{2|m|^2}$, mentre l'altro punto stazionario in $v_2$ diventa un punto di sella instabile lungo $\vec{\phi}$ 6, 7.
+  \item I tre bosoni $\phi_i$ non possono più muoversi lungo una valle completamente piatta, quindi acquistano una piccola massa rispetto a $\sigma'$ e ai fermioni $q$ 6. Vengono chiamati \textbf{pseudo-Nambu--Goldstone bosons (pseudo-NGBs)} e la loro massa quadrata è proporzionale al parametro che rompe esplicitamente la simmetria 6, 8:
+  $$
+  m_\phi^2 = \frac{\varepsilon}{v_1} \simeq \frac{\varepsilon\sqrt{\lambda}}{|m|} \ll m_{\sigma'}^2, m_q^2
+  $$
 \end{itemize}
 
 \subsection{2. Svolgimento passo passo del PROBLEMA 17}
@@ -38,13 +45,13 @@ $$
 \frac{\partial V}{\partial \sigma}\Big|_{\vec{\phi}=\mathbf{0}, \sigma=v} = -m^2 v + \lambda v^3 - \delta m^2 v = 0 \implies v^2 = \frac{m^2 + \delta m^2}{\lambda}
 $$
 
-Sostituendo $\sigma = v + \sigma'$ nel potenziale, il coefficiente di $\frac{1}{2}\phi_i\phi_i$ diventa:
+Sostituendo $\sigma = v + \sigma'$ nel potenziale, il termine quadratico per i campi $\phi_i$ in $-V$ ha coefficiente:
 
 $$
--m^2 + \lambda v^2 = -m^2 + (m^2 + \delta m^2) = +\delta m^2
+\frac{1}{2}(m^2 - \lambda v^2)\phi_i\phi_i = \frac{1}{2}(m^2 - m^2 - \delta m^2)\phi_i\phi_i = -\frac{\delta m^2}{2}\phi_i\phi_i
 $$
 
-Quindi in $\mathcal{L}$ compare $-\frac{\delta m^2}{2}\phi_i\phi_i$: i tre pseudo-NGB $\phi_i$ hanno esattamente massa quadrata $m_\pi^2 = \delta m^2$ 3.
+(ovvero, nel potenziale $V$, il coefficiente di $\frac{1}{2}\phi_i\phi_i$ vale $-m^2 + \lambda v^2 = +\delta m^2$). Quindi in $\mathcal{L}$ compare $-\frac{\delta m^2}{2}\phi_i\phi_i$: i tre pseudo-NGB $\phi_i$ hanno esattamente massa quadrata $m_\pi^2 = \delta m^2$ 3.
 
 Adesso ricaviamo \textbf{lo stesso risultato} con il metodo dell'algebra delle correnti richiesto dal problema 3, 9, 10.
 
@@ -58,19 +65,19 @@ $$
 
 dove $J_{5\mu}^i = -\phi_i \overleftrightarrow{\partial}_\mu \sigma = (\partial_\mu\phi_i)\sigma - \phi_i(\partial_\mu\sigma)$ 9, 11.
 
-\textbf{Prima integrazione per parti (1ª IBP):}Moltiplichiamo per $q^\mu$ e usiamo $iq^\mu e^{iq\cdot x} = \partial_x^\mu(e^{iq\cdot x})$, poi integriamo per parti scartando il termine di bordo:
+\textbf{Prima integrazione per parti (1ª IBP):} Moltiplichiamo per $q^\mu$ e usiamo $iq^\mu e^{iq\cdot x} = \partial_x^\mu(e^{iq\cdot x})$, poi integriamo per parti scartando il termine di bordo:
 
 $$
 q^\mu \Pi_{5\mu\nu}^{ij}(q) = \int d^4x \, \partial_x^\mu(e^{iq\cdot x}) \langle\Omega| T J_{5\mu}^i(x) J_{5\nu}^j(0) |\Omega\rangle = -\int d^4x \, e^{iq\cdot x} \partial_x^\mu \langle\Omega| T J_{5\mu}^i(x) J_{5\nu}^j(0) |\Omega\rangle
 $$
 
-A differenza della Sezione IV.9, qui \textbf{la corrente assiale NON è conservata} ($\partial^\mu J_{5\mu}^i \neq 0$), quindi quando $\partial_x^\mu$ agisce sul $T$-prodotto restano \textbf{due} contributi (uno dalla derivata delle $\theta(\pm x^0)$ e uno dalla divergenza della corrente):
+A differenza della Sezione IV.9, qui \textbf{la corrente assiale NON è conservata} ($\partial^\mu J_{5\mu}^i \neq 0$), quindi quando $\partial_x^\mu$ agisce sul $T$-prodotto $T J_{5\mu}^i(x) J_{5\nu}^j(0) = \theta(x^0) J_{5\mu}^i(x) J_{5\nu}^j(0) + \theta(-x^0) J_{5\nu}^j(0) J_{5\mu}^i(x)$ restano \textbf{due} contributi (uno dalla derivata delle $\theta(\pm x^0)$ e uno dalla divergenza della corrente):
 
 $$
-q^\mu \Pi_{5\mu\nu}^{ij}(q) = -\int d^4x \, e^{iq\cdot x} \delta(x^0)\langle\Omega|J_{50}^i(x), J_{5\nu}^j(0)|\Omega\rangle - \int d^4x \, e^{iq\cdot x} \langle\Omega| T \partial^\mu J_{5\mu}^i(x) J_{5\nu}^j(0) |\Omega\rangle
+q^\mu \Pi_{5\mu\nu}^{ij}(q) = -\int d^4x \, e^{iq\cdot x} \delta(x^0)\langle\Omega|[J_{50}^i(x), J_{5\nu}^j(0)]|\Omega\rangle - \int d^4x \, e^{iq\cdot x} \langle\Omega| T \partial^\mu J_{5\mu}^i(x) J_{5\nu}^j(0) |\Omega\rangle
 $$
 
-\textbf{Uso dell'identità (34) e Seconda integrazione per parti (2ª IBP):}Vogliamo ora moltiplicare per $q^\nu$ e scaricare una derivata anche su $J_{5\nu}^j(0)$. Per far dipendere da $x$ il secondo operatore $J_{5\nu}^j$, usiamo l'identità (34) data dal testo (che viene dall'invarianza per traslazioni) 9:
+\textbf{Uso dell'identità (34) e Seconda integrazione per parti (2ª IBP):} Vogliamo ora moltiplicare per $q^\nu$ e scaricare una derivata anche su $J_{5\nu}^j(0)$, che però sta nell'origine e non dipende da $x$. Per spostare la dipendenza da $x$ sul secondo operatore $J_{5\nu}^j$, usiamo l'identità (34) data dal testo (che viene dall'invarianza per traslazioni) 9:
 
 $$
 \langle\Omega| \mathcal{O}_1(x) \mathcal{O}_2(0) |\Omega\rangle = \langle\Omega| \mathcal{O}_1(0) \mathcal{O}_2(-x) |\Omega\rangle \qquad (34)
@@ -85,32 +92,34 @@ $$
 Ora moltiplichiamo tutto per $q^\nu$ e sostituiamo $iq^\nu e^{iq\cdot x} = \partial_x^\nu(e^{iq\cdot x})$ nel secondo integrale, integrando per parti (esce un segno $-$, mentre per la regola della catena $\partial_x^\nu J_{5\nu}^j(-x) = -(\partial^\nu J_{5\nu}^j)(-x)$):
 
 \begin{multline*}
-q^\mu q^\nu \Pi_{5\mu\nu}^{ij}(q) = -q^\nu \int d^4x \, e^{iq\cdot x} \delta(x^0)\langle\Omega|J_{50}^i(x), J_{5\nu}^j(0)|\Omega\rangle \\
-- i \int d^4x \, e^{iq\cdot x} \delta(x^0)\langle\Omega|\partial^\mu J_{5\mu}^i(0), J_{50}^j(-x)|\Omega\rangle + i \int d^4x \, e^{iq\cdot x} \langle\Omega| T \partial^\mu J_{5\mu}^i(0) \partial^\nu J_{5\nu}^j(-x) |\Omega\rangle
+q^\mu q^\nu \Pi_{5\mu\nu}^{ij}(q) = -q^\nu \int d^4x \, e^{iq\cdot x} \delta(x^0)\langle\Omega|[J_{50}^i(x), J_{5\nu}^j(0)]|\Omega\rangle \\
+- i \int d^4x \, e^{iq\cdot x} \delta(x^0)\langle\Omega|[\partial^\mu J_{5\mu}^i(0), J_{50}^j(-x)]|\Omega\rangle + i \int d^4x \, e^{iq\cdot x} \langle\Omega| T \partial^\mu J_{5\mu}^i(0) \partial^\nu J_{5\nu}^j(-x) |\Omega\rangle
 \end{multline*}
 
 Riportando infine l'ultimo termine nella forma originale tramite l'identità (34), otteniamo:
 
 \begin{multline*}
-q^\mu q^\nu \Pi_{5\mu\nu}^{ij}(q) = -q^\nu \int d^4x \, e^{iq\cdot x} \delta(x^0)\langle\Omega|J_{50}^i(x), J_{5\nu}^j(0)|\Omega\rangle \\
-- i \int d^4x \, e^{iq\cdot x} \delta(x^0)\langle\Omega|\partial^\mu J_{5\mu}^i(0), J_{50}^j(-x)|\Omega\rangle + i \int d^4x \, e^{iq\cdot x} \langle\Omega| T \partial^\mu J_{5\mu}^i(x) \partial^\nu J_{5\nu}^j(0) |\Omega\rangle
+q^\mu q^\nu \Pi_{5\mu\nu}^{ij}(q) = -q^\nu \int d^4x \, e^{iq\cdot x} \delta(x^0)\langle\Omega|[J_{50}^i(x), J_{5\nu}^j(0)]|\Omega\rangle \\
+- i \int d^4x \, e^{iq\cdot x} \delta(x^0)\langle\Omega|[\partial^\mu J_{5\mu}^i(0), J_{50}^j(-x)]|\Omega\rangle + i \int d^4x \, e^{iq\cdot x} \langle\Omega| T \partial^\mu J_{5\mu}^i(x) \partial^\nu J_{5\nu}^j(0) |\Omega\rangle
 \end{multline*}
 
 \subsubsection{Passo 2: Il limite $q \to 0$ (Eq. 35 e Eq. 36)}
 
 Adesso prendiamo il limite $q \to 0$ 9:
 
-1.  Poiché $\delta m^2 \neq 0$, non ci sono particelle a massa nulla nello spettro: $\Pi_{5\mu\nu}^{ij}(q)$ non ha poli in $q^2 = 0$ ed è regolare per $q \to 0$, quindi $\lim_{q\to 0} q^\mu q^\nu \Pi_{5\mu\nu}^{ij}(q) = 0$.
-2.  Il primo termine a destra è moltiplicato per $q^\nu$ e quindi sparisce nel limite $q \to 0$.
-3.  Negli altri due termini poniamo $e^{iq\cdot x} \to 1$ e integriamo $\delta(x^0)$ su $dx^0$.
+\begin{enumerate}
+  \item Poiché $\delta m^2 \neq 0$, i pioni hanno massa non nulla ($m_\pi \neq 0$) e non ci sono particelle a massa nulla nello spettro: $\Pi_{5\mu\nu}^{ij}(q)$ non ha poli in $q^2 = 0$ ed è regolare per $q \to 0$, quindi $\lim_{q\to 0} q^\mu q^\nu \Pi_{5\mu\nu}^{ij}(q) = 0$.
+  \item Il primo termine a destra è moltiplicato per $q^\nu$ e quindi sparisce nel limite $q \to 0$.
+  \item Negli altri due termini poniamo $e^{iq\cdot x} \to 1$ e integriamo $\delta(x^0)$ su $dx^0$.
+\end{enumerate}
 
 Dividendo per $i$ e riordinando, otteniamo l'identità cercata (36) 9:
 
 $$
-\int d^4x \, \langle\Omega| T \partial^\mu J_{5\mu}^i(x) \partial^\nu J_{5\nu}^j(0) |\Omega\rangle = \int d^3x \, \langle\Omega| J_{50}^i(t=0, \mathbf{x}), \partial^\mu J_{5\mu}^j(0) |\Omega\rangle \qquad (36)
+\int d^4x \, \langle\Omega| T \partial^\mu J_{5\mu}^i(x) \partial^\nu J_{5\nu}^j(0) |\Omega\rangle = \int d^3x \, \langle\Omega| [J_{50}^i(t=0, \mathbf{x}), \partial^\mu J_{5\mu}^j(0)] |\Omega\rangle \qquad (36)
 $$
 
-*(Nota sui segni: cambiando $\mathbf{x} \to -\mathbf{x}$ nell'integrale spaziale e usando la simmetria negli indici $i \leftrightarrow j$, i due ordini del commutatore differiscono per un segno complessivo che si compensa con la fase di $f_\pi$ al passaggio successivo.)*
+\textit{(Nota sui segni: cambiando $\mathbf{x} \to -\mathbf{x}$ nell'integrale spaziale e usando la simmetria negli indici $i \leftrightarrow j$, i due ordini del commutatore differiscono per un segno complessivo che si compensa con la fase di $f_\pi$ al passaggio successivo.)}
 
 \subsubsection{Passo 3: Calcolo del membro sinistro (inserzione degli stati completi)}
 
@@ -154,23 +163,23 @@ $$
 \square\phi_j = m^2\phi_j - \lambda(\vec{\phi}^2 + \sigma^2)\phi_j, \qquad \square\sigma = m^2\sigma - \lambda(\vec{\phi}^2 + \sigma^2)\sigma + \delta m^2\sigma
 $$
 
-Differenziando $J_{5\mu}^j = (\partial_\mu\phi_j)\sigma - \phi_j(\partial_\mu\sigma)$ 9, 11, i termini con $(\partial_\mu\phi_j)(\partial^\mu\sigma)$ si cancellano e resta:
+Differenziando $J_{5\mu}^j = (\partial_\mu\phi_j)\sigma - \phi_j(\partial_\mu\sigma)$ 9, 11, i termini con $(\partial_\mu\phi_j)(\partial^\mu\sigma)$ si cancellano e resta solo la parte che rompe la simmetria:
 
 $$
 \partial^\mu J_{5\mu}^j = \sigma\square\phi_j - \phi_j\square\sigma = -\delta m^2 \phi_j \sigma
 $$
 
-Calcoliamo ora il commutatore a tempi uguali nel membro destro della (36) 10, ricordando $J_{50}^i(0, \mathbf{x}) = \dot{\phi}_i(0,\mathbf{x})\sigma(0,\mathbf{x}) - \phi_i(0,\mathbf{x})\dot{\sigma}(0,\mathbf{x})$ e le relazioni di commutazione canoniche $\dot{\phi}_i(0,\mathbf{x}), \phi_j(0) = -i\delta_{ij}\delta^{(3)}(\mathbf{x})$ e $\dot{\sigma}(0,\mathbf{x}), \sigma(0) = -i\delta^{(3)}(\mathbf{x})$:
+Calcoliamo ora il commutatore a tempi uguali nel membro destro della (36) 10, ricordando $J_{50}^i(0, \mathbf{x}) = \dot{\phi}_i(0,\mathbf{x})\sigma(0,\mathbf{x}) - \phi_i(0,\mathbf{x})\dot{\sigma}(0,\mathbf{x})$ e le relazioni di commutazione canoniche $[\dot{\phi}_i(0,\mathbf{x}), \phi_j(0)] = -i\delta_{ij}\delta^{(3)}(\mathbf{x})$ e $[\dot{\sigma}(0,\mathbf{x}), \sigma(0)] = -i\delta^{(3)}(\mathbf{x})$:
 
 $$
-\left[J_{50}^i(0,\mathbf{x}),\, -\delta m^2 \phi_j(0)\sigma(0) \right] = -\delta m^2 \Big( \sigma(0,\mathbf{x})\dot{\phi}_i(0,\mathbf{x}), \phi_j(0)\sigma(0) - \phi_i(0,\mathbf{x})\phi_j(0)\dot{\sigma}(0,\mathbf{x}), \sigma(0) \Big)
+\left[J_{50}^i(0,\mathbf{x}),\, -\delta m^2 \phi_j(0)\sigma(0) \right] = -\delta m^2 \Big( \sigma(0,\mathbf{x})[\dot{\phi}_i(0,\mathbf{x}), \phi_j(0)]\sigma(0) - \phi_i(0,\mathbf{x})\phi_j(0)[\dot{\sigma}(0,\mathbf{x}), \sigma(0)] \Big)
 $$
 
 $$
 = i\delta m^2 \delta^{(3)}(\mathbf{x}) \left[\delta_{ij}\sigma^2(0) - \phi_i(0)\phi_j(0) \right]
 $$
 
-Integrando su $d^3x$ e prendendo il valore di aspettazione sul vuoto (dove $\langle\Omega|\sigma|\Omega\rangle = v$ e $\langle\Omega|\phi_i|\Omega\rangle = 0$, quindi al livello dominante $\langle\Omega|\sigma^2(0)|\Omega\rangle = v^2$ e $\langle\Omega|\phi_i(0)\phi_j(0)|\Omega\rangle = 0$):
+Integrando su $d^3x$ (che elimina $\delta^{(3)}(\mathbf{x})$) e prendendo il valore di aspettazione sul vuoto (dove $\langle\Omega|\sigma|\Omega\rangle = v$ e $\langle\Omega|\phi_i|\Omega\rangle = 0$, quindi al livello dominante $\langle\Omega|\sigma^2(0)|\Omega\rangle = v^2$ e $\langle\Omega|\phi_i(0)\phi_j(0)|\Omega\rangle = 0$):
 
 $$
 \left|\text{RHS}\right| = \delta_{ij} \delta m^2 v^2
@@ -186,15 +195,13 @@ $$
 f_\pi^2 m_\pi^2 = \delta m^2 v^2
 $$
 
-Ma qual è il valore di $f_\pi$ nel modello $\sigma$? Guardando l'espressione della corrente assiale attorno al vuoto $\sigma = v + \sigma'$, al primo ordine nei campi abbiamo $J_{5\mu}^i \simeq v\partial_\mu\phi_i$, quindi $|\langle\Omega| J_{5\mu}^i(x) |\pi_j(p)\rangle| = v p_\mu \delta_{ij}$, che confrontato con $\langle\Omega|J_{5\mu}^i(x)|\pi_j(p)\rangle = i f_\pi p_\mu \delta_{ij} e^{-ip\cdot x}$ 12 dà $|f_\pi| = v$. Sostituendo $f_\pi^2 = v^2$ si semplifica e resta esattamente:
+Ma qual è il valore di $f_\pi$ nel modello $\sigma$? Guardando l'espressione della corrente assiale attorno al vuoto $\sigma = v + \sigma'$, al primo ordine nei campi abbiamo $J_{5\mu}^i \simeq v\partial_\mu\phi_i$, quindi $|\langle\Omega| J_{5\mu}^i(x) |\pi_j(p)\rangle| = v p_\mu \delta_{ij}$, che confrontato con $\langle\Omega|J_{5\mu}^i(x)|\pi_j(p)\rangle = i f_\pi p_\mu \delta_{ij} e^{-ip\cdot x}$ 12 dà $|f_\pi| = v$. Sostituendo $f_\pi^2 = v^2$ si semplifica e resta esattamente 3:
 
 $$
 m_\pi^2 = \delta m^2
 $$
 
-3.
-
-\subsection{3. La relazione di Gell-Mann–Oakes–Renner (GMOR) in QCD (Sez. IV.9)}
+\subsection{3. La relazione di Gell-Mann--Oakes--Renner (GMOR) in QCD (Sez. IV.9)}
 
 Lo stesso identico ragionamento basato sull'algebra delle correnti (oppure la teoria perturbativa chirale) si applica alla \textbf{QCD reale} quando accendiamo le piccole masse dei quark leggeri $m_u, m_d \neq 0$ 2, 4.
 
@@ -205,7 +212,7 @@ Nella rottura $SU(2)_L \otimes SU(2)_R \to SU(2)_V + 3\text{ NGBs}$ 2:
   \item La rottura \textbf{spontanea} è invece dovuta al condensato di quark non nullo sul vuoto $\langle\Omega|\bar{u}u + \bar{d}d|\Omega\rangle \neq 0$ 4.
 \end{itemize}
 
-Il risultato che lega la massa del pione alle masse dei quark e al condensato è la celebre \textbf{relazione di Gell-Mann–Oakes–Renner (GMOR)} 2, 4:
+Il risultato che lega la massa del pione alle masse dei quark e al condensato è la celebre \textbf{relazione di Gell-Mann--Oakes--Renner (GMOR)} 2, 4:
 
 $$
 m_\pi^2 = -\frac{(m_u + m_d)\langle\Omega|\bar{u}u + \bar{d}d|\Omega\rangle}{2f_\pi^2}
@@ -213,18 +220,23 @@ $$
 
 dove $f_\pi \simeq 92\text{ MeV}$ è la costante di decadimento del pione 4. Proprio come nel modello $\sigma$ (dove $m_\phi^2 \propto \varepsilon$ o $\delta m^2$) 3, 8, la massa quadrata dello pseudo-NGB è direttamente proporzionale al parametro che rompe esplicitamente la simmetria ($m_u + m_d$) 4.
 
+\begin{osservazione}[Il ponte tra Problema 17 e relazione GMOR]
+Il valore del Problema 17 non sta solo nel ritrovare $m_\pi^2 = \delta m^2$ (già immediato dalla Lagrangiana), ma nel mostrare all'opera un metodo che non richiede alcuna Lagrangiana efficace nota a priori: l'identità (36) eguaglia un lato spettrale dominato dal pione ($f_\pi^2 m_\pi^2$) a un commutatore a tempi uguali proporzionale al parametro di rottura esplicita moltiplicato per il parametro d'ordine del vuoto ($\delta m^2 v^2$ nel modello $\sigma$; $-\frac{1}{2}(m_u+m_d)\langle\Omega|\bar{u}u+\bar{d}d|\Omega\rangle$ nella QCD reale). È questa struttura universale a spiegare perché in entrambi i casi $m_\pi^2$ scali linearmente con il parametro di rottura esplicita.
+\end{osservazione}
+
 \subsection{Schema di Sintesi Rapido per il Ripasso}
 
 \begin{itemize}
   \item \textbf{Rottura esplicita nel modello $\sigma$ (Sez. IV.8):} aggiungendo $-\varepsilon\sigma$, sparisce la degenerazione del vuoto (resta il minimo globale $v_1$) e i $\phi_i$ diventano \textbf{pseudo-NGB} con $m_\phi^2 = \frac{\varepsilon}{v_1} \simeq \frac{\varepsilon\sqrt{\lambda}}{|m|} \ll m_{\sigma'}^2, m_q^2$ 6-8.
-  \item \textbf{\textbf{Problema 17 (Eqs. 32–36):}}
-  \item Dalla Lagrangiana (32) con $+\frac{\delta m^2}{2}\sigma^2$ si legge subito $v^2 = \frac{m^2+\delta m^2}{\lambda} \implies m_\pi^2 = \delta m^2$ 3.
-  \item Via algebra delle correnti: doppia IBP su $q^\mu q^\nu \Pi_{5\mu\nu}^{ij}(q)$ usando (34) e limite $q \to 0$ (valido perché $m_\pi \neq 0$) $\implies$ Eq. (36) 9.
-  \item LHS (stati di pione con $f_\pi$): $-i\delta_{ij}f_\pi^2 m_\pi^2$ 10, 12.
-  \item RHS (EOM $\partial^\mu J_{5\mu}^j = -\delta m^2 \phi_j \sigma$ e ETCR): $\delta_{ij}\delta m^2 v^2$; con $|f_\pi| = v \implies m_\pi^2 = \delta m^2$ 3, 10.
-  \item \textbf{\textbf{Relazione GMOR in QCD (Sez. IV.9):}}
-  \item $$
-m_\pi^2 = -\frac{(m_u + m_d)\langle\Omega|\bar{u}u + \bar{d}d|\Omega\rangle}{2f_\pi^2}, \qquad f_\pi \simeq 92\text{ MeV}
-$$
-  \item 2, 4.
+  \item \textbf{Problema 17 (Eqs. 32--36):}
+  \begin{itemize}
+    \item Dalla Lagrangiana (32) con $+\frac{\delta m^2}{2}\sigma^2$ si legge subito $v^2 = \frac{m^2+\delta m^2}{\lambda} \implies m_\pi^2 = \delta m^2$ 3.
+    \item Via algebra delle correnti: doppia IBP su $q^\mu q^\nu \Pi_{5\mu\nu}^{ij}(q)$ usando (34) e limite $q \to 0$ (valido perché $m_\pi \neq 0$) $\implies$ Eq. (36) 9.
+    \item LHS (stati di pione con $f_\pi$): $-i\delta_{ij}f_\pi^2 m_\pi^2$ 10, 12.
+    \item RHS (EOM $\partial^\mu J_{5\mu}^j = -\delta m^2 \phi_j \sigma$ e ETCR): $\delta_{ij}\delta m^2 v^2$; con $|f_\pi| = v \implies m_\pi^2 = \delta m^2$ 3, 10.
+  \end{itemize}
+  \item \textbf{Relazione GMOR in QCD (Sez. IV.9):} 2, 4
+  $$
+  m_\pi^2 = -\frac{(m_u + m_d)\langle\Omega|\bar{u}u + \bar{d}d|\Omega\rangle}{2f_\pi^2}, \qquad f_\pi \simeq 92\text{ MeV}
+  $$
 \end{itemize}

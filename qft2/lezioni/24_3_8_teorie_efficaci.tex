@@ -2,7 +2,7 @@
 
 \subsection{Quadro Concettuale: Che cosa succede se una teoria NON è rinormalizzabile?}
 
-Nel punto precedente abbiamo visto che la QED è una teoria perfettamente \textbf{rinormalizzabile} perché il suo accoppiamento fondamentale $e$ è un numero puro \textbf{adimensionale} ($e = 0$ in unità naturali $\hbar = c = 1$). Questo faceva sì che nella formula del grado di divergenza superficiale:
+Nel punto precedente abbiamo visto che la QED è una teoria perfettamente \textbf{rinormalizzabile} perché il suo accoppiamento fondamentale $e$ è un numero puro \textbf{adimensionale} ($[e] = 0$ in unità naturali $\hbar = c = 1$). Questo faceva sì che nella formula del grado di divergenza superficiale:
 
 $$
 S = 4 - N_\gamma - \frac{3}{2}N_e
@@ -10,31 +10,31 @@ $$
 
 il numero di vertici $V$ scomparisse completamente 1. Di conseguenza, andando ad ordini perturbativi più alti (più loop e più vertici), le divergenze ultraviolette \textbf{non peggioravano} e rimanevano confinate sempre e solo a quelle 3 strutture iniziali ($\delta m$, $Z_2$, $Z_3$) 2, 3.
 
-Ma cosa accadrebbe se nella Lagrangiana inserissimo un'interazione il cui accoppiamento ha una \textbf{dimensione di massa negativa} (cioè $g = -n$ con $n > 0$, ovvero $g \sim 1/M^n$)?
+Ma cosa accadrebbe se nella Lagrangiana inserissimo un'interazione il cui accoppiamento ha una \textbf{dimensione di massa negativa} (cioè $[g] = -n$ con $n > 0$, ovvero $g \sim 1/M^n$)?
 
-Fino agli anni '70 si pensava che una teoria del genere fosse "spazzatura matematica" da scartare a priori perché non rinormalizzabile 4, 5.La fisica moderna (grazie alla visione di Kenneth Wilson e Steven Weinberg) ha ribaltato completamente questa prospettiva: \textbf{le teorie non rinormalizzabili non sono sbagliate, sono Teorie Efficaci di Bassa Energia (Effective Field Theories, EFT)} 5. Esse descrivono con estrema precisione i fenomeni fisici a energie molto più basse di una certa scala di massa pesante $M$, dove i gradi di libertà pesanti sono stati "integrati via" 5-7.
+Fino agli anni '70 si pensava che una teoria del genere fosse "spazzatura matematica" da scartare a priori perché non rinormalizzabile 4, 5. La fisica moderna (grazie alla visione di Kenneth Wilson e Steven Weinberg) ha ribaltato completamente questa prospettiva: \textbf{le teorie non rinormalizzabili non sono sbagliate, sono Teorie Efficaci di Bassa Energia (Effective Field Theories, EFT)} 5. Esse descrivono con estrema precisione i fenomeni fisici a energie molto più basse di una certa scala di massa pesante $M$, dove i gradi di libertà pesanti sono stati "integrati via" 5-7.
 
 \subsection{1. Dimensioni di Massa e Classificazione degli Operatori}
 
-In $d = 4$ dimensioni spaziotemporali, l'azione classica $S = \int d^4x \, \mathcal{L}$ deve essere adimensionale ($S = 0$) affinché l'esponenziale quantistico $e^{iS/\hbar}$ abbia senso 8.
+In $d = 4$ dimensioni spaziotemporali, l'azione classica $S = \int d^4x \, \mathcal{L}$ deve essere adimensionale ($[S] = 0$) affinché l'esponenziale quantistico $e^{iS/\hbar}$ abbia senso 8.
 
-Poiché la misura di integrazione ha dimensione di massa $d^4x = -4$, la densità di Lagrangiana deve avere dimensione di massa pari a 4 8:
+Poiché la misura di integrazione ha dimensione di massa $[d^4x] = -4$, la densità di Lagrangiana deve avere dimensione di massa pari a 4 8:
 
 $$
-\mathcal{L} = 4
+[\mathcal{L}] = 4
 $$
 
 Dai termini cinetici liberi nella Lagrangiana ricaviamo le dimensioni canoniche dei campi 9:
 
 \begin{itemize}
   \item \textbf{Bosoni scalari e vettori} ($\frac{1}{2}\partial_\mu \phi \partial^\mu \phi$ oppure $-\frac{1}{4}F_{\mu\nu}F^{\mu\nu}$):
-  \item $$
-\partial_\mu = +1 \implies \phi = 1, \quad A_\mu = 1
-$$
+  $$
+  [\partial_\mu] = +1 \implies [\phi] = 1, \quad [A_\mu] = 1
+  $$
   \item \textbf{Fermioni di Dirac} ($\bar{\psi} i \gamma^\mu \partial_\mu \psi$):
-  \item $$
-\partial_\mu = +1 \implies \psi = \frac{3}{2}
-$$
+  $$
+  [\partial_\mu] = +1 \implies [\psi] = \frac{3}{2}
+  $$
 \end{itemize}
 
 Se consideriamo un generico termine di interazione nella Lagrangiana del tipo:
@@ -43,17 +43,19 @@ $$
 \mathcal{L}_{\text{int}} = g_i \mathcal{O}_i
 $$
 
-dove $\mathcal{O}_i$ è un operatore locale composto da campi e derivate con dimensione di massa $\mathcal{O}_i = d_i$, la dimensione dell'accoppiamento $g_i$ è fissata da:
+dove $\mathcal{O}_i$ è un operatore locale composto da campi e derivate con dimensione di massa $[\mathcal{O}_i] = d_i$, la dimensione dell'accoppiamento $g_i$ è fissata da:
 
 $$
-g_i + d_i = 4 \implies g_i = 4 - d_i
+[g_i] + d_i = 4 \implies [g_i] = 4 - d_i
 $$
 
 Gli operatori si dividono quindi in tre categorie universali:
 
-1.  \textbf{Operatori Rilevanti (o Super-rinormalizzabili)}: $d_i < 4 \implies g_i > 0$.L'accoppiamento ha dimensione di massa positiva (es. la massa dei campi $m \bar{\psi}\psi$ ha $m=1$, o un accoppiamento cubico scalare $\mu \phi^3$ con $\mu=1$). Dominano a bassissime energie.
-2.  \textbf{Operatori Marginali (o Rinormalizzabili)}: $d_i = 4 \implies g_i = 0$.L'accoppiamento è adimensionale (es. la carica elettrica $e \bar{\psi}\not{A}\psi$ in QED, o $\lambda \phi^4$). L'indice di divergenza $S$ è indipendente dal numero di vertici $V$ 1.
-3.  \textbf{Operatori Irrilevanti (o Non-rinormalizzabili)}: $d_i > 4 \implies g_i < 0$.L'accoppiamento ha dimensione di massa negativa. A basse energie i loro effetti sono fortemente soppressi, ma ad alte energie crescono a dismisura violando il power counting 4, 5.
+\begin{enumerate}
+  \item \textbf{Operatori Rilevanti (o Super-rinormalizzabili)}: $d_i < 4 \implies [g_i] > 0$. L'accoppiamento ha dimensione di massa positiva (es. la massa dei campi $m \bar{\psi}\psi$ ha $[m]=1$, o un accoppiamento cubico scalare $\mu \phi^3$ con $[\mu]=1$). Dominano a bassissime energie.
+  \item \textbf{Operatori Marginali (o Rinormalizzabili)}: $d_i = 4 \implies [g_i] = 0$. L'accoppiamento è adimensionale (es. la carica elettrica $e \bar{\psi}\not{A}\psi$ in QED, o $\lambda \phi^4$). L'indice di divergenza $S$ è indipendente dal numero di vertici $V$ 1.
+  \item \textbf{Operatori Irrilevanti (o Non-rinormalizzabili)}: $d_i > 4 \implies [g_i] < 0$. L'accoppiamento ha dimensione di massa negativa. A basse energie i loro effetti sono fortemente soppressi, ma ad alte energie crescono a dismisura violando il power counting 4, 5.
+\end{enumerate}
 
 \subsection{2. Il Power Counting con Accoppiamenti a Dimensione Negativa}
 
@@ -72,19 +74,19 @@ dove $D_\mu = \partial_\mu + ieA_\mu$ è la consueta derivata covariante 3, 10.
 Calcoliamo la dimensione dell'operatore dentro la parentesi:
 
 $$
-\bar{\psi} i \not{D} \psi = \bar{\psi} + \partial_\mu + \psi = \frac{3}{2} + 1 + \frac{3}{2} = 4
+[\bar{\psi} i \not{D} \psi] = [\bar{\psi}] + [\partial_\mu] + [\psi] = \frac{3}{2} + 1 + \frac{3}{2} = 4
 $$
 
 Elevando al quadrato:
 
 $$
-(\bar{\psi} i \not{D} \psi)^2 = 4 \times 2 = 8
+[(\bar{\psi} i \not{D} \psi)^2] = 4 \times 2 = 8
 $$
 
 Affinché il termine nella Lagrangiana abbia dimensione 4:
 
 $$
-\lambda + 8 = 4 \implies \lambda = -4
+[\lambda] + 8 = 4 \implies [\lambda] = -4
 $$
 
 L'accoppiamento $\lambda$ ha dimensione di massa $-4$, ovvero può essere scritto come $\lambda \sim \frac{1}{M^4}$, dove $M$ è una scala di massa caratteristica 3, 5.
@@ -152,8 +154,9 @@ Guarda la differenza abissale tra la QED standard e questa teoria:
 
 \begin{itemize}
   \item \textbf{In QED standard}: $S = 4 - N_\gamma - \frac{3}{2}N_e$ 1. Il vertice $V$ non c'è 1. Se fissi le particelle esterne (es. scattering elettrone-elettrone $N_e = 4, N_\gamma = 0$), $S = 4 - 6 = -2 < 0$ ad \textbf{ogni} ordine di loop: il processo è convergente a 1 loop, a 2 loop, a 100 loop 1, 11!
-  \item \textbf{Con l'accoppiamento dimensionale $\lambda$ ($\lambda = -4$)}:$$S = 4 + 4V - N_\gamma - \frac{3}{2}N_e$$
-  \item Il numero di vertici $V$ compare con il \textbf{segno positivo} davanti ($+4V$) 4!
+  \item \textbf{Con l'accoppiamento dimensionale $\lambda$ ($[\lambda] = -4$)}:
+  $$S = 4 + 4V - N_\gamma - \frac{3}{2}N_e$$
+  Il numero di vertici $V$ compare con il \textbf{segno positivo} davanti ($+4V$) 4!
 \end{itemize}
 
 Cosa significa questo in pratica?
@@ -166,7 +169,7 @@ Prendi un qualsiasi processo fisico, anche con tantissime particelle esterne (ad
   \item All'ordine $V = 10$: $S$ è diventato un numero positivo enorme ($S \sim +30$): il diagramma diverge come $\Lambda^{30}$!
 \end{itemize}
 
-Man mano che sali nell'ordine perturbativo, \textbf{ogni singola ampiezza di scattering inizia a divergere selvaggiamente} 4.Per cancellare queste divergenze dovresti introdurre:
+Man mano che sali nell'ordine perturbativo, \textbf{ogni singola ampiezza di scattering inizia a divergere selvaggiamente} 4. Per cancellare queste divergenze dovresti introdurre:
 
 \begin{itemize}
   \item A ordine $\lambda^2$: controtermini con 6 campi e 4 derivate.
@@ -184,7 +187,7 @@ Se una teoria con accoppiamenti a dimensione di massa negativa non è rinormaliz
 
 \subsubsection{Come funziona un'EFT?}
 
-Poiché l'accoppiamento ha dimensione negativa $\lambda = -4$, possiamo scrivere:
+Poiché l'accoppiamento ha dimensione negativa $[\lambda] = -4$, possiamo scrivere:
 
 $$
 \lambda \equiv \frac{c}{M^4}
@@ -236,7 +239,7 @@ $$
 
 \subsubsection{B. Il Limite di Bassa Energia ($q^2 \ll M_W^2$)}
 
-Nel decadimento del muone o nel decadimento beta nucleare, le energie tipiche in gioco sono dell'ordine della massa del muone ($m_\mu \approx 106 \text{ MeV} \approx 0.1 \text{ GeV}$) o del protone ($1 \text{ GeV}$) 12.Il momento trasferito $q^2$ è minuscolo rispetto alla massa del bosone intermedio:
+Nel decadimento del muone o nel decadimento beta nucleare, le energie tipiche in gioco sono dell'ordine della massa del muone ($m_\mu \approx 106 \text{ MeV} \approx 0.1 \text{ GeV}$) o del protone ($1 \text{ GeV}$) 12. Il momento trasferito $q^2$ è minuscolo rispetto alla massa del bosone intermedio:
 
 $$
 q^2 \le m_\mu^2 \approx (0.1 \text{ GeV})^2 \ll M_W^2 \approx (80.4 \text{ GeV})^2
@@ -252,13 +255,13 @@ Al termine dominante (ordine zero in $q^2/M_W^2$):
 
 \begin{itemize}
   \item Il propagatore del $W$ diventa \textbf{costante nello spazio dei momenti} 6:
-  \item $$
-D_{\mu\nu}(q) \simeq \frac{i g_{\mu\nu}}{M_W^2}
-$$
+  $$
+  D_{\mu\nu}(q) \simeq \frac{i g_{\mu\nu}}{M_W^2}
+  $$
   \item Nello spazio delle coordinate reali, la trasformata di Fourier di una costante è una \textbf{delta di Dirac} 6:
-  \item $$
-\int \frac{d^4q}{(2\pi)^4} e^{-iq\cdot(x-y)} \frac{i g_{\mu\nu}}{M_W^2} = \frac{i g_{\mu\nu}}{M_W^2} \delta^{(4)}(x - y)
-$$
+  $$
+  \int \frac{d^4q}{(2\pi)^4} e^{-iq\cdot(x-y)} \frac{i g_{\mu\nu}}{M_W^2} = \frac{i g_{\mu\nu}}{M_W^2} \delta^{(4)}(x - y)
+  $$
   \item \textbf{Il bosone pesante non riesce a propagarsi nello spaziotempo!} L'interazione mediata a due vertici separati collassa in un unico punto: diventa un'interazione di contatto locale a 4 fermioni 6, 7!
 \end{itemize}
 
@@ -278,13 +281,13 @@ $$
 
 \begin{itemize}
   \item La costante di Fermi $G_F$ ha dimensione di massa:
-  \item $$
-G_F = -2 \quad \left( G_F \approx 1.166 \times 10^{-5} \text{ GeV}^{-2} \right)
-$$
+  $$
+  [G_F] = -2 \quad \left( G_F \approx 1.166 \times 10^{-5} \text{ GeV}^{-2} \right)
+  $$
   \item La Lagrangiana efficace di Fermi è:
-  \item $$
-\mathcal{L}_{\text{Fermi}} = - \frac{G_F}{\sqrt{2}} \left[\bar{\psi}_1 \gamma^\mu(1-\gamma^5)\psi_2 \right] \left[\bar{\psi}_3 \gamma_\mu(1-\gamma^5)\psi_4 \right]
-$$
+  $$
+  \mathcal{L}_{\text{Fermi}} = - \frac{G_F}{\sqrt{2}} \left[\bar{\psi}_1 \gamma^\mu(1-\gamma^5)\psi_2 \right] \left[\bar{\psi}_3 \gamma_\mu(1-\gamma^5)\psi_4 \right]
+  $$
   \item L'operatore a 4 fermioni ha dimensione $d = \frac{3}{2} \times 4 = 6 > 4$. Dunque la teoria di Fermi è \textbf{non rinormalizzabile} dal punto di vista del power counting di Dyson 5, 7!
   \item Ma fintanto che lavoriamo a energie $E \ll M_W$, la teoria di Fermi predice i tassi di decadimento del muone e delle particelle deboli con una precisione impressionante, perché le correzioni quantistiche non calcolabili sono soppresse da fattori $(E/M_W)^2 \sim 10^{-6}$ 5, 7, 12!
 \end{itemize}

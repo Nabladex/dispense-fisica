@@ -2,8 +2,10 @@
 
 Chiudiamo il \textbf{Modulo 2: Calcoli Tree-Level in QED} affrontando la \textbf{Domanda 2.5}, divisa in due parti fondamentali:
 
-1.  \textbf{Compton scattering ($\gamma e^- \to \gamma e^-$)\textbf{: formula di Klein-Nishina e analisi dettagliata del }limite ultrarelativistico} (origine cinematica del logaritmo collineare, angolo dominante nel laboratorio e nel centro di massa).
-2.  \textbf{Risoluzione integrale del PROBLEMA 6}: calcolo albero del tasso totale di decadimento del muone $\mu^- \to e^- \bar{\nu}_e \nu_\mu$ nella \textbf{teoria a 4 fermi di Fermi}, con cinematica dello spazio delle fasi a 3 corpi.
+\begin{enumerate}
+  \item \textbf{Compton scattering ($\gamma e^- \to \gamma e^-$)}: formula di Klein-Nishina e analisi dettagliata del \textbf{limite ultrarelativistico} (origine cinematica del logaritmo collineare, angolo dominante nel laboratorio e nel centro di massa).
+  \item \textbf{Risoluzione integrale del PROBLEMA 6}: calcolo albero del tasso totale di decadimento del muone $\mu^- \to e^- \bar{\nu}_e \nu_\mu$ nella \textbf{teoria a 4 fermi di Fermi}, con cinematica dello spazio delle fasi a 3 corpi.
+\end{enumerate}
 
 Tutte le formule matematiche usano rigorosamente il delimitatore \$.
 
@@ -48,12 +50,14 @@ $\sigma \approx \frac{\pi\alpha^2}{m\omega} \left[\ln\left(\frac{2\omega}{m}\rig
 
 Nelle dispense del corso viene posta un'attenzione speciale all'\textbf{origine fisica del fattore logaritmico $\ln(\omega/m)$} 6:
 
-1.  \textbf{Comportamento della sezione d'urto differenziale}:Poiché $\frac{d\sigma}{d\theta} = \sin\theta \frac{d\sigma}{d\cos\theta}$, essa si annulla ai bordi $\theta=0$ e $\theta=\pi$ 6. Deve quindi avere almeno un massimo nell'intervallo $(0, \pi)$ 6.
-2.  Se $\theta \sim \mathcal{O}(1)$, allora $\omega'/\omega \sim m/\omega \ll 1$ e la sezione d'urto differenziale è fortemente soppressa 6. Il massimo deve quindi trovarsi ad \textbf{angoli molto piccoli} $\theta \ll 1$ 6.
-3.  Per $\theta \ll 1$, espandiamo $1 - \cos\theta \approx \theta^2/2$ 6:
-4.  $\frac{\omega'}{\omega} \approx \frac{1}{1 + \frac{\omega\theta^2}{2m}} = \frac{1}{1 + \frac{\theta^2}{2\theta_0^2}}$ 6
-5.  dove abbiamo definito la scala angolare tipica:
-6.  $\theta_0 \equiv \sqrt{\frac{m}{\omega}} \ll 1$ 6, 7
+\begin{enumerate}
+  \item \textbf{Comportamento della sezione d'urto differenziale}: Poiché $\frac{d\sigma}{d\theta} = \sin\theta \frac{d\sigma}{d\cos\theta}$, essa si annulla ai bordi $\theta=0$ e $\theta=\pi$ 6. Deve quindi avere almeno un massimo nell'intervallo $(0, \pi)$ 6.
+  \item Se $\theta \sim \mathcal{O}(1)$, allora $\omega'/\omega \sim m/\omega \ll 1$ e la sezione d'urto differenziale è fortemente soppressa 6. Il massimo deve quindi trovarsi ad \textbf{angoli molto piccoli} $\theta \ll 1$ 6.
+  \item Per $\theta \ll 1$, espandiamo $1 - \cos\theta \approx \theta^2/2$ 6:
+  $$\frac{\omega'}{\omega} \approx \frac{1}{1 + \frac{\omega\theta^2}{2m}} = \frac{1}{1 + \frac{\theta^2}{2\theta_0^2}} \qquad 6$$
+  dove abbiamo definito la scala angolare tipica:
+  $$\theta_0 \equiv \sqrt{\frac{m}{\omega}} \ll 1 \qquad 6, 7$$
+\end{enumerate}
 
 \paragraph{Da dove nasce il logaritmo $\ln(\omega/m)$?}
 
@@ -62,16 +66,16 @@ Analizziamo i diversi regimi angolari 8:
 \begin{itemize}
   \item Se $\theta \sim \theta_0$: l'integrale angolare produce un contributo dell'ordine $\sim \frac{\pi\alpha^2}{m\omega}$, ma \textbf{non genera alcun logaritmo} 8.
   \item Se $\theta \sim \mathcal{O}(1)$: produce anch'esso un termine finito non logaritmico 8.
-  \item \textbf{La regione dominante (il "corner" dello spazio delle fasi)}:Esiste una regione intermedia in cui l'angolo è piccolo rispetto a 1 ma grande rispetto a $\theta_0$ 8:
-  \item $\theta_0 \ll \theta \ll 1$ 8
-  \item In questo regime 8:
-  \item $\frac{\omega'}{\omega} \approx \frac{2\theta_0^2}{\theta^2} = \frac{2m}{\omega\theta^2} \ll 1$ 8
-  \item Sostituendo nella sezione d'urto differenziale dominata da $\frac{\omega}{\omega'}$ 4, 8:
-  \item $\sigma \sim \frac{\pi\alpha^2}{m^2} \int_{\theta_0}^1 d\theta \, \sin\theta \left(\frac{\omega'}{\omega}\right) \approx \frac{\pi\alpha^2}{m^2} \int_{\theta_0}^1 \theta \, d\theta \left(\frac{2\theta_0^2}{\theta^2}\right) = \frac{2\pi\alpha^2 \theta_0^2}{m^2} \int_{\theta_0}^1 \frac{d\theta}{\theta}$ 8
-  \item Poiché $\theta_0^2 = m/\omega$ 7, l'integrale è puramente \textbf{logaritmico} 8:
-  \item $\int_{\theta_0}^1 \frac{d\theta}{\theta} = \ln\left(\frac{1}{\theta_0}\right) = \ln\sqrt{\frac{\omega}{m}} = \frac{1}{2}\ln\left(\frac{\omega}{m}\right)$ 8, 9
-  \item Ritroviamo esattamente:
-  \item $\sigma \sim \frac{\pi\alpha^2}{m\omega} \ln\left(\frac{\omega}{m}\right)$ 9
+  \item \textbf{La regione dominante (il "corner" dello spazio delle fasi)}: Esiste una regione intermedia in cui l'angolo è piccolo rispetto a 1 ma grande rispetto a $\theta_0$ 8:
+  $$\theta_0 \ll \theta \ll 1 \qquad 8$$
+  In questo regime 8:
+  $$\frac{\omega'}{\omega} \approx \frac{2\theta_0^2}{\theta^2} = \frac{2m}{\omega\theta^2} \ll 1 \qquad 8$$
+  Sostituendo nella sezione d'urto differenziale dominata da $\frac{\omega}{\omega'}$ 4, 8:
+  $$\sigma \sim \frac{\pi\alpha^2}{m^2} \int_{\theta_0}^1 d\theta \, \sin\theta \left(\frac{\omega'}{\omega}\right) \approx \frac{\pi\alpha^2}{m^2} \int_{\theta_0}^1 \theta \, d\theta \left(\frac{2\theta_0^2}{\theta^2}\right) = \frac{2\pi\alpha^2 \theta_0^2}{m^2} \int_{\theta_0}^1 \frac{d\theta}{\theta} \qquad 8$$
+  Poiché $\theta_0^2 = m/\omega$ 7, l'integrale è puramente \textbf{logaritmico} 8:
+  $$\int_{\theta_0}^1 \frac{d\theta}{\theta} = \ln\left(\frac{1}{\theta_0}\right) = \ln\sqrt{\frac{\omega}{m}} = \frac{1}{2}\ln\left(\frac{\omega}{m}\right) \qquad 8, 9$$
+  Ritroviamo esattamente:
+  $$\sigma \sim \frac{\pi\alpha^2}{m\omega} \ln\left(\frac{\omega}{m}\right) \qquad 9$$
 \end{itemize}
 
 \paragraph{Connessione con il Centro di Massa (COM) e Diagramma Dominante}
@@ -82,20 +86,20 @@ $\sigma \approx \frac{2\pi\alpha^2}{s} \ln\left(\frac{s}{m^2}\right)$ 9
 
 \begin{itemize}
   \item Trasformando l'angolo $\theta$ del laboratorio nel COM tramite boost relativistico ($v \approx 1 - m/\omega$) 10, 11, la regione dominante $\theta_0 \ll \theta \ll 1$ corrisponde nel centro di massa a 11:
-  \item $\bar{\theta} \approx \pi - \psi, \qquad \text{con } \psi \sim \frac{\theta_0}{\theta} \ll 1$ 11
-  \item ovvero a uno \textbf{scattering quasi esattamente all'indietro (backward scattering)} 7, 11!
-  \item Nel centro di massa, il diagramma responsabile di questa divergenza logaritmica è il \textbf{Diagramma B (canale $u/t$)\textbf{ 7. Per backward scattering, il propagatore fermionico interno ha un momento virtuale piccolissimo che va }quasi on-shell}: la massa finita dell'elettrone $m \neq 0$ agisce da regolatore infrarosso/collineare, rendendo la sezione d'urto finita 7, 12.
+  $$\bar{\theta} \approx \pi - \psi, \qquad \text{con } \psi \sim \frac{\theta_0}{\theta} \ll 1 \qquad 11$$
+  ovvero a uno \textbf{scattering quasi esattamente all'indietro (backward scattering)} 7, 11!
+  \item Nel centro di massa, il diagramma responsabile di questa divergenza logaritmica è il \textbf{Diagramma B (canale $u/t$)} 7. Per backward scattering, il propagatore fermionico interno ha un momento virtuale piccolissimo che va \textbf{quasi on-shell}: la massa finita dell'elettrone $m \neq 0$ agisce da regolatore infrarosso/collineare, rendendo la sezione d'urto finita 7, 12.
 \end{itemize}
 
 \subsection{PARTE 2: Risoluzione Integrale del PROBLEMA 6}
 
 \textbf{Testo del Problema 6 (dal foglio "Problems and Topics") 13:}
 
-*Within the 4-Fermi theory and at tree level, calculate the total rate for the muon decay $\mu^- \to e^- \bar{\nu}e \nu\mu$. To do this, start from the matrix element:*
+\textit{Within the 4-Fermi theory and at tree level, calculate the total rate for the muon decay $\mu^- \to e^- \bar{\nu}_e \nu_\mu$. To do this, start from the matrix element:}
 
 $\mathcal{M} = -\frac{G_F}{\sqrt{2}} \left[\bar{u}(\nu_\mu) \gamma^\mu (1 - \gamma^5) u(\mu^-) \right] \left[\bar{u}(e^-) \gamma_\mu (1 - \gamma^5) v(\bar{\nu}_e) \right]$ 13
 
-*Take its magnitude squared, average over the (initial) muon and sum over the (final) electron spins. Take all masses to vanish, except $m_\mu$. In the center of mass frame use:*
+\textit{Take its magnitude squared, average over the (initial) muon and sum over the (final) electron spins. Take all masses to vanish, except $m_\mu$. In the center of mass frame use:}
 
 $d\Gamma = \frac{1}{2m_\mu} d\Phi^{(3)} \quad \text{with} \quad d\Phi^{(3)} = (2\pi)^4 \delta^{(4)}(p - p_1 - p_2 - p_3) \prod_{j=1}^3 \frac{d^3p_j}{(2\pi)^3 2E_j}$ 13
 
@@ -132,7 +136,7 @@ Semplifichiamo i proiettori chirali dentro le tracce:
 
 Poiché $(1 - \gamma^5)\gamma^\nu = \gamma^\nu(1 + \gamma^5)$ e $(1 + \gamma^5)(1 - \gamma^5) = 0$, il termine proporzionale alla massa $m_\mu$ dentro la prima traccia cade identicamente:
 
-$\text{Tr}\dots m_\mu \dots = 0$
+$\text{Tr}[\dots m_\mu \dots] = 0$
 
 Inoltre: $(1 - \gamma^5)^2 = 2(1 - \gamma^5)$.
 
@@ -229,7 +233,7 @@ $\frac{d\Gamma}{dE_2} = \frac{G_F^2 m_\mu^2}{\pi^3} E_2^2 \left( 1 - \frac{4E_2}
 \begin{itemize}
   \item Il valore minimo è ovviamente $E_2 = 0$.
   \item Il valore massimo si ha quando i due neutrini escono collineari tra loro in direzione opposta all'elettrone, rinculando insieme:
-  \item $E_{2,\max} = \frac{m_\mu}{2}$
+  $$E_{2,\max} = \frac{m_\mu}{2}$$
 \end{itemize}
 
 Eseguiamo l'integrazione definita da $0$ a $\frac{m_\mu}{2}$:

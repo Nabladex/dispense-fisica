@@ -4,9 +4,11 @@
 
 Fino a questo momento abbiamo calcolato tre specifici diagrammi a 1-loop in QED:
 
-1.  L'auto-energia dell'elettrone $\Sigma_2(p)$ (risolta con il controtermine di massa $\delta m$ e della funzione d'onda $Z_2$).
-2.  La polarizzazione del vuoto $\Pi_2(q^2)$ (risolta con il controtermine del fotone $Z_3$).
-3.  La correzione al vertice $\Lambda_\mu$ (risolta con il controtermine del vertice $Z_1$, dove abbiamo scoperto che $Z_1 = Z_2$).
+\begin{enumerate}
+  \item L'auto-energia dell'elettrone $\Sigma_2(p)$ (risolta con il controtermine di massa $\delta m$ e della funzione d'onda $Z_2$).
+  \item La polarizzazione del vuoto $\Pi_2(q^2)$ (risolta con il controtermine del fotone $Z_3$).
+  \item La correzione al vertice $\Lambda_\mu$ (risolta con il controtermine del vertice $Z_1$, dove abbiamo scoperto che $Z_1 = Z_2$).
+\end{enumerate}
 
 Ora sorge una domanda fondamentale: \textbf{Cosa succede se andiamo a 2-loop, 3-loop, o a ordini arbitrari?}
 
@@ -61,15 +63,17 @@ Calcolare $S$ contando i loop e i propagatori interni non è pratico perché $L,
 
 Per farlo, usiamo tre relazioni topologiche esatte dei grafi di Feynman 4:
 
-1.  \textbf{Numero di Loop e Conservazione dell'Impulso}:
-2.  Ogni propagatore interno porta un impulso arbitrario ($P_e + P_\gamma$), ma a ogni vertice c'è una delta di Dirac di conservazione del quadrimpulso. Una combinazione globale di delta esprime la conservazione dell'impulso totale esterno. Dunque il numero di integrali indipendenti sui loop è dato da 4:
-3.  $L = P_e + P_\gamma - V + 1$ 4
-4.  \textbf{Bilancio delle Linee Fotoniche ai Vertici}:
-5.  Ogni vertice di QED ha esattamente 1 gamba di fotone. Se sommiamo su tutti i $V$ vertici, ogni linea fotonica interna $P_\gamma$ tocca 2 vertici, mentre ogni linea fotonica esterna $N_\gamma$ tocca 1 solo vertice 4:
-6.  $V = 2P_\gamma + N_\gamma \implies 2P_\gamma = V - N_\gamma$ 4
-7.  \textbf{Bilancio delle Linee Fermioniche ai Vertici}:
-8.  Ogni vertice di QED ha esattamente 2 linee fermioniche (una entrante e una uscente). Ogni linea interna $P_e$ tocca 2 vertici, mentre ogni linea esterna $N_e$ tocca 1 vertice 4:
-9.  $2V = 2P_e + N_e \implies P_e = V - \frac{N_e}{2}$ 4
+\begin{enumerate}
+  \item \textbf{Numero di Loop e Conservazione dell'Impulso}:
+  Ogni propagatore interno porta un impulso arbitrario ($P_e + P_\gamma$), ma a ogni vertice c'è una delta di Dirac di conservazione del quadrimpulso. Una combinazione globale di delta esprime la conservazione dell'impulso totale esterno. Dunque il numero di integrali indipendenti sui loop è dato da 4:
+  $$L = P_e + P_\gamma - V + 1 \qquad 4$$
+  \item \textbf{Bilancio delle Linee Fotoniche ai Vertici}:
+  Ogni vertice di QED ha esattamente 1 gamba di fotone. Se sommiamo su tutti i $V$ vertici, ogni linea fotonica interna $P_\gamma$ tocca 2 vertici, mentre ogni linea fotonica esterna $N_\gamma$ tocca 1 solo vertice 4:
+  $$V = 2P_\gamma + N_\gamma \implies 2P_\gamma = V - N_\gamma \qquad 4$$
+  \item \textbf{Bilancio delle Linee Fermioniche ai Vertici}:
+  Ogni vertice di QED ha esattamente 2 linee fermioniche (una entrante e una uscente). Ogni linea interna $P_e$ tocca 2 vertici, mentre ogni linea esterna $N_e$ tocca 1 vertice 4:
+  $$2V = 2P_e + N_e \implies P_e = V - \frac{N_e}{2} \qquad 4$$
+\end{enumerate}
 
 \subsubsection{Sostituzione Algebrica}
 
@@ -98,27 +102,27 @@ Guardiamo questa formula:
 $S = 4 - N_\gamma - \frac{3}{2}N_e$ 4
 
 \begin{itemize}
-  \item \textbf{Il numero di vertici $V$ è completamente scomparso!} 4Questo accade perché lo spaziotempo ha $d=4$ dimensioni e l'accoppiamento $e$ è adimensionale 4, 5. Significa che il grado di divergenza di un processo \textbf{non peggiora man mano che andiamo a ordini perturbativi più alti (più vertici e più loop)} 4!
-  \item \textbf{$S$ decresce rapidamente all'aumentare delle particelle esterne}:Ogni fotone esterno in più sottrae $1$ a $S$.Ogni fermione esterno in più sottrae $3/2$ a $S$ 4.Non appena aggiungiamo linee esterne, $S$ diventa irrimediabilmente \textbf{negativo}, rendendo tutti i diagrammi a molti corpi convergenti e finiti 4, 6!
+  \item \textbf{Il numero di vertici $V$ è completamente scomparso!} 4 Questo accade perché lo spaziotempo ha $d=4$ dimensioni e l'accoppiamento $e$ è adimensionale 4, 5. Significa che il grado di divergenza di un processo \textbf{non peggiora man mano che andiamo a ordini perturbativi più alti (più vertici e più loop)} 4!
+  \item \textbf{$S$ decresce rapidamente all'aumentare delle particelle esterne}: Ogni fotone esterno in più sottrae $1$ a $S$. Ogni fermione esterno in più sottrae $3/2$ a $S$ 4. Non appena aggiungiamo linee esterne, $S$ diventa irrimediabilmente \textbf{negativo}, rendendo tutti i diagrammi a molti corpi convergenti e finiti 4, 6!
 \end{itemize}
 
 Esistono \textbf{soltanto 7 combinazioni possibili di diagrammi 1PI} con $S \ge 0$ in tutta la QED 6:
 
-Caso,Linee Esterne,Valore di $S$,Nome del Diagramma,Divergenza Nominale
-
-(a),"$N_e = 0, N_\gamma = 0$",$S = 4$,Bolle di vuoto (Vacuum energy),Quartica ($\Lambda^4$)
-
-(b),"$N_e = 0, N_\gamma = 1$",$S = 3$,Tadpole a 1 fotone,Cubica ($\Lambda^3$)
-
-(c),"$N_e = 0, N_\gamma = 2$",$S = 2$,Polarizzazione del vuoto $\Pi^{\mu\nu}$,Quadratica ($\Lambda^2$)
-
-(d),"$N_e = 2, N_\gamma = 0$",$S = 1$,Auto-energia dell'elettrone $\Sigma(p)$,Lineare ($\Lambda$)
-
-(e),"$N_e = 0, N_\gamma = 3$",$S = 1$,Vertice a 3 fotoni,Lineare ($\Lambda$)
-
-(f),"$N_e = 2, N_\gamma = 1$",$S = 0$,Vertice $\Lambda^\mu$,Logaritmica ($\ln \Lambda$)
-
-(g),"$N_e = 0, N_\gamma = 4$",$S = 0$,Scattering fotone-fotone ($4\gamma$),Logaritmica ($\ln \Lambda$)
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}l l l X l@{}}
+\toprule
+\textbf{Caso} & \textbf{Linee Esterne} & \textbf{Valore di $S$} & \textbf{Nome del Diagramma} & \textbf{Divergenza Nominale} \\
+\midrule
+(a) & $N_e = 0, N_\gamma = 0$ & $S = 4$ & Bolle di vuoto (Vacuum energy) & Quartica ($\Lambda^4$) \\
+(b) & $N_e = 0, N_\gamma = 1$ & $S = 3$ & Tadpole a 1 fotone & Cubica ($\Lambda^3$) \\
+(c) & $N_e = 0, N_\gamma = 2$ & $S = 2$ & Polarizzazione del vuoto $\Pi^{\mu\nu}$ & Quadratica ($\Lambda^2$) \\
+(d) & $N_e = 2, N_\gamma = 0$ & $S = 1$ & Auto-energia dell'elettrone $\Sigma(p)$ & Lineare ($\Lambda$) \\
+(e) & $N_e = 0, N_\gamma = 3$ & $S = 1$ & Vertice a 3 fotoni & Lineare ($\Lambda$) \\
+(f) & $N_e = 2, N_\gamma = 1$ & $S = 0$ & Vertice $\Lambda^\mu$ & Logaritmica ($\ln \Lambda$) \\
+(g) & $N_e = 0, N_\gamma = 4$ & $S = 0$ & Scattering fotone-fotone ($4\gamma$) & Logaritmica ($\ln \Lambda$) \\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 Qualsiasi altro diagramma ha $S < 0$ ed è finito (ad esempio lo scattering elettrone-elettrone a 4 fermioni ha $N_e = 4 \implies S = 4 - 0 - 6 = -2 < 0$)!
 
@@ -142,27 +146,27 @@ Sono diagrammi chiusi senza particelle esterne. Corrispondono all'energia dello 
 
 \subsubsection{3. Caso (c): Polarizzazione del vuoto ($S=2$)}
 
-Nominalmente l'integrale parrebbe divergere quadraticamente ($\Lambda^2$).Tuttavia, l'\textbf{invarianza di gauge} impone l'identità di Ward $q_\mu \Pi^{\mu\nu}(q) = 0$, che costringe il tensore ad avere la forma trasversa 3, 10:
+Nominalmente l'integrale parrebbe divergere quadraticamente ($\Lambda^2$). Tuttavia, l'\textbf{invarianza di gauge} impone l'identità di Ward $q_\mu \Pi^{\mu\nu}(q) = 0$, che costringe il tensore ad avere la forma trasversa 3, 10:
 
 $\Pi^{\mu\nu}(q) = (q^2 g^{\mu\nu} - q^\mu q^\nu) \Pi(q^2)$ 10
 
-L'estrazione di questo fattore $q^2$ tira fuori due potenze di momento esterno dall'integrale 10!Di conseguenza, il grado effettivo di divergenza scende da quadratico a logaritmico:
+L'estrazione di questo fattore $q^2$ tira fuori due potenze di momento esterno dall'integrale 10! Di conseguenza, il grado effettivo di divergenza scende da quadratico a logaritmico:
 
-$S_{\text{eff}} = 2 - 2 = 0$La polarizzazione del vuoto diverge solo \textbf{logaritmicamente} ed è assorbita dal controtermine $Z_3 - 1$ 6, 10, 11!
+$S_{\text{eff}} = 2 - 2 = 0$. La polarizzazione del vuoto diverge solo \textbf{logaritmicamente} ed è assorbita dal controtermine $Z_3 - 1$ 6, 10, 11!
 
 \subsubsection{4. Caso (d): Auto-energia dell'elettrone ($S=1$)}
 
-Nominalmente parrebbe divergere linearmente ($\Lambda$).Ma per invarianza di Lorentz e parità, l'auto-energia si decompone come 6, 12:
+Nominalmente parrebbe divergere linearmente ($\Lambda$). Ma per invarianza di Lorentz e parità, l'auto-energia si decompone come 6, 12:
 
 $\Sigma(p) = A(p^2)\not{p} + B(p^2)m$ 12
 
-I termini a numeratore lineari nell'impulso di loop cadono per simmetria sferica, e nel limite in cui la massa nuda va a zero ($m \to 0$), la simmetria chirale impedisce a $\Sigma(p)$ di sviluppare un termine costante indipendente da $\not{p}$ 12, 13.Anche qui il grado effettivo scende a logaritmico:
+I termini a numeratore lineari nell'impulso di loop cadono per simmetria sferica, e nel limite in cui la massa nuda va a zero ($m \to 0$), la simmetria chirale impedisce a $\Sigma(p)$ di sviluppare un termine costante indipendente da $\not{p}$ 12, 13. Anche qui il grado effettivo scende a logaritmico:
 
-$S_{\text{eff}} = 0$L'auto-energia diverge solo \textbf{logaritmicamente} ed è assorbita dai controtermini $\delta m$ e $Z_2 - 1$ 6, 14, 15!
+$S_{\text{eff}} = 0$. L'auto-energia diverge solo \textbf{logaritmicamente} ed è assorbita dai controtermini $\delta m$ e $Z_2 - 1$ 6, 14, 15!
 
 \subsubsection{5. Caso (f): Correzione al Vertice ($S=0$)}
 
-Diverge logaritmicamente ed è assorbita dal controtermine $Z_1 - 1$ 6, 16.E sappiamo che grazie all'identità di Ward vale $Z_1 = Z_2$, quindi non introduce nemmeno un parametro nuovo indipendente 17, 18!
+Diverge logaritmicamente ed è assorbita dal controtermine $Z_1 - 1$ 6, 16. E sappiamo che grazie all'identità di Ward vale $Z_1 = Z_2$, quindi non introduce nemmeno un parametro nuovo indipendente 17, 18!
 
 \subsubsection{6. Caso (g): Scattering Luce-Luce ($N_\gamma = 4, N_e = 0$, $S=0$)}
 
@@ -203,14 +207,16 @@ Mettendo insieme tutto quello che abbiamo trovato:
   \item L'unico diagramma con $S=0$ a 4 corpi ($4\gamma$) è reso finito dall'invarianza di gauge 6, 19, 21.
   \item I diagrammi con $N_\gamma$ dispari svaniscono per il Teorema di Furry 6, 9.
   \item Gli \textbf{unici infiniti reali} di tutta la teoria sono racchiusi in sole tre strutture a due e tre punti 2, 6:
-  \item L'auto-energia dell'elettrone $\Sigma(p) \implies$ assorbita da $\delta m$ e $Z_2$ 14, 22.
-  \item La polarizzazione del vuoto $\Pi(q^2) \implies$ assorbita da $Z_3$ 16, 23.
-  \item Il vertice $\Lambda_\mu \implies$ assorbita da $Z_1$ (con $Z_1 = Z_2$) 16, 17.
+  \begin{itemize}
+    \item L'auto-energia dell'elettrone $\Sigma(p) \implies$ assorbita da $\delta m$ e $Z_2$ 14, 22.
+    \item La polarizzazione del vuoto $\Pi(q^2) \implies$ assorbita da $Z_3$ 16, 23.
+    \item Il vertice $\Lambda_\mu \implies$ assorbita da $Z_1$ (con $Z_1 = Z_2$) 16, 17.
+  \end{itemize}
 \end{itemize}
 
 \textbf{Conclusione:}
 
-Bastano esattamente le costanti di rinormalizzazione già previste per i parametri liberi della Lagrangiana nuda per assorbire tutte le divergenze a qualsiasi ordine perturbativo 2, 4.\textbf{La QED è una teoria quantistica dei campi a tutti gli effetti RINORMALIZZABILE} 2, 4, 21.
+Bastano esattamente le costanti di rinormalizzazione già previste per i parametri liberi della Lagrangiana nuda per assorbire tutte le divergenze a qualsiasi ordine perturbativo 2, 4. \textbf{La QED è una teoria quantistica dei campi a tutti gli effetti RINORMALIZZABILE} 2, 4, 21.
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}
 

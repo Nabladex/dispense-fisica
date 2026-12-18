@@ -11,11 +11,25 @@ La \textbf{Formula di Riduzione LSZ} (Lehmann-Symanzik-Zimmermann) è il ponte f
 
 La \textbf{risommazione dei diagrammi 1PI} e le \textbf{condizioni on-shell} sono la chiave operativa con cui assorbiamo le correzioni quantistiche di auto-energia ridefinendo i parametri della teoria in modo che coincidano con le proprietà fisiche delle particelle reali 4, 5.
 
+\begin{osservazione}[L'analogia del nuotatore: campo nudo e massa fisica]
+Per cogliere il senso fisico della distinzione tra parametri nudi e fisici, immaginiamo di descrivere un nuotatore:
+\begin{itemize}
+  \item \textbf{Nella teoria libera (senza acqua)}: il nuotatore è nell'aria, pesa $70\text{ kg}$ e si muove senza attrito.
+  \item \textbf{Nella teoria interagente (dentro l'acqua)}: quando il nuotatore prova a muoversi, si trascina dietro una massa d'acqua. Se proviamo a spingerlo, non accelererà come se pesasse $70\text{ kg}$: sembrerà pesarne $85$, perché stiamo muovendo lui \textbf{più l'acqua attaccata a lui}.
+\end{itemize}
+In fisica delle particelle accade lo stesso:
+\begin{itemize}
+  \item L'elettrone ``nudo'' (isolato dal campo elettromagnetico) avrebbe una massa nuda $m_B$ e sarebbe descritto dal campo $\psi_B$.
+  \item In realtà l'elettrone \textbf{non è mai solo}: è immerso nel vuoto quantistico, emette e riassorbe continuamente fotoni virtuali e genera coppie elettrone-positrone effimere, trascinandosi attorno una ``nuvola'' quantistica.
+  \item Negli esperimenti reali misuriamo sempre il ``nuotatore vestito d'acqua'', ossia l'elettrone fisico con la sua massa reale $m = 0.511\text{ MeV}$.
+\end{itemize}
+\end{osservazione}
+
 \subsection{1. La Formula di Riduzione LSZ (Lehmann-Symanzik-Zimmermann)}
 
 \subsubsection{L'Idea Fisica Intuitiva}
 
-Negli esperimenti di collisione, le particelle provengono dal passato lontano ($t \to -\infty$), dove sono così lontane l'una dall'altra da potersi considerare \textbf{libere e non interagenti} (stati asintotici "in"). Collidono nella regione di interazione attorno a $t \approx 0$, e poi si allontanano verso il futuro lontano ($t \to +\infty$), tornando a essere particelle asintotiche libere (stati "out").
+Negli esperimenti di collisione, le particelle provengono dal passato lontano ($t \to -\infty$), dove sono così lontane l'una dall'altra da potersi considerare \textbf{libere e non interagenti} (stati asintotici ``in''). Collidono nella regione di interazione attorno a $t \approx 0$, e poi si allontanano verso il futuro lontano ($t \to +\infty$), tornando a essere particelle asintotiche libere (stati ``out'').
 
 Tuttavia, anche quando una particella è isolata a $t \to \pm\infty$, essa continua a interagire \textbf{con se stessa} (auto-interazione con il vuoto quantistico). Dalla rappresentazione di Källén-Lehmann abbiamo visto che l'ampiezza con cui il campo quantistico nudo $\phi(x)$ crea una particella fisica isolata è data da:
 
@@ -36,13 +50,21 @@ La formula di riduzione LSZ afferma che l'elemento di matrice di scattering fisi
 $\langle p_3 \dots p_n | S | p_1 p_2 \rangle = \left(\frac{1}{\sqrt{Z}}\right)^n \prod_{i=1}^n \lim_{p_i^2 \to m^2} \left[\frac{p_i^2 - m^2}{i} \right] \tilde{G}^{(n)}(-p_3, \dots, -p_n, p_1, p_2)$
 
 \begin{itemize}
-  \item \textbf{Cosa significa "amputare" (amputation)?}La funzione di Green completa a $n$ punti $\tilde{G}^{(n)}$ possiede dei poli semplici $i/(p_i^2 - m^2)$ su ciascuna delle sue gambe esterne quando i momenti vanno sul guscio di massa ($p_i^2 \to m^2$). Il fattore moltiplicativo $(p_i^2 - m^2)/i$ nella formula LSZ \textbf{cancella esattamente questi poli esterni} 3.
-  \item \textbf{Il ruolo di $Z$}:Ogni particella fisica esterna che entra o esce porta con sé un fattore $1/\sqrt{Z}$ (oppure $\sqrt{Z_2}$ per i fermioni di Dirac). Se lavoriamo direttamente con la Lagrangiana rinormalizzata (in cui il campo ha residuo al polo esattamente pari a 1), i fattori $\sqrt{Z}$ sono già automaticamente incorporati nelle gambe esterne.
+  \item \textbf{Cosa significa ``amputare'' (amputation)?} La funzione di Green completa a $n$ punti $\tilde{G}^{(n)}$ possiede dei poli semplici $i/(p_i^2 - m^2)$ su ciascuna delle sue gambe esterne quando i momenti vanno sul guscio di massa ($p_i^2 \to m^2$). Il fattore moltiplicativo $(p_i^2 - m^2)/i$ nella formula LSZ \textbf{cancella esattamente questi poli esterni} 3.
+  \item \textbf{Il ruolo di $Z$}: Ogni particella fisica esterna che entra o esce porta con sé un fattore $1/\sqrt{Z}$ (oppure $\sqrt{Z_2}$ per i fermioni di Dirac). Se lavoriamo direttamente con la Lagrangiana rinormalizzata (in cui il campo ha residuo al polo esattamente pari a 1), i fattori $\sqrt{Z}$ sono già automaticamente incorporati nelle gambe esterne.
 \end{itemize}
+
+\begin{osservazione}[Il senso pratico della formula LSZ]
+In teoria quantistica dei campi convivono due mondi: da una parte i calcoli teorici, che producono le \textbf{funzioni di correlazione nel vuoto} (cosa fanno i campi punto per punto nello spaziotempo); dall'altra il collisore, dove si sparano particelle reali da lontano e si misura la \textbf{Matrice di Scattering $S$}. La formula LSZ funge da traduttore diretto tra i due, prescrivendo due operazioni concrete:
+\begin{enumerate}
+  \item \textbf{Tagliare i propagatori esterni (amputazione)}: quando due particelle collidono, non interessa descrivere la propagazione dell'elettrone lungo chilometri nel tubo a vuoto prima dell'urto, ma soltanto il ``nocciolo'' dell'interazione; LSZ prende il diagramma completo e rimuove le gambe esterne in ingresso e in uscita.
+  \item \textbf{Inserire il fattore di normalizzazione ($\sqrt{Z}$)}: poiché il campo della Lagrangiana crea insieme sia la particella sia la sua nuvola di fluttuazioni virtuali, occorre riscalare ogni gamba esterna per isolare la sola particella fisica asintotica.
+\end{enumerate}
+\end{osservazione}
 
 \subsection{2. Risommazione di Dyson e Grafici 1PI (One-Particle Irreducible)}
 
-Concentriamoci ora sul propagatore completo a due punti del fermione (l'elettrone) in QED, seguendo le dispense (\textit{QFT\_Notes\_Part\_2.pdf, pagg. 40–42}) 2, 4, 8.
+Concentriamoci ora sul propagatore completo a due punti del fermione (l'elettrone) in QED, seguendo le dispense (\textit{QFT\_Notes\_Part\_2.pdf, pagg. 40--42}) 2, 4, 8.
 
 Il propagatore nudo di Dirac è:
 
@@ -52,13 +74,13 @@ dove $m_B$ è la massa nuda (bare mass) 4, 8.
 
 Quando includiamo le correzioni perturbative a loop, dobbiamo sommare tutte le possibili inserzioni di correzioni radiative lungo la linea fermionica 4:
 
-$S(p) = S^{(0)}(p) + S^{(0)}(p)-i\Sigma(p)S^{(0)}(p) + S^{(0)}(p)-i\Sigma(p)S^{(0)}(p)-i\Sigma(p)S^{(0)}(p) + \dots$ 4
+$S(p) = S^{(0)}(p) + S^{(0)}(p)(-i\Sigma(p))S^{(0)}(p) + S^{(0)}(p)(-i\Sigma(p))S^{(0)}(p)(-i\Sigma(p))S^{(0)}(p) + \dots$ 4
 
 \subsubsection{Che cos'è l'Auto-Energia Irriducibile a Una Particella (1PI)?}
 
 Nelle dispense viene data la definizione fondamentale:
 
-\textit{Un diagramma si dice} \textit{\textbf{1PI (One-Particle Irreducible)}} \textit{se} \textit{\textbf{non può essere diviso in due pezzi sconnessi tagliando una singola linea interna}} \textit{4.}
+\textit{Un diagramma si dice \textbf{1PI (One-Particle Irreducible)} se \textbf{non può essere diviso in due pezzi sconnessi tagliando una singola linea interna}} 4.
 
 Indichiamo con $-i\Sigma(p)$ la somma di \textbf{tutti i diagrammi 1PI} a due punti (a 1-loop, 2-loop, fino all'infinito) 4:
 
@@ -69,7 +91,12 @@ Indichiamo con $-i\Sigma(p)$ la somma di \textbf{tutti i diagrammi 1PI} a due pu
 
 \subsubsection{La Risommazione Geometrica di Dyson}
 
-La serie per il propagatore completo $S(p)$ è una serie geometrica formale di matrici 4:
+Se provassimo a calcolare il propagatore arrestandoci all'ordine di una singola inserzione 1PI (una sola ``bolla'' di fotone virtuale):
+\begin{align*}
+S(p) &\approx S^{(0)}(p) + S^{(0)}(p)(-i\Sigma(p))S^{(0)}(p) \\
+&= \frac{i}{\not{p} - m_B} + \frac{i}{\not{p} - m_B}\bigl(-i\Sigma(p)\bigr)\frac{i}{\not{p} - m_B} = \frac{i}{\not{p} - m_B} + \frac{i\Sigma(p)}{(\not{p} - m_B)^2}
+\end{align*}
+comparirebbe un denominatore al quadrato $1/(\not{p} - m_B)^2$, ossia un polo doppio privo di significato fisico. Per evitarlo, la serie per il propagatore completo $S(p)$ va trattata come una serie geometrica formale di matrici, sommando 1, 2, 3, \dots inserzioni fino all'infinito 4:
 
 $S(p) = S^{(0)}(p) \left[\mathbb{I} + (-i\Sigma(p))S^{(0)}(p) + \left( (-i\Sigma(p))S^{(0)}(p) \right)^2 + \dots \right]$ 4
 
@@ -89,9 +116,9 @@ Riscrivendo il propagatore risommato:
 
 $S(p) = \frac{i}{\not{p} - m_B - \Sigma(p)}$
 
-\begin{itemize}
-  \item \textbf{Perché questo passaggio è geniale?}Se ci fossimo fermati all'ordine perturbativo fisso (ad es. $S^{(0)} + S^{(0)}\Sigma S^{(0)}$), l'auto-energia $\Sigma(p)$ avrebbe generato un polo doppio $1/(\not{p}-m_B)^2$, che è non fisico. \textbf{La risommazione di Dyson sposta l'auto-energia al denominatore}, modificando direttamente la posizione del polo e il suo residuo 2!
-\end{itemize}
+\begin{osservazione}[Perché sommare all'infinito? Il problema del polo doppio]
+Una particella reale deve corrispondere a un \textbf{polo semplice} (denominatore alla prima potenza) nel propagatore, non a un polo doppio come quello che emerge troncando la serie a una sola bolla di auto-energia. L'intuizione di Dyson consiste nel sommare tutte le catene di 1, 2, 3, \dots bolle all'infinito mediante la serie geometrica: in questo modo le infinite inserzioni di auto-energia finiscono \textbf{al denominatore}, dove $\Sigma(p)$ si combina direttamente con la massa nuda $m_B$. Le correzioni quantistiche non distruggono dunque la struttura di polo semplice, ma \textbf{spostano la posizione del polo (la massa della particella) e ne riscalano il residuo} 2.
+\end{osservazione}
 
 \subsection{3. La Lagrangiana Rinormalizzata e i Controtermini ($Z_2$, $\delta m$)}
 
@@ -120,7 +147,7 @@ $\mathcal{L} = \bar{\psi}_B (i\not{\partial} - m_B)\psi_B = Z_2 \bar{\psi} (i\no
 
 Riscriviamo $Z_2 = 1 + (Z_2 - 1)$:
 
-$\mathcal{L} = \bar{\psi}(i\not{\partial} - m)\psi + (Z_2 - 1)\bar{\psi}i\not{\partial}\psi - Z_2 \delta m + (Z_2 - 1)m\bar{\psi}\psi$ 7
+$\mathcal{L} = \bar{\psi}(i\not{\partial} - m)\psi + (Z_2 - 1)\bar{\psi}i\not{\partial}\psi - \bigl[Z_2 \delta m + (Z_2 - 1)m\bigr]\bar{\psi}\psi$ 7
 
 Nelle dispense del corso, per semplicità di notazione, si raggruppa l'intero coefficiente del termine $-\bar{\psi}\psi$ definendolo come il controtermine totale di massa 7:
 
@@ -148,19 +175,37 @@ Ora dobbiamo fissare in modo univoco i due parametri liberi $\delta m$ e $Z_2$.
 
 Nello \textbf{schema On-Shell (OS)}, imponiamo che i parametri della teoria corrispondano esattamente alle quantità fisiche definite dalla rappresentazione di Källén-Lehmann 1, 5:
 
-1.  \textbf{Condizione sulla Posizione del Polo (Massa Fisica)}:Il propagatore completo $S(p)$ deve avere un polo isolato esattamente in $\not{p} = m$, cioè quando la particella è reale e on-shell 1, 2, 5:
-2.  $\left. i S^{-1}(p) \right|_{\not{p} = m} = 0$ 7
-3.  Poiché $i S^{-1}(p) = \not{p} - m - \Sigma^R(p)$, valutando a $\not{p} = m$ otteniamo immediatamente:
-4.  $\Sigma^R(\not{p} = m) = 0$ 5
-5.  \textbf{Condizione sul Residuo del Polo (Normalizzazione della Funzione d'onda)}:Il residuo al polo fisico $\not{p} = m$ deve essere esattamente uguale a $i$, come se fosse una particella libera pura 5, 7:
-6.  $S(p) \xrightarrow{\not{p} \to m} \frac{i}{\not{p} - m}$ 5
-7.  Sviluppando in serie di Taylor $i S^{-1}(p)$ attorno a $\not{p} = m$:
-8.  $i S^{-1}(p) = (\not{p} - m) - \Sigma^R(p) \approx (\not{p} - m) - \underbrace{\Sigma^R(\not{p}=m)}_{=0} - \left. \frac{d\Sigma^R}{d\not{p}} \right|*{\not{p}=m} (\not{p} - m)$
-9.  $i S^{-1}(p) \approx (\not{p} - m) \left[1 - \left. \frac{d\Sigma^R}{d\not{p}} \right|_{\not{p}=m} \right]$ 7
-10. Affinché il propagatore sia $S(p) \approx \frac{i}{\not{p}-m}$, la parentesi quadra deve valere esattamente 1 5, 7. Dunque:
-11. $\left. \frac{d\Sigma^R(p)}{d\not{p}} \right|_{\not{p} = m} = 0$ 5
+1.  \textbf{Condizione sulla Posizione del Polo (Massa Fisica)}: Il propagatore completo $S(p)$ deve avere un polo isolato esattamente in $\not{p} = m$, cioè quando la particella è reale e on-shell 1, 2, 5:
+
+$\left. i S^{-1}(p) \right|_{\not{p} = m} = 0$ 7
+
+Poiché $i S^{-1}(p) = \not{p} - m - \Sigma^R(p)$, valutando a $\not{p} = m$ otteniamo immediatamente:
+
+$\Sigma^R(\not{p} = m) = 0$ 5
+
+2.  \textbf{Condizione sul Residuo del Polo (Normalizzazione della Funzione d'onda)}: Il residuo al polo fisico $\not{p} = m$ deve essere esattamente uguale a $i$, come se fosse una particella libera pura 5, 7:
+
+$S(p) \xrightarrow{\not{p} \to m} \frac{i}{\not{p} - m}$ 5
+
+Sviluppando in serie di Taylor $i S^{-1}(p)$ attorno a $\not{p} = m$:
+
+$i S^{-1}(p) = (\not{p} - m) - \Sigma^R(p) \approx (\not{p} - m) - \underbrace{\Sigma^R(\not{p}=m)}_{=0} - \left. \frac{d\Sigma^R}{d\not{p}} \right|_{\not{p}=m} (\not{p} - m)$
+
+$i S^{-1}(p) \approx (\not{p} - m) \left[1 - \left. \frac{d\Sigma^R}{d\not{p}} \right|_{\not{p}=m} \right]$ 7
+
+Affinché il propagatore sia $S(p) \approx \frac{i}{\not{p}-m}$, la parentesi quadra deve valere esattamente 1 5, 7. Dunque:
+
+$\left. \frac{d\Sigma^R(p)}{d\not{p}} \right|_{\not{p} = m} = 0$ 5
 
 Queste due equazioni sono le \textbf{condizioni di rinormalizzazione on-shell per il propagatore fermionico} 5.
+
+\begin{osservazione}[I controtermini come manopole di regolazione]
+Guardando il denominatore del propagatore risommato $\not{p} - m - \Sigma^R(p)$, i controtermini $\delta m$ e $Z_2 - 1$ possono essere interpretati come due \textbf{manopole di regolazione} inserite nella teoria per assorbire le divergenze e ancorare il calcolo alla realtà sperimentale quando l'elettrone è on-shell ($\not{p} = m$):
+\begin{itemize}
+  \item la prima condizione impone che il denominatore si annulli esattamente alla massa misurata in laboratorio ($m = 0.511\text{ MeV}$), fissando $\delta m$;
+  \item la seconda impone che vicino al polo l'elettrone si comporti come una particella di Dirac standard (normalizzazione unitaria di $\frac{i}{\not{p}-m}$), fissando $Z_2$.
+\end{itemize}
+\end{osservazione}
 
 \subsection{5. Determinazione Esplicita di $\delta m$ e $Z_2$ a 1-Loop}
 
@@ -188,9 +233,9 @@ $\frac{d\Sigma^R_2}{d\not{p}} = \frac{d\Sigma_2}{d\not{p}} - (Z_2 - 1)$
 
 Imponendo la seconda condizione on-shell a $\not{p} = m$:
 
-$\left. \frac{d\Sigma_2}{d\not{p}} \right|*{\not{p}=m} - (Z_2 - 1) = 0$*
+$\left. \frac{d\Sigma_2}{d\not{p}} \right|_{\not{p}=m} - (Z_2 - 1) = 0$
 
-*$\implies Z_2 - 1 = \left. \frac{d\Sigma_2}{d\not{p}} \right|*{\not{p}=m} \equiv \Sigma'_2(\not{p}=m)$ 5
+$\implies Z_2 - 1 = \left. \frac{d\Sigma_2}{d\not{p}} \right|_{\not{p}=m} \equiv \Sigma'_2(\not{p}=m)$ 5
 
 \subsubsection{C. Espressione in termini dei Fattori di Forma $A$ e $B$}
 
@@ -200,9 +245,9 @@ $\Sigma_2(p) = A(p^2) \not{p} + B(p^2) m$ 7, 12
 
 Valutando sul guscio di massa $\not{p} = m$ (dove $p^2 = m^2$):
 
-$\Sigma_2(\not{p} = m) = m(A_* + B_*)$ 5*
+$\Sigma_2(\not{p} = m) = m(A_* + B_*)$ 5
 
-*dove $A_* \equiv A(m^2)$ e $B_* \equiv B(m^2)$ 5.
+dove $A_* \equiv A(m^2)$ e $B_* \equiv B(m^2)$ 5.
 
 Calcolando la derivata rispetto a $\not{p}$ ricordando che per una funzione di $p^2$ vale la regola della catena $\frac{d f(p^2)}{d\not{p}} = \frac{d p^2}{d\not{p}} \frac{df}{dp^2} = 2\not{p} f'(p^2)$ 7:
 
@@ -210,9 +255,9 @@ $\Sigma'_2(\not{p}=m) = A_* + 2m^2(A'_* + B'_*)$ 5, 7
 
 Otteniamo così il sistema di equazioni esplicite delle dispense (\textit{pag. 46}):
 
-$Z_2 - 1 = A_* + 2m^2(A'_* + B')$ 5*
+$Z_2 - 1 = A_* + 2m^2(A'_* + B'_*)$ 5
 
-*$\delta m = -m(A_* + B_*) + m(Z_2 - 1)$ 5, 10, 11
+$\delta m = -m(A_* + B_*) + m(Z_2 - 1)$ 5, 10, 11
 
 In questo modo, conoscendo l'integrale di loop $\Sigma_2(p)$, i controtermini $Z_2$ e $\delta m$ \textbf{sono determinati in modo univoco e fissano il comportamento fisico del propagatore fermionico} 5.
 
@@ -227,7 +272,7 @@ In questo modo, conoscendo l'integrale di loop $\Sigma_2(p)$, i controtermini $Z
 
 
 
-1\. RIDUZIONE LSZ
+1. RIDUZIONE LSZ
 
    - Connette funzioni di correlazione nel vuoto <Ω|T[φ...]|Ω> con la Matrice S fisica.
 
@@ -237,7 +282,7 @@ In questo modo, conoscendo l'integrale di loop $\Sigma_2(p)$, i controtermini $Z
 
 
 
-2\. RISOMMAZIONE 1PI DI DYSON
+2. RISOMMAZIONE 1PI DI DYSON
 
    - Somma all'infinito tutte le inserzioni irriducibili a una particella:
 
@@ -247,7 +292,7 @@ In questo modo, conoscendo l'integrale di loop $\Sigma_2(p)$, i controtermini $Z
 
 
 
-3\. LAGRANGIANA CON CONTROTERMINI
+3. LAGRANGIANA CON CONTROTERMINI
 
    - ψ_B = √Z₂ ψ   e   m_B = m + δm
 
@@ -257,7 +302,7 @@ In questo modo, conoscendo l'integrale di loop $\Sigma_2(p)$, i controtermini $Z
 
 
 
-4\. CONDIZIONI DI RINORMALIZZAZIONE ON-SHELL
+4. CONDIZIONI DI RINORMALIZZAZIONE ON-SHELL
 
    (i)  Posizione del Polo:   Σ^R(p/ = m) = 0      ===> fissa la massa fisica m
 
@@ -265,5 +310,3 @@ In questo modo, conoscendo l'integrale di loop $\Sigma_2(p)$, i controtermini $Z
 
 ========================================================================================
 \end{verbatim}
-
-Siamo ora pronti ad affrontare la \textbf{Domanda 3.3: Polarizzazione del vuoto a 1-loop in $d = 4 - 2\epsilon$, Ward identity e controtermine $Z_3$ \& PROBLEMA 8}.

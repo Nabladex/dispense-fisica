@@ -45,13 +45,13 @@ $$
 \mathcal{L}_\xi = -\frac{1}{2\xi}(\partial_\mu A^\mu)^2
 $$
 
-*Find the classical equation of motion of the vector field $A^\mu(x)$. Define the Fourier transforms:*
+\textit{Find the classical equation of motion of the vector field $A^\mu(x)$. Define the Fourier transforms:}
 
 $$
 A^\mu(x) = \int d^4k \, e^{-ik\cdot x} \tilde{A}^\mu(k) \qquad \text{and} \qquad J^\mu(x) = \int d^4k \, e^{-ik\cdot x} \tilde{J}^\mu(k)
 $$
 
-*determine the equation obeyed by the mode $\tilde{A}^\mu(k)$ and find its solution.* 12, 13
+\textit{determine the equation obeyed by the mode $\tilde{A}^\mu(k)$ and find its solution.} 12, 13
 
 \subsubsection{Passo 1: Derivazione dell'Equazione del Moto Classica nello Spazio delle Coordinate}
 
@@ -63,14 +63,16 @@ $$
 
 Calcoliamo separatamente i termini della Lagrangiana:
 
-1.  \textbf{Derivata rispetto al campo}:
-2.  $$\frac{\partial\mathcal{L}}{\partial A_\nu} = -J^\nu$$
-3.  \textbf{Derivata del termine di Maxwell $-\frac{1}{4}F_{\alpha\beta}F^{\alpha\beta}$}:
-4.  Poiché $F_{\alpha\beta} = \partial_\alpha A_\beta - \partial_\beta A_\alpha$, la variazione cinetica ordinaria fornisce:
-5.  $$\frac{\partial\left(-\frac{1}{4}F_{\alpha\beta}F^{\alpha\beta}\right)}{\partial(\partial_\mu A_\nu)} = -F^{\mu\nu}$$
-6.  \textbf{Derivata del termine di gauge-fixing $\mathcal{L}_\xi$}:
-7.  Applichiamo la regola della catena:
-8.  \[ \frac{\partial}{\partial(\partial_\mu A_\nu)} \left[-\frac{1}{2\xi} (\partial_\alpha A^\alpha)^2 \right] = -\frac{1}{\xi} (\partial_\alpha A^\alpha) \frac{\partial(\partial_\beta A_\gamma g^{\beta\gamma})}{\partial(\partial_\mu A_\nu)} = -\frac{1}{\xi} (\partial_\alpha A^\alpha) g^{\mu\nu} \]
+\begin{enumerate}
+  \item \textbf{Derivata rispetto al campo}:
+  $$\frac{\partial\mathcal{L}}{\partial A_\nu} = -J^\nu$$
+  \item \textbf{Derivata del termine di Maxwell $-\frac{1}{4}F_{\alpha\beta}F^{\alpha\beta}$}:
+  Poiché $F_{\alpha\beta} = \partial_\alpha A_\beta - \partial_\beta A_\alpha$, la variazione cinetica ordinaria fornisce:
+  $$\frac{\partial\left(-\frac{1}{4}F_{\alpha\beta}F^{\alpha\beta}\right)}{\partial(\partial_\mu A_\nu)} = -F^{\mu\nu}$$
+  \item \textbf{Derivata del termine di gauge-fixing $\mathcal{L}_\xi$}:
+  Applichiamo la regola della catena:
+  \[ \frac{\partial}{\partial(\partial_\mu A_\nu)} \left[-\frac{1}{2\xi} (\partial_\alpha A^\alpha)^2 \right] = -\frac{1}{\xi} (\partial_\alpha A^\alpha) \frac{\partial(\partial_\beta A_\gamma g^{\beta\gamma})}{\partial(\partial_\mu A_\nu)} = -\frac{1}{\xi} (\partial_\alpha A^\alpha) g^{\mu\nu} \]
+\end{enumerate}
 
 Sostituendo nell'equazione di Eulero-Lagrange:
 
@@ -166,10 +168,12 @@ $$
 
 Sviluppiamo i 4 prodotti tensoriali:
 
-1.  $(-k^2 g_{\mu\nu})(a \, g^{\nu\rho}) = -a k^2 \delta_\mu^\rho$
-2.  $(-k^2 g_{\mu\nu})\left(b \, \frac{k^\nu k^\rho}{k^2}\right) = -b k_\mu k^\rho$
-3.  $\left(\frac{\xi - 1}{\xi} k_\mu k_\nu\right)(a \, g^{\nu\rho}) = a \left(\frac{\xi - 1}{\xi}\right) k_\mu k^\rho$
-4.  $\left(\frac{\xi - 1}{\xi} k_\mu k_\nu\right)\left(b \, \frac{k^\nu k^\rho}{k^2}\right) = b \left(\frac{\xi - 1}{\xi}\right) \frac{k^2 k_\mu k^\rho}{k^2} = b \left(\frac{\xi - 1}{\xi}\right) k_\mu k^\rho$
+\begin{enumerate}
+  \item $(-k^2 g_{\mu\nu})(a \, g^{\nu\rho}) = -a k^2 \delta_\mu^\rho$
+  \item $(-k^2 g_{\mu\nu})\left(b \, \frac{k^\nu k^\rho}{k^2}\right) = -b k_\mu k^\rho$
+  \item $\left(\frac{\xi - 1}{\xi} k_\mu k_\nu\right)(a \, g^{\nu\rho}) = a \left(\frac{\xi - 1}{\xi}\right) k_\mu k^\rho$
+  \item $\left(\frac{\xi - 1}{\xi} k_\mu k_\nu\right)\left(b \, \frac{k^\nu k^\rho}{k^2}\right) = b \left(\frac{\xi - 1}{\xi}\right) \frac{k^2 k_\mu k^\rho}{k^2} = b \left(\frac{\xi - 1}{\xi}\right) k_\mu k^\rho$
+\end{enumerate}
 
 Raggruppiamo i termini proporzionali a $\delta_\mu^\rho$ e a $k_\mu k^\rho$ 15:
 
@@ -181,21 +185,21 @@ Uguagliamo i coefficienti a sinistra e a destra dell'identità 15:
 
 \begin{itemize}
   \item \textbf{Coefficiente di $\delta_\mu^\rho$}:
-  \item $$
--a k^2 = 1 \implies a = -\frac{1}{k^2}
-$$
+  $$
+  -a k^2 = 1 \implies a = -\frac{1}{k^2}
+  $$
   \item \textbf{Coefficiente di $k_\mu k^\rho$}:
-  \item $$
--b + a \left(\frac{\xi - 1}{\xi}\right) + b \left(\frac{\xi - 1}{\xi}\right) = 0
-$$
-  \item Notiamo che $-b + b\left(\frac{\xi - 1}{\xi}\right) = b\left(\frac{\xi - 1}{\xi} - 1\right) = b\left(-\frac{1}{\xi}\right)$. Dunque:
-  \item $$
--\frac{b}{\xi} + a \left(\frac{\xi - 1}{\xi}\right) = 0 \implies b = a(\xi - 1)
-$$
-  \item Sostituendo $a = -\frac{1}{k^2}$:
-  \item $$
-b = -\frac{\xi - 1}{k^2} = \frac{1 - \xi}{k^2}
-$$
+  $$
+  -b + a \left(\frac{\xi - 1}{\xi}\right) + b \left(\frac{\xi - 1}{\xi}\right) = 0
+  $$
+  Notiamo che $-b + b\left(\frac{\xi - 1}{\xi}\right) = b\left(\frac{\xi - 1}{\xi} - 1\right) = b\left(-\frac{1}{\xi}\right)$. Dunque:
+  $$
+  -\frac{b}{\xi} + a \left(\frac{\xi - 1}{\xi}\right) = 0 \implies b = a(\xi - 1)
+  $$
+  Sostituendo $a = -\frac{1}{k^2}$:
+  $$
+  b = -\frac{\xi - 1}{k^2} = \frac{1 - \xi}{k^2}
+  $$
 \end{itemize}
 
 L'operatore inverso è quindi determinato in modo univoco 15:
@@ -236,35 +240,37 @@ che coincide esattamente con la formula (5) riportata nel testo del Problema 3 1
 
 A seconda del valore assegnato al parametro libero $\xi$, otteniamo gauge storici differenti:
 
-1.  \textbf{Feynman Gauge ($\xi = 1$)}:
-2.  È la scelta più utilizzata e comoda nei calcoli perturbativi 15, 16. Il termine proporzionale a $k^\mu k^\nu$ svanisce completamente 15:
-3.  $$\tilde{D}^{\mu\nu}(k) = -\frac{i g^{\mu\nu}}{k^2 + i\epsilon}$$
-4.  Le quattro componenti del campo si propagano in modo diagonale e semplice come quattro campi scalari liberi a massa nulla.
-5.  \textbf{Landau Gauge ($\xi = 0$)}:
-6.  In questo limite il propagatore diventa:
-7.  $$\tilde{D}^{\mu\nu}(k) = -\frac{i}{k^2 + i\epsilon} \left( g^{\mu\nu} - \frac{k^\mu k^\nu}{k^2} \right)$$
-8.  Notiamo che $k_\mu \tilde{D}^{\mu\nu}(k) = 0$: il propagatore è \textbf{strettamente trasverso} in 4 dimensioni a ogni momento $k$.
-9.  \textbf{Perché il termine con $k^\mu k^\nu$ non crea problemi fisici?}
-10. Quando inseriamo un propagatore interno tra due correnti conservate (ad esempio due linee fermioniche in QED), la conservazione della corrente nello spazio dei momenti impone $k_\mu \tilde{J}^\mu(k) = 0$ 10, 17. Di conseguenza:
-11. $$k_\mu k_\nu \tilde{J}^\nu(k) = k_\mu (k \cdot \tilde{J}) = 0$$
-12. Qualsiasi pezzo proporzionale a $(1-\xi)k^\mu k^\nu$ si annulla identicamente all'interno delle ampiezze di transizione fisiche (questo è il cuore del Problema 3) 10, 12, 17.
+\begin{enumerate}
+  \item \textbf{Feynman Gauge ($\xi = 1$)}:
+  È la scelta più utilizzata e comoda nei calcoli perturbativi 15, 16. Il termine proporzionale a $k^\mu k^\nu$ svanisce completamente 15:
+  $$\tilde{D}^{\mu\nu}(k) = -\frac{i g^{\mu\nu}}{k^2 + i\epsilon}$$
+  Le quattro componenti del campo si propagano in modo diagonale e semplice come quattro campi scalari liberi a massa nulla.
+  \item \textbf{Landau Gauge ($\xi = 0$)}:
+  In questo limite il propagatore diventa:
+  $$\tilde{D}^{\mu\nu}(k) = -\frac{i}{k^2 + i\epsilon} \left( g^{\mu\nu} - \frac{k^\mu k^\nu}{k^2} \right)$$
+  Notiamo che $k_\mu \tilde{D}^{\mu\nu}(k) = 0$: il propagatore è \textbf{strettamente trasverso} in 4 dimensioni a ogni momento $k$.
+  \item \textbf{Perché il termine con $k^\mu k^\nu$ non crea problemi fisici?}
+  Quando inseriamo un propagatore interno tra due correnti conservate (ad esempio due linee fermioniche in QED), la conservazione della corrente nello spazio dei momenti impone $k_\mu \tilde{J}^\mu(k) = 0$ 10, 17. Di conseguenza:
+  $$k_\mu k_\nu \tilde{J}^\nu(k) = k_\mu (k \cdot \tilde{J}) = 0$$
+  Qualsiasi pezzo proporzionale a $(1-\xi)k^\mu k^\nu$ si annulla identicamente all'interno delle ampiezze di transizione fisiche (questo è il cuore del Problema 3) 10, 12, 17.
+\end{enumerate}
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}
 
-Concetto,Descrizione e Formula Chiave
-
-Problema di partenza,"L'operatore cinetico di Maxwell pura $\square g_{\mu\nu} - \partial_\mu\partial_\nu$ ha determinante nullo (non invertibile) 6, 7."
-
-Termine di Gauge-Fixing,"$\mathcal{L}\xi = -\frac{1}{2\xi}(\partial\mu A^\mu)^2$ rompe l'invarianza di gauge e rende l'operatore invertibile 7, 12."
-
-Equazione del moto (x),$\left[g_{\mu\nu}\square - \left(1 - \frac{1}{\xi}\right)\partial_\mu\partial_\nu \right] A^\nu(x) = J_\mu(x)$ 7
-
-Equazione nei modi (k),$\left[-k^2 g_{\mu\nu} + \left(1 - \frac{1}{\xi}\right)k_\mu k_\nu \right] \tilde{A}^\nu(k) = \tilde{J}_\mu(k)$ 14
-
-Soluzione per $\tilde{A}^\mu(k)$,$\tilde{A}^\mu(k) = -\frac{1}{k^2} \left( g^{\mu\nu} - (1 - \xi)\frac{k^\mu k^\nu}{k^2} \right) \tilde{J}_\nu(k)$
-
-Propagatore $\tilde{D}^{\mu\nu}(k)$,$\tilde{D}^{\mu\nu}(k) = \frac{i}{k^2 + i\epsilon} \left( -g^{\mu\nu} + (1 - \xi)\frac{k^\mu k^\nu}{k^2} \right)$ 12
-
-Gauge notevoli,"Feynman ($\xi = 1$): $\tilde{D}^{\mu\nu} = -\frac{i g^{\mu\nu}}{k^2+i\epsilon}$ 15, 16; Landau ($\xi = 0$): proiettore trasverso puro."
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Concetto} & \textbf{Descrizione e Formula Chiave} \\
+\midrule
+Problema di partenza & L'operatore cinetico di Maxwell pura $\square g_{\mu\nu} - \partial_\mu\partial_\nu$ ha determinante nullo (non invertibile) 6, 7. \\
+Termine di Gauge-Fixing & $\mathcal{L}_\xi = -\frac{1}{2\xi}(\partial_\mu A^\mu)^2$ rompe l'invarianza di gauge e rende l'operatore invertibile 7, 12. \\
+Equazione del moto ($x$) & $\left[g_{\mu\nu}\square - \left(1 - \frac{1}{\xi}\right)\partial_\mu\partial_\nu \right] A^\nu(x) = J_\mu(x)$ 7 \\
+Equazione nei modi ($k$) & $\left[-k^2 g_{\mu\nu} + \left(1 - \frac{1}{\xi}\right)k_\mu k_\nu \right] \tilde{A}^\nu(k) = \tilde{J}_\mu(k)$ 14 \\
+Soluzione per $\tilde{A}^\mu(k)$ & $\tilde{A}^\mu(k) = -\frac{1}{k^2} \left( g^{\mu\nu} - (1 - \xi)\frac{k^\mu k^\nu}{k^2} \right) \tilde{J}_\nu(k)$ \\
+Propagatore $\tilde{D}^{\mu\nu}(k)$ & $\tilde{D}^{\mu\nu}(k) = \frac{i}{k^2 + i\epsilon} \left( -g^{\mu\nu} + (1 - \xi)\frac{k^\mu k^\nu}{k^2} \right)$ 12 \\
+Gauge notevoli & Feynman ($\xi = 1$): $\tilde{D}^{\mu\nu} = -\frac{i g^{\mu\nu}}{k^2+i\epsilon}$ 15, 16; Landau ($\xi = 0$): proiettore trasverso puro. \\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 Se tutti i passaggi ti tornano, possiamo procedere con la \textbf{Domanda 1.4: Spinori di Weyl, Dirac e Majorana, relazioni di completezza per $u(p)$ e $v(p)$}.
