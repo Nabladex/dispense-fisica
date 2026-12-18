@@ -303,3 +303,80 @@ Segnalati ma lasciati invariati per fedeltà al sorgente:
 
 - **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo5_p1.tex` (con `qft2/preamble.tex` e i 4 file fusi `5.1`--`5.4`).
 - **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo5_p1.pdf` (19 pagine, 266525 byte). Unici warning innocui: `hyperref` sui simboli matematici nei titoli di sezione per i segnalibri PDF e `rerunfilecheck`.
+
+---
+
+## 7. Merge Modulo 5 — Parte 2 (`5.5`--`5.8`)
+
+- **File risultanti**: `47_5_5_identita_di_ward_in_qcd.tex`, `49_5_6_simmetria_brst.tex`, `51_5_7_rinormalizzazione_qcd.tex`, `53_5_8_funzione_beta_qcd.tex`.
+- **File rimossi**: `48_5_5_1_identita_di_ward_in_qcd.tex`, `50_5_6_1_simmetria_brst.tex`, `52_5_7_1_calcoli_in_qcd.tex`, `54_5_8_1_funzione_beta_qcd.tex`.
+- **Aggiornamento indice**: rimossi i 4 `\input` dei file `5.5.1`--`5.8.1` in `qft2/main.tex`.
+
+### Tabella riepilogativa parole (`wc -w`) e box aggiunti
+
+| Coppia | Base (prima) | Rallentato (prima) | Somma iniziale | Risultato (dopo) | Delta vs base | Delta vs somma | Box aggiunti |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `5.5` + `5.5.1` | 1553 | 1559 | 3112 | 1883 | +330 | -1229 | 2 `osservazione`, 0 `esempio` |
+| `5.6` + `5.6.1` | 1920 | 1527 | 3447 | 2036 | +116 | -1411 | 2 `osservazione`, 0 `esempio` |
+| `5.7` + `5.7.1` | 1923 | 1900 | 3823 | 2267 | +344 | -1556 | 2 `osservazione`, 0 `esempio` |
+| `5.8` + `5.8.1` | 1540 | 1932 | 3472 | 1899 | +359 | -1573 | 2 `osservazione`, 0 `esempio` |
+
+### Dettaglio per coppia
+
+#### 7.1 `5.5` + `5.5.1` (`47_5_5_identita_di_ward_in_qcd.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 2 (Diagrammi A e B): esplicitati i contributi residui dopo la cancellazione dei propagatori, $(ig)^2 i\,\bar{v}(q)\gamma^\nu u(p)\,t^a t^b$ (Diagramma A) e $-(ig)^2 i\,\bar{v}(q)\gamma^\nu u(p)\,t^b t^a$ (Diagramma B), e verifica completa dei segni $(-i)(i)g^2 = +g^2$.
+  - Sezione 3 (Diagramma C): esplicitata la convenzione sulle frecce dei momenti nel vertice a 3 gluoni ($k_1, k_2$ uscenti, $k_3$ entrante), le sostituzioni intermedie di $k_1 = -(k_2 + k_3)$ davanti e dentro la parentesi quadra, il prodotto dei prefattori $(ig)(-i)g = +g^2$ e la cancellazione esplicita dei termini misti ($-k_2^\nu k_3^\rho + k_3^\rho k_2^\nu = 0$ e $-2k_3^\nu k_2^\rho + 2k_2^\rho k_3^\nu = 0$).
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Perché $A + B$ non si annulla come in QED]`
+  - `[Fotoni neutri vs gluoni auto-interagenti]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat e riepilogo `itemize` duplicato in `5.5.1`, chiusura colloquiale di raccordo verso il Punto 5.6 in `5.5`. Blocco `verbatim` finale preservato intatto su righe dedicate con riga vuota prima e dopo.
+- **Refusi meccanici corretti**:
+  - Ripristinate parentesi quadre perse nei commutatori in 3 occorrenze: `t^a, t^b` $\to$ `[t^a, t^b]` (righe 43, 46, 49).
+  - Riordinati in `\begin{enumerate}` gli elenchi numerati spezzati (`1..6` nella Sezione 2 e `1..2` in testo piano nella Sezione 5); convertito corsivo Markdown `*(Controllo rapido...)*` in `\textit{...}`; allineati gli indici in $k_{2\nu}(g^{\nu\rho}k_2^2 - k_2^\nu k_2^\rho) = 0$; rimossi escape Markdown `1\.`--`4\.` nel blocco `verbatim`. Nessuna tabella CSV grezza presente nei sorgenti di `5.5`/`5.5.1`.
+
+#### 7.2 `5.6` + `5.6.1` (`49_5_6_simmetria_brst.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 1: esplicitato il ruolo algebrico di $B^a$ (eliminare il quadrato $(\partial_\mu A^{a\mu})^2$ senza introdurre derivate $\partial_\mu B^a$).
+  - Sezione 4: esplicitata l'interpretazione fisica degli stati nell'Image come stati a probabilità nulla e la stabilità della Coomologia sotto l'evoluzione unitaria $e^{-iHt}$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[La trasformazione BRST come trasformazione di gauge ``travestita'']`
+  - `[La coomologia come ``filtro'' conservato nel tempo]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat e ripetizione dei 4 passi in `5.6.1`, chiusura colloquiale verso il Punto 5.7 in `5.6`. Blocco `verbatim` finale preservato intatto su righe dedicate con riga vuota prima e dopo.
+- **Refusi meccanici corretti**:
+  - **Parentesi quadre perse nei commutatori ripristinate in 6 occorrenze**: `[t^a, t^b]` (2 occorrenze in $Q^2 q$), `[\hat{H}, \hat{Q}] = 0` (2 occorrenze), `i[\hat{Q}, \varphi] = Q\varphi`, `[\hat{Q}, a_\lambda^\dagger(k)]`.
+  - Corretto annidamento rotto di `\textbf{...}` nella definizione della Coomologia (`\textbf{La Coomologia ...:\textbf{ ... }non}` $\to$ `\textbf{La Coomologia ...:} ... \textbf{non}`).
+  - Eliminati `\item` spuri sulle equazioni in display (Sezioni 2 e 3) e annidati correttamente i sotto-punti della verifica di $\delta(D_\mu^{ac}c^c)=0$; riordinati in `\begin{enumerate}` gli elenchi spezzati `1..4` (Kernel/Image/Coomologia) e `1..12` (classificazione delle 6 specie di particelle); convertiti corsivi Markdown `*(...)*` in `\textit{...}` (2 occorrenze); rimossi escape Markdown `1\.`--`4\.` nel blocco `verbatim`.
+
+#### 7.3 `5.7` + `5.7.1` (`51_5_7_rinormalizzazione_qcd.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 1: esplicitato il prodotto intermedio $\left[1 - \frac{\alpha_s}{4\pi\epsilon}(C_F+C_A)\right]\left[1 + \frac{\alpha_s C_F}{4\pi\epsilon}\right]$ nel calcolo di $Z_1/Z_2$.
+  - Sezione 3: esplicitata la riscrittura $Z_{1c} = 1 + (Z_{1c}-1)$ per il controtermine del vertice $c\bar{c}g$, il parallelo con l'identità fondamentale $t^d t^b t^d = (C_F - C_A/2)t^b$ della Sez. III.18 per il fattore di colore aggiunto, e la descrizione cinematica del flusso nel Diagramma 2.
+  - Sezione 4: esplicitato il prodotto $\left(1 - \frac{\alpha_s C_A}{8\pi\epsilon}\right)\left(1 - \frac{\alpha_s C_A}{8\pi\epsilon}\right)$ nella verifica finale di $Z_{1c}/Z_c$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Quattro vertici, un solo accoppiamento]`
+  - `[Perché bastano $q = 0$ e i soli termini $\mathcal{O}(\ell^2)$ al numeratore]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat e ripetizione integrale dei calcoli di $Z_c$ e $Z_{1c}$ in `5.7.1`.
+- **Refusi meccanici corretti**:
+  - Riordinati in `\begin{enumerate}` i 3 elenchi numerati spezzati con equazioni numerate come item (`1..5` nella Parte 1, `1..8` nel Diagramma 1 e `1..10` nel Diagramma 2); eliminato `\item` spurio sull'equazione del vertice a 3 gluoni nel Diagramma 2; convertiti corsivi Markdown `*(...)*` in `\textit{...}` (3 occorrenze).
+
+#### 7.4 `5.8` + `5.8.1` (`53_5_8_funzione_beta_qcd.tex`)
+- **Passaggi integrati in linea**:
+  - Introduzione: richiamo esplicito dei fattori di colore $C_F = \frac{N_c^2-1}{2N_c}$, $C_A = N_c$, $T_F = \frac{1}{2}$ per $SU(N_c)$.
+  - Sezione 1: esplicitata l'aritmetica della parte trasversa $\frac{11}{6} - \frac{1}{6} = \frac{10}{6} = \frac{5}{3}$ nella somma Gluoni + Ghost.
+  - Sezione 2: esplicitata la cancellazione termine a termine dei contributi $(1-\xi)C_F$ e $(1-\xi)C_A$ in $2\ln Z_1 - 2\ln Z_2 - \ln Z_3$.
+  - Sezione 3: esplicitate le tre derivate $2\frac{d\ln Z_1}{d\alpha_s}$, $-2\frac{d\ln Z_2}{d\alpha_s}$, $-\frac{d\ln Z_3}{d\alpha_s}$ e il matching ordine per ordine ($\mathcal{O}(\alpha_s^0)$ e $\mathcal{O}(\alpha_s^1)$) per $\beta_1$ e $\beta_2$.
+  - Sezione 4: esplicitata la riduzione numerica $11C_A - 4n_f T_F = 11N_c - 2n_f = 33 - 2n_f$, l'integrale $\int_{\alpha_s(\mu^2)}^{\alpha_s(Q^2)} \frac{d\alpha_s}{\alpha_s^2} = -b\int_{\mu^2}^{Q^2} d\ln\mu'^2$ e la definizione di $\Lambda_{\text{QCD}}$ tramite $\frac{1}{\alpha_s(\mu^2)} - b\ln\mu^2 \equiv -b\ln\Lambda_{\text{QCD}}^2$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Il ruolo salvifico dei ghost nella trasversalità di $Z_3$]`
+  - `[Trasmutazione dimensionale: l'emergere di $\Lambda_{\text{QCD}}$]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat e schema di sintesi duplicato in `5.8.1`; preservato il commento `% === CHECKPOINT FINE MODULO 5 (54/76 lezioni) ===` a chiusura della lezione `5.8`.
+- **Refusi meccanici corretti**:
+  - Corretto annidamento rotto di `\textbf{...}` nell'introduzione (`\textbf{$Z_3$\textbf{, ... }propagatore del gluone\textbf{ (}Sezione III.18}`).
+  - Ripristinate parentesi quadre perse nelle tracce (2 occorrenze): `\text{Tr}t^a t^b` $\to$ `\text{Tr}[t^a t^b]` e `\text{Tr}T_A^a T_A^b` $\to$ `\text{Tr}[T_A^a T_A^b]`.
+  - Riordinati in `\begin{enumerate}` l'elenco spezzato `1..8` dei 4 diagrammi a 1-loop e l'elenco `1..2` sulle conseguenze fisiche; annidati correttamente i sotto-punti di $Z_3$ nello schema di sintesi finale; ripristinati spazi mancanti dopo `:` e `!`; convertiti corsivi Markdown `*(...)*` in `\textit{...}` (3 occorrenze).
+
+### Smoke-test `pdflatex` (Modulo 5 — Parte 2)
+
+- **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo5_p2.tex` (con `qft2/preamble.tex` e i 4 file fusi `5.5`--`5.8`).
+- **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo5_p2.pdf` (21 pagine, 271969 byte). Unici warning innocui: `hyperref` sui simboli matematici nei titoli di sezione per i segnalibri PDF e `rerunfilecheck`.

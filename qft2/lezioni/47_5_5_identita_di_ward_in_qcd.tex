@@ -1,10 +1,10 @@
 \section{5.5 Identità di Ward in QCD}
 
-In questa sezione (\textbf{Sezione III.16} delle dispense) verifichiamo se le \textbf{identità di Ward–Takahashi} che abbiamo visto in QED valgono ancora in una teoria non abeliana come la QCD 1.
+In questa sezione (\textbf{Sezione III.16} delle dispense) verifichiamo se le \textbf{identità di Ward--Takahashi} che abbiamo visto in QED valgono ancora in una teoria non abeliana come la QCD 1.
 
-L'idea di base è molto semplice: in QED, se prendi un processo con fotoni esterni, togli il vettore di polarizzazione $\varepsilon_\mu(k)$ di un fotone e lo sostituisci con il suo impulso $k_\mu$, l'ampiezza totale fa \textbf{zero} ($k_\mu \mathcal{M}^\mu = 0$) 2, 3. Questo garantisce che le polarizzazioni non fisiche (longitudinali/scalari) non contribuiscano ai processi fisici 2, 4.
+L'idea di base è molto semplice: in QED, se prendi un processo con fotoni esterni, togli il vettore di polarizzazione $\varepsilon_\mu(k)$ di un fotone e lo sostituisci con il suo impulso $k_\mu$, l'ampiezza totale fa \textbf{zero} ($k_\mu \mathcal{M}^\mu = 0$) 2, 3. Questo garantisce che le polarizzazioni non fisiche (quelle proporzionali a $k_\mu$, come la polarizzazione longitudinale/scalare) non contribuiscano ai processi fisici 2, 4.
 
-Vediamo cosa succede invece in QCD nel processo ad albero (\textbf{tree-level}) $q\bar{q} \to gg$, cioè una coppia quark–antiquark che si annichila producendo due gluoni 1.
+Vediamo cosa succede invece in QCD nel processo ad albero (\textbf{tree-level}) $q\bar{q} \to gg$, cioè una coppia quark--antiquark che si annichila producendo due gluoni 1.
 
 \subsection{1. I 3 diagrammi ad albero per $q\bar{q} \to gg$}
 
@@ -12,7 +12,7 @@ Fissiamo la cinematica delle dispense 1, 5:
 
 \begin{itemize}
   \item \textbf{Stato iniziale:} un quark di momento $p$ (spinore $u(p)$) e un antiquark di momento $q$ (spinore $\bar{v}(q)$) 1, 5.
-  \item \textbf{Stato finale:} due gluoni con $(k_1, a, \mu)$ e $(k_2, b, \nu)$ 1, 5.
+  \item \textbf{Stato finale:} due gluoni con momenti, colori e indici di Lorentz $(k_1, a, \mu)$ e $(k_2, b, \nu)$ 1, 5.
 \end{itemize}
 
 Rispetto al processo analogo in QED ($e^+e^- \to \gamma\gamma$), oltre ai due diagrammi classici di scambio di quark (\textbf{Diagramma A} e \textbf{Diagramma B}), in QCD compare \textbf{un terzo diagramma} (\textbf{Diagramma C}) dovuto al vertice a 3 gluoni 1, 6:
@@ -31,38 +31,64 @@ $$
 iM_{ab}^{\mu\nu}\Big|_{A+B} = (ig)^2 \bar{v}(q) \left[\gamma^\mu t^a \frac{i}{\not{k}_1 - \not{q} - m} \gamma^\nu t^b + \gamma^\nu t^b \frac{i}{\not{p} - \not{k}_1 - m} \gamma^\mu t^a \right] u(p)
 $$
 
-Adesso sostituiamo il vettore di polarizzazione del primo gluone con il suo impulso, cioè \textbf{contraiamo con $k_{1\mu}$} 5:
+Adesso sostituiamo il vettore di polarizzazione del primo gluone con il suo impulso, cioè \textbf{contraiamo con $k_{1\mu}$} (usando $k_{1\mu}\gamma^\mu = \not{k}_1$) 5:
 
-1.  \textbf{Nel primo termine (Diagramma A)}, $k_{1\mu}\gamma^\mu = \not{k}_1$ si trova subito a destra di $\bar{v}(q)$ 5. Aggiungiamo e togliamo $\not{q}$ e usiamo l'equazione di Dirac per l'antiquark on-shell $\bar{v}(q)\not{q} = -\bar{v}(q)m$ 5:
-2.  $$\bar{v}(q)\not{k}_1 = \bar{v}(q)(\not{k}_1 - \not{q} + \not{q}) = \bar{v}(q)(\not{k}_1 - \not{q} - m)$$
-3.  Questo fattore \textbf{cancella esattamente} il denominatore del propagatore $\not{k}_1 - \not{q} - m$ 5!
-4.  \textbf{Nel secondo termine (Diagramma B)}, $\not{k}_1$ si trova subito a sinistra di $u(p)$ 5. Aggiungiamo e togliamo $\not{p}$ e usiamo $\not{p}u(p) = mu(p)$ 5:
-5.  $$\not{k}_1 u(p) = (\not{k}_1 - \not{p} + \not{p})u(p) = (\not{k}_1 - \not{p} + m)u(p) = -(\not{p} - \not{k}_1 - m)u(p)$$
-6.  Anche qui il propagatore $\not{p} - \not{k}_1 - m$ \textbf{si cancella}, lasciando un segno meno relativo rispetto al primo termine 5.
+\begin{enumerate}
+  \item \textbf{Nel primo termine (Diagramma A)}, $\not{k}_1$ si trova subito a destra di $\bar{v}(q)$ 5. Aggiungiamo e togliamo $\not{q}$ e usiamo l'equazione di Dirac per l'antiquark on-shell $\bar{v}(q)\not{q} = -\bar{v}(q)m$ 5:
+  $$
+  \bar{v}(q)\not{k}_1 = \bar{v}(q)(\not{k}_1 - \not{q} + \not{q}) = \bar{v}(q)(\not{k}_1 - \not{q} - m)
+  $$
+  Questo fattore \textbf{cancella esattamente} il denominatore del propagatore $\not{k}_1 - \not{q} - m$ 5, lasciando:
+  $$
+  (ig)^2 i \, \bar{v}(q)\gamma^\nu u(p) \, t^a t^b
+  $$
+  \item \textbf{Nel secondo termine (Diagramma B)}, $\not{k}_1$ si trova subito a sinistra di $u(p)$ 5. Aggiungiamo e togliamo $\not{p}$ e usiamo $\not{p}u(p) = mu(p)$ 5:
+  $$
+  \not{k}_1 u(p) = (\not{k}_1 - \not{p} + \not{p})u(p) = (\not{k}_1 - \not{p} + m)u(p) = -(\not{p} - \not{k}_1 - m)u(p)
+  $$
+  Anche qui il propagatore $\not{p} - \not{k}_1 - m$ \textbf{si cancella}, lasciando un segno meno relativo rispetto al primo termine 5:
+  $$
+  -(ig)^2 i \, \bar{v}(q)\gamma^\nu u(p) \, t^b t^a
+  $$
+\end{enumerate}
 
-In QED, a questo punto i due termini si cancellavano a vicenda dando $0$. \textbf{In QCD invece NON fa zero!} Perché? Perché le matrici di colore $t^a$ e $t^b$ \textbf{non commutano} ($t^a t^b - t^b t^a = t^a, t^b = i f^{abc} t^c$) 5, 6, 8. Raccogliendo tutto, troviamo:
+In QED, a questo punto i due termini si cancellavano a vicenda dando $0$. \textbf{In QCD invece NON fa zero!} Perché le matrici di colore $t^a$ e $t^b$ \textbf{non commutano} ($t^a t^b - t^b t^a = [t^a, t^b] = i f^{abc} t^c$) 5, 6, 8. Raccogliendo tutto, troviamo:
 
 $$
-k_{1\mu} iM_{ab}^{\mu\nu}\Big|_{A+B} = i(ig)^2 \bar{v}(q)\gamma^\nu u(p) t^a, t^b = g^2 \bar{v}(q)\gamma^\nu u(p) f^{abc} t^c
+k_{1\mu} iM_{ab}^{\mu\nu}\Big|_{A+B} = i(ig)^2 \bar{v}(q)\gamma^\nu u(p) [t^a, t^b] = g^2 \bar{v}(q)\gamma^\nu u(p) f^{abc} t^c
 $$
 
-*(Controllo rapido sui fattori $i$: $i(ig)^2 = -ig^2$, e moltiplicato per $t^a, t^b = if^{abc}t^c$ dà $+g^2 f^{abc} t^c$.)* 6, 8
+\textit{(Controllo rapido sui segni e sui fattori $i$: $(ig)^2 = -g^2$, poi $i(-g^2) = -ig^2$, e moltiplicato per $[t^a, t^b] = i f^{abc} t^c$ dà $(-i)(i) g^2 f^{abc} t^c = +g^2 f^{abc} t^c$.)} 6, 8
+
+\begin{osservazione}[Perché $A + B$ non si annulla come in QED]
+Nel processo analogo in QED ($e^+ e^- \to \gamma\gamma$), al posto delle matrici di colore $t^a$ e $t^b$ compaiono semplici numeri (la carica elettrica $e$): la differenza tra i due ordinamenti dà $(1 - 1) = 0$ e l'identità di Ward si chiude già con i soli due diagrammi di scambio fermionico. In QCD, invece, $t^a$ e $t^b$ sono matrici che non commutano e lasciano il residuo proporzionale a $f^{abc} t^c$; proprio la presenza delle costanti di struttura $f^{abc}$ segnala che occorre includere il diagramma di auto-interazione a 3 gluoni (Diagramma C).
+\end{osservazione}
 
 \subsection{3. Contrazione del Diagramma C con $k_{1\mu}$}
 
-Vediamo se il Diagramma C (il vertice a 3 gluoni) riesce a salvare l'identità di Ward. Scriviamo la sua ampiezza usando le regole di Feynman della QCD (in gauge di Feynman $\xi = 1$) 6:
+Vediamo se il Diagramma C (il vertice a 3 gluoni) riesce a salvare l'identità di Ward. Scriviamo la sua ampiezza usando le regole di Feynman della QCD nella gauge di Feynman ($\xi = 1$, dove il propagatore del gluone è semplicemente $-i g_{\rho\sigma} / k_3^2$) 6:
 
 $$
 iM_{ab}^{\mu\nu}\Big|_C = ig\bar{v}(q)\gamma_\rho u(p) t^c \left(-\frac{i}{k_3^2}\right) g f^{abc} \left[g^{\mu\nu}(k_2 - k_1)^\rho + g^{\nu\rho}(k_3 - k_2)^\mu + g^{\rho\mu}(k_1 - k_3)^\nu \right]
 $$
 
-Ora \textbf{contraiamo con $k_{1\mu}$} 6. Per rendere i conti puliti, usiamo la conservazione del quadrimpulso $k_1 + k_2 + k_3 = 0$ per eliminare $k_1$ ovunque, sostituendo $k_1 = -(k_2 + k_3)$ sia davanti che dentro la parentesi quadra 6, 7:
+\textit{(Attenzione alle frecce dei momenti nel vertice a 3 gluoni: $k_1$ e $k_2$ escono dal vertice mentre $k_3$ entra; per usare la formula standard con tutti i momenti entranti si inverte il segno di $k_1$ e $k_2$ oppure si gira l'ordine dei fattori, ottenendo esattamente la parentesi quadra scritta sopra.)}
+
+Ora \textbf{contraiamo con $k_{1\mu}$} 6. Per rendere i conti puliti, usiamo la conservazione del quadrimpulso $k_1 + k_2 + k_3 = 0$ per eliminare $k_1$ ovunque, sostituendo $k_1 = -(k_2 + k_3)$ 6, 7:
+
+\begin{itemize}
+  \item Davanti alla parentesi: $k_{1\mu} = -(k_{2\mu} + k_{3\mu})$.
+  \item Dentro la parentesi: $(k_2 - k_1)^\rho = (2k_2 + k_3)^\rho$ e $(k_1 - k_3)^\nu = -(k_2 + 2k_3)^\nu$.
+  \item I prefattori davanti danno $(ig)(-i)g = +g^2$.
+\end{itemize}
+
+Portando il segno meno di $k_{1\mu} = -(k_{2\mu} + k_{3\mu})$ dentro la parentesi quadra, otteniamo 6, 7:
 
 $$
 k_{1\mu} iM_{ab}^{\mu\nu}\Big|_C = g^2 \bar{v}(q)\gamma_\rho u(p) f^{abc} t^c \frac{1}{k_3^2} (k_{2\mu} + k_{3\mu}) \left[-g^{\mu\nu}(2k_2 + k_3)^\rho + g^{\nu\rho}(k_2 - k_3)^\mu + g^{\rho\mu}(k_2 + 2k_3)^\nu \right]
 $$
 
-Svolgiamo la contrazione su $\mu$ nella seconda riga 7:
+Svolgiamo la contrazione su $\mu$ termine per termine 7:
 
 \begin{itemize}
   \item Il primo pezzo dà $-(k_2 + k_3)^\nu (2k_2 + k_3)^\rho = -2k_2^\nu k_2^\rho - k_2^\nu k_3^\rho - 2k_3^\nu k_2^\rho - k_3^\nu k_3^\rho$ 7.
@@ -70,7 +96,7 @@ Svolgiamo la contrazione su $\mu$ nella seconda riga 7:
   \item Il terzo pezzo dà $+(k_2 + k_3)^\rho (k_2 + 2k_3)^\nu = k_2^\rho k_2^\nu + 2k_2^\rho k_3^\nu + k_3^\rho k_2^\nu + 2k_3^\rho k_3^\nu$ 7.
 \end{itemize}
 
-Sommando i tre pezzi, tutti i termini misti tra $k_2$ e $k_3$ si cancellano e resta soltanto 7:
+Sommando i tre pezzi, tutti i termini misti tra $k_2$ e $k_3$ si cancellano ($-k_2^\nu k_3^\rho + k_3^\rho k_2^\nu = 0$ e $-2k_3^\nu k_2^\rho + 2k_2^\rho k_3^\nu = 0$) e resta soltanto 7:
 
 $$
 -g^{\nu\rho} k_3^2 + g^{\nu\rho} k_2^2 + k_3^\nu k_3^\rho - k_2^\nu k_2^\rho
@@ -118,12 +144,14 @@ $$
 k_{1\mu} iM_{ab}^{\mu\nu} \propto \frac{g^{\nu\rho} k_2^2 - k_2^\nu k_2^\rho}{k_3^2}
 $$
 
-vediamo subito quali sono le \textbf{due condizioni} da imporre sull'"altro" gluone (e in generale su tutti gli altri gluoni esterni) affinché l'ampiezza contratta si annulli 10:
+vediamo subito quali sono le \textbf{due condizioni} da imporre sull'``altro'' gluone (e in generale su tutti gli altri gluoni esterni) affinché l'ampiezza contratta si annulli 10:
 
-1.  \textbf{Metterlo on-shell:} $k_2^2 = 0$ (questo uccide il termine $g^{\nu\rho} k_2^2$) 10.
-2.  \textbf{Contrarlo con un vettore di polarizzazione fisica trasversa} $\varepsilon_{T\nu}(k_2)$ (poiché $\varepsilon_T(k_2) \cdot k_2 = 0$, questo uccide il termine $k_2^\nu k_2^\rho$ — e uccide anche il pezzo extra nella gauge di cono di luce!) 10.
+\begin{enumerate}
+  \item \textbf{Metterlo on-shell:} $k_2^2 = 0$ (questo uccide il termine $g^{\nu\rho} k_2^2$) 10.
+  \item \textbf{Contrarlo con un vettore di polarizzazione fisica trasversa} $\varepsilon_{T\nu}(k_2)$ (poiché $\varepsilon_T(k_2) \cdot k_2 = 0$, questo uccide il termine $k_2^\nu k_2^\rho$ --- e uccide anche il pezzo extra nella gauge di cono di luce!) 10.
+\end{enumerate}
 
-In alternativa, l'ampiezza totale si annulla anche se, invece di imporre le due condizioni fisiche sul secondo gluone, la si contrae direttamente con $k_{2\nu}$ (senza bisogno di mettere $k_2$ on-shell, perché $k_2^\nu(g_{\nu\rho} k_2^2 - k_{2\nu} k_{2\rho}) = k_{2\rho} k_2^2 - k_2^2 k_{2\rho} = 0$) 10.
+In alternativa, l'ampiezza totale si annulla anche se, invece di imporre le due condizioni fisiche sul secondo gluone, la si contrae direttamente con $k_{2\nu}$ (senza bisogno di mettere $k_2$ on-shell, perché $k_{2\nu}(g^{\nu\rho} k_2^2 - k_2^\nu k_2^\rho) = k_2^\rho k_2^2 - k_2^2 k_2^\rho = 0$) 10.
 
 Riassumendo, per il processo $q\bar{q} \to gg$ ad albero valgono le \textbf{identità di Ward fisiche} 11:
 
@@ -134,6 +162,10 @@ $$
 $$
 k_{1\mu} k_{2\nu} iM_{ab}^{\mu\nu} = 0
 $$
+
+\begin{osservazione}[Fotoni neutri vs gluoni auto-interagenti]
+La differenza strutturale tra QED e QCD sta nel fatto che i fotoni sono elettricamente neutri e non si accoppiano tra loro, per cui la condizione $k_\mu \mathcal{M}^\mu = 0$ vale indipendentemente per ciascun fotone esterno. In QCD, invece, i gluoni portano carica di colore e interagiscono tra loro: la simmetria di gauge lega simultaneamente tutti i gluoni esterni. Di conseguenza, l'ampiezza contratta con $k_{1\mu}$ si annulla solo se tutti gli altri gluoni esterni sono fisici (on-shell e trasversi), oppure se si contrae anche con i loro quadrimpulsi; ciò motiva il passaggio al formalismo BRST per controllare in modo generale anche i processi a loop con gluoni virtuali.
+\end{osservazione}
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}
 
@@ -146,7 +178,7 @@ $$
 
 
 
-1\. DIAGRAMMI A + B (scambio di quark)
+1. DIAGRAMMI A + B (scambio di quark)
 
    - Contraendo con k_1μ, i propagatori di quark si cancellano, MA resta il commutatore:
 
@@ -154,7 +186,7 @@ $$
 
 
 
-2\. DIAGRAMMA C (vertice a 3 gluoni, k_1 + k_2 + k_3 = 0)
+2. DIAGRAMMA C (vertice a 3 gluoni, k_1 + k_2 + k_3 = 0)
 
    - Il pezzo v-bar(q) k/_3 u(p) = 0 per Dirac on-shell.
 
@@ -162,7 +194,7 @@ $$
 
 
 
-3\. SOMMA TOTALE (VIOLAZIONE DELLA WARD ORDINARIA)
+3. SOMMA TOTALE (VIOLAZIONE DELLA WARD ORDINARIA)
 
    - Il termine -g^{νρ} cancella A + B, ma rimane:
 
@@ -172,7 +204,7 @@ $$
 
 
 
-4\. IDENTITÀ DI WARD FISICHE IN QCD (tutti i gluoni insieme)
+4. IDENTITÀ DI WARD FISICHE IN QCD (tutti i gluoni insieme)
 
    - L'ampiezza contratta si annulla SOLO se l'altro gluone è:
 
@@ -184,5 +216,3 @@ $$
 
 ========================================================================================
 \end{verbatim}
-
-Questa conclusione ci porta dritti al \textbf{Punto 5.6 (Simmetria BRST)} 11: proprio perché l'invarianza di gauge ordinaria si "rompe" quando ci sono gluoni virtuali o non fisici, come facciamo a dimostrare in modo generale e rigoroso che gli stati non fisici (ghost, antighost e polarizzazioni $\varepsilon_+, \varepsilon_-$) non compaiono mai nei processi fisici? Con la \textbf{carica BRST nilpotente} $\hat{Q}$! Vuoi passare al \textbf{Punto 5.6}?
