@@ -28,9 +28,10 @@ dove $\rho(x)$ e $b(x)$ sono due campi scalari reali 3. Vediamo cosa succede ai 
   $$
   -m^2 \phi^*\phi = -\frac{m^2}{2}(v + \rho)^2 - \frac{m^2}{2}b^2 = -\frac{m^2 v^2}{2} - m^2 v\rho - \frac{m^2}{2}\rho^2 - \frac{m^2}{2}b^2
   $$
-  $$
-  \frac{\lambda}{4}(\phi^*\phi)^2 = \frac{\lambda}{16}(v^2 + 2v\rho + \rho^2 + b^2)^2 = \frac{\lambda v^4}{16} + \frac{\lambda v^3}{4}\rho + \frac{3}{8}\lambda v^2 \rho^2 + \frac{\lambda v^2}{8}b^2 + \frac{\lambda v}{4}\rho(\rho^2 + b^2) + \frac{\lambda}{16}(\rho^2 + b^2)^2
-  $$
+  \begin{multline*}
+  \frac{\lambda}{4}(\phi^*\phi)^2 = \frac{\lambda}{16}(v^2 + 2v\rho + \rho^2 + b^2)^2 \\
+  = \frac{\lambda v^4}{16} + \frac{\lambda v^3}{4}\rho + \frac{3}{8}\lambda v^2 \rho^2 + \frac{\lambda v^2}{8}b^2 + \frac{\lambda v}{4}\rho(\rho^2 + b^2) + \frac{\lambda}{16}(\rho^2 + b^2)^2
+  \end{multline*}
   Sostituendo $v^2 = \frac{4m^2}{\lambda}$ e scartando la costante $-\frac{m^4}{\lambda}$, i termini lineari in $\rho$ e i termini quadratici in $b^2$ si cancellano 3. Resta:
   $$
   V = m^2 \rho^2 + \frac{\lambda v}{4}\rho(\rho^2 + b^2) + \frac{\lambda}{16}(\rho^2 + b^2)^2
@@ -43,9 +44,10 @@ dove $\rho(x)$ e $b(x)$ sono due campi scalari reali 3. Vediamo cosa succede ai 
   D_\mu\phi = \frac{1}{\sqrt{2}}(\partial_\mu\rho + g b A_\mu) + \frac{i}{\sqrt{2}}\big[\partial_\mu b - g(v + \rho)A_\mu\big]
   \]
   Facendo il modulo quadro $|D_\mu\phi|^2 = \frac{1}{2}(\partial_\mu\rho + gbA_\mu)^2 + \frac{1}{2}(\partial_\mu b - gvA_\mu - g\rho A_\mu)^2$ ed espandendo tutti i quadrati, otteniamo 4:
-  $$
-  |D_\mu\phi|^2 = \frac{1}{2}\partial_\mu\rho\partial^\mu\rho + \frac{1}{2}\partial_\mu b\partial^\mu b + \frac{g^2 v^2}{2}A_\mu A^\mu - gv A_\mu \partial^\mu b + gA_\mu(b\partial^\mu\rho - \rho\partial^\mu b) + g^2 v\rho A_\mu A^\mu + \frac{g^2}{2}(b^2 + \rho^2)A_\mu A^\mu
-  $$
+  \begin{multline*}
+  |D_\mu\phi|^2 = \frac{1}{2}\partial_\mu\rho\partial^\mu\rho + \frac{1}{2}\partial_\mu b\partial^\mu b + \frac{g^2 v^2}{2}A_\mu A^\mu - gv A_\mu \partial^\mu b \\
+  + gA_\mu(b\partial^\mu\rho - \rho\partial^\mu b) + g^2 v\rho A_\mu A^\mu + \frac{g^2}{2}(b^2 + \rho^2)A_\mu A^\mu
+  \end{multline*}
 \end{enumerate}
 
 Guarda bene la prima riga: oltre ai termini cinetici canonici per $\rho$ e $b$ e al termine di massa per $A_\mu$, compare uno \textbf{strano termine quadratico di mescolamento} $-gv A_\mu \partial^\mu b$ tra il campo di gauge $A_\mu$ e la derivata del Goldstone $b$ 4. Finché questo termine rimane presente, i campi $A_\mu$ e $b$ risultano accoppiati già a livello quadratico e non è possibile invertire direttamente la parte quadratica per leggere i loro propagatori separati.
@@ -114,9 +116,10 @@ In QED ordinaria (senza rottura spontanea di simmetria) si fissa $G = \partial_\
 
 Mettendo tutto insieme (e integrando per parti i termini cinetici degli scalari) arriviamo alla Lagrangiana completa in gauge $R_\xi$ 7:
 
-$$
-\mathcal{L} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \frac{g^2 v^2}{2}A_\mu A^\mu - \frac{1}{2\xi}(\partial_\mu A^\mu)^2 - \frac{1}{2}\rho\square\rho - m^2\rho^2 - \frac{1}{2}b\square b - \frac{\xi g^2 v^2}{2}b^2 - \bar{c}\square c - \xi g^2 v^2 \bar{c}c + \text{interazioni}
-$$
+\begin{multline*}
+\mathcal{L} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \frac{g^2 v^2}{2}A_\mu A^\mu - \frac{1}{2\xi}(\partial_\mu A^\mu)^2 - \frac{1}{2}\rho\square\rho - m^2\rho^2 \\
+- \frac{1}{2}b\square b - \frac{\xi g^2 v^2}{2}b^2 - \bar{c}\square c - \xi g^2 v^2 \bar{c}c + \text{interazioni}
+\end{multline*}
 
 Da qui leggiamo lo spettro delle masse 7:
 
@@ -134,7 +137,7 @@ I gradi di libertà fisici restano sempre $4$ (un bosone di spin $1$ massivo con
 \begin{itemize}
   \item \textbf{Propagatore di $\rho$:} $\displaystyle \frac{i}{p^2 - 2m^2}$ 2
   \item \textbf{Propagatore di $b$ e del ghost $c$:} $\displaystyle \frac{i}{p^2 - \xi g^2 v^2}$ 2
-  \item \textbf{Propagatore del bosone vettore $A_\mu$:} dall'azione quadratica $\frac{1}{2}\int d^4x\, A_\mu\left[(\square + M^2)g^{\mu\nu} - \left(1 - \frac{1}{\xi}\right)\partial^\mu\partial^\nu\right]A_\nu$, passando ai momenti e invertendo $\left[(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu\left(1 - \frac{1}{\xi}\right)\right]D_{\mu\nu} = i\delta^\rho_\nu$, si trova 2:
+  \item \textbf{Propagatore del bosone vettore $A_\mu$:} dall'azione quadratica $\frac{1}{2}\int d^4x\, A_\mu\bigl[(\square + M^2)g^{\mu\nu} - \bigl(1 - \frac{1}{\xi}\bigr)\partial^\mu\partial^\nu\bigr]A_\nu$, passando ai momenti e invertendo $\bigl[(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu\bigl(1 - \frac{1}{\xi}\bigr)\bigr]\allowbreak D_{\mu\nu} = i\delta^\rho_\nu$, si trova 2:
 \end{itemize}
 
 $$

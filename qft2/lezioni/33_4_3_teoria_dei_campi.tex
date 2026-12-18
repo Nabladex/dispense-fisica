@@ -65,10 +65,16 @@ L'idea è geniale e semplicissima: trasformiamo il campo $\phi(x)$ dentro $\math
   \item Osserviamo cosa succede derivando funzionalmente rispetto a $J(x)$ il termine con la sorgente $\exp\left[i \int d^4y \, J(y)\phi(y) \right]$: per la regola della catena scende $i\phi(x)$,
   \[\frac{\delta}{\delta J(x)} \exp\left[i \int d^4y \, J(y)\phi(y) \right] = i\phi(x) \exp\left[i \int d^4y \, J(y)\phi(y) \right]\]
   e moltiplicando per $-i$ (poiché $(-i)\cdot i = +1$) otteniamo:
-  \[-i\frac{\delta}{\delta J(x)} \exp\left[i \int d^4y \, J(y)\phi(y) \right] = (-i)(i\phi(x)) \exp\left[i \int d^4y \, J(y)\phi(y) \right] = \phi(x) \exp\left[i \int d^4y \, J(y)\phi(y) \right]\]
+  \begin{align*}
+  -i\frac{\delta}{\delta J(x)} \exp\left[i \int d^4y \, J(y)\phi(y) \right] &= (-i)(i\phi(x)) \exp\left[i \int d^4y \, J(y)\phi(y) \right] \\
+  &= \phi(x) \exp\left[i \int d^4y \, J(y)\phi(y) \right]
+  \end{align*}
 
   \item Se deriviamo $n$ volte, tiriamo giù $(\phi(x))^n$! Quindi, per qualunque funzione espandibile in serie di potenze come $\exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}(\phi(x))\right]$, vale l'identità:
-  \[\exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}(\phi(x)) \right] \exp\left[i \int d^4y \, J(y)\phi(y) \right] = \exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left(-i\frac{\delta}{\delta J(x)}\right) \right] \exp\left[i \int d^4y \, J(y)\phi(y) \right]\]
+  \begin{multline*}
+  \exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}(\phi(x)) \right] \exp\left[i \int d^4y \, J(y)\phi(y) \right] \\
+  = \exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left(-i\frac{\delta}{\delta J(x)}\right) \right] \exp\left[i \int d^4y \, J(y)\phi(y) \right]
+  \end{multline*}
 
   \item Poiché l'operatore $\exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left(-i\frac{\delta}{\delta J(x)}\right) \right]$ agisce \textbf{solo su $J$} e non contiene più il campo di integrazione $\phi$, possiamo \textbf{portarlo fuori} dall'integrale funzionale $\int \mathcal{D}\phi$:
   \[Z[J] = N \exp\left[i \int d^4x \, \mathcal{L}_{\text{int}}\left(-i\frac{\delta}{\delta J(x)}\right) \right] \underbrace{\int \mathcal{D}\phi \exp\left[i \int d^4y \left( \mathcal{L}_{\text{free}} + \frac{i\epsilon}{2}\phi^2 + J(y)\phi(y) \right) \right]}_{=\, Z_0[J]}\]
@@ -119,9 +125,11 @@ Così $Z[J] = N e^{\Lambda} Z_0[J] = N e^{\Lambda} e^{W_0[J]}$ 8.
 
 Vogliamo calcolare $W[J] = \ln Z[J]$ sviluppando al prim'ordine in $\lambda$ (cioè tenendo solo i termini lineari in $\Lambda$, usando $e^\Lambda \simeq 1 + \Lambda$, mettendo in evidenza $e^{W_0}$ dentro il logaritmo e usando $\ln(1 + x) \simeq x$) 8:
 
-\[
-W[J] = \ln N + \ln\left(e^{\Lambda} e^{W_0}\right) \simeq \ln N + \ln\left(e^{W_0} + \Lambda e^{W_0}\right) = \ln N + \ln\left[e^{W_0}\left(1 + e^{-W_0}\Lambda e^{W_0}\right)\right] = \ln N + W_0 + \ln\left(1 + e^{-W_0}\Lambda e^{W_0}\right)
-\]
+\begin{align*}
+W[J] = \ln N + \ln\left(e^{\Lambda} e^{W_0}\right) &\simeq \ln N + \ln\left(e^{W_0} + \Lambda e^{W_0}\right) \\
+&= \ln N + \ln\left[e^{W_0}\left(1 + e^{-W_0}\Lambda e^{W_0}\right)\right] \\
+&= \ln N + W_0 + \ln\left(1 + e^{-W_0}\Lambda e^{W_0}\right)
+\end{align*}
 
 \[
 W[J] \simeq \ln N + W_0 + e^{-W_0}\Lambda e^{W_0}
@@ -149,10 +157,16 @@ Adesso applichiamo le \textbf{4 derivate} una dopo l'altra su $e^{W_0}$ usando l
   \[\frac{\delta^2}{\delta J^2(z)} e^{W_0} = \left[ B(z)^2 - \Delta_F(0) \right] e^{W_0} = \left[\left( -\int d^4y \, J(y)\Delta_F(y - z) \right)^2 - \Delta_F(0) \right] e^{W_0}\]
 
   \item \textbf{Terza derivata:} derivando $B(z)^2$ esce $2B(z)(-\Delta_F(0)) = -2\Delta_F(0)B(z)$, e derivando $e^{W_0}$ tutta la quadra si moltiplica per $B(z)$ dando $B(z)^3 - \Delta_F(0)B(z)$ (in totale $-2 - 1 = -3$):
-  \[\frac{\delta^3}{\delta J^3(z)} e^{W_0} = \left[ B(z)^3 - 3\Delta_F(0)B(z) \right] e^{W_0} = \left[\left( -\int d^4y \, J(y)\Delta_F(y - z) \right)^3 + 3\Delta_F(0) \int d^4y \, J(y)\Delta_F(y - z) \right] e^{W_0}\]
+  \begin{align*}
+  \frac{\delta^3}{\delta J^3(z)} e^{W_0} &= \left[ B(z)^3 - 3\Delta_F(0)B(z) \right] e^{W_0} \\
+  &= \left[\left( -\int d^4y \, J(y)\Delta_F(y - z) \right)^3 + 3\Delta_F(0) \int d^4y \, J(y)\Delta_F(y - z) \right] e^{W_0}
+  \end{align*}
 
   \item \textbf{Quarta derivata:} derivando $B(z)^3$ esce $-3\Delta_F(0)B(z)^2$, derivando $-3\Delta_F(0)B(z)$ esce $+3\Delta_F(0)^2$, e derivando $e^{W_0}$ esce $B(z)^4 - 3\Delta_F(0)B(z)^2$ (in totale $-3 - 3 = -6$):
-  \[\frac{\delta^4}{\delta J^4(z)} e^{W_0} = \left[ B(z)^4 - 6\Delta_F(0)B(z)^2 + 3\Delta_F^2(0) \right] e^{W_0} = \left[\left( -\int d^4y \, J(y)\Delta_F(y - z) \right)^4 - 6\Delta_F(0)\left( \int d^4y \, J(y)\Delta_F(y - z) \right)^2 + 3\Delta_F^2(0) \right] e^{W_0}\]
+  \begin{align*}
+  \frac{\delta^4}{\delta J^4(z)} e^{W_0} &= \left[ B(z)^4 - 6\Delta_F(0)B(z)^2 + 3\Delta_F^2(0) \right] e^{W_0} \\
+  &= \left[\left( -\int d^4y \, J(y)\Delta_F(y - z) \right)^4 - 6\Delta_F(0)\left( \int d^4y \, J(y)\Delta_F(y - z) \right)^2 + 3\Delta_F^2(0) \right] e^{W_0}
+  \end{align*}
 \end{enumerate}
 
 \begin{osservazione}[Immagine grafica di $B(z)$ e $\Delta_F(0)$ nelle derivate funzionali]
@@ -161,9 +175,10 @@ Nelle quattro derivate successive, il blocco $B(z) = -\int d^4y\, J(y)\Delta_F(y
 
 Adesso moltiplichiamo per $e^{-W_0}$ (così $e^{-W_0}e^{W_0} = 1$ sparisce!) e rimettiamo davanti $-\frac{i\lambda}{4!}\int d^4z$ 10. Riscriviamo anche ogni fattore $\int J\Delta_F$ inserendo una $i$ dentro (ricordando che $i^4 = 1$ e $i^2 = -1$, per cui $-6 = +6 i^2$) 10:
 
-\[
-e^{-W_0}\Lambda e^{W_0} = -i\lambda \int d^4z \left[\frac{1}{4!} \left( i\int d^4y \, J(y)\Delta_F(y - z) \right)^4 + \frac{6}{4!}\Delta_F(0)\left( i\int d^4y \, J(y)\Delta_F(y - z) \right)^2 + \frac{3}{4!}\Delta_F^2(0) \right]
-\]
+\begin{multline*}
+e^{-W_0}\Lambda e^{W_0} = -i\lambda \int d^4z \left[\frac{1}{4!} \left( i\int d^4y \, J(y)\Delta_F(y - z) \right)^4 \right. \\
+\left. + \frac{6}{4!}\Delta_F(0)\left( i\int d^4y \, J(y)\Delta_F(y - z) \right)^2 + \frac{3}{4!}\Delta_F^2(0) \right]
+\end{multline*}
 
 Guarda i tre numeri davanti ai termini 2:
 

@@ -695,3 +695,35 @@ Passata chirurgica di sola pulizia meccanica (nessuna riscrittura della prosa, n
 
 - **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_cleanup.tex` (includendo `qft2/preamble.tex` e tutti i 19 file modificati).
 - **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_cleanup.pdf` (109 pagine, 643336 byte).
+
+---
+
+## 12. Verifica strutturale, compilazione integrale e rifinitura margini
+
+### Controllo 1:1 `qft2/lezioni/` vs `qft2/main.tex`
+
+- **Lezioni totali**: **46** file `.tex` in `qft2/lezioni/`, tutti inclusi esattamente una volta in `qft2/main.tex` nell'ordine corretto (0 file orfani, 0 `\input` rotti, 0 duplicati).
+- **Conteggio parole totale (`wc -w qft2/lezioni/*.tex`)**: **92.800** parole.
+
+### Compilazione integrale e PDF finale
+
+- **Comando**: `latexmk -pdf -outdir=build -interaction=nonstopmode -halt-on-error main.tex` (eseguito in `qft2/`).
+- **Esito**: **OK (exit code 0)**.
+- **PDF finale**: `qft2/QFT2_Dispensa.pdf` (copiato da `qft2/build/main.pdf`) — **271 pagine**, **1.391.591 byte (1,33 MB)**.
+
+### Fix applicati agli `Overfull \hbox`
+
+1. `qft2/lezioni/11_2_4_bhabha_scattering.tex`: convertita l'equazione isolata di $|\mathcal{M}_s|^2$ (riga 118) in ambiente `multline*` (eliminato sforamento da `58.15pt`).
+2. `qft2/lezioni/14_3_2_campi_e_rinormalizzazione.tex`: spezzata con `align*` l'espansione di Dyson per $S(p)$ (riga 96; eliminato sforamento da `43.61pt`).
+3. `qft2/lezioni/31_4_2_oscillatore_armonico.tex`: spezzata con `align*` l'equazione di $\dot{q}_{\text{cl}}(T)$ (riga 62; eliminato sforamento da `131.59pt`).
+4. `qft2/lezioni/33_4_3_teoria_dei_campi.tex`: spezzate con `align*` e `multline*` 6 equazioni lunghe (righe 68, 71, 123, 152, 155, 165; eliminati sforamenti fino a `186.19pt`).
+5. `qft2/lezioni/65_6_6_teorema_di_goldstone.tex`: spezzate con `multline*` le due espressioni di $\Delta_{5\mu}^{ij}(q)$ (righe 106 e 123; eliminati sforamenti da `25.75pt` e `40.11pt`).
+6. `qft2/lezioni/71_6_9_gauge_r_xi.tex`: spezzate con `multline*` le equazioni per $\frac{\lambda}{4}(\phi^*\phi)^2$, $|D_\mu\phi|^2$ e $\mathcal{L}$ (righe 32, 47, 118) e sostituito `\left[...\right]` con `\bigl[...\bigr]` + `\allowbreak` nella formula inline del propagatore di $A_\mu$ (riga 138; eliminati sforamenti da `36.24pt`, `75.37pt`, `43.15pt` e `59.85pt`).
+
+### Riepilogo errori e warning residui (`qft2/build/main.log`)
+
+- **Errori fatali (`!`)**: **0**
+- **`Missing character:`**: **0**
+- **Riferimenti non risolti (`??` / `undefined`)**: **0**
+- **`Overfull \hbox` > 20pt**: ridotti da **17** (di cui 12 > 40pt, massimo `186.19pt`) a **2** (0 > 40pt, massimo residuo **`32.45pt`** in `12_2_5_fisica_qed.tex` righe 20--21 e `23.04pt` in `02_1_2_campo_coulombiano.tex` righe 70--72).
+- **Warning residui**: solo warning innocui di `hyperref` sui token matematici nei titoli di sezione per i segnalibri PDF.

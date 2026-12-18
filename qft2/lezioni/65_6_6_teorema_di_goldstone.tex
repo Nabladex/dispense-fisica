@@ -102,9 +102,10 @@ $$
 
 Usiamo l'invarianza per traslazioni spaziotemporali $J_{5\mu}^i(x) = e^{iP\cdot x} J_{5\mu}^i(0) e^{-iP\cdot x}$: poiché il vuoto ha quadrimpulso nullo ($P^\mu|\Omega\rangle = 0$) e lo stato intermedio ha quadrimpulso $P_n^\mu = (E_n, \mathbf{P}_n)$, otteniamo $\langle\Omega|J_{5\mu}^i(x)|n\rangle = e^{-iP_n\cdot x}\langle\Omega|J_{5\mu}^i(0)|n\rangle$ (e l'esponenziale con il $+$ nell'altro termine) 5. Quindi:
 
-$$
-\Delta_{5\mu}^{ij}(q) = i \int d^4x \sum_n \Big[e^{i(q - P_n)\cdot x} \theta(x^0) \langle\Omega|J_{5\mu}^i(0)|n\rangle\langle n|v^j(0)|\Omega\rangle + e^{i(q + P_n)\cdot x} \theta(-x^0) \langle\Omega|v^j(0)|n\rangle\langle n|J_{5\mu}^i(0)|\Omega\rangle \Big]
-$$
+\begin{multline*}
+\Delta_{5\mu}^{ij}(q) = i \int d^4x \sum_n \Big[e^{i(q - P_n)\cdot x} \theta(x^0) \langle\Omega|J_{5\mu}^i(0)|n\rangle\langle n|v^j(0)|\Omega\rangle \\
++ e^{i(q + P_n)\cdot x} \theta(-x^0) \langle\Omega|v^j(0)|n\rangle\langle n|J_{5\mu}^i(0)|\Omega\rangle \Big]
+\end{multline*}
 
 Adesso eseguiamo l'integrale $d^4x = d^3x \, dx^0$ 7:
 
@@ -119,9 +120,10 @@ Adesso eseguiamo l'integrale $d^4x = d^3x \, dx^0$ 7:
 
 Mettendo tutto insieme (con il prefattore $i$ davanti all'integrale che moltiplica $i$ dando $-1$), otteniamo la decomposizione spettrale di $\Delta_{5\mu}^{ij}(q)$ 7:
 
-$$
-\Delta_{5\mu}^{ij}(q) = -\sum_n \left[\frac{(2\pi)^3\delta^{(3)}(\mathbf{q}-\mathbf{P}_n)}{q^0 - E_n + i\epsilon} \langle\Omega|J_{5\mu}^i(0)|n\rangle\langle n|v^j(0)|\Omega\rangle - \frac{(2\pi)^3\delta^{(3)}(\mathbf{q}+\mathbf{P}_n)}{q^0 + E_n - i\epsilon} \langle\Omega|v^j(0)|n\rangle\langle n|J_{5\mu}^i(0)|\Omega\rangle \right]
-$$
+\begin{multline*}
+\Delta_{5\mu}^{ij}(q) = -\sum_n \left[\frac{(2\pi)^3\delta^{(3)}(\mathbf{q}-\mathbf{P}_n)}{q^0 - E_n + i\epsilon} \langle\Omega|J_{5\mu}^i(0)|n\rangle\langle n|v^j(0)|\Omega\rangle \right. \\
+\left. - \frac{(2\pi)^3\delta^{(3)}(\mathbf{q}+\mathbf{P}_n)}{q^0 + E_n - i\epsilon} \langle\Omega|v^j(0)|n\rangle\langle n|J_{5\mu}^i(0)|\Omega\rangle \right]
+\end{multline*}
 
 \subsection{4. Passo 3: Il confronto a $\mathbf{q} = \mathbf{0}$ e il Teorema di Goldstone}
 

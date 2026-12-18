@@ -59,7 +59,10 @@ Calcoliamo ora la velocità classica $\dot{q}_{\text{cl}}(t) = -q_i\omega\sin(\o
   \item A $t = T$:
   \[\dot{q}_{\text{cl}}(T) = -q_i\omega\sin(\omega T) + \omega \frac{q_f - q_i\cos(\omega T)}{\sin(\omega T)}\cos(\omega T)\]
   Mettendo a denominatore comune $\sin(\omega T)$ e usando $\sin^2(\omega T) + \cos^2(\omega T) = 1$:
-  \[\dot{q}_{\text{cl}}(T) = \omega \frac{-q_i\sin^2(\omega T) + q_f\cos(\omega T) - q_i\cos^2(\omega T)}{\sin(\omega T)} = \omega \frac{q_f\cos(\omega T) - q_i\left(\sin^2(\omega T) + \cos^2(\omega T)\right)}{\sin(\omega T)} = \omega \frac{q_f\cos(\omega T) - q_i}{\sin(\omega T)}\]
+  \begin{align*}
+  \dot{q}_{\text{cl}}(T) &= \omega \frac{-q_i\sin^2(\omega T) + q_f\cos(\omega T) - q_i\cos^2(\omega T)}{\sin(\omega T)} \\
+  &= \omega \frac{q_f\cos(\omega T) - q_i\left(\sin^2(\omega T) + \cos^2(\omega T)\right)}{\sin(\omega T)} = \omega \frac{q_f\cos(\omega T) - q_i}{\sin(\omega T)}
+  \end{align*}
 \end{itemize}
 
 Adesso calcoliamo l'azione classica $S[q_{\text{cl}}]$:

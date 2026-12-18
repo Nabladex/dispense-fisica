@@ -92,9 +92,10 @@ Indichiamo con $-i\Sigma(p)$ la somma di \textbf{tutti i diagrammi 1PI} a due pu
 \subsubsection{La Risommazione Geometrica di Dyson}
 
 Se provassimo a calcolare il propagatore arrestandoci all'ordine di una singola inserzione 1PI (una sola ``bolla'' di fotone virtuale):
-\[
-S(p) \approx S^{(0)}(p) + S^{(0)}(p)(-i\Sigma(p))S^{(0)}(p) = \frac{i}{\not{p} - m_B} + \frac{i}{\not{p} - m_B}\bigl(-i\Sigma(p)\bigr)\frac{i}{\not{p} - m_B} = \frac{i}{\not{p} - m_B} + \frac{i\Sigma(p)}{(\not{p} - m_B)^2}
-\]
+\begin{align*}
+S(p) &\approx S^{(0)}(p) + S^{(0)}(p)(-i\Sigma(p))S^{(0)}(p) \\
+&= \frac{i}{\not{p} - m_B} + \frac{i}{\not{p} - m_B}\bigl(-i\Sigma(p)\bigr)\frac{i}{\not{p} - m_B} = \frac{i}{\not{p} - m_B} + \frac{i\Sigma(p)}{(\not{p} - m_B)^2}
+\end{align*}
 comparirebbe un denominatore al quadrato $1/(\not{p} - m_B)^2$, ossia un polo doppio privo di significato fisico. Per evitarlo, la serie per il propagatore completo $S(p)$ va trattata come una serie geometrica formale di matrici, sommando 1, 2, 3, \dots inserzioni fino all'infinito 4:
 
 $S(p) = S^{(0)}(p) \left[\mathbb{I} + (-i\Sigma(p))S^{(0)}(p) + \left( (-i\Sigma(p))S^{(0)}(p) \right)^2 + \dots \right]$ 4
