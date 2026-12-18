@@ -475,3 +475,70 @@ Segnalati ma lasciati invariati per fedeltà al sorgente:
 
 - **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo6_p1.tex` (con `qft2/preamble.tex` e i 5 file fusi `6.1`--`6.5`).
 - **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo6_p1.pdf` (23 pagine, 268050 byte). Unici warning innocui: `hyperref` sui simboli matematici nei titoli di sezione per i segnalibri PDF e `rerunfilecheck`.
+
+---
+
+## 9. Merge Modulo 6 — Parte 2A (`6.6`--`6.8`)
+
+- **File risultanti**: `65_6_6_teorema_di_goldstone.tex`, `67_6_7_simmetria_chirale.tex`, `69_6_8_meccanismo_di_higgs.tex`.
+- **File rimossi**: `66_6_6_1_teorema_di_goldstone.tex`, `68_6_7_1_simmetria_chirale.tex`, `70_6_8_1_meccanismo_di_higgs.tex`.
+- **Aggiornamento indice**: rimossi i 3 `\input` dei file `6.6.1`--`6.8.1` in `qft2/main.tex`.
+
+### Tabella riepilogativa parole (`wc -w`) e box aggiunti
+
+| Coppia | Base (prima) | Rallentato (prima) | Somma iniziale | Risultato (dopo) | Delta vs base | Delta vs somma | Box aggiunti |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `6.6` + `6.6.1` | 1693 | 1593 | 3286 | 1999 | +306 | -1287 | 2 `osservazione`, 0 `esempio` |
+| `6.7` + `6.7.1` | 1849 | 1647 | 3496 | 2116 | +267 | -1380 | 2 `osservazione`, 0 `esempio` |
+| `6.8` + `6.8.1` | 1406 | 1416 | 2822 | 1718 | +312 | -1104 | 2 `osservazione`, 0 `esempio` |
+
+### Dettaglio per coppia
+
+#### 9.1 `6.6` + `6.6.1` (`65_6_6_teorema_di_goldstone.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 2 (Passo 1): separazione esplicita in due termini della derivata del $T$-prodotto (conservazione $\partial^\mu J_{5\mu}^i = 0$ e derivata dei gradini $\theta(\pm x^0)$); esplicitazione del prodotto $\delta(x^0)\delta^{(3)}(\mathbf{x}) = \delta^{(4)}(x)$ e del segno $-(-i) = +i$ nell'integrale.
+  - Sezione 3 (Passo 2): risultato esplicito dell'integrale temporale con $\theta(-x^0)$ ($\frac{i}{-q^0 - E_n + i\epsilon} = -\frac{i}{q^0 + E_n - i\epsilon}$) e combinazione del prefattore $i \cdot i = -1$.
+  - Sezione 4 (Passo 3): chiarimento sulla selezione degli stati a momento nullo da parte di $(2\pi)^3\delta^{(3)}(\mathbf{P}_n)$.
+  - Sezione 5: passaggio esplicito della divergenza $\partial^\mu$ su $e^{-ip\cdot x}$ che porta giù $-ip^\mu$ con $(i)(-i) = +1$ e contrazione $p^\mu p_\mu = p^2 = m_\pi^2$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Strategia della dimostrazione: un oggetto calcolato in due modi]`
+  - `[Corrente conservata, vuoto non invariante e ruolo di $f_\pi$]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat di `6.6.1` (*"Rifacciamo tutto il Punto 6.6 ... usando solo \$ e \$\$..."*), duplicazione parallela dei due modi, del confronto finale, della verifica con $f_\pi$ e dello schema di sintesi (evitando inoltre la frazione corrotta a riga 96--97 di `6.6.1`).
+- **Refusi meccanici corretti**:
+  - Eliminati `\item` spuri sulle equazioni in display e relative continuazioni nelle Sezioni 1, 3 e 5 (6 occorrenze).
+  - Convertiti in `\begin{enumerate}` gli elenchi numerati in testo piano `1..2` nelle Sezioni 2 e 4.
+  - Ripristinati 3 spazi mancanti dopo punteggiatura/chiusura graffa nella Sezione 4 (`):}Affinché`, `2.Ma`, `2.Un'energia`).
+
+#### 9.2 `6.7` + `6.7.1` (`67_6_7_simmetria_chirale.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 2 (Verifica immediata): esplicitazione del termine quadratico $\frac{1}{2}(m^2 - \lambda v^2)\phi_i\phi_i = \frac{1}{2}(m^2 - m^2 - \delta m^2)\phi_i\phi_i = -\frac{\delta m^2}{2}\phi_i\phi_i$.
+  - Sezione 2 (Passo 1): esplicitazione del $T$-prodotto $T J_{5\mu}^i(x) J_{5\nu}^j(0)$ con funzioni gradino $\theta(\pm x^0)$ e motivazione esplicita dell'uso dell'identità traslazionale (34) per far dipendere $J_{5\nu}^j$ da $x$.
+  - Sezione 2 (Passo 2): collegamento esplicito tra $m_\pi \neq 0$ e regolarità di $\Pi_{5\mu\nu}^{ij}(q)$ per $q \to 0$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Dalla simmetria esatta agli pseudo-bosoni di Goldstone]`
+  - `[Il ponte tra Problema 17 e relazione GMOR]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat di `6.7.1` e ripetizione parallela della Sez. IV.8, del Problema 17, della relazione GMOR e dello schema di sintesi.
+- **Refusi meccanici corretti**:
+  - **Parentesi quadre perse ripristinate in 11 occorrenze**: dimensione di massa $[\varepsilon] = 3$ (era $\varepsilon = 3$, riga 9) e 10 commutatori nel Problema 17 (`[J_{50}^i(x), J_{5\nu}^j(0)]` $\times 3$, `[\partial^\mu J_{5\mu}^i(0), J_{50}^j(-x)]` $\times 2$, `[J_{50}^i(t=0,\mathbf{x}), \partial^\mu J_{5\mu}^j(0)]`, `[\dot{\phi}_i(0,\mathbf{x}), \phi_j(0)]` $\times 2$, `[\dot{\sigma}(0,\mathbf{x}), \sigma(0)]` $\times 2$).
+  - Eliminati `\item` spuri sulle equazioni in display e citazioni orfane (`\item 6, 8.`, `\item 2, 4.`), rimosso numero di citazione orfano isolato `3.` dopo $m_\pi^2 = \delta m^2$ (riga 195).
+  - Convertito in `\begin{enumerate}` l'elenco numerato in testo piano `1..3` del Passo 2; rimossi 2 doppi `\textbf{\textbf{...}}` e annidati correttamente i sotto-punti del Problema 17 nello schema di sintesi; convertito corsivo Markdown `*(Nota sui segni: ...)*` in `\textit{...}`; ripristinati 2 spazi mancanti dopo `:` nel Passo 1.
+
+#### 9.3 `6.8` + `6.8.1` (`69_6_8_meccanismo_di_higgs.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 1: esplicitata l'instabilità di $\phi = 0$, la condizione di minimo $-m^2 + \frac{\lambda}{2}\phi^*\phi = 0$ e la forma estesa $D_\mu\phi = (\partial_\mu - ig A_\mu)\phi = \partial_\mu\phi - ig A_\mu\phi$.
+  - Sezione 2: esplicitata la cancellazione $e^{i\theta/v}e^{-i\theta/v} = 1$, la derivata di $e^{i\theta/v}$ che produce $\frac{i}{v}\partial_\mu\theta$ e la somma in quadratura della parte reale e immaginaria pura in $(D_\mu\phi)^*(D^\mu\phi)$.
+  - Sezione 4: esplicitato il confronto con il caso $M = 0$ (non invertibile senza gauge-fixing) rispetto al termine $M^2 g^{\mu\nu}$ che rende direttamente invertibile l'operatore cinetico.
+  - Sezione 5: esplicitata la dominanza di $k_\mu k_\nu / M^2$ che cancella $k^2$ al denominatore nel limite $k \gg M$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Simmetria globale vs locale: perché il NGB viene ``mangiato'']`
+  - `[Gauge unitaria: trasparenza fisica vs problemi nei loop]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat di `6.8.1` e ripetizione parallela delle Sezioni 1--5 e dello schema di sintesi; la chiusa discorsiva sul "mangiare il NGB" in `6.8` è stata integrata nel primo box `osservazione`.
+- **Refusi meccanici corretti**:
+  - Riordinati in `\begin{enumerate}` i 2 elenchi numerati spezzati con equazioni numerate come voci (`1..7` nella Sezione 2 e `1..6` nella Sezione 5).
+  - Eliminati `\item` spuri sulle equazioni in display e relative continuazioni nelle Sezioni 3 e 4 (5 occorrenze).
+  - Rimosso doppio `\textbf{\textbf{Spettro e Gradi di Libertà:}}` e annidati correttamente i sotto-elenchi nello schema di sintesi finale; convertito corsivo Markdown `*(Nota: ...)*` in `\textit{...}`; ripristinato spazio mancante `10.La` $\to$ `10. La`; normalizzate virgolette tipografiche ```...''`.
+
+### Smoke-test `pdflatex` (Modulo 6 — Parte 2A)
+
+- **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo6_p2a.tex` (con `qft2/preamble.tex` e i 3 file fusi `6.6`--`6.8`).
+- **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo6_p2a.pdf` (15 pagine, 225163 byte). Unici warning innocui: `hyperref` sui simboli matematici nei titoli di sezione per i segnalibri PDF, `rerunfilecheck` e 2 `Overfull \hbox` minori su equazioni lunghe in display.
