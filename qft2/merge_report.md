@@ -380,3 +380,98 @@ Segnalati ma lasciati invariati per fedeltà al sorgente:
 
 - **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo5_p2.tex` (con `qft2/preamble.tex` e i 4 file fusi `5.5`--`5.8`).
 - **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo5_p2.pdf` (21 pagine, 271969 byte). Unici warning innocui: `hyperref` sui simboli matematici nei titoli di sezione per i segnalibri PDF e `rerunfilecheck`.
+
+---
+
+## 8. Merge Modulo 6 — Parte 1 (`6.1`--`6.5`)
+
+- **File risultanti**: `55_6_1_simmetrie_chirali.tex`, `57_6_2_simmetrie_quantistiche.tex`, `59_6_3_simmetria_spontanea.tex`, `61_6_4_simmetria_di_higgs.tex`, `63_6_5_massa_chirale.tex`.
+- **File rimossi**: `56_6_1_1_simmetrie_chirali_e_qcd.tex`, `58_6_2_1_simmetrie_quantistiche.tex`, `60_6_3_1_simmetria_spontanea.tex`, `62_6_4_1_simmetria_spontanea.tex`, `64_6_5_1_il_modello_sigma.tex`.
+- **Aggiornamento indice**: rimossi i 5 `\input` dei file `6.1.1`--`6.5.1` in `qft2/main.tex`.
+
+### Tabella riepilogativa parole (`wc -w`) e box aggiunti
+
+| Coppia | Base (prima) | Rallentato (prima) | Somma iniziale | Risultato (dopo) | Delta vs base | Delta vs somma | Box aggiunti |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `6.1` + `6.1.1` | 1931 | 1778 | 3709 | 2163 | +232 | -1546 | 2 `osservazione`, 0 `esempio` |
+| `6.2` + `6.2.1` | 1335 | 1405 | 2740 | 1728 | +393 | -1012 | 2 `osservazione`, 0 `esempio` |
+| `6.3` + `6.3.1` | 1587 | 1531 | 3118 | 1762 | +175 | -1356 | 2 `osservazione`, 0 `esempio` |
+| `6.4` + `6.4.1` | 1241 | 1083 | 2324 | 1418 | +177 | -906 | 2 `osservazione`, 0 `esempio` |
+| `6.5` + `6.5.1` | 1322 | 1323 | 2645 | 1472 | +150 | -1173 | 2 `osservazione`, 0 `esempio` |
+
+### Dettaglio per coppia
+
+#### 8.1 `6.1` + `6.1.1` (`55_6_1_simmetrie_chirali.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 1: esplicitati i proiettori chirali $P_{L,R} = \frac{1 \mp \gamma^5}{2}$ accanto alla relazione $\gamma^5\psi_{L,R} = \mp \psi_{L,R}$.
+  - Sezione 2 (Gell-Mann--Nishijima): esplicitato il passaggio "moltiplicando tra $\bar{q}\gamma^\mu \dots q$ e integrando la componente $0$" e il motivo della conservazione esatta di $Q_{\text{em}}$ (né $m_u \neq m_d$ né l'elettromagnetismo rompono $J_3^\mu$ e $\bar{q}\gamma^\mu q$).
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Simmetrie locali (di gauge) vs simmetrie globali]`
+  - `[Il destino diverso dei quattro settori della simmetria chirale]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat di `6.1.1` (*"Rifacciamo tutto il Punto 6.1 ... usando solo \$ e \$\$..."*) e duplicazione parallela delle sezioni IV.1--IV.3 e dello schema di sintesi.
+- **Refusi meccanici corretti**:
+  - Corretto annidamento rotto di `\textbf{...}` in 2 occorrenze (isospin `SU(2)` a riga 67 e anomalia `U(1)_A` a riga 102).
+  - Eliminati `\item` spuri sulle equazioni in display (Sezioni 1 e 2) e annidati correttamente i sotto-elenchi nei settori $U(1)$, $SU(2)$ e nello schema di sintesi finale.
+  - Ripristinati spazi mancanti dopo `:` (Sezione 1, 2 occorrenze); convertiti corsivi Markdown `*(...)*` in `\textit{...}` (3 occorrenze); normalizzate virgolette tipografiche ```...''`.
+
+#### 8.2 `6.2` + `6.2.1` (`57_6_2_simmetrie_quantistiche.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 1: esplicitata la verifica infinitesima completa $e^{-i\vec{\alpha}_L\cdot\vec{Q}_L}q_L e^{i\vec{\alpha}_L\cdot\vec{Q}_L} \simeq q_L - i[\vec{\alpha}_L\cdot\vec{Q}_L, q_L] + \dots = q_L + i\vec{\alpha}_L\cdot\frac{\vec{\tau}}{2}q_L + \dots \simeq e^{i\vec{\alpha}_L\cdot\vec{\tau}/2}q_L$; esplicitata la dimostrazione dell'identità $[AB, C] = ABC - CAB = (ABC+ACB) - (CAB+ACB) = A\{B, C\} - \{A, C\}B$ e l'applicazione ai campi $A = q_L^\dagger$, $B = q_L$, $C = q_L$ con $\{q_L(\mathbf{y},t), q_L(\mathbf{x},t)\} = 0$ e proiettore $P_L = \frac{1-\gamma^5}{2}$.
+  - Sezione 2: esplicitati gli integrali $Q_i = \int d^3x(q^\dagger \frac{\tau_i}{2}q + \varepsilon_{ijk}\phi_j\partial^0\phi_k)$ e $Q_{5i} = \int d^3x(q^\dagger \gamma^5 \frac{\tau_i}{2}q + \sigma\partial^0\phi_i - \phi_i\partial^0\sigma)$.
+  - Sezione 3 (Parte B, Eq. 29): esplicitati i passaggi $\frac{\tau_i}{2}[\gamma^5, \gamma^0] = \frac{\tau_i}{2}(\gamma^5\gamma^0 - \gamma^0\gamma^5) = \frac{\tau_i}{2}(-2\gamma^0\gamma^5)$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Dalla moltiplicazione classica all'operatore unitario quantistico]`
+  - `[Il potere della formula (27): dai campi alle matrici $\Gamma$]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat in `6.2.1` e ripetizione parallela di Sez. IV.4, IV.7, Problema 16 e schema di sintesi.
+- **Refusi meccanici corretti**:
+  - **Parentesi quadre perse nei commutatori ripristinate in 26 occorrenze**: `[\vec{\alpha}_L\cdot\vec{Q}_L, q_L]`, `[Q_{iL}, q_L]`, `[Q_{iL}, \bar{q}_L]`, `[Q_{iL}, q_R]`, `[Q_{iL}, \bar{q}_R]`, `[AB, C]`, `[Q_{iL}, Q_{jL}]`, `[Q_i, \phi_j]`, `[Q_i, \sigma]`, `[Q_{5i}, \phi_j]`, `[Q_{5i}, \sigma]`, `[\Gamma_1, \Gamma_2]` (5 occorrenze), `[q_1^\dagger q_2, q_3^\dagger q_4] = q_1^\dagger[q_2, q_3^\dagger q_4] + [q_1^\dagger, q_3^\dagger q_4]q_2`, `[\tau_i, \tau_j]` (2 occorrenze), `[\gamma^5, \gamma^0]`, `[Q_i, \bar{q}q]` (2 occorrenze), `[Q_{5i}, \bar{q}q]` (2 occorrenze), `[Q_i, i\bar{q}\gamma^5\tau_j q]` (2 occorrenze), `[Q_{5i}, i\bar{q}\gamma^5\tau_j q]` (2 occorrenze), e commutatore completo di Eq. (27) nello schema di sintesi.
+  - **Pedici persi nello schema di sintesi**: `\vec{Q}L` $\to$ `\vec{Q}_L` e `\varepsilon{ijk}` $\to$ `\varepsilon_{ijk}`.
+  - Riordinato in `\begin{enumerate}` l'elenco spezzato `1..5` (Parte A) e l'elenco in testo piano `1..3` (Parte B); rimossi 3 doppi `\textbf{\textbf{...}}`; eliminati `\item` spuri sulle equazioni in display; corretto refuso `anticommute` $\to$ `anticommuta` e spazio mancante dopo `:` e `15`.
+
+#### 8.3 `6.3` + `6.3.1` (`59_6_3_simmetria_spontanea.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 2: esplicitata l'ortogonalità completa $RR^T = R^T R = 1$ e i commutatori vettoriali $[Q_i, \phi_j] = i\varepsilon_{ijk}\phi_k$, $[Q_i, \sigma] = 0$ accanto a quelli assiali.
+  - Sezione 3: esplicitata la sezione 1D del potenziale a doppio pozzo $V(\sigma) = -\frac{|m|^2}{2}\sigma^2 + \frac{\lambda}{4}\sigma^4$, la nota sullo scarto della costante $\frac{|m|^4}{4\lambda}$ e l'assenza del termine quadratico $\phi_i^2$.
+  - Sezione 4: esplicitata la non-conservazione di $Q_{5i}$ in presenza di $-\varepsilon\sigma$ e le masse degli stati pesanti $m_{\sigma'}^2 = 2|m|^2 + 3\varepsilon/v_1 \simeq 2|m|^2$ e $m_q^2 = g^2 v_1^2 \simeq g^2 |m|^2/\lambda$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Simmetria delle equazioni vs simmetria del vuoto]`
+  - `[Geometria del potenziale: direzione radiale vs valle piatta]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat di `6.3.1` e ripetizione parallela delle Sezioni IV.5, IV.6, IV.8 e dello schema di sintesi; la prosa intuitiva sul pozzo/valle in `6.3` è stata assorbita nel relativo box `osservazione`.
+- **Refusi meccanici corretti**:
+  - **Parentesi quadre perse nei commutatori ripristinate in 9 occorrenze**: `[H, Q_i]`, `[H, Q_{5i}]`, `[H, Q]` (3 occorrenze), `[Q, \phi_a(x)]`, `[Q, a^\dagger]`, `[Q_{5i}, \phi_j]`, `[Q_{5i}, \sigma]`.
+  - Corretto refuso nel termine di massa fermionico: `-gq\bar{q}v` $\to$ `-g\bar{q}qv` (coerente con `= -\frac{g|m|}{\sqrt{\lambda}}\bar{q}q` sulla stessa riga).
+  - Corretto annidamento rotto di `\textbf{...}` in 2 occorrenze (SSB a riga 19 e NGB a riga 126); riordinati in `\begin{enumerate}` l'elenco spezzato `1..5` (Sez. 1) e l'elenco in testo piano `1..3` (Sez. 3); eliminati `\item` spuri sulle equazioni in display e annidati correttamente i sotto-punti nello schema di sintesi; convertiti corsivi Markdown `*(...)*` in `\textit{...}` (2 occorrenze) e normalizzate virgolette tipografiche.
+  - *Segnalato ma lasciato invariato per fedeltà al sorgente*: il coefficiente cubico `-\lambda|m|\sigma'(\vec{\phi}^2 + \sigma'^2)` nell'espansione di $-V$ (presente identicamente in tutti e quattro i sorgenti `6.3`, `6.3.1`, `6.5`, `6.5.1`; dimensionalmente con $v = |m|/\sqrt{\lambda}$ il prefattore è $\lambda v = \sqrt{\lambda}|m|$).
+
+#### 8.4 `6.4` + `6.4.1` (`61_6_4_simmetria_di_higgs.tex`)
+- **Passaggi integrati in linea**:
+  - Passo 1: esplicitato il prodotto $\phi^*\phi = \left(\frac{\chi_1 - i\psi}{\sqrt{2}}\right)\left(\frac{\chi_1 + i\psi}{\sqrt{2}}\right)$ e il calcolo del coefficiente quartico $\frac{\lambda}{2}\cdot\left(\frac{1}{2}\right)^2 = \frac{\lambda}{8}$.
+  - Passo 2: esplicitato il controllo sul coefficiente di $\chi^2$: $2v^2\chi^2 + 4v^2\chi^2 = 6v^2\chi^2$, che moltiplicato per $-\frac{\lambda}{8}$ dà $-\frac{6}{8}\lambda v^2\chi^2 = -\frac{3}{4}\lambda v^2\chi^2$.
+  - Passo 3: esplicitato il segno $-\frac{\partial V}{\partial\chi_1}\chi$ dal legame $\mathcal{L} = T - V$.
+  - Passo 4: esplicitato il confronto diretto tra $-\frac{1}{2}m_\chi^2\chi^2$ e $-m^2\chi^2$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Il ``cappello messicano'': instabilità nell'origine e fossato circolare]`
+  - `[Oscillazioni radiali, oscillazioni angolari e conteggio dei gradi di libertà]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat di `6.4.1` e ripetizione parallela dei 4 passi del Problema 15 e dello schema di sintesi.
+- **Refusi meccanici corretti**:
+  - Riordinati in `\begin{enumerate}` i 3 elenchi numerati spezzati con equazioni numerate come voci (`1..5` nella Sez. 1, `1..10` nel Passo 2 e `1..6` nel Passo 4).
+  - Rimossi 2 doppi `\textbf{\textbf{...}}`; eliminati `\item` spuri sulle equazioni in display del Passo 4 e annidati correttamente i sotto-punti nello schema di sintesi; convertiti corsivi Markdown `*(...)*` in `\textit{...}` (2 occorrenze) e normalizzate virgolette tipografiche.
+
+#### 8.5 `6.5` + `6.5.1` (`63_6_5_massa_chirale.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 2: esplicitata la dipendenza esclusiva dalla lunghezza quadrata $\phi_\alpha\phi_\alpha = \vec{\phi}^2 + \sigma^2$.
+  - Sezione 3B: esplicitato il meccanismo del doppio segno nel passaggio da $\delta q$ a $\delta\bar{q}$ (aggiunto di $-i\gamma^5 \to +i\gamma^5$, poi anticommutazione con $\gamma^0$ tramite $\{\gamma^5, \gamma^0\} = 0$) e la cancellazione esplicita a coppie dei due contributi ($-i\xi_i\bar{q}\gamma^5\tau_i q\sigma$ con $+i\xi_i\bar{q}\gamma^5\tau_i q\sigma$, e $-\xi_i\phi_i\bar{q}q$ con $+\xi_i\phi_i\bar{q}q$).
+  - Sezione 4: esplicitata la sostituzione $-g\bar{q}q\sigma = -g\bar{q}q\left(\frac{|m|}{\sqrt{\lambda}} + \sigma'\right) = -g\frac{|m|}{\sqrt{\lambda}}\bar{q}q - g\bar{q}q\sigma'$ identificando il termine di massa di Dirac $-m_q\bar{q}q$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Il paradosso della massa dei nucleoni e la via d'uscita della SSB]`
+  - `[Due modi equivalenti per verificare l'invarianza di Yukawa]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat di `6.5.1` e ripetizione parallela della costruzione della Lagrangiana, delle verifiche di invarianza, della SSB e dello schema di sintesi.
+- **Refusi meccanici corretti**:
+  - **Parentesi quadre perse nei commutatori ripristinate in 2 occorrenze**: `[\tau_i, \tau_j] = 2i\varepsilon_{ijk}\tau_k` e `([\tau_i,\tau_j] - 2i\varepsilon_{ijk}\tau_k)` nella Sezione 3A.
+  - Riordinato in `\begin{enumerate}` l'elenco spezzato `1..5` della Sezione 2; eliminati gli `\item` spuri sulle equazioni in display (Sezioni 3A, 3B e 4) e annidati correttamente i sotto-elenchi nella Sezione 4 e nello schema di sintesi; ripristinati spazi mancanti dopo `:` (5 occorrenze); convertiti corsivi Markdown `*(...)*` in `\textit{...}` ripulendo `\textit{ }\textbf{pseudo-NGB}\textit{ }` rotto a riga 123; normalizzate virgolette tipografiche.
+  - *Segnalato ma lasciato invariato per fedeltà al sorgente*: il prefattore cubico `-\lambda|m|\sigma'(\vec{\phi}^2 + \sigma'^2)` (come in `6.3`).
+
+### Smoke-test `pdflatex` (Modulo 6 — Parte 1)
+
+- **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo6_p1.tex` (con `qft2/preamble.tex` e i 5 file fusi `6.1`--`6.5`).
+- **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo6_p1.pdf` (23 pagine, 268050 byte). Unici warning innocui: `hyperref` sui simboli matematici nei titoli di sezione per i segnalibri PDF e `rerunfilecheck`.
