@@ -542,3 +542,67 @@ Segnalati ma lasciati invariati per fedeltà al sorgente:
 
 - **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo6_p2a.tex` (con `qft2/preamble.tex` e i 3 file fusi `6.6`--`6.8`).
 - **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo6_p2a.pdf` (15 pagine, 225163 byte). Unici warning innocui: `hyperref` sui simboli matematici nei titoli di sezione per i segnalibri PDF, `rerunfilecheck` e 2 `Overfull \hbox` minori su equazioni lunghe in display.
+
+---
+
+## 10. Merge Modulo 6 — Parte 2B (`6.9`--`6.11`, chiusura dispensa)
+
+- **File risultanti**: `71_6_9_gauge_r_xi.tex`, `73_6_10_fisica_di_higgs.tex`, `75_6_11_bosoni_ed_higgs.tex`.
+- **File rimossi**: `72_6_9_1_gauge_r_xi.tex`, `74_6_10_1_modello_georgi_glashow.tex`, `76_6_11_1_simmetria_elettrodebole.tex`.
+- **Aggiornamento indice**: rimossi i 3 `\input` dei file `6.9.1`--`6.11.1` in `qft2/main.tex`.
+
+### Tabella riepilogativa parole (`wc -w`) e box aggiunti
+
+| Coppia | Base (prima) | Rallentato (prima) | Somma iniziale | Risultato (dopo) | Delta vs base | Delta vs somma | Box aggiunti |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `6.9` + `6.9.1` | 1546 | 1343 | 2889 | 1849 | +303 | -1040 | 2 `osservazione`, 0 `esempio` |
+| `6.10` + `6.10.1` | 1426 | 1278 | 2704 | 1692 | +266 | -1012 | 2 `osservazione`, 0 `esempio` |
+| `6.11` + `6.11.1` | 1571 | 1644 | 3215 | 1904 | +333 | -1311 | 2 `osservazione`, 0 `esempio` |
+
+### Dettaglio per coppia
+
+#### 10.1 `6.9` + `6.9.1` (`71_6_9_gauge_r_xi.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 1: esplicitata $\phi^*\phi = \frac{1}{2}\big[(v+\rho)^2 + b^2\big]$ (correggendo la parentesi quadra omessa in `6.9.1`) e chiarito a fine sezione perché il termine misto $-gv A_\mu \partial^\mu b$ impedisce l'inversione diretta della parte quadratica in propagatori separati.
+  - Sezione 2: esplicitata in display la legge di variazione del Goldstone $b^\Lambda = b + \Lambda(v+\rho)$ e richiamato l'effetto di cancellazione del mescolamento tramite la derivata totale $-gv\partial_\mu(bA^\mu)$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Dalla gauge unitaria alla gauge $R_\xi$: il comportamento UV del propagatore]`
+  - `[Perché i ghost non si disaccoppiano in una teoria abeliana con SSB]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat di `6.9.1` (*"Rifacciamo il Punto 6.9 (Sezione IV.11) da zero..."*) e ripetizione parallela dei 5 passi e dello schema di sintesi (evitando l'annidamento `\textbf{...}` rotto di riga 129 in `6.9.1`).
+- **Refusi meccanici corretti**:
+  - **Parentesi quadre aperte perse ripristinate in 2 occorrenze nella Sezione 3 (riga 106 di `6.9`)**: `\left(\square + M^2)g^{\mu\nu} - \left(1 - \frac{1}{\xi}\right)\partial^\mu\partial^\nu\right]` $\to$ `\left[(\square + M^2)g^{\mu\nu} - \left(1 - \frac{1}{\xi}\right)\partial^\mu\partial^\nu\right]` e `\left(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu\left(1 - \frac{1}{\xi}\right)\right]` $\to$ `\left[(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu\left(1 - \frac{1}{\xi}\right)\right]`.
+  - Riordinati in `\begin{enumerate}` i 2 elenchi numerati spezzati con equazioni numerate come voci (`1..12` nella Sezione 1 e `1..5` nella Sezione 4); eliminati 2 `\item` spuri sul propagatore di $A_\mu$ e relativa nota nello schema di sintesi; convertito corsivo Markdown `*(Casi notevoli: ...)*` in `\textit{...}`.
+
+#### 10.2 `6.10` + `6.10.1` (`73_6_10_fisica_di_higgs.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 1: esplicitata la scrittura vettoriale $\phi = (\phi^1, \phi^2, \phi^3)^T$ (scalare sotto Lorentz, rappresentazione aggiunta di $SU(2)$).
+  - Sezione 2: esplicitata la condizione di minimo $-\frac{m^2}{2} + \frac{\lambda}{2}\phi^a\phi^a = 0$.
+  - Sezione 3A e 3B: esplicitato lo sviluppo intermedio $\frac{\lambda}{4}(v^2 + 2\langle\phi^a\rangle\rho^a + \rho^a\rho^a)^2$ nel potenziale, la sostituzione $\langle\phi^a\rangle = v\delta^{a3}$ e il fatto che $\partial_\mu\langle\phi^c\rangle = 0$ nella derivata covariante.
+  - Sezione 4: esplicitata la catena $-\lambda v^2(\rho^3)^2 = -m^2(\rho^3)^2 = -\frac{1}{2}(2m^2)(\rho^3)^2 \implies m_\rho^2 = 2m^2$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Rotazioni nello spazio interno: perché due generatori si rompono e uno sopravvive]`
+  - `[Dal caso abeliano $U(1)$ alla rottura parziale non abeliana]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat di `6.10.1` e ripetizione parallela delle Sezioni 1--4 e dello schema di sintesi.
+- **Refusi meccanici corretti**:
+  - **Parentesi quadra invertita corretta nella Sezione 3B (riga 101 di `6.10`)**: `\frac{1}{2}\big]-ig(A_\mu^b T^b\langle\phi\rangle)^a\big]^2` $\to$ `\frac{1}{2}\big[-ig(A_\mu^b T^b\langle\phi\rangle)^a\big]^2`.
+  - Eliminati 6 `\item` spuri sulle equazioni in display e continuazioni (5 nella Sezione 1 e 1 nella Sezione 4); annidati correttamente i sotto-elenchi di *Vuoto e generatori* e *Spettro in gauge unitaria* nello schema di sintesi; normalizzate le virgolette tipografiche ````mangiati''``.
+
+#### 10.3 `6.11` + `6.11.1` (`75_6_11_bosoni_ed_higgs.tex`)
+- **Passaggi integrati in linea**:
+  - Sezione 2: esplicitata la relazione $\lambda v^2 = 4m^2$ e il confronto diretto $-\frac{1}{2}m_h^2 h^2$ vs $-m^2 h^2 \implies m_h = \sqrt{2}\,m$.
+  - Sezione 3: esplicitate le tre matrici di Pauli $\tau^1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, $\tau^2 = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}$, $\tau^3 = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ e il calcolo esplicito del modulo quadro $\left|-\frac{igv}{2\sqrt{2}}\sqrt{2}W_\mu^+\right|^2 = \frac{g^2 v^2}{4}W_\mu^+ W^{\mu -}$ e $(-W_\mu^3 + \tan\theta_W B_\mu)^2 = (W_\mu^3 - \tan\theta_W B_\mu)^2$.
+  - Sezione 4: esplicitata la comparsa del termine misto $W_\mu^3 B^\mu$ nello sviluppo del quadrato $(W_\mu^3 - \tan\theta_W B_\mu)^2$.
+  - Sezione 5: esplicitata la convenzione di normalizzazione del termine di massa del campo vettoriale reale $+\frac{1}{2}m_Z^2 Z_\mu Z^\mu$ a confronto con il campo vettoriale complesso $+m_W^2 W_\mu^+ W^{\mu -}$.
+- **Box aggiunti (2 `osservazione`)**:
+  - `[Ipercarica $U(1)_Y$ vs elettromagnetismo $U(1)_{\text{EM}}$]`
+  - `[Perché la rotazione ortogonale di angolo $\theta_W$ isola il fotone]`
+- **Duplicati e residui colloquiali rimossi**: apertura da chat di `6.11.1` (*"Rifacciamo il Punto 6.11 (Sezione IV.13) da zero..."*) e ripetizione parallela delle Sezioni 1--6 e dello schema di sintesi (evitando il doppio `\textbf{\textbf{...}}` di riga 27 in `6.11.1`). Verificata la coda di `6.11.1`: nessun residuo colloquiale testuale presente; preservato il commento strutturale `% === FINE RACCOLTA INTEGRALE (76/76 lezioni) ===` in chiusura di `75_6_11_bosoni_ed_higgs.tex`.
+- **Refusi meccanici corretti**:
+  - Rimossi 2 numeri di citazione orfani isolati dopo equazioni in display `$$...$$` (righe 7 e 195 di `6.11`, spostandoli inline sulla frase introduttiva).
+  - Ripulito corsivo rotto `\textit{ }\textbf{ipercarica}\textit{ }(hypercharge)` $\to$ `\textbf{ipercarica} (\textit{hypercharge})` (riga 9).
+  - Riordinato in `\begin{enumerate}` l'elenco numerato spezzato `1..4` nella Sezione 3; eliminati 8 `\item` spuri su equazioni in display e continuazioni (3 nella Sezione 1, 3 nella Sezione 5, 2 nello schema di sintesi); normalizzate le virgolette tipografiche ````mangiati''``.
+
+### Smoke-test `pdflatex` (Modulo 6 — Parte 2B)
+
+- **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo6_p2b.tex` (con `qft2/preamble.tex` e i 3 file fusi `6.9`--`6.11`).
+- **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo6_p2b.pdf` (14 pagine, 211026 byte). Unici warning innocui: `hyperref` sui simboli matematici nei titoli di sezione per i segnalibri PDF, `rerunfilecheck` e 5 `Overfull \hbox` minori su equazioni/formule lunghe ereditate dai sorgenti.

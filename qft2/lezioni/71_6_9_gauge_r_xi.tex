@@ -4,6 +4,14 @@ Nel \textbf{Punto 6.8} abbiamo visto che la \textbf{gauge unitaria} è comodissi
 
 Per risolvere questo problema si usano le \textbf{gauge $R_\xi$} (dove $R$ sta per \textit{renormalizable}), studiate nella \textbf{Sezione IV.11} delle dispense 2.
 
+\begin{osservazione}[Dalla gauge unitaria alla gauge $R_\xi$: il comportamento UV del propagatore]
+In gauge unitaria il propagatore del bosone vettore massivo ha la forma
+$$
+D_{\mu\nu}(k) = -\frac{i}{k^2 - M^2}\left( g_{\mu\nu} - \frac{k_\mu k_\nu}{M^2} \right)
+$$
+Nel regime ultravioletto ($k \gg M$), il termine $-\frac{k_\mu k_\nu}{M^2}$ compensa il fattore $k^2$ al denominatore e lascia un comportamento costante $\sim i\frac{k_\mu k_\nu}{k^2 M^2}$ anziché la caduta $1/k^2$. Inserito dentro un integrale a loop, un propagatore che non decresce ad alti momenti genera divergenze incontrollabili. L'obiettivo delle \textbf{gauge $R_\xi$} è proprio scegliere una condizione di gauge in cui \textbf{tutti i propagatori della teoria scendano come $1/k^2$ per $k \gg M$}, rendendo la rinormalizzabilità manifesta.
+\end{osservazione}
+
 \subsection{1. Scomposizione cartesiana attorno al vuoto}
 
 Invece di usare le coordinate polari (modulo e fase), decomponiamo il campo scalare complesso $\phi$ in parte reale e immaginaria attorno al vuoto $v = \frac{2m}{\sqrt{\lambda}}$ 3:
@@ -14,24 +22,37 @@ $$
 
 dove $\rho(x)$ e $b(x)$ sono due campi scalari reali 3. Vediamo cosa succede ai due pezzi della Lagrangiana del modello di Higgs abeliano:
 
-1.  \textbf{Nel potenziale $V(\phi) = -m^2\phi^*\phi + \frac{\lambda}{4}(\phi^*\phi)^2$:}
-2.  Calcoliamo i due termini separatamente 3:
-3.  $$-m^2 \phi^*\phi = -\frac{m^2}{2}(v + \rho)^2 - \frac{m^2}{2}b^2 = -\frac{m^2 v^2}{2} - m^2 v\rho - \frac{m^2}{2}\rho^2 - \frac{m^2}{2}b^2$$
-4.  $$\frac{\lambda}{4}(\phi^*\phi)^2 = \frac{\lambda}{16}(v^2 + 2v\rho + \rho^2 + b^2)^2 = \frac{\lambda v^4}{16} + \frac{\lambda v^3}{4}\rho + \frac{3}{8}\lambda v^2 \rho^2 + \frac{\lambda v^2}{8}b^2 + \frac{\lambda v}{4}\rho(\rho^2 + b^2) + \frac{\lambda}{16}(\rho^2 + b^2)^2$$
-5.  Sostituendo $v^2 = \frac{4m^2}{\lambda}$ e scartando la costante $-\frac{m^4}{\lambda}$, i termini lineari in $\rho$ e i termini quadratici in $b^2$ si cancellano 3. Resta:
-6.  $$V = m^2 \rho^2 + \frac{\lambda v}{4}\rho(\rho^2 + b^2) + \frac{\lambda}{16}(\rho^2 + b^2)^2$$
-7.  Quindi nel potenziale \textbf{solo $\rho$ ha un termine di massa}, mentre $b$ (il bosone di Goldstone) ne è privo 3.
-8.  \textbf{Nella derivata covariante $|D_\mu\phi|^2$:}
-9.  Calcoliamo $D_\mu\phi = (\partial_\mu - igA_\mu)\phi$ separando parte reale e parte immaginaria 4:
-10. \[D_\mu\phi = \frac{1}{\sqrt{2}}(\partial_\mu\rho + g b A_\mu) + \frac{i}{\sqrt{2}}\big[\partial_\mu b - g(v + \rho)A_\mu\big]\]
-11. Facendo il modulo quadro $|D_\mu\phi|^2 = \frac{1}{2}(\partial_\mu\rho + gbA_\mu)^2 + \frac{1}{2}(\partial_\mu b - gvA_\mu - g\rho A_\mu)^2$ ed espandendo tutti i quadrati, otteniamo 4:
-12. $$|D_\mu\phi|^2 = \frac{1}{2}\partial_\mu\rho\partial^\mu\rho + \frac{1}{2}\partial_\mu b\partial^\mu b + \frac{g^2 v^2}{2}A_\mu A^\mu - gv A_\mu \partial^\mu b + gA_\mu(b\partial^\mu\rho - \rho\partial^\mu b) + g^2 v\rho A_\mu A^\mu + \frac{g^2}{2}(b^2 + \rho^2)A_\mu A^\mu$$
+\begin{enumerate}
+  \item \textbf{Nel potenziale $V(\phi) = -m^2\phi^*\phi + \frac{\lambda}{4}(\phi^*\phi)^2$:}
+  sostituendo $\phi^*\phi = \frac{1}{2}\big[(v + \rho)^2 + b^2\big]$, calcoliamo i due termini separatamente 3:
+  $$
+  -m^2 \phi^*\phi = -\frac{m^2}{2}(v + \rho)^2 - \frac{m^2}{2}b^2 = -\frac{m^2 v^2}{2} - m^2 v\rho - \frac{m^2}{2}\rho^2 - \frac{m^2}{2}b^2
+  $$
+  $$
+  \frac{\lambda}{4}(\phi^*\phi)^2 = \frac{\lambda}{16}(v^2 + 2v\rho + \rho^2 + b^2)^2 = \frac{\lambda v^4}{16} + \frac{\lambda v^3}{4}\rho + \frac{3}{8}\lambda v^2 \rho^2 + \frac{\lambda v^2}{8}b^2 + \frac{\lambda v}{4}\rho(\rho^2 + b^2) + \frac{\lambda}{16}(\rho^2 + b^2)^2
+  $$
+  Sostituendo $v^2 = \frac{4m^2}{\lambda}$ e scartando la costante $-\frac{m^4}{\lambda}$, i termini lineari in $\rho$ e i termini quadratici in $b^2$ si cancellano 3. Resta:
+  $$
+  V = m^2 \rho^2 + \frac{\lambda v}{4}\rho(\rho^2 + b^2) + \frac{\lambda}{16}(\rho^2 + b^2)^2
+  $$
+  Quindi nel potenziale \textbf{solo $\rho$ ha un termine di massa}, mentre $b$ (il bosone di Goldstone) ne è privo 3.
 
-Guarda bene la prima riga: oltre ai termini cinetici canonici per $\rho$ e $b$ e al termine di massa per $A_\mu$, compare uno \textbf{strano termine quadratico di mescolamento} $-gv A_\mu \partial^\mu b$ tra il campo di gauge $A_\mu$ e la derivata del Goldstone $b$ 4.
+  \item \textbf{Nella derivata covariante $|D_\mu\phi|^2$:}
+  calcoliamo $D_\mu\phi = (\partial_\mu - igA_\mu)\phi$ separando parte reale e parte immaginaria 4:
+  \[
+  D_\mu\phi = \frac{1}{\sqrt{2}}(\partial_\mu\rho + g b A_\mu) + \frac{i}{\sqrt{2}}\big[\partial_\mu b - g(v + \rho)A_\mu\big]
+  \]
+  Facendo il modulo quadro $|D_\mu\phi|^2 = \frac{1}{2}(\partial_\mu\rho + gbA_\mu)^2 + \frac{1}{2}(\partial_\mu b - gvA_\mu - g\rho A_\mu)^2$ ed espandendo tutti i quadrati, otteniamo 4:
+  $$
+  |D_\mu\phi|^2 = \frac{1}{2}\partial_\mu\rho\partial^\mu\rho + \frac{1}{2}\partial_\mu b\partial^\mu b + \frac{g^2 v^2}{2}A_\mu A^\mu - gv A_\mu \partial^\mu b + gA_\mu(b\partial^\mu\rho - \rho\partial^\mu b) + g^2 v\rho A_\mu A^\mu + \frac{g^2}{2}(b^2 + \rho^2)A_\mu A^\mu
+  $$
+\end{enumerate}
+
+Guarda bene la prima riga: oltre ai termini cinetici canonici per $\rho$ e $b$ e al termine di massa per $A_\mu$, compare uno \textbf{strano termine quadratico di mescolamento} $-gv A_\mu \partial^\mu b$ tra il campo di gauge $A_\mu$ e la derivata del Goldstone $b$ 4. Finché questo termine rimane presente, i campi $A_\mu$ e $b$ risultano accoppiati già a livello quadratico e non è possibile invertire direttamente la parte quadratica per leggere i loro propagatori separati.
 
 \subsection{2. La scelta del Gauge-Fixing $R_\xi$ e i Ghost di Goldstone}
 
-Per quantizzare la teoria aggiungiamo il termine di \textit{gauge-fixing} e quello dei \textit{ghost} di Faddeev-Popov 5:
+Per quantizzare la teoria nel path integral aggiungiamo il termine di \textit{gauge-fixing} e quello dei \textit{ghost} di Faddeev-Popov 5:
 
 $$
 \mathcal{L}_{\text{gf}} + \mathcal{L}_{\text{gh}} = -\frac{1}{2\xi} G^2 - \bar{c}\, g \frac{\partial G^\Lambda}{\partial \Lambda} c
@@ -54,7 +75,7 @@ Guarda cosa succede a questi tre pezzi 5:
 \begin{itemize}
   \item Il primo pezzo $-\frac{1}{2\xi}(\partial_\mu A^\mu)^2$ serve a rendere invertibile il propagatore di $A_\mu$ 2, 5.
   \item Il secondo pezzo $-\frac{1}{2}\xi g^2 v^2 b^2$ dà al bosone di Goldstone $b$ una \textbf{massa dipendente da $\xi$} 5.
-  \item Il terzo pezzo $-g v b \partial_\mu A^\mu$ si somma al termine misto $-gv A_\mu \partial^\mu b$ dentro $|D_\mu\phi|^2$ formando una \textbf{derivata totale} $-gv \partial_\mu(b A^\mu)$, che nell'azione possiamo trascurare 5!
+  \item Il terzo pezzo $-g v b \partial_\mu A^\mu$ si somma al termine misto $-gv A_\mu \partial^\mu b$ dentro $|D_\mu\phi|^2$ formando una \textbf{derivata totale} $-gv \partial_\mu(b A^\mu)$, che nell'azione possiamo trascurare 5! Così il mescolamento sparisce.
 \end{itemize}
 
 \subsubsection{Ora ricaviamo i Ghost ($\mathcal{L}_{\text{gh}}$)}
@@ -65,7 +86,13 @@ $$
 A_\mu^\Lambda = A_\mu + \frac{1}{g}\partial_\mu\Lambda, \qquad \phi^\Lambda \simeq \phi + i\Lambda\phi = \frac{1}{\sqrt{2}}(v + \rho - \Lambda b) + \frac{i}{\sqrt{2}}\big[b + \Lambda(v + \rho)\big]
 $$
 
-Da cui leggiamo la variazione di $b$: $b^\Lambda = b + \Lambda(v + \rho)$ 6. Quindi la funzione $G$ trasformata diventa 6:
+Leggendo la parte immaginaria, vediamo subito come varia $b$ 6:
+
+$$
+b^\Lambda = b + \Lambda(v + \rho)
+$$
+
+Quindi la funzione $G$ trasformata diventa 6:
 
 $$
 G^\Lambda = \partial_\mu A^{\Lambda\mu} + \xi g v b^\Lambda \implies \frac{\partial G^\Lambda}{\partial \Lambda} = \frac{1}{g}\square + \xi g v(v + \rho)
@@ -78,6 +105,10 @@ $$
 $$
 
 \textbf{Attenzione a questo punto fondamentale:} anche se la teoria è \textbf{abeliana} (in QED senza SSB i ghost si disaccoppiavano!), qui quando $v \neq 0$ \textbf{il ghost NON può essere trascurato}, perché acquisisce una massa non nulla dipendente da $\xi$ e interagisce direttamente con il bosone scalare fisico $\rho$ tramite il vertice $-\xi g^2 v \rho \bar{c}c$ 6.
+
+\begin{osservazione}[Perché i ghost non si disaccoppiano in una teoria abeliana con SSB]
+In QED ordinaria (senza rottura spontanea di simmetria) si fissa $G = \partial_\mu A^\mu$: poiché $\delta A_\mu = \frac{1}{g}\partial_\mu\Lambda$ non dipende da alcun campo, la derivata $\frac{\partial G^\Lambda}{\partial\Lambda} = \frac{1}{g}\square$ genera soltanto il termine cinetico libero $-\bar{c}\square c$ e i ghost si disaccoppiano completamente. Nella gauge $R_\xi$ con $v \neq 0$, invece, la funzione di gauge-fixing $G = \partial_\mu A^\mu + \xi g v b$ include il campo scalare $b$, la cui variazione di gauge $b^\Lambda = b + \Lambda(v + \rho)$ dipende linearmente dal campo di Higgs $\rho$. È proprio questa dipendenza di $G^\Lambda$ da $\rho$ a generare sia la massa $\xi g^2 v^2$ del ghost sia il vertice di interazione $-\xi g^2 v \rho \bar{c}c$, rendendo i loop di ghost indispensabili anche nel modello abeliano.
+\end{osservazione}
 
 \subsection{3. Lagrangiana completa, masse e propagatori}
 
@@ -103,7 +134,7 @@ I gradi di libertà fisici restano sempre $4$ (un bosone di spin $1$ massivo con
 \begin{itemize}
   \item \textbf{Propagatore di $\rho$:} $\displaystyle \frac{i}{p^2 - 2m^2}$ 2
   \item \textbf{Propagatore di $b$ e del ghost $c$:} $\displaystyle \frac{i}{p^2 - \xi g^2 v^2}$ 2
-  \item \textbf{Propagatore del bosone vettore $A_\mu$:} dall'azione quadratica $\frac{1}{2}\int d^4x\, A_\mu\left(\square + M^2)g^{\mu\nu} - \left(1 - \frac{1}{\xi}\right)\partial^\mu\partial^\nu\right]A_\nu$, passando ai momenti e invertendo $\left(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu\left(1 - \frac{1}{\xi}\right)\right]D_{\mu\nu} = i\delta^\rho_\nu$, si trova 2:
+  \item \textbf{Propagatore del bosone vettore $A_\mu$:} dall'azione quadratica $\frac{1}{2}\int d^4x\, A_\mu\left[(\square + M^2)g^{\mu\nu} - \left(1 - \frac{1}{\xi}\right)\partial^\mu\partial^\nu\right]A_\nu$, passando ai momenti e invertendo $\left[(-k^2 + M^2)g^{\rho\mu} + k^\rho k^\mu\left(1 - \frac{1}{\xi}\right)\right]D_{\mu\nu} = i\delta^\rho_\nu$, si trova 2:
 \end{itemize}
 
 $$
@@ -112,17 +143,22 @@ $$
 
 Guarda cosa succede adesso ad \textbf{alte energie} ($k \gg M$): il secondo termine dentro la parentesi ha $k_\mu k_\nu$ al numeratore e $k^2 - \xi M^2$ al denominatore, quindi è di ordine $\mathcal{O}(1)$! Di conseguenza, per $k \to \infty$, \textbf{$D_{\mu\nu}(k)$ scende come $1/k^2$} (così come i propagatori di $\rho$, $b$ e $c$) 2. Gli integrali di loop sono ora sotto controllo e la teoria è rinormalizzabile 2.
 
-*(Casi notevoli: per $M \to 0$ ritroviamo il solito propagatore del fotone; per $\xi = 1$, la gauge di Feynman-'t Hooft, la formula si semplifica al massimo: $D_{\mu\nu}(k) = -\frac{i g_{\mu\nu}}{k^2 - M^2}$ 2, 8.)*
+\textit{(Casi notevoli: per $M \to 0$ ritroviamo il solito propagatore del fotone; per $\xi = 1$, la gauge di Feynman-'t Hooft, la formula si semplifica al massimo: $D_{\mu\nu}(k) = -\frac{i g_{\mu\nu}}{k^2 - M^2}$ 2, 8.)}
 
 \subsection{4. Come si recupera la Gauge Unitaria nel limite $\xi \to \infty$?}
 
 Per verifica finale, prendiamo il limite $\xi \to \infty$ nella gauge $R_\xi$ 8:
 
-1.  \textbf{Il propagatore di $A_\mu$:} mandando $\xi \to \infty$, il fattore $\frac{(1-\xi)}{k^2 - \xi M^2} \to \frac{1}{M^2}$, quindi $D_{\mu\nu}(k)$ si riduce esattamente al propagatore in gauge unitaria 8.
-2.  \textbf{Il campo $b$ si disaccoppia:} la massa di $b$ diventa infinita ($m_b^2 = \xi g^2 v^2 \to \infty$), mentre i suoi vertici di interazione (come $\rho^2 b^2$ proporzionale a $\lambda$) non crescono con $\xi$ 7, 8. Quindi un loop di $b$ (ad esempio $\rho\rho \to bb \to \rho\rho$) va come $\sim \frac{\lambda^2}{\xi^2 g^4 v^4} \to 0$ e scompare 8.
-3.  \textbf{Il ghost $c$ NON si disaccoppia:} anche la massa del ghost diventa infinita ($m_c^2 = \xi g^2 v^2$), però il suo vertice con $\rho$ è $-\xi g^2 v \rho \bar{c}c$, cioè \textbf{cresce proporzionalmente a $\xi$} 6, 8! In un diagramma a loop $\rho \to c\bar{c} \to \rho$, la $\xi$ dei due vertici cancella esattamente la $\xi$ dei due propagatori 8, 9:
-4.  $$\sim \frac{(\xi g^2 v)^2}{(\xi g^2 v^2)^2} = \frac{1}{v^2} \neq 0$$
-5.  Ecco perché nella gauge unitaria quel contributo fantasma non svanisce e fa divergere male i loop: per qualsiasi calcolo oltre l'ordine albero bisogna sempre lavorare in gauge $R_\xi$ con $\xi$ \textbf{finito} 9.
+\begin{enumerate}
+  \item \textbf{Il propagatore di $A_\mu$:} mandando $\xi \to \infty$, il fattore $\frac{(1-\xi)}{k^2 - \xi M^2} \to \frac{1}{M^2}$, quindi $D_{\mu\nu}(k)$ si riduce esattamente al propagatore in gauge unitaria 8.
+  \item \textbf{Il campo $b$ si disaccoppia:} la massa di $b$ diventa infinita ($m_b^2 = \xi g^2 v^2 \to \infty$), mentre i suoi vertici di interazione (come $\rho^2 b^2$ proporzionale a $\lambda$) non crescono con $\xi$ 7, 8. Quindi un loop di $b$ (ad esempio $\rho\rho \to bb \to \rho\rho$) va come $\sim \frac{\lambda^2}{\xi^2 g^4 v^4} \to 0$ e scompare 8.
+  \item \textbf{Il ghost $c$ NON si disaccoppia:} anche la massa del ghost diventa infinita ($m_c^2 = \xi g^2 v^2$), però il suo vertice con $\rho$ è $-\xi g^2 v \rho \bar{c}c$, cioè \textbf{cresce proporzionalmente a $\xi$} 6, 8! In un diagramma a loop $\rho \to c\bar{c} \to \rho$, la $\xi$ dei due vertici cancella esattamente la $\xi$ dei due propagatori 8, 9:
+  $$
+  \sim \frac{(\xi g^2 v)^2}{(\xi g^2 v^2)^2} = \frac{1}{v^2} \neq 0
+  $$
+\end{enumerate}
+
+Ecco perché nella gauge unitaria quel contributo fantasma non svanisce e fa divergere male i loop: per qualsiasi calcolo oltre l'ordine albero bisogna sempre lavorare in gauge $R_\xi$ con $\xi$ \textbf{finito} 9.
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}
 
@@ -131,9 +167,9 @@ Per verifica finale, prendiamo il limite $\xi \to \infty$ nella gauge $R_\xi$ 8:
   \item \textbf{Gauge-fixing $R_\xi$:} $G = \partial_\mu A^\mu + \xi g v b \implies$ cancella il termine misto (diventa derivata totale $-gv\partial_\mu(bA^\mu)$) e dà massa $m_b^2 = \xi g^2 v^2$ a $b$ 5, 7.
   \item \textbf{Ghost in teoria abeliana con SSB:} $b^\Lambda = b + \Lambda(v+\rho) \implies \mathcal{L}_{\text{gh}} = -\bar{c}\square c - \xi g^2 v^2 \bar{c}c - \xi g^2 v \rho \bar{c}c$ 6. Il ghost non si disaccoppia perché interagisce con $\rho$ 6.
   \item \textbf{Propagatore di $A_\mu$:}
-  \item $$
-D_{\mu\nu}(k) = -\frac{i}{k^2 - M^2}\left( g_{\mu\nu} - (1-\xi)\frac{k_\mu k_\nu}{k^2 - \xi M^2} \right) \xrightarrow{\xi=1} -\frac{i g_{\mu\nu}}{k^2 - M^2}
-$$
-  \item Cade come $1/k^2$ per $k \gg M$ (teoria rinormalizzabile) 2, 8.
+  $$
+  D_{\mu\nu}(k) = -\frac{i}{k^2 - M^2}\left( g_{\mu\nu} - (1-\xi)\frac{k_\mu k_\nu}{k^2 - \xi M^2} \right) \xrightarrow{\xi=1} -\frac{i g_{\mu\nu}}{k^2 - M^2}
+  $$
+  Cade come $1/k^2$ per $k \gg M$ (teoria rinormalizzabile) 2, 8.
   \item \textbf{Limite $\xi \to \infty$ (gauge unitaria):} $D_{\mu\nu}$ torna quello unitario e $b$ si disaccoppia, ma il loop di ghost resta $\sim \frac{(\xi g^2 v)^2}{(\xi g^2 v^2)^2} = \frac{1}{v^2} \neq 0$ 8, 9.
 \end{itemize}
