@@ -6,7 +6,7 @@ In meccanica quantistica non relativistica, lo spin 1/2 viene aggiunto "a mano" 
 
 I generatori del gruppo di Lorentz sono i tre generatori delle rotazioni spaziali $\vec{J} = (J_1, J_2, J_3)$ e i tre generatori dei boost relativistici $\vec{K} = (K_1, K_2, K_3)$ 1. Le loro relazioni di commutazione sono:
 
-$J_i, J_j = i\epsilon_{ijk}J_k, \qquad J_i, K_j = i\epsilon_{ijk}K_k, \qquad K_i, K_j = -i\epsilon_{ijk}J_k$ 1
+$[J_i, J_j] = i\epsilon_{ijk}J_k, \qquad [J_i, K_j] = i\epsilon_{ijk}K_k, \qquad [K_i, K_j] = -i\epsilon_{ijk}J_k$ 1
 
 A prima vista quest'algebra sembra complicata perché rotazioni e boost si mescolano. Ma definendo due combinazioni lineari disaccoppiate:
 
@@ -14,9 +14,9 @@ $\vec{J}^\pm \equiv \frac{\vec{J} \pm i\vec{K}}{2}$ 1
 
 calcolando i commutatori si scopre che i due nuovi insiemi commutano tra loro e formano ciascuno una classica algebra di momento angolare $SU(2)$:
 
-$J^{\pm}_i, J^{\pm}_j = i\epsilon_{ijk}J^{\pm}_k, \qquad J^+_i, J^-_j = 0$ 1
+$[J^{\pm}_i, J^{\pm}_j] = i\epsilon_{ijk}J^{\pm}_k, \qquad [J^+_i, J^-_j] = 0$ 1
 
-Questo risultato è fondamentale: \textbf{l'algebra di Lie di Lorentz a 4 dimensioni è isomorfa al prodotto diretto di due algebre di momento angolare indipendenti}, $SU(2)*+ \otimes SU(2)*-$ 1.
+Questo risultato è fondamentale: \textbf{l'algebra di Lie di Lorentz a 4 dimensioni è isomorfa al prodotto diretto di due algebre di momento angolare indipendenti}, $SU(2)_+ \otimes SU(2)_-$ 1.
 
 Di conseguenza, tutte le rappresentazioni irriducibili di Lorentz possono essere etichettate da una coppia di numeri semi-interi o interi $(j_-, j_+)$ 1:
 
@@ -100,7 +100,7 @@ Ne segue che:
 
 $\vec{J}^\pm = \frac{\vec{J} \pm i\vec{K}}{2} \ \xrightarrow{P} \ \frac{\vec{J} \mp i\vec{K}}{2} = \vec{J}^\mp$ 2
 
-La parità scambia le due algebre $SU(2)*+ \leftrightarrow SU(2)*-$: \textbf{sotto parità uno spinore nella rappresentazione $(1/2, 0)$ viene trasformato in uno spinore nella rappresentazione $(0, 1/2)$} 2!
+La parità scambia le due algebre $SU(2)_+ \leftrightarrow SU(2)_-$: \textbf{sotto parità uno spinore nella rappresentazione $(1/2, 0)$ viene trasformato in uno spinore nella rappresentazione $(0, 1/2)$} 2!
 
 $P: \psi_L \longleftrightarrow \psi_R$ 2
 
@@ -258,11 +258,11 @@ $\bar{u}_r(p) u_s(p) = 2m \delta_{rs}$
 
 $\bar{v}_r(p) v_s(p) = -2m \delta_{rs}$
 
-$\bar{u}_r(p) v_s(p) = 0, \qquad \bar{v}r(p) u_s(p) = 0$*
+$\bar{u}_r(p) v_s(p) = 0, \qquad \bar{v}_r(p) u_s(p) = 0$
 
 \textit{mentre per i prodotti hermitiani (densità di probabilità):}
 
-*$u_r^\dagger(p) u_s(p) = 2E_p \delta{rs}, \qquad v_r^\dagger(p) v_s(p) = 2E_p \delta_{rs}$
+$u_r^\dagger(p) u_s(p) = 2E_p \delta_{rs}, \qquad v_r^\dagger(p) v_s(p) = 2E_p \delta_{rs}$
 
 \subsection{5. Relazioni di Completezza per $u(p)$ e $v(p)$}
 
@@ -270,66 +270,70 @@ Quando negli esperimenti di collisione (come $e^- e^+ \to \mu^- \mu^+$ in QED) i
 
 A questo scopo servono le \textbf{relazioni di completezza (o di somma sugli spin)}, che trasformano prodotti tensoriali di spinori in matrici $4 \times 4$:
 
-$\sum_{r=1,2} u_r(p) \bar{u}_r(p) = \not{p} + m$ 13*
+$\sum_{r=1,2} u_r(p) \bar{u}_r(p) = \not{p} + m$ 13
 
-*$\sum_{r=1,2} v_r(p) \bar{v}_r(p) = \not{p} - m$
+$\sum_{r=1,2} v_r(p) \bar{v}_r(p) = \not{p} - m$
 
 \subsubsection{Dimostrazione Semplice e Rigorosa (Ideale per l'Orale)}
 
 Dimostriamo la prima relazione; la seconda si ottiene analogamente.
 
-1.  \textbf{Passo 1: Verifichiamo la formula nel sistema di quiete del fermione ($\vec{p} = 0$)} 15.
-2.  Nel sistema a riposo, l'energia coincide con la massa: $E_p = m$ e $\not{p} = \gamma^0 m$.
-3.  Gli spinori si riducono a 14, 15:
-4.  $u_1(\vec{0}) = \sqrt{2m} \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}, \qquad u_2(\vec{0}) = \sqrt{2m} \begin{pmatrix} 0 \\ 1 \\ 0 \\ 0 \end{pmatrix}$ 14, 15
-5.  Ricordando che $\bar{u} = u^\dagger \gamma^0$ e che nella base standard $\gamma^0 = \text{diag}(1, 1, -1, -1)$, abbiamo $\bar{u}_r(\vec{0}) = u_r^\dagger(\vec{0})$ (poiché le componenti basse sono zero) 9:
-6.  $\bar{u}_1(\vec{0}) = \sqrt{2m} (1, 0, 0, 0), \qquad \bar{u}_2(\vec{0}) = \sqrt{2m} (0, 1, 0, 0)$
-7.  Calcoliamo la matrice $4 \times 4$ data dalla somma diadica:
-8.  $\sum_{r=1,2} u_r(\vec{0}) \bar{u}_r(\vec{0}) = 2m \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix} + 2m \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix} = 2m \begin{pmatrix} \mathbb{I}_{2\times 2} & 0 \\ 0 & 0 \end{pmatrix}$
-9.  D'altra parte, calcoliamo la matrice $\not{p} + m$ a riposo:
-10. $\not{p} + m = m\gamma^0 + m\mathbb{I} = m \begin{pmatrix} \mathbb{I} & 0 \\ 0 & -\mathbb{I} \end{pmatrix} + m \begin{pmatrix} \mathbb{I} & 0 \\ 0 & \mathbb{I} \end{pmatrix} = \begin{pmatrix} 2m\mathbb{I} & 0 \\ 0 & 0 \end{pmatrix} = 2m \begin{pmatrix} \mathbb{I}_{2\times 2} & 0 \\ 0 & 0 \end{pmatrix}$
-11. Nel sistema di quiete l'identità $\sum_r u_r \bar{u}_r = \not{p} + m$ è \textbf{esattamente verificata}.
-12. \textbf{Passo 2: Estensione per invarianza di Lorentz a un generico impulso $\vec{p}$} 7.
-13. Poiché sia il membro di sinistra $\sum_r u_r(p)\bar{u}_r(p)$ sia il membro di destra $\not{p} + m$ trasformano nello stesso modo sotto trasformazioni di Lorentz ($M \to \Lambda_{1/2} M \Lambda_{1/2}^{-1}$), un'uguaglianza tensoriale valida nel sistema a riposo \textbf{è valida in qualsiasi sistema di riferimento inerziale} ottenuto tramite un boost arbitrario!
-14. \textbf{Verifica algebrica immediata (Metodo dei Proiettori)}:
-15. Notiamo che l'operatore proiettore $\frac{\not{p} + m}{2m}$ ha proprietà notevoli:
-16. $\left(\frac{\not{p} + m}{2m}\right)^2 = \frac{\not{p}^2 + 2m\not{p} + m^2}{4m^2} = \frac{m^2 + 2m\not{p} + m^2}{4m^2} = \frac{2m(\not{p} + m)}{4m^2} = \frac{\not{p} + m}{2m}$
-17. (poiché $\not{p}^2 = p^2 = m^2$).
-18. Inoltre:
-19. $\left(\frac{\not{p} + m}{2m}\right) u_r(p) = \frac{m + m}{2m} u_r(p) = u_r(p)$
-20. $\left(\frac{\not{p} + m}{2m}\right) v_r(p) = \frac{-m + m}{2m} v_r(p) = 0$
-21. Dunque $\frac{\not{p} + m}{2m}$ è il \textbf{proiettore sullo spazio degli stati a energia positiva}. Moltiplicato per la normalizzazione $2m$, restituisce esattamente $\sum_r u_r(p)\bar{u}_r(p) = \not{p} + m$.
+\begin{enumerate}
+  \item \textbf{Passo 1: Verifichiamo la formula nel sistema di quiete del fermione ($\vec{p} = 0$)} 15.
+  Nel sistema a riposo, l'energia coincide con la massa: $E_p = m$ e $\not{p} = \gamma^0 m$.
+  Gli spinori si riducono a 14, 15:
+  $$u_1(\vec{0}) = \sqrt{2m} \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}, \qquad u_2(\vec{0}) = \sqrt{2m} \begin{pmatrix} 0 \\ 1 \\ 0 \\ 0 \end{pmatrix} \qquad 14, 15$$
+  Ricordando che $\bar{u} = u^\dagger \gamma^0$ e che nella base standard $\gamma^0 = \text{diag}(1, 1, -1, -1)$, abbiamo $\bar{u}_r(\vec{0}) = u_r^\dagger(\vec{0})$ (poiché le componenti basse sono zero) 9:
+  $$\bar{u}_1(\vec{0}) = \sqrt{2m} (1, 0, 0, 0), \qquad \bar{u}_2(\vec{0}) = \sqrt{2m} (0, 1, 0, 0)$$
+  Calcoliamo la matrice $4 \times 4$ data dalla somma diadica:
+  $$\sum_{r=1,2} u_r(\vec{0}) \bar{u}_r(\vec{0}) = 2m \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix} + 2m \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix} = 2m \begin{pmatrix} \mathbb{I}_{2\times 2} & 0 \\ 0 & 0 \end{pmatrix}$$
+  D'altra parte, calcoliamo la matrice $\not{p} + m$ a riposo:
+  $$\not{p} + m = m\gamma^0 + m\mathbb{I} = m \begin{pmatrix} \mathbb{I} & 0 \\ 0 & -\mathbb{I} \end{pmatrix} + m \begin{pmatrix} \mathbb{I} & 0 \\ 0 & \mathbb{I} \end{pmatrix} = \begin{pmatrix} 2m\mathbb{I} & 0 \\ 0 & 0 \end{pmatrix} = 2m \begin{pmatrix} \mathbb{I}_{2\times 2} & 0 \\ 0 & 0 \end{pmatrix}$$
+  Nel sistema di quiete l'identità $\sum_r u_r \bar{u}_r = \not{p} + m$ è \textbf{esattamente verificata}.
+  \item \textbf{Passo 2: Estensione per invarianza di Lorentz a un generico impulso $\vec{p}$} 7.
+  Poiché sia il membro di sinistra $\sum_r u_r(p)\bar{u}_r(p)$ sia il membro di destra $\not{p} + m$ trasformano nello stesso modo sotto trasformazioni di Lorentz ($M \to \Lambda_{1/2} M \Lambda_{1/2}^{-1}$), un'uguaglianza tensoriale valida nel sistema a riposo \textbf{è valida in qualsiasi sistema di riferimento inerziale} ottenuto tramite un boost arbitrario!
+  \item \textbf{Verifica algebrica immediata (Metodo dei Proiettori)}:
+  Notiamo che l'operatore proiettore $\frac{\not{p} + m}{2m}$ ha proprietà notevoli:
+  $$\left(\frac{\not{p} + m}{2m}\right)^2 = \frac{\not{p}^2 + 2m\not{p} + m^2}{4m^2} = \frac{m^2 + 2m\not{p} + m^2}{4m^2} = \frac{2m(\not{p} + m)}{4m^2} = \frac{\not{p} + m}{2m}$$
+  (poiché $\not{p}^2 = p^2 = m^2$).
+  Inoltre:
+  $$\left(\frac{\not{p} + m}{2m}\right) u_r(p) = \frac{m + m}{2m} u_r(p) = u_r(p)$$
+  $$\left(\frac{\not{p} + m}{2m}\right) v_r(p) = \frac{-m + m}{2m} v_r(p) = 0$$
+  Dunque $\frac{\not{p} + m}{2m}$ è il \textbf{proiettore sullo spazio degli stati a energia positiva}. Moltiplicato per la normalizzazione $2m$, restituisce esattamente $\sum_r u_r(p)\bar{u}_r(p) = \not{p} + m$.
+\end{enumerate}
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}
 
-Caratteristica,Spinore di Weyl,Spinore di Dirac,Spinore di Majorana
-
-Componenti complesse,2 componenti,4 componenti,4 componenti (ma solo 2 gradi di libertà reali indipendenti)
-
-Rappresentazione di Lorentz,"Irriducibile: $(1/2, 0)$ oppure $(0, 1/2)$ 1","Riducibile: $(1/2, 0) \oplus (0, 1/2)$ 2, 3",Riducibile vincolata: $\Psi_M = \Psi_M^c$ 8
-
-Invarianza di Parità ($P$),Violata (la parità scambia Left con Right) 2,Conservata (include sia Left sia Right) 2,Può conservare la parità
-
-Massa,"Solo massless ($m=0$) 3, 6","Massivo o massless ($m \neq 0$) 3, 4",Massivo con termine di Majorana ($m \neq 0$) 8
-
-Carica $U(1)$ conservata,Può trasportare cariche,"Sì ($Q = \pm 1$, particella $\neq$ antiparticella) 11",No ($Q = 0$): la particella coincide con l'antiparticella 8
-
-Esempio fisico,"Neutrini nel MS originale (approx), frazioni chirali","Elettrone, muone, quark 11, 18","Neutrini massivi (ipotesi see-saw), neutralini SUSY"
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}l X X X@{}}
+\toprule
+\textbf{Caratteristica} & \textbf{Spinore di Weyl} & \textbf{Spinore di Dirac} & \textbf{Spinore di Majorana} \\
+\midrule
+Componenti complesse & 2 componenti & 4 componenti & 4 componenti (ma solo 2 gradi di libertà reali indipendenti) \\
+Rappresentazione di Lorentz & Irriducibile: $(1/2, 0)$ oppure $(0, 1/2)$ 1 & Riducibile: $(1/2, 0) \oplus (0, 1/2)$ 2, 3 & Riducibile vincolata: $\Psi_M = \Psi_M^c$ 8 \\
+Invarianza di Parità ($P$) & Violata (la parità scambia Left con Right) 2 & Conservata (include sia Left sia Right) 2 & Può conservare la parità \\
+Massa & Solo massless ($m=0$) 3, 6 & Massivo o massless ($m \neq 0$) 3, 4 & Massivo con termine di Majorana ($m \neq 0$) 8 \\
+Carica $U(1)$ conservata & Può trasportare cariche & Sì ($Q = \pm 1$, particella $\neq$ antiparticella) 11 & No ($Q = 0$): la particella coincide con l'antiparticella 8 \\
+Esempio fisico & Neutrini nel MS originale (approx), frazioni chirali & Elettrone, muone, quark 11, 18 & Neutrini massivi (ipotesi see-saw), neutralini SUSY \\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 \subsubsection{Tavola Rapida delle Relazioni di Completezza e Proprietà degli Spinori}
 
-Formula,Risultato Matematico,Significato Fisico
-
-Equazione per $u(p)$,$(\not{p} - m)u_r(p) = 0$ 9,"Stati a energia positiva (particelle on-shell) 9, 12"
-
-Equazione per $v(p)$,$(\not{p} + m)v_r(p) = 0$ 9,"Stati a energia negativa (antiparticelle on-shell) 9, 12"
-
-Normalizzazione di $u$,$\bar{u}r(p)u_s(p) = 2m\delta{rs}$,Densità scalare invariante di Lorentz
-
-Normalizzazione di $v$,$\bar{v}r(p)v_s(p) = -2m\delta{rs}$,Il segno meno riflette il mare di Dirac
-
-Completezza particelle,"$\sum_{r=1,2} u_r(p)\bar{u}_r(p) = \not{p} + m$ 13","Proiettore a energia positiva per sezioni d'urto 16, 17"
-
-Completezza antiparticelle,"$\sum_{r=1,2} v_r(p)\bar{v}_r(p) = \not{p} - m$",Proiettore a energia negativa per sezioni d'urto
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+\textbf{Formula} & \textbf{Risultato Matematico} & \textbf{Significato Fisico} \\
+\midrule
+Equazione per $u(p)$ & $(\not{p} - m)u_r(p) = 0$ 9 & Stati a energia positiva (particelle on-shell) 9, 12 \\
+Equazione per $v(p)$ & $(\not{p} + m)v_r(p) = 0$ 9 & Stati a energia negativa (antiparticelle on-shell) 9, 12 \\
+Normalizzazione di $u$ & $\bar{u}_r(p)u_s(p) = 2m\delta_{rs}$ & Densità scalare invariante di Lorentz \\
+Normalizzazione di $v$ & $\bar{v}_r(p)v_s(p) = -2m\delta_{rs}$ & Il segno meno riflette il mare di Dirac \\
+Completezza particelle & $\sum_{r=1,2} u_r(p)\bar{u}_r(p) = \not{p} + m$ 13 & Proiettore a energia positiva per sezioni d'urto 16, 17 \\
+Completezza antiparticelle & $\sum_{r=1,2} v_r(p)\bar{v}_r(p) = \not{p} - m$ & Proiettore a energia negativa per sezioni d'urto \\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 Quando vuoi, possiamo concludere il Modulo 1 con la \textbf{Domanda 1.5: Propagatori nello spazio delle coordinate $\Delta_F(x)$ e $S_F(x)$ \& PROBLEMA 7}.

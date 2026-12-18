@@ -10,15 +10,17 @@ Come sempre, userò \textbf{esclusivamente il dollaro singolo \$} per tutte le f
 
 Nel Modulo 1 abbiamo studiato separatamente 2:
 
-1.  Il campo di Dirac libero $\psi(x)$ per fermioni di spin 1/2 4, 5.
-2.  Il campo fotonico libero $A_\mu(x)$ per bosoni di gauge a massa nulla di spin 1 6, 7.
+\begin{enumerate}
+  \item Il campo di Dirac libero $\psi(x)$ per fermioni di spin 1/2 4, 5.
+  \item Il campo fotonico libero $A_\mu(x)$ per bosoni di gauge a massa nulla di spin 1 6, 7.
+\end{enumerate}
 
 Come facciamo interagire l'elettrone con il fotone? In fisica moderna non si aggiungono termini di interazione arbitrari ad hoc. Si segue il \textbf{Principio di Gauge (o principio di invarianza locale)} 3:
 
 \begin{itemize}
   \item La teoria fermionica libera possiede una simmetria di fase globale continua $U(1)$ 3, 8.
   \item Se richiediamo che questa simmetria sia valida punto per punto nello spaziotempo (\textbf{simmetria locale}), la derivata ordinaria $\partial_\mu$ cessa di essere covariante 3.
-  \item Per compensare il disallineamento di fase locale, siamo \textbf{costretti a introdurre un campo vettoriale mediatore $A_\mu$\textbf{ e a sostituire la derivata con la }derivata covariante} $D_\mu$ 3.
+  \item Per compensare il disallineamento di fase locale, siamo \textbf{costretti a introdurre un campo vettoriale mediatore $A_\mu$} e a sostituire la derivata con la \textbf{derivata covariante} $D_\mu$ 3.
 \end{itemize}
 
 L'interazione tra materia e radiazione non è quindi un'ipotesi empirica, ma la \textbf{conseguenza geometrica inevitabile della simmetria di gauge locale} 3.
@@ -57,7 +59,7 @@ Definiamo la \textbf{derivata covariante} $D_\mu$ accoppiando il campo fermionic
 
 $D_\mu \equiv \partial_\mu + ieA_\mu$
 
-*(Nota di convenzione delle dispense: se la carica dell'elettrone è $-e$, il fattore nella derivata covariante è $+ieA_\mu$, così che l'interazione sia $-e\bar{\psi}\gamma^\mu A_\mu\psi$)* 1, 3.
+\textit{(Nota di convenzione delle dispense: se la carica dell'elettrone è $-e$, il fattore nella derivata covariante è $+ieA_\mu$, così che l'interazione sia $-e\bar{\psi}\gamma^\mu A_\mu\psi$)} 1, 3.
 
 Vogliamo che sotto trasformazione di gauge locale la derivata covariante trasformi in modo omogeneo, cioè \textbf{esattamente come il campo stesso} 3:
 
@@ -65,11 +67,11 @@ $D_\mu \psi(x) \to (D_\mu \psi)'(x) = e^{-ie\Lambda(x)} D_\mu \psi(x)$
 
 Verifichiamo quale legge di trasformazione deve avere $A_\mu(x)$ per garantire questa proprietà 3:
 
-$(D_\mu \psi)' = (\partial_\mu + ieA'_\mu) (e^{-ie\Lambda}\psi) = e^{-ie\Lambda}\partial_\mu \psi - ie(\partial_\mu \Lambda)e^{-ie\Lambda}\psi + ie A'_\mu e^{-ie\Lambda}\psi$*
+$(D_\mu \psi)' = (\partial_\mu + ieA'_\mu) (e^{-ie\Lambda}\psi) = e^{-ie\Lambda}\partial_\mu \psi - ie(\partial_\mu \Lambda)e^{-ie\Lambda}\psi + ie A'_\mu e^{-ie\Lambda}\psi$
 
-*Raccogliendo $e^{-ie\Lambda}$:*
+\textit{Raccogliendo $e^{-ie\Lambda}$:}
 
-*$(D_\mu \psi)' = e^{-ie\Lambda} \left[\partial_\mu \psi + ie \left( A'_\mu - \partial_\mu \Lambda \right) \psi \right]$
+$(D_\mu \psi)' = e^{-ie\Lambda} \left[\partial_\mu \psi + ie \left( A'_\mu - \partial_\mu \Lambda \right) \psi \right]$
 
 Affinché l'espressione tra parentesi quadre coincida esattamente con $D_\mu \psi = (\partial_\mu + ieA_\mu)\psi$, deve valere 3:
 
@@ -81,15 +83,15 @@ Ritroviamo così, come necessità geometrica, la classica \textbf{trasformazione
 
 Se calcoliamo il commutatore di due derivate covarianti che agiscono su uno spinore arbitrario $\psi(x)$ 3:
 
-$D_\mu, D_\nu\psi = (\partial_\mu + ieA_\mu)(\partial_\nu + ieA_\nu)\psi - (\partial_\nu + ieA_\nu)(\partial_\mu + ieA_\mu)\psi$
+$[D_\mu, D_\nu]\psi = (\partial_\mu + ieA_\mu)(\partial_\nu + ieA_\nu)\psi - (\partial_\nu + ieA_\nu)(\partial_\mu + ieA_\mu)\psi$
 
 Sviluppando le derivate:
 
-$D_\mu, D_\nu\psi = \left( ie\partial_\mu A_\nu - ie\partial_\nu A_\mu \right)\psi = ie (\partial_\mu A_\nu - \partial_\nu A_\mu)\psi = ie F_{\mu\nu}\psi$
+$[D_\mu, D_\nu]\psi = \left( ie\partial_\mu A_\nu - ie\partial_\nu A_\mu \right)\psi = ie (\partial_\mu A_\nu - \partial_\nu A_\mu)\psi = ie F_{\mu\nu}\psi$
 
 Quindi il tensore del campo elettromagnetico di Maxwell $F_{\mu\nu}$ emerge direttamente come \textbf{curvatura dello spazio di gauge} 3, 9:
 
-$D_\mu, D_\nu = ie F_{\mu\nu}$
+$[D_\mu, D_\nu] = ie F_{\mu\nu}$
 
 \subsection{3. La Densità Lagrangiana Completa della QED}
 
@@ -143,28 +145,28 @@ A ogni vertice in cui si incontrano due linee fermioniche e una linea fotonica 1
 
 $-ie\gamma^\mu$
 
-*(Il vertice è una matrice $4 \times 4$ nello spazio degli indici di Dirac con un indice di Lorentz $\mu$ contratto con il fotone)* 13.
+\textit{(Il vertice è una matrice $4 \times 4$ nello spazio degli indici di Dirac con un indice di Lorentz $\mu$ contratto con il fotone)} 13.
 
 \subsubsection{2. Linee Interne (Propagatori Virtuali)}
 
 \begin{itemize}
   \item \textbf{Fotone interno} con quadrimpulso $p$ (in gauge covariante generico $\xi$) 10, 13, 14:
-  \item $\tilde{D}_{\mu\nu}(p) = \frac{i}{p^2 + i\epsilon} \left( -g_{\mu\nu} + (1 - \xi)\frac{p_\mu p_\nu}{p^2} \right)$
-  \item Nel \textbf{gauge di Feynman} ($\xi = 1$), che è il più usato nei calcoli pratici, si riduce a 14, 15:
-  \item $\tilde{D}_{\mu\nu}(p) = -\frac{i g_{\mu\nu}}{p^2 + i\epsilon}$
+  $$\tilde{D}_{\mu\nu}(p) = \frac{i}{p^2 + i\epsilon} \left( -g_{\mu\nu} + (1 - \xi)\frac{p_\mu p_\nu}{p^2} \right)$$
+  Nel \textbf{gauge di Feynman} ($\xi = 1$), che è il più usato nei calcoli pratici, si riduce a 14, 15:
+  $$\tilde{D}_{\mu\nu}(p) = -\frac{i g_{\mu\nu}}{p^2 + i\epsilon}$$
   \item \textbf{Fermione interno} con quadrimpulso $p$ orientato lungo la freccia fermionica 13:
-  \item $S_F(p) = \frac{i}{\not{p} - m + i\epsilon} = \frac{i(\not{p} + m)}{p^2 - m^2 + i\epsilon}$
+  $$S_F(p) = \frac{i}{\not{p} - m + i\epsilon} = \frac{i(\not{p} + m)}{p^2 - m^2 + i\epsilon}$$
 \end{itemize}
 
 \subsubsection{3. Linee Esterne (Particelle Fisiche Asintotiche On-Shell)}
 
 \begin{itemize}
-  \item \textbf{Fotone iniziale} (in arrivo con momento $p$, polarizzazione $\lambda$) 13:$\varepsilon_\lambda^\mu(p)$
-  \item \textbf{Fotone finale} (in uscita con momento $p$, polarizzazione $\lambda$) 13:$\varepsilon_\lambda^{\mu *}(p)$
-  \item \textbf{Elettrone iniziale} (fermiore in arrivo, freccia verso il vertice) 13:$u_r(p)$
-  \item \textbf{Elettrone finale} (fermione in uscita, freccia via dal vertice) 13:$\bar{u}_r(p)$
-  \item \textbf{Positrone iniziale} (antifermione in arrivo, freccia opposta al moto, verso l'esterno) 13:$\bar{v}_r(p)$
-  \item \textbf{Positrone finale} (antifermione in uscita, freccia opposta al moto, verso il vertice) 13:$v_r(p)$
+  \item \textbf{Fotone iniziale} (in arrivo con momento $p$, polarizzazione $\lambda$) 13: $\varepsilon_\lambda^\mu(p)$
+  \item \textbf{Fotone finale} (in uscita con momento $p$, polarizzazione $\lambda$) 13: $\varepsilon_\lambda^{\mu *}(p)$
+  \item \textbf{Elettrone iniziale} (fermione in arrivo, freccia verso il vertice) 13: $u_r(p)$
+  \item \textbf{Elettrone finale} (fermione in uscita, freccia via dal vertice) 13: $\bar{u}_r(p)$
+  \item \textbf{Positrone iniziale} (antifermione in arrivo, freccia opposta al moto, verso l'esterno) 13: $\bar{v}_r(p)$
+  \item \textbf{Positrone finale} (antifermione in uscita, freccia opposta al moto, verso il vertice) 13: $v_r(p)$
 \end{itemize}
 
 \subsubsection{4. Conservazione del Quadrimpulso e Regole Topologiche}
@@ -173,7 +175,7 @@ $-ie\gamma^\mu$
   \item A ogni vertice imponi la \textbf{conservazione rigorosa del quadrimpulso}: $\sum p_{entranti} = \sum p_{uscenti}$ 13.
   \item Per ogni linea fermionica aperta, scrivi le matrici gamma e gli spinori \textbf{procedendo all'indietro rispetto al verso della freccia fermionica} (cioè da sinistra verso destra nelle formule: parte dall'esterno $\bar{u}$ o $\bar{v}$, attraversa i vertici $\gamma^\mu$ e i propagatori, e termina con $u$ o $v$) 13, 16.
   \item Se ci sono particelle identiche nello stato finale (es. due elettroni in $e^- e^- \to e^- e^-$), introduci un segno meno relativo tra i diagrammi scambiati per rispettare il \textbf{principio di esclusione di Pauli} 17, 18.
-  \item Per ogni loop fermionico chiuso (che incontreremo nel Modulo 3): traccia di Dirac $\text{Tr}\dots$, integrazione sul momento libero $\int \frac{d^4q}{(2\pi)^4}$ e un fattore globale $(-1)$ 13, 19.
+  \item Per ogni loop fermionico chiuso (che incontreremo nel Modulo 3): traccia di Dirac $\text{Tr}[\dots]$, integrazione sul momento libero $\int \frac{d^4q}{(2\pi)^4}$ e un fattore globale $(-1)$ 13, 19.
 \end{itemize}
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}

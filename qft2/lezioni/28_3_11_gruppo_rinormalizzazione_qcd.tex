@@ -12,34 +12,36 @@ Tuttavia, quando calcoliamo un processo in teoria delle perturbazioni, tronchiam
 
 Il \textbf{Problema 13} affronta proprio questo aspetto pratico della fisica delle alte energie:
 
-1.  Come varia l'accoppiamento forte $\alpha_s$ tra due scale diverse a 2-loop?
-2.  Perché scegliere $\mu^2 \sim s$ è l'unica scelta fisicamente sensata?
-3.  Come si risolve analiticamente l'equazione del gruppo di rinormalizzazione a 2-loop in QCD?
-4.  Cosa succede all'incertezza teorica della sezione d'urto $e^+e^- \to \text{adroni}$ man mano che calcoliamo ordini a loop superiori?
+\begin{enumerate}
+  \item Come varia l'accoppiamento forte $\alpha_s$ tra due scale diverse a 2-loop?
+  \item Perché scegliere $\mu^2 \sim s$ è l'unica scelta fisicamente sensata?
+  \item Come si risolve analiticamente l'equazione del gruppo di rinormalizzazione a 2-loop in QCD?
+  \item Cosa succede all'incertezza teorica della sezione d'urto $e^+e^- \to \text{adroni}$ man mano che calcoliamo ordini a loop superiori?
+\end{enumerate}
 
 Risolviamo tutti e 4 i punti in dettaglio 1-5.
 
 \subsection{Testo del Problema 13}
 
-*The RG equation for the QCD running coupling $\alpha_s$ at two loops reads:*
+\textit{The RG equation for the QCD running coupling $\alpha_s$ at two loops reads:}
 
 $$
 \beta(\alpha_s) \equiv \frac{d\alpha_s}{d\ln\mu^2} = -b\alpha_s^2 - \bar{b}\alpha_s^3 \qquad (18)
 $$
 
-*The coefficients $b$ and $\bar{b}$ are independent of the renormalization scheme and are given by:*
+\textit{The coefficients $b$ and $\bar{b}$ are independent of the renormalization scheme and are given by:}
 
 $$
 b = \frac{11N_c - 2n_f}{12\pi}, \qquad \bar{b} = \frac{17N_c^2 - 5N_c n_f - 3C_F n_f}{24\pi^2} \qquad (19)
 $$
 
-*with $C_F = (N_c^2 - 1)/2N_c$. They are both positive for $N_c = 3$ and all acceptable values of $n_f$.*
+\textit{with $C_F = (N_c^2 - 1)/2N_c$. They are both positive for $N_c = 3$ and all acceptable values of $n_f$.}
 
 \subsection{PUNTO 1: Relazione tra gli Accoppiamenti a Due Scale Diverse $s$ e $s'$}
 
 \textbf{Richiesta:}
 
-*Show that the couplings at two different squared energy scales $s$ and $s'$ are related by:*
+\textit{Show that the couplings at two different squared energy scales $s$ and $s'$ are related by:}
 
 $$
 \alpha_s(s') = \alpha_s(s) - b\ln\left(\frac{s'}{s}\right)\alpha_s^2(s) + \left[b^2\ln^2\left(\frac{s'}{s}\right) - \bar{b}\ln\left(\frac{s'}{s}\right) \right]\alpha_s^3(s) + \mathcal{O}(\alpha_s^4(s)) \qquad (20)
@@ -67,16 +69,18 @@ $$
 \frac{d\alpha_s}{dt} = \beta(\alpha_s) = -b\alpha_s^2 - \bar{b}\alpha_s^3 + \mathcal{O}(\alpha_s^4)
 $$
 
-1.  \textbf{La derivata prima a $t = 0$}:
-2.  $$\left. \frac{d\alpha_s}{dt} \right|_{t=0} = -b\alpha_s^2(s) - \bar{b}\alpha_s^3(s) + \mathcal{O}(\alpha_s^4)$$
-3.  \textbf{La derivata seconda}:
-4.  Deriviamo $\beta(\alpha_s)$ rispetto a $t$ usando la regola della catena:
-5.  $$\frac{d^2\alpha_s}{dt^2} = \frac{d}{dt}\left( -b\alpha_s^2 - \bar{b}\alpha_s^3 \right) = \frac{d(-b\alpha_s^2 - \bar{b}\alpha_s^3)}{d\alpha_s} \frac{d\alpha_s}{dt}$$
-6.  $$\frac{d^2\alpha_s}{dt^2} = \left( -2b\alpha_s - 3\bar{b}\alpha_s^2 \right) \left( -b\alpha_s^2 - \bar{b}\alpha_s^3 \right)$$
-7.  Moltiplicando e mantenendo solo i termini fino all'ordine $\alpha_s^3$ (poiché i termini successivi sono di ordine $\alpha_s^4$):
-8.  $$\frac{d^2\alpha_s}{dt^2} = 2b^2 \alpha_s^3 + \mathcal{O}(\alpha_s^4)$$
-9.  Valutata a $t = 0$:
-10. $$\left. \frac{d^2\alpha_s}{dt^2} \right|_{t=0} = 2b^2 \alpha_s^3(s) + \mathcal{O}(\alpha_s^4)$$
+\begin{enumerate}
+  \item \textbf{La derivata prima a $t = 0$}:
+  $$\left. \frac{d\alpha_s}{dt} \right|_{t=0} = -b\alpha_s^2(s) - \bar{b}\alpha_s^3(s) + \mathcal{O}(\alpha_s^4)$$
+  \item \textbf{La derivata seconda}:
+  Deriviamo $\beta(\alpha_s)$ rispetto a $t$ usando la regola della catena:
+  $$\frac{d^2\alpha_s}{dt^2} = \frac{d}{dt}\left( -b\alpha_s^2 - \bar{b}\alpha_s^3 \right) = \frac{d(-b\alpha_s^2 - \bar{b}\alpha_s^3)}{d\alpha_s} \frac{d\alpha_s}{dt}$$
+  $$\frac{d^2\alpha_s}{dt^2} = \left( -2b\alpha_s - 3\bar{b}\alpha_s^2 \right) \left( -b\alpha_s^2 - \bar{b}\alpha_s^3 \right)$$
+  Moltiplicando e mantenendo solo i termini fino all'ordine $\alpha_s^3$ (poiché i termini successivi sono di ordine $\alpha_s^4$):
+  $$\frac{d^2\alpha_s}{dt^2} = 2b^2 \alpha_s^3 + \mathcal{O}(\alpha_s^4)$$
+  Valutata a $t = 0$:
+  $$\left. \frac{d^2\alpha_s}{dt^2} \right|_{t=0} = 2b^2 \alpha_s^3(s) + \mathcal{O}(\alpha_s^4)$$
+\end{enumerate}
 
 Sostituiamo la derivata prima e seconda nello sviluppo di Taylor:
 
@@ -102,20 +106,20 @@ La formula (20) è dimostrata 2.
 
 \textbf{Testo:}
 
-*The total cross section for $e^+e^- \to \text{hadrons}$, normalized to its tree-level result, at three loops reads:*
+\textit{The total cross section for $e^+e^- \to \text{hadrons}$, normalized to its tree-level result, at three loops reads:}
 
 \begin{multline*}
 R(s, \mu^2) = 1 + c_1\alpha_s(\mu^2) + \left[c_2 - c_1 b\ln\left(\frac{s}{\mu^2}\right) \right]\alpha_s^2(\mu^2) \\
 + \left[c_3 - 2c_2 b\ln\left(\frac{s}{\mu^2}\right) - c_1\bar{b}\ln\left(\frac{s}{\mu^2}\right) + c_1 b^2\ln^2\left(\frac{s}{\mu^2}\right) \right]\alpha_s^3(\mu^2) \qquad (21)
 \end{multline*}
 
-*First explain why $\mu^2$ must be chosen to be of the order of $s$. Then make use of Eq. (20) to show that:*
+\textit{First explain why $\mu^2$ must be chosen to be of the order of $s$. Then make use of Eq. (20) to show that:}
 
 $$
 R(s, \mu^2 = \lambda s) - R(s, \mu^2 = s) = \mathcal{O}(\alpha_s^4(s)) \qquad (22)
 $$
 
-*where $\lambda$ is a number of order one.*
+\textit{where $\lambda$ is a number of order one.}
 
 \subsubsection{A. Perché $\mu^2$ deve essere dell'ordine di $s$?}
 
@@ -128,15 +132,15 @@ $$
 \begin{itemize}
   \item Se scegliessimo una scala $\mu^2$ molto diversa dall'energia fisica dell'urto $s$ (ad esempio $\mu \sim 1\text{ GeV}$ mentre l'esperimento a LEP o al collider opera a $\sqrt{s} = 91.2\text{ GeV}$), il rapporto $s/\mu^2 \approx 8300$ produce un logaritmo grande: $\ln(s/\mu^2) \approx 9$.
   \item Nelle correzioni successive compaiono potenze crescenti del tipo:
-  \item $$
-\alpha_s^n(\mu^2) \ln^n\left(\frac{s}{\mu^2}\right)
-$$
-  \item Questi \textbf{grandi logaritmi} compensano la piccolezza di $\alpha_s$, rendendo ogni termine correttivo paragonabile o superiore al precedente, \textbf{distruggendo la convergenza della serie perturbativa}.
+  $$
+  \alpha_s^n(\mu^2) \ln^n\left(\frac{s}{\mu^2}\right)
+  $$
+  Questi \textbf{grandi logaritmi} compensano la piccolezza di $\alpha_s$, rendendo ogni termine correttivo paragonabile o superiore al precedente, \textbf{distruggendo la convergenza della serie perturbativa}.
   \item Se invece scegliamo \textbf{$\mu^2 \sim s$} (la scala naturale dell'urto), il logaritmo si annulla:
-  \item $$
-\ln\left(\frac{s}{\mu^2}\right) \approx \ln(1) = 0
-$$
-  \item Tutti i grandi logaritmi scompaiono dall'espressione esplicita e vengono \textbf{automaticamente risommati dentro il valore dell'accoppiamento corrente $\alpha_s(s)$}!
+  $$
+  \ln\left(\frac{s}{\mu^2}\right) \approx \ln(1) = 0
+  $$
+  Tutti i grandi logaritmi scompaiono dall'espressione esplicita e vengono \textbf{automaticamente risommati dentro il valore dell'accoppiamento corrente $\alpha_s(s)$}!
 \end{itemize}
 
 \subsubsection{B. Dimostrazione della Cancellazione a Ordine $\mathcal{O}(\alpha_s^4)$}
@@ -152,13 +156,13 @@ $$
 Poniamo per brevità $L \equiv \ln\lambda$. L'espressione (21) valutata a $\mu^2 = \lambda s$ si scrive:
 
 $$
-R(s, \lambda s) = 1 + c_1\alpha_s(\lambda s) + c_2 + c_1 b L\alpha_s^2(\lambda s) + c_3 + 2c_2 b L + c_1\bar{b} L + c_1 b^2 L^2\alpha_s^3(\lambda s) + \mathcal{O}(\alpha_s^4)
+R(s, \lambda s) = 1 + c_1\alpha_s(\lambda s) + [c_2 + c_1 b L]\alpha_s^2(\lambda s) + [c_3 + 2c_2 b L + c_1\bar{b} L + c_1 b^2 L^2]\alpha_s^3(\lambda s) + \mathcal{O}(\alpha_s^4)
 $$
 
 Ora usiamo la formula (20) ricavata al Punto 1, ponendo $s' = \lambda s$:
 
 $$
-\alpha_s(\lambda s) = \alpha_s(s) - b L \alpha_s^2(s) + b^2 L^2 - \bar{b} L\alpha_s^3(s) + \mathcal{O}(\alpha_s^4)
+\alpha_s(\lambda s) = \alpha_s(s) - b L \alpha_s^2(s) + [b^2 L^2 - \bar{b} L]\alpha_s^3(s) + \mathcal{O}(\alpha_s^4)
 $$
 
 Da cui ricaviamo le potenze di $\alpha_s(\lambda s)$ espresse in termini di $\alpha_s(s)$:
@@ -172,41 +176,45 @@ Sostituiamo queste espansioni dentro $R(s, \lambda s)$ ed esaminiamo i termini o
 
 \begin{itemize}
   \item \textbf{Ordine zero $\alpha_s^0$}:
-  \item $$
-1
-$$
+  $$
+  1
+  $$
   \item \textbf{Ordine $\alpha_s^1$}:
-  \item $$
-c_1 \alpha_s(s)
-$$
+  $$
+  c_1 \alpha_s(s)
+  $$
   \item \textbf{Ordine $\alpha_s^2$}:
-  \item Dal termine lineare $c_1 \alpha_s(\lambda s)$: $-c_1 b L \alpha_s^2(s)$
-  \item Dal termine quadratico $c_2 + c_1 b L\alpha_s^2(\lambda s)$: $+c_2 \alpha_s^2(s) + c_1 b L \alpha_s^2(s)$
-  \item Sommando i contributi all'ordine $\alpha_s^2$:
-  \item $$
-\left( -c_1 b L + c_2 + c_1 b L \right)\alpha_s^2(s) = c_2 \alpha_s^2(s)
-$$
-  \item I termini proporzionali a $L = \ln\lambda$ \textbf{si cancellano esattamente}!
+  \begin{itemize}
+    \item Dal termine lineare $c_1 \alpha_s(\lambda s)$: $-c_1 b L \alpha_s^2(s)$
+    \item Dal termine quadratico $[c_2 + c_1 b L]\alpha_s^2(\lambda s)$: $+c_2 \alpha_s^2(s) + c_1 b L \alpha_s^2(s)$
+  \end{itemize}
+  Sommando i contributi all'ordine $\alpha_s^2$:
+  $$
+  \left( -c_1 b L + c_2 + c_1 b L \right)\alpha_s^2(s) = c_2 \alpha_s^2(s)
+  $$
+  I termini proporzionali a $L = \ln\lambda$ \textbf{si cancellano esattamente}!
   \item \textbf{Ordine $\alpha_s^3$}:
-  \item Raccogliamo tutti i coefficienti che moltiplicano $\alpha_s^3(s)$:
-  \item Da $c_1 \alpha_s(\lambda s)$: $+c_1 b^2 L^2 - c_1 \bar{b} L$
-  \item Da $c_2 + c_1 b L\alpha_s^2(\lambda s)$:
-  \item $$(c_2 + c_1 b L)(-2b L) = -2c_2 b L - 2c_1 b^2 L^2$$
-  \item Da $c_3 + 2c_2 b L + c_1\bar{b} L + c_1 b^2 L^2\alpha_s^3(\lambda s)$:
-  \item $$
-+c_3 + 2c_2 b L + c_1\bar{b} L + c_1 b^2 L^2
-$$
-  \item Sommiamo tutti questi pezzi:
-  \item $$
-\text{Termini con } L^2: \quad c_1 b^2 L^2 - 2c_1 b^2 L^2 + c_1 b^2 L^2 = \mathbf{0}
-$$
-  \item $$
-\text{Termini con } L: \quad -c_1 \bar{b} L - 2c_2 b L + 2c_2 b L + c_1 \bar{b} L = \mathbf{0}
-$$
-  \item $$
-\text{Termine costante: } \quad c_3
-$$
-  \item Tutte le potenze di $L = \ln\lambda$ \textbf{si annullano identicamente}!
+  Raccogliamo tutti i coefficienti che moltiplicano $\alpha_s^3(s)$:
+  \begin{itemize}
+    \item Da $c_1 \alpha_s(\lambda s)$: $+c_1 b^2 L^2 - c_1 \bar{b} L$
+    \item Da $[c_2 + c_1 b L]\alpha_s^2(\lambda s)$:
+    $$(c_2 + c_1 b L)(-2b L) = -2c_2 b L - 2c_1 b^2 L^2$$
+    \item Da $[c_3 + 2c_2 b L + c_1\bar{b} L + c_1 b^2 L^2]\alpha_s^3(\lambda s)$:
+    $$
+    +c_3 + 2c_2 b L + c_1\bar{b} L + c_1 b^2 L^2
+    $$
+  \end{itemize}
+  Sommando tutti questi pezzi:
+  $$
+  \text{Termini con } L^2: \quad c_1 b^2 L^2 - 2c_1 b^2 L^2 + c_1 b^2 L^2 = \mathbf{0}
+  $$
+  $$
+  \text{Termini con } L: \quad -c_1 \bar{b} L - 2c_2 b L + 2c_2 b L + c_1 \bar{b} L = \mathbf{0}
+  $$
+  $$
+  \text{Termine costante: } \quad c_3
+  $$
+  Tutte le potenze di $L = \ln\lambda$ \textbf{si annullano identicamente}!
 \end{itemize}
 
 Mettendo insieme i pezzi fino all'ordine $\alpha_s^3$:
@@ -233,7 +241,7 @@ La dipendenza dalla scelta della scala $\lambda$ compare \textbf{soltanto all'or
 
 \textbf{Testo:}
 
-*Solve approximately Eq. (18) in the regime $\mu^2 \gg \Lambda^2 \iff \alpha_s(\mu^2) \ll 1$, with $\Lambda$ the QCD scale, to find:*
+\textit{Solve approximately Eq. (18) in the regime $\mu^2 \gg \Lambda^2 \iff \alpha_s(\mu^2) \ll 1$, with $\Lambda$ the QCD scale, to find:}
 
 $$
 \alpha_s(\mu^2) = \frac{1}{b\ln(\mu^2/\Lambda^2)}\left[1 - \frac{\bar{b}}{b^2}\frac{\ln\ln(\mu^2/\Lambda^2)}{\ln(\mu^2/\Lambda^2)} \right] \qquad (23)
@@ -285,18 +293,20 @@ $$
 
 Risolviamo questa equazione per \textbf{approssimazioni successive} nel regime ad alta energia $\mu^2 \gg \Lambda^2$, dove $\alpha_s \ll 1$ e $L \gg 1$:
 
-1.  \textbf{Ordine zero (1-loop)}:
-2.  Trascurando il termine logaritmico $\ln\alpha_s$:
-3.  $$\frac{1}{\alpha_s^{(0)}} = b L \implies \alpha_s^{(0)} = \frac{1}{b L}$$
-4.  \textbf{Ordine successivo (2-loop)}:
-5.  Sostituamo $\alpha_s \approx \alpha_s^{(0)} = \frac{1}{b L}$ dentro il termine correttivo $\ln\alpha_s$:
-6.  $$\ln\alpha_s \approx \ln\left(\frac{1}{b L}\right) = -\ln(b L) = -\ln L - \ln b$$
-7.  Poiché $L \gg 1$, il termine dominante è $-\ln L = -\ln\ln(\mu^2/\Lambda^2)$.
-8.  Sostituendo:
-9.  \[\frac{1}{\alpha_s} \approx b L - \frac{\bar{b}}{b}(-\ln L) = b L + \frac{\bar{b}}{b}\ln L = b L \left[1 + \frac{\bar{b}}{b^2}\frac{\ln L}{L} \right]\]
-10. \textbf{Inversione della frazione}:
-11. Invertendo e usando lo sviluppo per piccoli argomenti $(1 + x)^{-1} \simeq 1 - x$:
-12. \[\alpha_s(\mu^2) = \frac{1}{b L} \left[1 + \frac{\bar{b}}{b^2}\frac{\ln L}{L} \right]^{-1} \simeq \frac{1}{b L} \left[1 - \frac{\bar{b}}{b^2}\frac{\ln L}{L} \right]\]
+\begin{enumerate}
+  \item \textbf{Ordine zero (1-loop)}:
+  Trascurando il termine logaritmico $\ln\alpha_s$:
+  $$\frac{1}{\alpha_s^{(0)}} = b L \implies \alpha_s^{(0)} = \frac{1}{b L}$$
+  \item \textbf{Ordine successivo (2-loop)}:
+  Sostituamo $\alpha_s \approx \alpha_s^{(0)} = \frac{1}{b L}$ dentro il termine correttivo $\ln\alpha_s$:
+  $$\ln\alpha_s \approx \ln\left(\frac{1}{b L}\right) = -\ln(b L) = -\ln L - \ln b$$
+  Poiché $L \gg 1$, il termine dominante è $-\ln L = -\ln\ln(\mu^2/\Lambda^2)$.
+  Sostituendo:
+  \[\frac{1}{\alpha_s} \approx b L - \frac{\bar{b}}{b}(-\ln L) = b L + \frac{\bar{b}}{b}\ln L = b L \left[1 + \frac{\bar{b}}{b^2}\frac{\ln L}{L} \right]\]
+  \item \textbf{Inversione della frazione}:
+  Invertendo e usando lo sviluppo per piccoli argomenti $(1 + x)^{-1} \simeq 1 - x$:
+  \[\alpha_s(\mu^2) = \frac{1}{b L} \left[1 + \frac{\bar{b}}{b^2}\frac{\ln L}{L} \right]^{-1} \simeq \frac{1}{b L} \left[1 - \frac{\bar{b}}{b^2}\frac{\ln L}{L} \right]\]
+\end{enumerate}
 
 Reintroducendo $L = \ln(\mu^2/\Lambda^2)$:
 
@@ -337,27 +347,32 @@ nell'intervallo sperimentale $20\text{ GeV} \le \sqrt{s} \le 100\text{ GeV}$ 4, 
 
 \subsubsection{Tabella Numerica Comparativa}
 
-$\sqrt{s}$ GeV,$\Delta R^{(1)}$ (1-loop),$\Delta R^{(2)}$ (2-loop),$\Delta R^{(3)}$ (3-loop)
-
-$20\text{ GeV}$,$-3.18 \times 10^{-3}$,$-8.12 \times 10^{-4}$,$+1.54 \times 10^{-4}$
-
-$50\text{ GeV}$,$-2.27 \times 10^{-3}$,$-4.90 \times 10^{-4}$,$+0.83 \times 10^{-4}$
-
-$91.2\text{ GeV}$ ($M_Z$),$-1.87 \times 10^{-3}$,$-3.68 \times 10^{-4}$,$+0.58 \times 10^{-4}$
-
-$100\text{ GeV}$,$-1.82 \times 10^{-3}$,$-3.53 \times 10^{-4}$,$+0.55 \times 10^{-4}$
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}l X X X@{}}
+\toprule
+\textbf{$\sqrt{s}$ GeV} & \textbf{$\Delta R^{(1)}$ (1-loop)} & \textbf{$\Delta R^{(2)}$ (2-loop)} & \textbf{$\Delta R^{(3)}$ (3-loop)} \\
+\midrule
+$20\text{ GeV}$ & $-3.18 \times 10^{-3}$ & $-8.12 \times 10^{-4}$ & $+1.54 \times 10^{-4}$ \\
+$50\text{ GeV}$ & $-2.27 \times 10^{-3}$ & $-4.90 \times 10^{-4}$ & $+0.83 \times 10^{-4}$ \\
+$91.2\text{ GeV}$ ($M_Z$) & $-1.87 \times 10^{-3}$ & $-3.68 \times 10^{-4}$ & $+0.58 \times 10^{-4}$ \\
+$100\text{ GeV}$ & $-1.82 \times 10^{-3}$ & $-3.53 \times 10^{-4}$ & $+0.55 \times 10^{-4}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 Il grafico che illustra queste tre curve è generato e visualizzabile nel pannello Studio del notebook.
 
 \subsubsection{Che cosa si osserva all'aumentare dell'ordine a loop $i$? (Risposta per l'Esame)}
 
 \begin{itemize}
-  \item \textbf{Drammatica riduzione dell'incertezza teorica}:All'aumentare dell'ordine perturbativo $i$, la discrepanza $\Delta R^{(i)}$ si schiaccia progressivamente verso lo zero.
-  \item A 1-loop l'incertezza è dell'ordine di diversi per mille ($\sim 10^{-3}$).
-  \item A 2-loop scende a frazioni di per mille ($\sim 4 \times 10^{-4}$).
-  \item A 3-loop si riduce a poche parti su centomila ($\sim 5 \times 10^{-5}$ alla scala del bosone $Z$).
-  \item \textbf{Conferma del teorema di scala}:La dipendenza residua scala esattamente come $\mathcal{O}(\alpha_s^{i+1})$. Poiché $\alpha_s(M_Z^2) \approx 0.118 < 1$, ogni ordine a loop aggiuntivo moltiplica l'errore residuo per un fattore $\alpha_s \approx 0.1$, abbattendo l'incertezza teorica di circa un ordine di grandezza a ogni passo!
-  \item \textbf{Stabilità ad alte energie}:All'aumentare di $\sqrt{s}$, $\alpha_s(s)$ diminuisce per libertà asintotica, rendendo le previsioni teoriche della QCD perturbativa sempre più precise ed affidabili 6.
+  \item \textbf{Drammatica riduzione dell'incertezza teorica}: All'aumentare dell'ordine perturbativo $i$, la discrepanza $\Delta R^{(i)}$ si schiaccia progressivamente verso lo zero.
+  \begin{itemize}
+    \item A 1-loop l'incertezza è dell'ordine di diversi per mille ($\sim 10^{-3}$).
+    \item A 2-loop scende a frazioni di per mille ($\sim 4 \times 10^{-4}$).
+    \item A 3-loop si riduce a poche parti su centomila ($\sim 5 \times 10^{-5}$ alla scala del bosone $Z$).
+  \end{itemize}
+  \item \textbf{Conferma del teorema di scala}: La dipendenza residua scala esattamente come $\mathcal{O}(\alpha_s^{i+1})$. Poiché $\alpha_s(M_Z^2) \approx 0.118 < 1$, ogni ordine a loop aggiuntivo moltiplica l'errore residuo per un fattore $\alpha_s \approx 0.1$, abbattendo l'incertezza teorica di circa un ordine di grandezza a ogni passo!
+  \item \textbf{Stabilità ad alte energie}: All'aumentare di $\sqrt{s}$, $\alpha_s(s)$ diminuisce per libertà asintotica, rendendo le previsioni teoriche della QCD perturbativa sempre più precise ed affidabili 6.
 \end{itemize}
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}

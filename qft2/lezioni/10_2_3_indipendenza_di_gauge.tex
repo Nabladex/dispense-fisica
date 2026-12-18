@@ -24,7 +24,7 @@ Nel \textbf{Problema 3}, il testo richiede di verificare questa cancellazione in
 
 $D_{\mu\nu}(p) = \frac{i}{p^2} \left( -g_{\mu\nu} + (1 - \xi)\frac{p_\mu p_\nu}{p^2} \right)$
 
-*Consider the order $g^4$ diagrams in $e^- e^- \to e^- e^-$ scattering as shown in Fig. 1. Show that the $\xi$-dependence cancels in the total amplitude given by the sum of the two diagrams. Clearly the cancellation should hold separately for the $(1 - \xi)$ and the $(1 - \xi)^2$ terms.*
+\textit{Consider the order $g^4$ diagrams in $e^- e^- \to e^- e^-$ scattering as shown in Fig. 1. Show that the $\xi$-dependence cancels in the total amplitude given by the sum of the two diagrams. Clearly the cancellation should hold separately for the $(1 - \xi)$ and the $(1 - \xi)^2$ terms.}
 
 \textit{NB: In QED gauge invariance holds along a single fermion line. Thus, it is enough to consider only one fermion line, making sure that the other fermion line has the same kinematics in both diagrams.} 7
 
@@ -32,8 +32,10 @@ $D_{\mu\nu}(p) = \frac{i}{p^2} \left( -g_{\mu\nu} + (1 - \xi)\frac{p_\mu p_\nu}{
 
 I due diagrammi di ordine $g^4$ (box e crossed-box) per $e^-(p_1) + e^-(p_2) \to e^-(p_3) + e^-(p_4)$ coinvolgono lo scambio di due fotoni 1, 7:
 
-1.  \textbf{Diagramma (a) (Box Diretto)}: i due fotoni collegano la linea superiore e inferiore in parallelo 7.
-2.  \textbf{Diagramma (b) (Crossed Box)}: i due fotoni si incrociano 7.
+\begin{enumerate}
+  \item \textbf{Diagramma (a) (Box Diretto)}: i due fotoni collegano la linea superiore e inferiore in parallelo 7.
+  \item \textbf{Diagramma (b) (Crossed Box)}: i due fotoni si incrociano 7.
+\end{enumerate}
 
 Seguendo il suggerimento del testo 7 e le dispense del corso 2, 8, consideriamo la \textbf{linea fermionica superiore} con elettrone entrante di momento $p_1$ ed uscente di momento $p_3$ 2, 8.
 
@@ -102,11 +104,11 @@ $\not{q}_5 u(p_1) = (\not{p}_1 - (\not{p}_1 - \not{q}_5)) u(p_1) = (m - (\not{p}
 
 Moltiplicando per il propagatore fermionico a sinistra:
 
-$(\not{p}_1 - \not{q}_5 + m) -(\not{p}_1 - \not{q}_5 - m) = - (p_1 - q_5)^2 - m^2$
+$(\not{p}_1 - \not{q}_5 + m) \left[-(\not{p}_1 - \not{q}_5 - m)\right] = -\left[(p_1 - q_5)^2 - m^2\right]$
 
 Anche qui il numeratore cancella in modo esatto il denominatore del propagatore fermionico, lasciando un \textbf{segno meno relativo} 8:
 
-$q_{5\mu} \Gamma_B^{\mu\nu} \propto \bar{u}(p_3) \gamma^\nu \frac{-(p_1 - q_5)^2 - m^2}{(p_1 - q_5)^2 - m^2} u(p_1) = - \bar{u}(p_3) \gamma^\nu u(p_1)$ 8
+$q_{5\mu} \Gamma_B^{\mu\nu} \propto \bar{u}(p_3) \gamma^\nu \frac{-\left[(p_1 - q_5)^2 - m^2\right]}{(p_1 - q_5)^2 - m^2} u(p_1) = - \bar{u}(p_3) \gamma^\nu u(p_1)$ 8
 
 Quindi:
 
@@ -132,13 +134,13 @@ Usando i risultati ottenuti al punto precedente:
 
 \begin{itemize}
   \item Per il diagramma A:
-  \item $q_{5\mu} \Gamma_A^{\mu\nu} = -e^2 \bar{u}(p_3) \gamma^\nu u(p_1)$
-  \item Contraendo ora con $q_{6\nu}$:
-  \item $q_{5\mu} q_{6\nu} \Gamma_A^{\mu\nu} = -e^2 \bar{u}(p_3) \not{q}_6 u(p_1)$
+  $$q_{5\mu} \Gamma_A^{\mu\nu} = -e^2 \bar{u}(p_3) \gamma^\nu u(p_1)$$
+  Contraendo ora con $q_{6\nu}$:
+  $$q_{5\mu} q_{6\nu} \Gamma_A^{\mu\nu} = -e^2 \bar{u}(p_3) \not{q}_6 u(p_1)$$
   \item Per il diagramma B:
-  \item $q_{5\mu} \Gamma_B^{\mu\nu} = +e^2 \bar{u}(p_3) \gamma^\nu u(p_1)$
-  \item Contraendo con $q_{6\nu}$:
-  \item $q_{5\mu} q_{6\nu} \Gamma_B^{\mu\nu} = +e^2 \bar{u}(p_3) \not{q}_6 u(p_1)$
+  $$q_{5\mu} \Gamma_B^{\mu\nu} = +e^2 \bar{u}(p_3) \gamma^\nu u(p_1)$$
+  Contraendo con $q_{6\nu}$:
+  $$q_{5\mu} q_{6\nu} \Gamma_B^{\mu\nu} = +e^2 \bar{u}(p_3) \not{q}_6 u(p_1)$$
 \end{itemize}
 
 Sommando i due termini:
@@ -161,8 +163,10 @@ $\bar{u}(p_3) (\not{p}_1 - \not{p}_3) u(p_1) = m \bar{u}(p_3)u(p_1) - m \bar{u}(
 
 \begin{itemize}
   \item \textbf{Significato Fisico Generale}:
-  \item A ordine minimo (1 fotone), la cancellazione di $\xi$ avviene \textbf{su ogni singolo diagramma} perché la corrente di Dirac libera è conservata da sola 2.
-  \item A ordini superiori (come in Fig. 1 con 2 fotoni scambiati), il singolo diagramma non è invariante di gauge da solo 8: \textbf{l'invarianza di gauge emerge solo dalla somma coerente di tutti i diagrammi topologicamente ammessi allo stesso ordine perturbativo} (in questo caso box diretto + box incrociato) 1, 8.
+  \begin{itemize}
+    \item A ordine minimo (1 fotone), la cancellazione di $\xi$ avviene \textbf{su ogni singolo diagramma} perché la corrente di Dirac libera è conservata da sola 2.
+    \item A ordini superiori (come in Fig. 1 con 2 fotoni scambiati), il singolo diagramma non è invariante di gauge da solo 8: \textbf{l'invarianza di gauge emerge solo dalla somma coerente di tutti i diagrammi topologicamente ammessi allo stesso ordine perturbativo} (in questo caso box diretto + box incrociato) 1, 8.
+  \end{itemize}
 \end{itemize}
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}

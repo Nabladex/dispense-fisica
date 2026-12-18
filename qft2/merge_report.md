@@ -606,3 +606,92 @@ Segnalati ma lasciati invariati per fedeltà al sorgente:
 
 - **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_modulo6_p2b.tex` (con `qft2/preamble.tex` e i 3 file fusi `6.9`--`6.11`).
 - **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_modulo6_p2b.pdf` (14 pagine, 211026 byte). Unici warning innocui: `hyperref` sui simboli matematici nei titoli di sezione per i segnalibri PDF, `rerunfilecheck` e 5 `Overfull \hbox` minori su equazioni/formule lunghe ereditate dai sorgenti.
+
+---
+
+## 11. Pulizia Meccanica File Singoli (Moduli 1--3) e Fix Puntuali Modulo 6
+
+Passata chirurgica di sola pulizia meccanica (nessuna riscrittura della prosa, nessun taglio di contenuto scientifico, nessun nuovo box `tcolorbox`, tutti i blocchi `\begin{verbatim}...\end{verbatim}` preservati intatti).
+
+### A. Fix puntuali nel Modulo 6 (3 file)
+
+1. **`59_6_3_simmetria_spontanea.tex`** (1 fix):
+   - Verificato il potenziale $V(\sigma, \vec{\phi}) = \frac{m^2}{2}(\sigma^2 + \vec{\phi}^2) + \frac{\lambda}{4}(\sigma^2 + \vec{\phi}^2)^2$ con $v = |m|/\sqrt{\lambda}$: nello sviluppo di $-V$ attorno a $\sigma = v + \sigma'$, corretto il prefattore del termine cubico da $-\lambda|m|\sigma'(\vec{\phi}^2 + \sigma'^2)$ a $-\sqrt{\lambda}|m|\sigma'(\vec{\phi}^2 + \sigma'^2)$ (riga 129).
+2. **`63_6_5_massa_chirale.tex`** (2 fix):
+   - Verificata la medesima convenzione del potenziale con $v = |m|/\sqrt{\lambda}$: corretto il prefattore del termine cubico da $-\lambda|m|\sigma'(\vec{\phi}^2 + \sigma'^2)$ a $-\sqrt{\lambda}|m|\sigma'(\vec{\phi}^2 + \sigma'^2)$ in entrambe le occorrenze (sviluppo di $-V$ a riga 116 e Lagrangiana finale $\mathcal{L}$ a riga 127).
+3. **`75_6_11_bosoni_ed_higgs.tex`** (3 fix):
+   - Rimossi i 2 residui di citazione NotebookLM non matematici precedentemente spostati inline (`partendo dal gruppo di simmetria 1:` $\to$ `partendo dal gruppo di simmetria:` a riga 5; `dalla relazione 6:` $\to$ `dalla relazione:` a riga 191).
+   - Rimosso il commento strutturale obsoleto `% === FINE RACCOLTA INTEGRALE (76/76 lezioni) ===` in chiusura del file.
+
+### B. Pulizia meccanica sui 16 file singoli (Moduli 1--3)
+
+1. **`01_1_1_campi_quantistici.tex`** (13 fix):
+   - Ripristinate le parentesi quadre perse in 10 commutatori (ETCR, equazioni di Heisenberg, algebra $a, a^\dagger, b, b^\dagger$, $[Q, a^\dagger]$ e $[Q, b^\dagger]$).
+   - Rimossi 2 `\item` spuri davanti a equazioni in display `$$...$$` nella Sez. 2B ($T^{00}$, $T^{0i}$).
+   - Convertito lo schema di sintesi CSV (Sez. finale) in tabella LaTeX `tabularx` + `booktabs`.
+2. **`02_1_2_campo_coulombiano.tex`** (8 fix):
+   - Ripristinate le parentesi quadre perse in 4 commutatori (`[A^0, \Pi^0]`, `[A^0, 0]`, `[a, a]`, `[a^\dagger, a^\dagger]`, `[a^\dagger, a] = -[a, a^\dagger]`).
+   - Corretti 2 pedici corrotti (`\hat{k}_j`, `\delta_{ij}`) e il grassetto/corsivo rotto `\textit{ }\textbf{proiettore trasverso}\textbf{...}` (riga 37).
+   - Convertiti 2 corsivi Markdown `*(...)*` / `*"..."*` in `\textit{...}`.
+3. **`03_1_3_gauge_covariante.tex`** (10 fix):
+   - Convertiti 2 corsivi Markdown `*...*` in `\textit{...}` (testo del Problema 2).
+   - Riordinati in `\begin{enumerate}` 3 elenchi numerati in testo semplice/spezzati (`1..8` nel Passo 1, `1..4` nel Passo 3, `1..12` nella Sez. 4).
+   - Rimossi 4 `\item` spuri sulle equazioni in display nel Passo 3.
+   - Convertita la tabella CSV di sintesi in `tabularx` + `booktabs` correggendo i pedici corrotti `\mathcal{L}_\xi` e `\partial_\mu`.
+4. **`04_1_4_fermioni_e_spinori.tex`** (13 fix):
+   - Ripristinate le parentesi quadre perse in 2 righe di commutatori dell'algebra di Lorentz ($[J_i, J_j]$, $[J_i, K_j]$, $[K_i, K_j]$, $[J^\pm_i, J^\pm_j]$, $[J^+_i, J^-_j]$).
+   - Corretti pedici corrotti (`SU(2)_+`, `SU(2)_-` in 2 punti; `\bar{v}_r`, `\bar{u}_r`, `\delta_{rs}`) e rimossi 4 asterischi Markdown spuri attorno alle equazioni (righe 261--275).
+   - Riordinato in `\begin{enumerate}` l'elenco numerato spezzato `1..21` della dimostrazione di completezza.
+   - Convertite le 2 tabelle CSV finali in tabelle LaTeX `tabularx` + `booktabs`.
+5. **`06_1_5_1_guida_problema_sette.tex`** (2 fix; blocco `verbatim` preservato intatto):
+   - Convertito l'elenco numerato `1..3` in `\begin{enumerate}`.
+   - Annidati correttamente i sotto-elenchi nella Sezione 2.
+6. **`08_2_1_calcoli_qed.tex`** (11 fix; blocco `verbatim` preservato intatto):
+   - Convertito l'elenco `1..2` in `\begin{enumerate}`; corretto `\textbf{...\textbf{...}}` annidato rotto (riga 21).
+   - Convertiti 3 corsivi Markdown / asterischi spuri in `\textit{...}` (righe 60, 68--72, 146).
+   - Ripristinate le parentesi quadre in 3 commutatori delle derivate covarianti (`[D_\mu, D_\nu]`) e nella traccia `\text{Tr}[\dots]`.
+   - Rimossi 3 `\item` spuri sulle formule dei propagatori e corretti gli spazi mancanti dopo `:` nelle linee esterne (e refuso `fermiore` $\to$ `fermione`).
+7. **`09_2_2_sezione_d_urto.tex`** (10 fix; blocco `verbatim` preservato intatto):
+   - Convertiti in `\begin{enumerate}` l'elenco `1..3` iniziale (correggendo `\textbf{...\textbf{...}}`) e l'elenco spezzato `1..10` del Passo 3 (con spazi dopo `:`).
+   - Corretti 4 pedici corrotti (`|\vec{p}_j|^2`, `P_{in}`, `\vec{p}_2`, `E_{tot}^2`), rimossi 6 asterischi spuri su formule e convertiti 2 corsivi Markdown nel testo del Problema 4 in `\textit{...}`.
+8. **`10_2_3_indipendenza_di_gauge.tex`** (6 fix; blocco `verbatim` preservato intatto):
+   - Convertito il corsivo Markdown nel testo del Problema 3 in `\textit{...}` e l'elenco `1..2` in `\begin{enumerate}`.
+   - Ripristinate le parentesi quadre mancanti nei segni meno del Diagramma B (`[-(\not{p}_1 - \not{q}_5 - m)]` e `-[(p_1 - q_5)^2 - m^2]`, righe 105 e 109).
+   - Rimossi gli `\item` spuri nella Sez. 3 e annidati i sotto-punti nella Sez. 4.
+9. **`11_2_4_bhabha_scattering.tex`** (19 fix; blocco `verbatim` preservato intatto):
+   - Convertiti 3 elenchi in testo semplice/spezzati (`1..2`, `1..8`, `1..3`) in `\begin{enumerate}`.
+   - Rimossi 5 `\item` spuri su equazioni/continuazioni; convertiti 4 corsivi Markdown nel testo del Problema 5 in `\textit{...}`.
+   - Ripristinata la parentesi quadra aperta mancante in `\left[(s+t)^2 \dots \right]` in 2 occorrenze (righe 65 e 188) e ripristinate le parentesi quadre in 8 occorrenze di `\text{Tr}[\dots]`.
+   - Corretti gli spazi mancanti dopo punteggiatura/citazioni (righe 245 e 247).
+10. **`12_2_5_fisica_qed.tex`** (13 fix; blocco `verbatim` preservato intatto):
+    - Convertiti in `\begin{enumerate}` l'elenco iniziale `1..2` e l'elenco spezzato `1..6` del limite ultrarelativistico.
+    - Corretti 2 `\textbf{...\textbf{...}}` annidati rotti (righe 5 e 87) e rimossi gli `\item` spuri sulle equazioni/continuazioni (Sez. 3 e Passo 4).
+    - Convertiti 2 corsivi Markdown nel testo del Problema 6 in `\textit{...}`, corretti i pedici corrotti `\bar{\nu}_e \nu_\mu` e ripristinate le parentesi quadre in `\text{Tr}[\dots m_\mu \dots]`.
+11. **`13_3_1_teorema_di_lehmann.tex`** (9 fix; entrambi i blocchi `verbatim` preservati intatti):
+    - Convertiti in `\begin{enumerate}` l'elenco spezzato `1..4` iniziale e l'elenco `1..3` del Passo 1.
+    - Convertito il corsivo Markdown con `\textit{ }` rotto a riga 26 in `\textit{...}`.
+    - Rimossi gli `\item` spuri e corretti gli spazi mancanti dopo punteggiatura nelle Sezioni 3A e 3B.
+12. **`16_3_3_polarizzazione_vuoto.tex`** (22 fix; blocco `verbatim` preservato intatto):
+    - Convertiti 5 corsivi Markdown del testo del Problema 8 in `\textit{...}` e 2 elenchi (`1..6`, `1..2`) in `\begin{enumerate}`.
+    - Ripristinate le parentesi quadre in 9 occorrenze di `\text{Tr}[\dots]` e in 6 formule chiave (`[(\not{q}+\not{k}-m)-(\not{k}-m)]`, `[xA+(1-x)B]^2`, `x[(q+k)^2-m^2]+(1-x)[k^2-m^2]`, `[k^2-\Delta+i\epsilon]^2`, `[m^2-x(1-x)q^2]`, `q^2[1-\Pi^R(q^2)]`).
+    - Ripristinati gli intervalli corrotti `x \in 30` $\to$ `x \in [0, 1]` (3 occorrenze) e `y \in [-\beta/2, \beta/2]`; corretti spazi mancanti dopo punteggiatura.
+13. **`23_3_7_rinormalizzazione_qed.tex`** (12 fix; blocco `verbatim` preservato intatto):
+    - Convertiti in `\begin{enumerate}` l'elenco `1..3` iniziale e l'elenco spezzato `1..9` della Sez. 2.
+    - Convertita la tabella CSV dei 7 diagrammi 1PI `(a)`--`(g)` in `tabularx` + `booktabs`.
+    - Annidati i sotto-punti nella Sez. 5 e corretti 8 spazi mancanti dopo punteggiatura/formule.
+14. **`24_3_8_teorie_efficaci.tex`** (24 fix; blocco `verbatim` preservato intatto):
+    - Ripristinate le parentesi quadre delle dimensioni di massa in 16 espressioni (`[e]`, `[g]`, `[S]`, `[d^4x]`, `[\mathcal{L}]`, `[\partial_\mu]`, `[\phi]`, `[A_\mu]`, `[\psi]`, `[\mathcal{O}_i]`, `[g_i]`, `[m]`, `[\mu]`, `[\bar{\psi}i\not{D}\psi]`, `[(\bar{\psi}i\not{D}\psi)^2]`, `[\lambda]`, `[G_F]`).
+    - Convertito l'elenco `1..3` in `\begin{enumerate}`, rimossi 7 `\item` spuri su equazioni/continuazioni e corretti 4 spazi mancanti dopo i punti.
+15. **`27_3_10_gruppo_rinormalizzazione.tex`** (1 fix; blocco `verbatim` preservato intatto):
+    - Inserito lo spazio mancante dopo `\textbf{L'intuizione fisica (Screening del Vuoto):}` (riga 134).
+16. **`28_3_11_gruppo_rinormalizzazione_qcd.tex`** (25 fix; blocco `verbatim` preservato intatto):
+    - Convertiti in `\begin{enumerate}` 3 elenchi in testo semplice/spezzati (`1..4`, `1..10`, `1..12`).
+    - Convertiti 8 corsivi Markdown `*...*` del testo del Problema 13 in `\textit{...}`.
+    - Ripristinate le parentesi quadre perse in 5 espressioni algebriche del Punto 2B (`[c_2 + c_1 b L]`, `[c_3 + 2c_2 b L + c_1\bar{b} L + c_1 b^2 L^2]`, `[b^2 L^2 - \bar{b} L]`).
+    - Rimossi 10 `\item` spuri su equazioni in display e annidati correttamente i sotto-elenchi nei Punti 2B e 4.
+    - Convertita la tabella numerica CSV comparativa del Punto 4 in `tabularx` + `booktabs` e corretti 3 spazi mancanti dopo `:`.
+
+### Smoke-test `pdflatex` (19 file modificati)
+
+- **Comando**: `pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/tmp/qft2_smoke /tmp/qft2_smoke/test_cleanup.tex` (includendo `qft2/preamble.tex` e tutti i 19 file modificati).
+- **Esito**: **OK (exit code 0, 0 errori fatali)** — prodotto `/tmp/qft2_smoke/test_cleanup.pdf` (109 pagine, 643336 byte).

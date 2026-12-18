@@ -16,14 +16,16 @@ dove $m_0$ è la massa che compare nella Lagrangiana classica (detta \textbf{mas
 
 In una \textbf{teoria interagente}, però, succede qualcosa di molto più ricco e complesso:
 
-1.  Il campo quantistico interagente $\phi(x)$ \textbf{non} crea soltanto particelle singole, ma può creare una particella circondata da una "nuvola" di particelle virtuali, oppure stati a 2 particelle, 3 particelle, o stati legati! 1-3
-2.  Se misuriamo l'ampiezza di propagazione tra due punti dello spaziotempo:
-3.  $\Delta_{\text{full}}(x - y) \equiv \langle \Omega | T\phi(x)\phi(y) | \Omega \rangle$
-4.  dobbiamo tenere conto che tra $y$ e $x$ possono propagarsi non solo particelle singole, ma \textbf{qualsiasi stato intermedio permesso dalla cinematica e dalle simmetrie della teoria} 1-3.
+\begin{enumerate}
+  \item Il campo quantistico interagente $\phi(x)$ \textbf{non} crea soltanto particelle singole, ma può creare una particella circondata da una "nuvola" di particelle virtuali, oppure stati a 2 particelle, 3 particelle, o stati legati! 1-3
+  \item Se misuriamo l'ampiezza di propagazione tra due punti dello spaziotempo:
+  $$\Delta_{\text{full}}(x - y) \equiv \langle \Omega | T\phi(x)\phi(y) | \Omega \rangle$$
+  dobbiamo tenere conto che tra $y$ e $x$ possono propagarsi non solo particelle singole, ma \textbf{qualsiasi stato intermedio permesso dalla cinematica e dalle simmetrie della teoria} 1-3.
+\end{enumerate}
 
 La \textbf{rappresentazione spettrale di Källén-Lehmann} è un risultato non perturbativo esatto che ci dice:
 
-*Qualunque sia l'interazione (anche forte o complicatissima), il propagatore completo di una particella interagente può sempre essere scritto come una combinazione lineare (integrale pesato) di propagatori liberi di massa variabile $M^2$, pesati da una densità di probabilità chiamata\textit{ }\textbf{densità spettrale}\textit{ }$\rho(M^2)$* 2, 4.
+\textit{Qualunque sia l'interazione (anche forte o complicatissima), il propagatore completo di una particella interagente può sempre essere scritto come una combinazione lineare (integrale pesato) di propagatori liberi di massa variabile $M^2$, pesati da una densità di probabilità chiamata \textbf{densità spettrale} $\rho(M^2)$} 2, 4.
 
 \subsection{1. Derivazione Passo-Passo della Rappresentazione di Källén-Lehmann}
 
@@ -45,9 +47,11 @@ $\langle \Omega | \phi(x)\phi(y) | \Omega \rangle = \sum_n \langle \Omega | \phi
 
 Classifichiamo gli stati $|n\rangle$ dello spazio di Hilbert 1, 3:
 
-1.  \textbf{Il vuoto fisico $|\Omega\rangle$}: non contribuisce perché $\langle \Omega | \phi(x) | \Omega \rangle = 0$ (assumendo che il campo non abbia valore di aspettazione sul vuoto, o sottraendolo) 3.
-2.  \textbf{Stati a 1 particella fisica a riposo $|\lambda_0\rangle = |1\rangle$}: stati a singola particella con massa fisica misurabile $m$ 3, 4.
-3.  \textbf{Stati a multi-particelle $|\lambda, \vec{p}\rangle$}: stati contenenti 2 o più particelle libere asintotiche con quadrimpulso totale $p^\mu = (E_p(\lambda), \vec{p})$ e massa invariante continua $M^2 = p^2 \ge (2m)^2 = 4m^2$ 3. (Se la teoria ammette stati legati stabili, essi compaiono come ulteriori poli discreti appena sotto la soglia $4m^2$) 2, 4.
+\begin{enumerate}
+  \item \textbf{Il vuoto fisico $|\Omega\rangle$}: non contribuisce perché $\langle \Omega | \phi(x) | \Omega \rangle = 0$ (assumendo che il campo non abbia valore di aspettazione sul vuoto, o sottraendolo) 3.
+  \item \textbf{Stati a 1 particella fisica a riposo $|\lambda_0\rangle = |1\rangle$}: stati a singola particella con massa fisica misurabile $m$ 3, 4.
+  \item \textbf{Stati a multi-particelle $|\lambda, \vec{p}\rangle$}: stati contenenti 2 o più particelle libere asintotiche con quadrimpulso totale $p^\mu = (E_p(\lambda), \vec{p})$ e massa invariante continua $M^2 = p^2 \ge (2m)^2 = 4m^2$ 3. (Se la teoria ammette stati legati stabili, essi compaiono come ulteriori poli discreti appena sotto la soglia $4m^2$) 2, 4.
+\end{enumerate}
 
 La relazione di completezza si scrive esplicitamente integrando su tutti i possibili impulsi totali $\vec{p}$ 3:
 
@@ -140,23 +144,24 @@ p² = m²        │
   \item \textbf{Da dove viene}: dal primo termine della rappresentazione di Källén-Lehmann 2.
   \item \textbf{Significato Fisico}: corrisponde all'esistenza di una \textbf{singola particella asintotica stabile} nello spettro della teoria 2.
   \item \textbf{Posizione del Polo}: il polo si trova esattamente in $p^2 = m^2$, dove $m$ è la \textbf{massa fisica (o misurata sperimentalmente)} della particella, non la massa nuda $m_0$ della Lagrangiana classica 2.
-  \item \textbf{Il Residuo al Polo ($Z$)}:
-  \item In una teoria libera il residuo è banalmente $i$, cioè $Z = 1$.In una teoria interagente, $Z = |\langle \Omega | \phi(0) | 1 \rangle|^2$ rappresenta la probabilità quantistica che l'operatore di campo $\phi(0)$, agendo sul vuoto interagente $|\Omega\rangle$, crei \textbf{esattamente lo stato puro a singola particella} 2, 4.Poiché parte della probabilità viene "assorbita" dalla creazione di stati a multi-particelle, vale rigorosamente il teorema:
-  \item $0 < Z < 1$ 2
-  \item All'orale questo è fondamentale: \textbf{$Z$ misura la frazione di particella singola contenuta nel campo interagente $\phi$}. Se riscaliamo il campo (rinormalizzazione della funzione d'onda $\phi_R \equiv \phi / \sqrt{Z}$), imponiamo che il propagatore rinormalizzato abbia residuo esattamente pari a $i$ 5, 6.
+  \item \textbf{Il Residuo al Polo ($Z$)}: In una teoria libera il residuo è banalmente $i$, cioè $Z = 1$. In una teoria interagente, $Z = |\langle \Omega | \phi(0) | 1 \rangle|^2$ rappresenta la probabilità quantistica che l'operatore di campo $\phi(0)$, agendo sul vuoto interagente $|\Omega\rangle$, crei \textbf{esattamente lo stato puro a singola particella} 2, 4. Poiché parte della probabilità viene "assorbita" dalla creazione di stati a multi-particelle, vale rigorosamente il teorema:
+  $$0 < Z < 1 \qquad 2$$
+  All'orale questo è fondamentale: \textbf{$Z$ misura la frazione di particella singola contenuta nel campo interagente $\phi$}. Se riscaliamo il campo (rinormalizzazione della funzione d'onda $\phi_R \equiv \phi / \sqrt{Z}$), imponiamo che il propagatore rinormalizzato abbia residuo esattamente pari a $i$ 5, 6.
 \end{itemize}
 
 \subsubsection{B. La Soglia di Produzione e il Taglio di Ramo a Molti Corpi ($p^2 \ge 4m^2$)}
 
 \begin{itemize}
   \item \textbf{Da dove viene}: dal secondo termine (l'integrale su $dM^2$) 2, 4.
-  \item \textbf{Perché non ci sono poli isolati ma un taglio continuo?}Quando creiamo due particelle di massa $m$, ciascuna ha un proprio impulso: $\vec{p}_1$ e $\vec{p}_2$.Il loro impulso totale è $\vec{p} = \vec{p}_1 + \vec{p}_2$, ma il loro impulso relativo $\vec{p}_{\text{rel}} = \vec{p}_1 - \vec{p}_2$ \textbf{è una variabile continua e del tutto arbitraria} 2!Di conseguenza, la massa invariante totale del sistema a due particelle:
-  \item $M^2 = (p_1 + p_2)^2 \ge (m + m)^2 = 4m^2$ 3
-  \item non assume un valore fisso discreto, ma varia con continuità su tutti i valori reali da $4m^2$ fino all'infinito 2, 3.
-  \item \textbf{Cosa genera l'integrale nel piano complesso?}Stiamo sommando una successione continua e infinita di poli infinitesimali $\frac{1}{p^2 - M^2 + i\epsilon}$ per ogni $M^2 \in [4m^2, \infty)$ 2.In analisi complessa, una linea continua di poli si fonde originando una linea di discontinuità non analitica: un \textbf{taglio di ramo (branch cut)} lungo l'asse reale positivo che parte dal punto di diramazione (soglia cinematica) $p^2 = 4m^2$ e va a $+\infty$ 2.
-  \item \textbf{La Parte Immaginaria e l'Unitarietà}:Usando la celebre formula di Sochockij-Plemelj sui denominatori con $i\epsilon$:
-  \item $\frac{1}{p^2 - M^2 + i\epsilon} = \text{P.V.} \left( \frac{1}{p^2 - M^2} \right) - i\pi \delta(p^2 - M^2)$Se calcoliamo la parte immaginaria (o discontinuità attraverso il taglio) per $p^2 > 4m^2$:
-  \item $\text{Im}\Delta_{\text{full}}(p^2) = - \frac{1}{2} \rho(p^2)$La parte immaginaria del propagatore è diversa da zero \textbf{se e solo se siamo sopra la soglia fisica di produzione di particelle reali}! Questo è il riflesso dell'\textbf{unitarietà della matrice S} (Teorema Ottico): quando l'energia virtuale $p^2$ supera $4m^2$, le particelle virtuali nel loop possono propagarsi "on-shell" come particelle fisiche reali capaci di decadere o essere prodotte 7-9.
+  \item \textbf{Perché non ci sono poli isolati ma un taglio continuo?} Quando creiamo due particelle di massa $m$, ciascuna ha un proprio impulso: $\vec{p}_1$ e $\vec{p}_2$. Il loro impulso totale è $\vec{p} = \vec{p}_1 + \vec{p}_2$, ma il loro impulso relativo $\vec{p}_{\text{rel}} = \vec{p}_1 - \vec{p}_2$ \textbf{è una variabile continua e del tutto arbitraria} 2! Di conseguenza, la massa invariante totale del sistema a due particelle:
+  $$M^2 = (p_1 + p_2)^2 \ge (m + m)^2 = 4m^2 \qquad 3$$
+  non assume un valore fisso discreto, ma varia con continuità su tutti i valori reali da $4m^2$ fino all'infinito 2, 3.
+  \item \textbf{Cosa genera l'integrale nel piano complesso?} Stiamo sommando una successione continua e infinita di poli infinitesimali $\frac{1}{p^2 - M^2 + i\epsilon}$ per ogni $M^2 \in [4m^2, \infty)$ 2. In analisi complessa, una linea continua di poli si fonde originando una linea di discontinuità non analitica: un \textbf{taglio di ramo (branch cut)} lungo l'asse reale positivo che parte dal punto di diramazione (soglia cinematica) $p^2 = 4m^2$ e va a $+\infty$ 2.
+  \item \textbf{La Parte Immaginaria e l'Unitarietà}: Usando la celebre formula di Sochockij-Plemelj sui denominatori con $i\epsilon$:
+  $$\frac{1}{p^2 - M^2 + i\epsilon} = \text{P.V.} \left( \frac{1}{p^2 - M^2} \right) - i\pi \delta(p^2 - M^2)$$
+  Se calcoliamo la parte immaginaria (o discontinuità attraverso il taglio) per $p^2 > 4m^2$:
+  $$\text{Im}\Delta_{\text{full}}(p^2) = - \frac{1}{2} \rho(p^2)$$
+  La parte immaginaria del propagatore è diversa da zero \textbf{se e solo se siamo sopra la soglia fisica di produzione di particelle reali}! Questo è il riflesso dell'\textbf{unitarietà della matrice S} (Teorema Ottico): quando l'energia virtuale $p^2$ supera $4m^2$, le particelle virtuali nel loop possono propagarsi "on-shell" come particelle fisiche reali capaci di decadere o essere prodotte 7-9.
 \end{itemize}
 
 \subsection{Schema di Sintesi Rapido per il Ripasso}
